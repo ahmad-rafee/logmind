@@ -95,14 +95,14 @@ Done means another person can regenerate the data and rerun both baselines and m
 
 ## Phase pre-1: local web UI
 
-Build a local diagnosis and experiment workbench before Phase 1. The UI presents the existing Python pipeline and archived results; Phase 0 data, source pins, metrics, and evidence remain unchanged. The workspace shell is implemented; the unchecked items below remain requirements.
+Build a local diagnosis and experiment workbench before Phase 1. The UI presents the existing Python pipeline and archived results; Phase 0 data, source pins, metrics, and evidence remain unchanged. The workspace shell and incident browser are implemented; the unchecked items below remain requirements.
 
 ### 1. Scope and architecture
 
 - [x] Select and document a lightweight UI stack, screen layout, and API/service boundaries before implementation.
   <!-- Completed 2026-11-12: docs/WEB_UI.md selects FastAPI/Uvicorn with packaged HTML/CSS/JavaScript, a responsive workspace shell, and Python service adapters. src/logmind/web implements the initial overview and read-only status/dataset endpoints. -->
 - [ ] Reuse existing schemas, predictors, evaluator, review validator, and frozen-data verification; keep diagnosis/scoring logic out of UI components.
-  <!-- In progress: workspace counts already call verify_frozen with the published manifest pin; predictor, evaluator, and review integration follow in steps 2–4. -->
+  <!-- In progress: workspace/browser reads call verify_frozen with the published manifest pin; imports reuse Incident/PromptInput and existing JSONL readers. Predictor, evaluator, and review integration follow in steps 3–4. -->
 - [x] Make UI dependencies optional so CPU CLI commands remain usable without the web or model extras.
   <!-- Completed 2026-11-12: pyproject.toml defines a separate web extra, web-test group, and logmind-web entry point; core imports and CLI dependencies remain independent. Exact packages are locked in uv.lock. -->
 - [x] Run locally on loopback by default; defer hosted deployment, multi-user accounts, and live-cluster collection to separate scope.
@@ -112,11 +112,16 @@ Build a local diagnosis and experiment workbench before Phase 1. The UI presents
 
 ### 2. Incident input and evidence browser
 
-- [ ] Browse frozen incidents by split, scenario, category, and variant; default development views to train/validation and make test selection explicit.
-- [ ] Accept supplied incident JSON/JSONL through upload or paste, validate with existing contracts, and show actionable field/line errors with an upload-size limit.
-- [ ] Display status, termination, events, logs, and metadata as readable sections with stable observation IDs and container/attempt context.
-- [ ] Keep gold labels, supporting excerpts, and expected checks in a separate evaluation view; never pass them to either predictor.
-- [ ] Render logs and raw responses as escaped text, and document that real workplace snapshots require approval/redaction before import.
+- [x] Browse frozen incidents by split, scenario, category, and variant; default development views to train/validation and make test selection explicit.
+  <!-- Completed 2026-11-12: Incidents defaults to validation; native filters support split/scenario/variant and explicitly disclosed gold-category filtering. Test selection displays the held-out-use notice. Each frozen request verifies the published v1 pin. -->
+- [x] Accept supplied incident JSON/JSONL through upload or paste, validate with existing contracts, and show actionable field/line errors with an upload-size limit.
+  <!-- Completed 2026-11-12: /api/import/validate streams at most 1 MiB and accepts up to 200 Incident or evidence-only PromptInput records. Core readers enforce strict schemas/references, duplicate IDs, and labeled scenario split isolation; errors identify physical JSONL lines/fields. Imports use temporary files and tab memory, leaving datasets unchanged. -->
+- [x] Display status, termination, events, logs, and metadata as readable sections with stable observation IDs and container/attempt context.
+  <!-- Completed 2026-11-12: grouped evidence retains all observation text/details and IDs; context chips show container/attempt values including zero, and expandable structured details preserve the full record. Empty groups and long logs have readable states/layouts. -->
+- [x] Keep gold labels, supporting excerpts, and expected checks in a separate evaluation view; never pass them to either predictor.
+  <!-- Completed 2026-11-12: frozen detail exposes only context plus Incident.to_prompt_input(); gold is a separate lazy resource. Supplied evaluation labels occupy a distinct response field/disclosure; unlabeled input gets no manufactured labels. Tests assert the input allowlist; predictors themselves are integrated in step 3. -->
+- [x] Render supplied evidence and raw predictor input as escaped text, and document that real workplace snapshots require approval/redaction before import.
+  <!-- Completed 2026-11-12: all supplied text/IDs/details/labels/errors use textContent/text nodes. Chromium checks confirm HTML-like logs remain literal text and long unbroken input fits a 390px viewport. Import guidance and docs/WEB_UI.md require approved, redacted snapshots. Raw model-response rendering remains part of step 3. -->
 
 ### 3. Diagnosis workspace
 
@@ -125,7 +130,7 @@ Build a local diagnosis and experiment workbench before Phase 1. The UI presents
 - [ ] Serialize model work on the single GPU and prevent duplicate submissions; define cancellation behavior and retain completed records if a job is stopped.
 - [ ] Present category, root cause, uncertainty, explanation, and read-only recommended checks; clearly distinguish abstention, invalid output, and inference failure.
 - [ ] Make evidence citations clickable so each opens the exact supporting observation; identify nonexistent references instead of hiding them.
-- [ ] Expose raw response, parse/schema/reference errors, token counts, memory/timing data, and configuration/revision details where available; show unavailable values explicitly.
+- [ ] Expose raw response as escaped text, parse/schema/reference errors, token counts, memory/timing data, and configuration/revision details where available; show unavailable values explicitly.
 - [ ] Save each new run separately with existing provenance fields; export authoritative records.jsonl and label valid-only prediction exports clearly.
 - [ ] Keep recommendations informational; provide no cluster-change or repair execution controls.
 
@@ -146,7 +151,7 @@ Build a local diagnosis and experiment workbench before Phase 1. The UI presents
 - [ ] Check useful empty/error states, keyboard navigation, and readable layouts for long logs on desktop and narrow screens.
 - [ ] Confirm UI integration does not leak gold fields, alter full-denominator scoring, execute repairs, or change frozen artifacts; retain the existing CLI/test checks.
 - [ ] Record screenshots and a short walkthrough; update README and CODE_FLOW.md with the implemented UI/service flow.
-  <!-- In progress: docs/screenshots/workspace-overview.png and docs/WEB_UI.md capture the verified shell; README and CODE_FLOW.md explain its entry point and verification adapter. Full workflow screenshots and walkthrough follow later steps. -->
+  <!-- In progress: docs/screenshots captures the workspace and incident browser; docs/WEB_UI.md includes a browse/import walkthrough. README and CODE_FLOW.md explain the implemented adapters. Diagnosis/comparison/review walkthroughs follow later steps. -->
 
 Done means a user can start the local UI, inspect a supplied incident, run an available baseline, trace its evidence, compare saved outputs, and export a validated run/review without using CLI commands for those interactions. UI work must not introduce new prompt/model configurations or change the published Phase 0 comparison; such experiments belong to Phase 1.
 

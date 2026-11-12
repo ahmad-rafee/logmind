@@ -10,6 +10,20 @@ import Torch or load model weights. Core CLI execution does not import the web
 package. Predictor/review integration is still pending; see
 [web architecture and usage](docs/WEB_UI.md) for its boundaries.
 
+The incident browser calls `/api/incidents` with a validation default and explicit
+split/scenario/variant or evaluation-category filters. Each frozen read verifies
+the full dataset against the same published pin. Detail responses separate
+context from `Incident.to_prompt_input()`; gold labels are fetched only when the
+evaluation disclosure opens. File and paste imports share `/api/import/validate`:
+the HTTP adapter caps streamed bytes at 1 MiB, then the service normalizes a single
+JSON object or reads JSONL using the existing `read_incidents`/`read_jsonl` contracts
+in a temporary directory. Validation includes duplicate IDs, unique observation
+IDs, gold references, and labeled scenario split isolation. The result separates
+safe predictor input from supplied evaluation labels. Temporary files are removed;
+the browser keeps the validated collection only for the tab's lifetime. The UI
+groups observations without changing their text/details and uses text nodes for
+all supplied content. No prediction or scoring occurs in this browser step.
+
 LogMind takes a supplied Kubernetes incident snapshot and returns a diagnosis with supporting observation IDs and read-only checks. It does not collect live cluster data or execute repairs. Phase 0 compares two independent baselines on the same frozen incidents: deterministic Python rules and an unmodified local Qwen3-1.7B instruction model.
 
 ```mermaid

@@ -4,10 +4,11 @@ LogMind is a read-only Kubernetes incident diagnosis project for the MSGAI cours
 
 Read [Algorithm and code flow](CODE_FLOW.md) for the diagnosis logic, module responsibilities, and end-to-end execution path.
 
-The optional local web workbench is starting in **Phase pre-1**. Its first step
-provides a workspace overview, baseline runtime status, and verified frozen-dataset
-counts. See [web UI architecture and usage](docs/WEB_UI.md) for the selected stack
-and the remaining incident, diagnosis, comparison, and review workflows.
+The optional local web workbench is in **Phase pre-1**. It provides a workspace
+overview and an incident browser with verified frozen-data filters, JSON/JSONL
+import, grouped evidence, and a separate evaluation-label view. See
+[web UI architecture and usage](docs/WEB_UI.md) for a walkthrough and the remaining
+diagnosis, comparison, and review workflows.
 
 ```bash
 make web-setup
@@ -17,6 +18,9 @@ make web
 
 The UI runs on CPU without the model extra. To keep the GPU runtime installed,
 start with `uv run --locked --extra web --extra model logmind-web`.
+Open **Incidents** to browse validation data by default. Import approved, redacted
+`Incident` or evidence-only `PromptInput` objects through file upload or paste;
+imports are limited to 1 MiB / 200 records and are not saved to the dataset.
 
 ## Setup and commands
 

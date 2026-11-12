@@ -7,7 +7,9 @@
   <title>LogMind — local workbench</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="/assets/workbench.css">
+  <link rel="stylesheet" href="/assets/incidents.css">
   <script src="/assets/workbench.js" defer></script>
+  <script src="/assets/incidents.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to workspace</a>
@@ -15,19 +17,20 @@
     <a class="brand" href="/" aria-label="LogMind home"><span class="brand-mark" aria-hidden="true">L<span>m</span></span>LogMind<span class="brand-dot">.</span></a>
     <p class="sidebar-label">LOCAL WORKBENCH</p>
     <nav aria-label="Main">
-      <a href="#main" class="nav-item active" aria-current="page"><span aria-hidden="true">◫</span> Overview</a>
+      <a href="#overview" id="overview-nav" class="nav-item active" aria-current="page"><span aria-hidden="true">◫</span> Overview</a>
+      <a href="#incidents" id="incidents-nav" class="nav-item"><span aria-hidden="true">≡</span> Incidents</a>
     </nav>
     <div class="upcoming">
       <p class="sidebar-label">COMING NEXT</p>
-      <p><span>01</span> Incident browser</p>
       <p><span>02</span> Diagnosis</p>
       <p><span>03</span> Compare &amp; review</p>
     </div>
     <div class="sidebar-footer"><span class="status-dot" aria-hidden="true"></span> Local session<p>Evidence in. Insight out.</p></div>
   </aside>
   <div class="workspace">
-    <header class="topbar"><span>Workspace <span class="breadcrumb">/ Overview</span></span><span class="local-badge">LOCAL ONLY</span></header>
+    <header class="topbar"><span>Workspace <span class="breadcrumb" id="breadcrumb">/ Overview</span></span><span class="local-badge">LOCAL ONLY</span></header>
     <main id="main" tabindex="-1">
+      <div id="overview-view">
       <div class="page-heading">
         <div><p class="eyebrow">KUBERNETES INCIDENT DIAGNOSIS</p><h1>Your evidence workspace.</h1><p class="lede">Inspect incidents, trace the evidence, and understand each diagnosis.</p></div>
         <button id="refresh" class="button" type="button"><span aria-hidden="true">↻</span> Refresh status</button>
@@ -62,6 +65,46 @@
           <li><span class="step-number">03</span><h3>Compare</h3><p>Explore saved outputs and the published evaluation.</p></li>
           <li><span class="step-number">04</span><h3>Review</h3><p>Record factual support and export a validated worksheet.</p></li>
         </ol>
+      </section>
+      </div>
+      <section id="incidents-view" hidden aria-labelledby="browser-heading">
+        <div class="page-heading">
+          <div><p class="eyebrow">OBSERVE BEFORE YOU DIAGNOSE</p><h1 id="browser-heading">Incident browser.</h1><p class="lede">Explore frozen cases or bring a supplied snapshot. Read every observation in context.</p></div>
+        </div>
+        <p id="browser-notice" class="notice" role="status" aria-live="polite">Choose a collection to inspect.</p>
+        <section class="panel collection-panel" aria-label="Incident collection">
+          <div class="browser-filters">
+            <label>Collection<select id="incident-source"><option value="frozen">Frozen dataset v1</option><option value="import">Supplied incidents</option></select></label>
+            <label id="split-field">Split<select id="incident-split"><option value="validation">Validation · development</option><option value="train">Train · development</option><option value="test">Test · held-out evaluation</option></select></label>
+            <label id="scenario-field">Scenario<select id="incident-scenario"><option value="">All scenarios</option></select></label>
+            <label id="variant-field">Variant<select id="incident-variant"><option value="">All variants</option></select></label>
+          </div>
+          <p id="test-notice" class="info-note" hidden>Held-out test data: inspect for evaluation only. Do not tune rules, prompts, or thresholds on these labels or outputs.</p>
+          <details id="evaluation-filters"><summary>Evaluation filters · gold labels</summary><label>Gold category<select id="incident-category"><option value="">All categories</option></select></label><p>These are evaluation labels, not evidence supplied to a predictor.</p></details>
+          <details id="import-panel">
+            <summary>Import JSON or JSONL</summary>
+            <p>Use approved, redacted snapshots only. Imports stay in this tab and are not saved to the dataset. Limit: 1 MiB and 200 records.</p>
+            <label>Data contract<select id="import-contract"><option value="incident">Incident · labeled dataset</option><option value="input">PromptInput · evidence only</option></select></label>
+            <div class="file-import"><label>Choose a JSON/JSONL file<input id="import-file" type="file" accept=".json,.jsonl,application/json,application/x-ndjson"></label><button class="button" id="validate-file" type="button">Validate file</button></div>
+            <label>Or paste JSON / JSONL<textarea id="import-text" rows="7" spellcheck="false" placeholder="Paste one JSON object, or one object per line."></textarea></label>
+            <button class="button" id="validate-paste" type="button">Validate pasted data</button>
+            <details class="contract-help"><summary>Evidence-only format example</summary><pre>{"incident_id":"supplied-01","observations":[{"id":"event-1","kind":"event","text":"Warning FailedMount: ConfigMap demo-settings not found.","details":{"container":"api"}}]}</pre><p>For labeled Incident records, use the existing schema and fields from the dataset. Choose the matching data contract above.</p></details>
+            <pre id="import-errors" class="import-errors" role="alert" hidden></pre>
+          </details>
+        </section>
+        <div class="incident-layout">
+          <section class="panel incident-list-panel" aria-labelledby="collection-heading"><div class="panel-heading"><h2 id="collection-heading">Incidents</h2><span id="result-count" class="small-label">0 CASES</span></div><p id="list-empty" class="empty-state">Loading incidents…</p><ul id="incident-list" class="incident-list"></ul></section>
+          <section class="panel evidence-panel" aria-labelledby="evidence-heading">
+            <h2 id="evidence-heading">Evidence</h2><p id="evidence-empty" class="empty-state">Select an incident to inspect its observations.</p>
+            <div id="incident-detail" hidden>
+              <p id="selected-id" class="selected-id"></p><p id="selected-context" class="fine-print"></p>
+              <p id="no-gold" class="info-note" hidden>No evaluation labels were supplied for this incident.</p>
+              <div id="observation-groups"></div>
+              <details id="raw-input"><summary>Raw predictor input · evidence only</summary><pre id="raw-input-text"></pre></details>
+              <details id="gold-view"><summary>Evaluation view · show gold labels</summary><p class="info-note">Gold labels and expected checks are for evaluation. They are excluded from the predictor input above.</p><div id="gold-content"></div></details>
+            </div>
+          </section>
+        </div>
       </section>
       <footer class="page-footer"><span>LogMind <span id="app-version"></span> · Phase pre-1</span><span>Recommendations are informational. Cluster changes are outside this workspace.</span></footer>
     </main>
