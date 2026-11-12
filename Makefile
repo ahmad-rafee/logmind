@@ -17,9 +17,10 @@ EVALUATION_REPORT ?= $(RUN_DIR)/metrics-recomputed.json
 MODEL_CONFIG ?= experiments/configs/qwen3-1.7b-zero-shot-v1.json
 MODEL_RUN_DIR ?= experiments/runs/qwen3-1.7b-v1-test
 BENCHMARK_DIR ?= experiments/runs/phase0-benchmark
+WEB_PORT ?= 8000
 
 .DEFAULT_GOAL := help
-.PHONY: help setup test lint format format-check check build schemas validate validate-predictions cli generate freeze verify-dataset rules evaluate model-setup download-model model phase0-benchmark
+.PHONY: help setup test lint format format-check check build schemas validate validate-predictions cli generate freeze verify-dataset rules evaluate model-setup download-model model phase0-benchmark web-setup web web-check
 
 help: ## List available commands
 	@awk 'BEGIN {FS = ":.*## "; print "Usage: make <target> [VARIABLE=value]\n"} /^[a-z-]+:.*## / {printf "  %-23s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -83,3 +84,16 @@ model: ## Run fixed zero-shot inference on frozen test into MODEL_RUN_DIR
 
 phase0-benchmark: ## Benchmark both backends on seven fixed inputs, three cold/warm repetitions
 	$(UV) run --locked --extra model logmind benchmark --dataset "$(FROZEN_DIR)" --config "$(MODEL_CONFIG)" --output "$(BENCHMARK_DIR)" --repetitions 3
+
+# The UI is an optional extra. Its default server binds only to 127.0.0.1.
+# To retain the CUDA runtime, use uv sync/run with both --extra web --extra model.
+web-setup: ## Install the optional CPU web runtime and web test dependencies
+	$(UV) sync --locked --extra web --group web-test
+
+web: ## Start the local workspace at http://127.0.0.1:8000; override WEB_PORT
+	$(UV) run --locked --extra web logmind-web --port "$(WEB_PORT)"
+
+web-check: ## Run all checks, including optional web API tests
+	$(UV) run --locked --extra web --group web-test ruff check .
+	$(UV) run --locked --extra web --group web-test ruff format --check .
+	$(UV) run --locked --extra web --group web-test pytest

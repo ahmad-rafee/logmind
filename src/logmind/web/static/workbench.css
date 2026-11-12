@@ -1,0 +1,474 @@
+@charset "UTF-8";
+:root {
+  color-scheme: light;
+  --paper: #f6f7f5;
+  --ink: #213337;
+  --muted: #6c797c;
+  --line: #e2e7e4;
+  --green: #276854;
+  --accent: #e29d63;
+  --sidebar: #182d31;
+  font-family: Inter,"Segoe UI",Arial,sans-serif;
+  font-size: 14px}
+  * {
+    box-sizing: border-box}
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink)}
+      a {
+        color: inherit}
+        button {
+          font: inherit}
+          button:disabled {
+            cursor: wait;
+            opacity: .6}
+            :focus-visible {
+              outline: 3px solid #bf773b;
+              outline-offset: 4px}
+              .skip-link {
+                position: absolute;
+                left: 12px;
+                top: -80px;
+                z-index: 3;
+                background: white;
+                padding: 12px}
+                .skip-link:focus {
+                  top: 12px}
+                  .sidebar {
+                    position: fixed;
+                    inset: 0 auto 0 0;
+                    width: 228px;
+                    background: var(--sidebar);
+                    color: #c1cdcb;
+                    padding: 34px 24px;
+                    display: flex;
+                    flex-direction: column}
+                    .brand {
+                      display: flex;
+                      align-items: center;
+                      text-decoration: none;
+                      font-size: 25px;
+                      letter-spacing: -1px;
+                      font-weight: 650;
+                      color: #f3f5f1}
+                      .brand-dot {
+                        color: var(--accent)}
+                        .brand-mark {
+                          font-size: 18px;
+                          letter-spacing: -3px;
+                          width: 32px;
+                          height: 32px;
+                          margin-right: 12px;
+                          border: 1px solid #68847d;
+                          border-radius: 8px;
+                          padding: 3px 5px;
+                          color: #e3b085}
+                          .brand-mark span {
+                            font-size: 13px;
+                            letter-spacing: -2px}
+                            .sidebar-label {
+                              font-size: 10px;
+                              letter-spacing: 1.6px;
+                              color: #a2b3b0;
+                              margin: 44px 0 14px}
+                              .nav-item {
+                                display: flex;
+                                align-items: center;
+                                gap: 12px;
+                                text-decoration: none;
+                                border-radius: 6px;
+                                padding: 13px 12px}
+                                .nav-item.active {
+                                  background: #2a4144;
+                                  color: #fff;
+                                  box-shadow: inset 3px 0 var(--accent)}
+                                  .nav-item span {
+                                    color: #dfad7c;
+                                    font-size: 19px}
+                                    .upcoming {
+                                      font-size: 13px}
+                                      .upcoming p:not(.sidebar-label) {
+                                        margin: 22px 10px}
+                                        .upcoming p span {
+                                          margin-right: 14px;
+                                          font-size: 10px;
+                                          color: #a0b3af}
+                                          .sidebar-footer {
+                                            margin-top: auto;
+                                            font-size: 12px;
+                                            padding-top: 40px}
+                                            .sidebar-footer p {
+                                              font-size: 11px;
+                                              color: #a0b3af;
+                                              margin: 11px 0 0 14px}
+                                              .status-dot {
+                                                display: inline-block;
+                                                width: 6px;
+                                                height: 6px;
+                                                margin-right: 6px;
+                                                border-radius: 50%;
+                                                background: #88b49c}
+                                                .workspace {
+                                                  margin-left: 228px}
+                                                  .topbar {
+                                                    height: 76px;
+                                                    background: #fff;
+                                                    border-bottom: 1px solid var(--line);
+                                                    padding: 0 42px;
+                                                    display: flex;
+                                                    align-items: center;
+                                                    justify-content: space-between;
+                                                    font-size: 12px}
+                                                    .breadcrumb {
+                                                      margin-left: 12px;
+                                                      color: var(--muted)}
+                                                      .local-badge {
+                                                        font-size: 9px;
+                                                        letter-spacing: 1.3px;
+                                                        border: 1px solid var(--line);
+                                                        padding: 6px 9px;
+                                                        border-radius: 4px;
+                                                        color: #4f6962}
+                                                        main {
+                                                          padding: 40px 42px 20px;
+                                                          max-width: 1440px;
+                                                          margin: auto}
+                                                          .page-heading {
+                                                            display: flex;
+                                                            justify-content: space-between;
+                                                            align-items: center;
+                                                            gap: 22px}
+                                                            .eyebrow {
+                                                              font-size: 10px;
+                                                              letter-spacing: 1.7px;
+                                                              color: #5b736b;
+                                                              margin: 0 0 13px}
+                                                              h1 {
+                                                                font-size: clamp(25px,2.8vw,35px);
+                                                                line-height: 1.2;
+                                                                letter-spacing: -1px;
+                                                                font-weight: 600;
+                                                                margin: 0}
+                                                                .lede {
+                                                                  font-size: 13px;
+                                                                  color: var(--muted);
+                                                                  line-height: 1.6;
+                                                                  margin: 12px 0 0}
+                                                                  .button {
+                                                                    border: 1px solid #d5ddd8;
+                                                                    border-radius: 5px;
+                                                                    background: #fff;
+                                                                    padding: 10px 14px;
+                                                                    cursor: pointer;
+                                                                    font-size: 12px;
+                                                                    white-space: nowrap;
+                                                                    box-shadow: 0 1px 2px #182d3105}
+                                                                    .button:hover {
+                                                                      background: #eef2ee}
+                                                                      .button span {
+                                                                        font-size: 17px;
+                                                                        margin-right: 6px}
+                                                                        .notice {
+                                                                          font-size: 12px;
+                                                                          padding: 10px 12px;
+                                                                          background: #edf2ed;
+                                                                          border: 1px solid #e0e8de;
+                                                                          border-radius: 4px;
+                                                                          margin: 25px 0 24px;
+                                                                          color: #466354;
+                                                                          overflow-wrap: anywhere}
+                                                                          .notice.error {
+                                                                            color: #8d3b28;
+                                                                            background: #f9ebe6;
+                                                                            border-color: #e7cdc4}
+                                                                            .stats {
+                                                                              display: grid;
+                                                                              grid-template-columns: repeat(3,1fr);
+                                                                              border: 1px solid var(--line);
+                                                                              border-radius: 7px;
+                                                                              background: #fff;
+                                                                              margin-bottom: 25px}
+                                                                              .stat {
+                                                                                padding: 22px 25px}
+                                                                                .stat+.stat {
+                                                                                  border-left: 1px solid var(--line)}
+                                                                                  .stat p {
+                                                                                    margin: 0 0 14px;
+                                                                                    font-size: 10px;
+                                                                                    color: var(--muted);
+                                                                                    letter-spacing: 1.1px}
+                                                                                    .stat strong {
+                                                                                      display: block;
+                                                                                      font-size: 35px;
+                                                                                      line-height: 1;
+                                                                                      font-weight: 500;
+                                                                                      font-variant-numeric: tabular-nums}
+                                                                                      .stat>span {
+                                                                                        display: block;
+                                                                                        margin-top: 12px;
+                                                                                        font-size: 11px;
+                                                                                        color: var(--muted);
+                                                                                        line-height: 1.5}
+                                                                                        .overview-grid {
+                                                                                          display: grid;
+                                                                                          grid-template-columns: 1fr 1fr;
+                                                                                          gap: 25px}
+                                                                                          .panel {
+                                                                                            background: #fff;
+                                                                                            border: 1px solid var(--line);
+                                                                                            border-radius: 7px;
+                                                                                            padding: 24px;
+                                                                                            min-width: 0}
+                                                                                            .panel-heading {
+                                                                                              display: flex;
+                                                                                              align-items: center;
+                                                                                              justify-content: space-between;
+                                                                                              gap: 12px}
+                                                                                              .panel h2 {
+                                                                                                font-size: 14px;
+                                                                                                line-height: 1.5;
+                                                                                                margin: 0;
+                                                                                                font-weight: 600}
+                                                                                                .badge {
+                                                                                                  font-size: 9px;
+                                                                                                  letter-spacing: .6px;
+                                                                                                  border: 1px solid #e3e6e1;
+                                                                                                  color: #697870;
+                                                                                                  border-radius: 4px;
+                                                                                                  padding: 5px 7px;
+                                                                                                  white-space: nowrap;
+                                                                                                  background: #f7f8f5}
+                                                                                                  .badge.success {
+                                                                                                    color: #326a50;
+                                                                                                    background: #edf5ee;
+                                                                                                    border-color: #deebdf}
+                                                                                                    .panel>p {
+                                                                                                      font-size: 12px;
+                                                                                                      color: var(--muted);
+                                                                                                      line-height: 1.8}
+                                                                                                      .dataset-visual {
+                                                                                                        display: flex;
+                                                                                                        align-items: center;
+                                                                                                        justify-content: center;
+                                                                                                        height: 112px;
+                                                                                                        margin-top: 8px;
+                                                                                                        background: radial-gradient(ellipse,#f4f6ee,transparent 70%)}
+                                                                                                        .data-stack {
+                                                                                                          position: relative;
+                                                                                                          width: 56px;
+                                                                                                          height: 50px}
+                                                                                                          .data-stack i {
+                                                                                                            position: absolute;
+                                                                                                            left: 0;
+                                                                                                            width: 56px;
+                                                                                                            height: 25px;
+                                                                                                            border: 1px solid #8a9f8a;
+                                                                                                            border-radius: 50%;
+                                                                                                            background: #edf2e8;
+                                                                                                            box-shadow: 0 7px #edf2e8,0 8px #8a9f8a}
+                                                                                                            .data-stack i:nth-child(1) {
+                                                                                                              top: 22px}
+                                                                                                              .data-stack i:nth-child(2) {
+                                                                                                                top: 11px}
+                                                                                                                .data-stack i:nth-child(3) {
+                                                                                                                  top: 0}
+                                                                                                                  .connector {
+                                                                                                                    width: 50px;
+                                                                                                                    height: 1px;
+                                                                                                                    border-top: 1px dashed #a2b7a5;
+                                                                                                                    margin: 0 18px}
+                                                                                                                    .verified-symbol {
+                                                                                                                      width: 38px;
+                                                                                                                      height: 44px;
+                                                                                                                      display: grid;
+                                                                                                                      place-items: center;
+                                                                                                                      background: #e5eee1;
+                                                                                                                      color: #477050;
+                                                                                                                      font-size: 22px;
+                                                                                                                      clip-path: polygon(50% 0,100% 18%,95% 70%,50% 100%,5% 70%,0 18%)}
+                                                                                                                      .dataset-caption {
+                                                                                                                        text-align: center;
+                                                                                                                        margin: 0 0 20px}
+                                                                                                                        .dataset-caption strong {
+                                                                                                                          display: block;
+                                                                                                                          font-size: 12px;
+                                                                                                                          font-weight: 500}
+                                                                                                                          .dataset-caption>span {
+                                                                                                                            display: block;
+                                                                                                                            font-size: 10px;
+                                                                                                                            color: var(--muted);
+                                                                                                                            margin-top: 7px}
+                                                                                                                            details {
+                                                                                                                              border-top: 1px solid var(--line);
+                                                                                                                              padding-top: 15px;
+                                                                                                                              font-size: 11px}
+                                                                                                                              summary {
+                                                                                                                                cursor: pointer;
+                                                                                                                                color: #536a5c}
+                                                                                                                                details p {
+                                                                                                                                  font-family: ui-monospace,monospace;
+                                                                                                                                  font-size: 10px;
+                                                                                                                                  line-height: 1.8;
+                                                                                                                                  overflow-wrap: anywhere;
+                                                                                                                                  color: var(--muted)}
+                                                                                                                                  .small-label {
+                                                                                                                                    font-size: 8px;
+                                                                                                                                    letter-spacing: 1px;
+                                                                                                                                    color: var(--muted)}
+                                                                                                                                    .runtime-row {
+                                                                                                                                      display: flex;
+                                                                                                                                      gap: 13px;
+                                                                                                                                      align-items: center;
+                                                                                                                                      padding: 24px 0;
+                                                                                                                                      border-bottom: 1px solid var(--line)}
+                                                                                                                                      .runtime-icon {
+                                                                                                                                        display: grid;
+                                                                                                                                        place-items: center;
+                                                                                                                                        width: 35px;
+                                                                                                                                        height: 35px;
+                                                                                                                                        flex: 0 0 35px;
+                                                                                                                                        border-radius: 6px;
+                                                                                                                                        background: #edf3ed;
+                                                                                                                                        color: #477354;
+                                                                                                                                        font-weight: 600}
+                                                                                                                                        .model-icon {
+                                                                                                                                          background: #f8eee5;
+                                                                                                                                          color: #986c3f}
+                                                                                                                                          .runtime-row h3 {
+                                                                                                                                            font-size: 12px;
+                                                                                                                                            margin: 0 0 5px;
+                                                                                                                                            font-weight: 600}
+                                                                                                                                            .runtime-row p {
+                                                                                                                                              font-size: 10px;
+                                                                                                                                              color: var(--muted);
+                                                                                                                                              margin: 0;
+                                                                                                                                              line-height: 1.6}
+                                                                                                                                              .runtime-row .badge {
+                                                                                                                                                margin-left: auto}
+                                                                                                                                                .panel .fine-print {
+                                                                                                                                                  font-size: 11px;
+                                                                                                                                                  margin: 16px 0}
+                                                                                                                                                  .info-note {
+                                                                                                                                                    font-size: 11px;
+                                                                                                                                                    line-height: 1.8;
+                                                                                                                                                    color: #68766f;
+                                                                                                                                                    background: #f6f7f3;
+                                                                                                                                                    padding: 12px;
+                                                                                                                                                    border-radius: 4px}
+                                                                                                                                                    .workflow {
+                                                                                                                                                      margin-top: 25px}
+                                                                                                                                                      .workflow-steps {
+                                                                                                                                                        list-style: none;
+                                                                                                                                                        padding: 0;
+                                                                                                                                                        display: grid;
+                                                                                                                                                        grid-template-columns: repeat(4,1fr);
+                                                                                                                                                        margin: 25px 0 0}
+                                                                                                                                                        .workflow-steps li {
+                                                                                                                                                          padding: 0 22px;
+                                                                                                                                                          border-left: 1px solid var(--line)}
+                                                                                                                                                          .workflow-steps li:first-child {
+                                                                                                                                                            border-left: 0;
+                                                                                                                                                            padding-left: 0}
+                                                                                                                                                            .workflow-steps li:last-child {
+                                                                                                                                                              padding-right: 0}
+                                                                                                                                                              .step-number {
+                                                                                                                                                                color: #9b7852;
+                                                                                                                                                                font-size: 10px;
+                                                                                                                                                                letter-spacing: 1px}
+                                                                                                                                                                .workflow h3 {
+                                                                                                                                                                  font-size: 13px;
+                                                                                                                                                                  margin: 12px 0 7px;
+                                                                                                                                                                  font-weight: 500}
+                                                                                                                                                                  .workflow p {
+                                                                                                                                                                    font-size: 11px;
+                                                                                                                                                                    line-height: 1.8;
+                                                                                                                                                                    margin: 0;
+                                                                                                                                                                    color: var(--muted)}
+                                                                                                                                                                    .page-footer {
+                                                                                                                                                                      display: flex;
+                                                                                                                                                                      justify-content: space-between;
+                                                                                                                                                                      gap: 20px;
+                                                                                                                                                                      color: #738079;
+                                                                                                                                                                      font-size: 10px;
+                                                                                                                                                                      margin-top: 24px;
+                                                                                                                                                                      line-height: 1.8}
+                                                                                                                                                                      @media(min-width:1550px) {
+                                                                                                                                                                        main {
+                                                                                                                                                                          padding-top: 55px}
+                                                                                                                                                                        }
+                                                                                                                                                                        @media(max-width:1100px) {
+                                                                                                                                                                          main {
+                                                                                                                                                                            padding: 28px 24px}
+                                                                                                                                                                            .topbar {
+                                                                                                                                                                              padding: 0 24px}
+                                                                                                                                                                              .sidebar {
+                                                                                                                                                                                width: 192px;
+                                                                                                                                                                                padding: 30px 18px}
+                                                                                                                                                                                .workspace {
+                                                                                                                                                                                  margin-left: 192px}
+                                                                                                                                                                                  .overview-grid {
+                                                                                                                                                                                    gap: 18px}
+                                                                                                                                                                                    .panel {
+                                                                                                                                                                                      padding: 20px}
+                                                                                                                                                                                      .panel-heading {
+                                                                                                                                                                                        flex-wrap: wrap}
+                                                                                                                                                                                        .runtime-row {
+                                                                                                                                                                                          flex-wrap: wrap}
+                                                                                                                                                                                          .runtime-row .badge {
+                                                                                                                                                                                            margin-left: 48px}
+                                                                                                                                                                                            .page-footer {
+                                                                                                                                                                                              flex-direction: column;
+                                                                                                                                                                                              gap: 4px}
+                                                                                                                                                                                            }
+                                                                                                                                                                                            @media(max-width:760px) {
+                                                                                                                                                                                              .sidebar {
+                                                                                                                                                                                                position: static;
+                                                                                                                                                                                                width: auto;
+                                                                                                                                                                                                padding: 18px 22px;
+                                                                                                                                                                                                display: block}
+                                                                                                                                                                                                .brand {
+                                                                                                                                                                                                  font-size: 22px}
+                                                                                                                                                                                                  .sidebar>nav,.sidebar>.sidebar-label,.upcoming,.sidebar-footer {
+                                                                                                                                                                                                    display: none}
+                                                                                                                                                                                                    .workspace {
+                                                                                                                                                                                                      margin-left: 0}
+                                                                                                                                                                                                      .topbar {
+                                                                                                                                                                                                        height: 52px}
+                                                                                                                                                                                                        .page-heading {
+                                                                                                                                                                                                          align-items: flex-start;
+                                                                                                                                                                                                          flex-direction: column;
+                                                                                                                                                                                                          gap: 16px}
+                                                                                                                                                                                                          .overview-grid {
+                                                                                                                                                                                                            grid-template-columns: 1fr}
+                                                                                                                                                                                                            .stats {
+                                                                                                                                                                                                              gap: 0}
+                                                                                                                                                                                                              .stat {
+                                                                                                                                                                                                                padding: 17px 12px}
+                                                                                                                                                                                                                .stat strong {
+                                                                                                                                                                                                                  font-size: 30px}
+                                                                                                                                                                                                                  .stat p {
+                                                                                                                                                                                                                    font-size: 8px;
+                                                                                                                                                                                                                    line-height: 1.6;
+                                                                                                                                                                                                                    min-height: 26px}
+                                                                                                                                                                                                                    .stat>span {
+                                                                                                                                                                                                                      font-size: 10px}
+                                                                                                                                                                                                                      .workflow-steps {
+                                                                                                                                                                                                                        grid-template-columns: 1fr 1fr;
+                                                                                                                                                                                                                        gap: 24px}
+                                                                                                                                                                                                                        .workflow-steps li {
+                                                                                                                                                                                                                          padding: 0 14px}
+                                                                                                                                                                                                                          .workflow-steps li:nth-child(odd) {
+                                                                                                                                                                                                                            border-left: 0;
+                                                                                                                                                                                                                            padding-left: 0}
+                                                                                                                                                                                                                            .runtime-row .badge {
+                                                                                                                                                                                                                              margin-left: auto}
+                                                                                                                                                                                                                              .small-label {
+                                                                                                                                                                                                                                font-size: 8px}
+                                                                                                                                                                                                                                .panel-heading h2 {
+                                                                                                                                                                                                                                  font-size: 13px}
+                                                                                                                                                                                                                                }
+                                                                                                                                                                                                                                @media(prefers-reduced-motion:no-preference) {
+                                                                                                                                                                                                                                  .button {
+                                                                                                                                                                                                                                    transition: background .15s}
+                                                                                                                                                                                                                                  }

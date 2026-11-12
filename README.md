@@ -4,6 +4,20 @@ LogMind is a read-only Kubernetes incident diagnosis project for the MSGAI cours
 
 Read [Algorithm and code flow](CODE_FLOW.md) for the diagnosis logic, module responsibilities, and end-to-end execution path.
 
+The optional local web workbench is starting in **Phase pre-1**. Its first step
+provides a workspace overview, baseline runtime status, and verified frozen-dataset
+counts. See [web UI architecture and usage](docs/WEB_UI.md) for the selected stack
+and the remaining incident, diagnosis, comparison, and review workflows.
+
+```bash
+make web-setup
+make web
+# Open http://127.0.0.1:8000; stop with Ctrl-C
+```
+
+The UI runs on CPU without the model extra. To keep the GPU runtime installed,
+start with `uv run --locked --extra web --extra model logmind-web`.
+
 ## Setup and commands
 
 Install [uv](https://docs.astral.sh/uv/) and GNU Make, then run these commands from the project root:
@@ -43,6 +57,9 @@ Run `make` or `make help` for the command list. Checks return a nonzero exit cod
 | `make validate` | Validate the example incident fixture or the supplied `INCIDENTS` file. |
 | `make validate-predictions` | Validate `PREDICTIONS` against `INCIDENTS`. |
 | `make cli` | Show CLI commands and usage. |
+| `make web-setup` | Install the optional web runtime and API test dependencies. |
+| `make web` | Start the loopback-only web workbench; override WEB_PORT if needed. |
+| `make web-check` | Run lint, formatting, and all tests including optional web API tests. |
 
 Override `INCIDENTS`, `PREDICTIONS`, and `SCHEMA_DIR` with paths appropriate to your run; `UV` overrides the uv executable. `PREDICTIONS` has no default, so its validation target requires a path. These commands operate on paths relative to the project root. For example:
 

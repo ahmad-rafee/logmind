@@ -12,6 +12,7 @@ dependencies = ["pydantic>=2.12,<3", "typer>=0.20,<1"]
 
 [project.optional-dependencies]
 model = ["torch==2.7.1+cu128", "transformers==4.57.6", "psutil>=7,<8"]
+web = ["fastapi>=0.115,<1", "uvicorn>=0.34,<1"]
 
 [[tool.uv.index]]
 name = "pytorch-cu128"
@@ -23,9 +24,11 @@ torch = { index = "pytorch-cu128" }
 
 [project.scripts]
 logmind = "logmind.cli:app"
+logmind-web = "logmind.web.server:main"
 
 [dependency-groups]
 dev = ["pytest>=8,<10", "ruff>=0.14,<1"]
+web-test = ["httpx>=0.28,<1"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

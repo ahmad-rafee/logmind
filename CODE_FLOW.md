@@ -1,5 +1,15 @@
 # Algorithm and code flow
 
+The optional web entry point is `logmind-web` (`logmind.web.server:main`). It starts
+one loopback Uvicorn process, builds the FastAPI application in `web/app.py`, and
+serves packaged HTML/CSS/JavaScript. The initial shell calls `/api/status` for
+package metadata and `/api/dataset` for counts. `web/service.py` calls the existing
+`verify_frozen` with the published v1 manifest pin before returning those counts;
+verification failure returns an unavailable state without counts. Startup does not
+import Torch or load model weights. Core CLI execution does not import the web
+package. Predictor/review integration is still pending; see
+[web architecture and usage](docs/WEB_UI.md) for its boundaries.
+
 LogMind takes a supplied Kubernetes incident snapshot and returns a diagnosis with supporting observation IDs and read-only checks. It does not collect live cluster data or execute repairs. Phase 0 compares two independent baselines on the same frozen incidents: deterministic Python rules and an unmodified local Qwen3-1.7B instruction model.
 
 ```mermaid

@@ -93,6 +93,63 @@ Checked items are complete; unchecked items remain open. Each completed item has
 
 Done means another person can regenerate the data and rerun both baselines and metrics from documented commands. The rules baseline should work on CPU without a live Kubernetes cluster.
 
+## Phase pre-1: local web UI
+
+Build a local diagnosis and experiment workbench before Phase 1. The UI presents the existing Python pipeline and archived results; Phase 0 data, source pins, metrics, and evidence remain unchanged. The workspace shell is implemented; the unchecked items below remain requirements.
+
+### 1. Scope and architecture
+
+- [x] Select and document a lightweight UI stack, screen layout, and API/service boundaries before implementation.
+  <!-- Completed 2026-11-12: docs/WEB_UI.md selects FastAPI/Uvicorn with packaged HTML/CSS/JavaScript, a responsive workspace shell, and Python service adapters. src/logmind/web implements the initial overview and read-only status/dataset endpoints. -->
+- [ ] Reuse existing schemas, predictors, evaluator, review validator, and frozen-data verification; keep diagnosis/scoring logic out of UI components.
+  <!-- In progress: workspace counts already call verify_frozen with the published manifest pin; predictor, evaluator, and review integration follow in steps 2–4. -->
+- [x] Make UI dependencies optional so CPU CLI commands remain usable without the web or model extras.
+  <!-- Completed 2026-11-12: pyproject.toml defines a separate web extra, web-test group, and logmind-web entry point; core imports and CLI dependencies remain independent. Exact packages are locked in uv.lock. -->
+- [x] Run locally on loopback by default; defer hosted deployment, multi-user accounts, and live-cluster collection to separate scope.
+  <!-- Completed 2026-11-12: logmind-web binds Uvicorn to 127.0.0.1 with one worker; allowed-host middleware restricts local hostnames. docs/WEB_UI.md records excluded deployment and cluster features. -->
+- [x] Define a small MVP: incident browser, diagnosis workspace, run comparison, and review worksheet. Defer operational monitoring and cluster management.
+  <!-- Completed 2026-11-12: docs/WEB_UI.md defines four workflows, screen layout, API/core responsibilities, artifact boundaries, and the single-worker plan. The shell clearly labels unimplemented workflows. -->
+
+### 2. Incident input and evidence browser
+
+- [ ] Browse frozen incidents by split, scenario, category, and variant; default development views to train/validation and make test selection explicit.
+- [ ] Accept supplied incident JSON/JSONL through upload or paste, validate with existing contracts, and show actionable field/line errors with an upload-size limit.
+- [ ] Display status, termination, events, logs, and metadata as readable sections with stable observation IDs and container/attempt context.
+- [ ] Keep gold labels, supporting excerpts, and expected checks in a separate evaluation view; never pass them to either predictor.
+- [ ] Render logs and raw responses as escaped text, and document that real workplace snapshots require approval/redaction before import.
+
+### 3. Diagnosis workspace
+
+- [ ] Run CPU rules or the pinned local model on the selected incident; preserve the independent baseline paths without a silent rules fallback.
+- [ ] Show model availability, loading/running/completed/failed states, elapsed time, and useful errors without blocking the UI.
+- [ ] Serialize model work on the single GPU and prevent duplicate submissions; define cancellation behavior and retain completed records if a job is stopped.
+- [ ] Present category, root cause, uncertainty, explanation, and read-only recommended checks; clearly distinguish abstention, invalid output, and inference failure.
+- [ ] Make evidence citations clickable so each opens the exact supporting observation; identify nonexistent references instead of hiding them.
+- [ ] Expose raw response, parse/schema/reference errors, token counts, memory/timing data, and configuration/revision details where available; show unavailable values explicitly.
+- [ ] Save each new run separately with existing provenance fields; export authoritative records.jsonl and label valid-only prediction exports clearly.
+- [ ] Keep recommendations informational; provide no cluster-change or repair execution controls.
+
+### 4. Comparison and review
+
+- [ ] Open archived Phase 0 reports read-only and compare rules/model outputs for the same incident side by side with shared evidence.
+- [ ] Display full-N accuracy, macro-F1, supports/confusion matrix, validity, abstention, and reviewed numerator/denominator using existing evaluator results.
+- [ ] Show cold/warm benchmark results separately and disclose subset size, repetitions, token range, and environment; do not present a single interactive request as a benchmark.
+- [ ] Distinguish automatic flags from completed factual review, and agent review from independent human review; incomplete reviews must not appear as zero hallucinations.
+- [ ] Support editing only review-rating fields, reviewer identity/type/date, and notes; validate against the unchanged preregistered sample before summarizing/exporting a new review artifact.
+- [ ] Verify frozen/archive integrity before presenting results as the published baseline, and preserve all existing snapshots and checksum inventories.
+
+### 5. Verification and handoff
+
+- [x] Add documented installation/start commands and a Make target, including CPU-only UI use and optional model setup.
+  <!-- Completed 2026-11-12: Makefile adds web-setup, web, and web-check; README and docs/WEB_UI.md document loopback startup, alternate ports/project paths, CPU-only use, and retaining the optional model runtime. -->
+- [ ] Verify browser flows for incident loading, malformed input, rules prediction, model loading/failure, citation navigation, comparison, review validation, and export.
+- [ ] Check useful empty/error states, keyboard navigation, and readable layouts for long logs on desktop and narrow screens.
+- [ ] Confirm UI integration does not leak gold fields, alter full-denominator scoring, execute repairs, or change frozen artifacts; retain the existing CLI/test checks.
+- [ ] Record screenshots and a short walkthrough; update README and CODE_FLOW.md with the implemented UI/service flow.
+  <!-- In progress: docs/screenshots/workspace-overview.png and docs/WEB_UI.md capture the verified shell; README and CODE_FLOW.md explain its entry point and verification adapter. Full workflow screenshots and walkthrough follow later steps. -->
+
+Done means a user can start the local UI, inspect a supplied incident, run an available baseline, trace its evidence, compare saved outputs, and export a validated run/review without using CLI commands for those interactions. UI work must not introduce new prompt/model configurations or change the published Phase 0 comparison; such experiments belong to Phase 1.
+
 ## Phase 1: prompts and context reduction
 
 - [ ] Compare raw zero-shot input with structured status/events/logs.
@@ -115,4 +172,4 @@ Done means another person can regenerate the data and rerun both baselines and m
 
 ## Course scope
 
-A CLI and JSONL artifacts are sufficient; a web UI is optional. Controlled fault injection is optional and should run only in an isolated disposable cluster. One model family and a few carefully measured configurations are more realistic than a broad search. Check actual course deadlines and available compute before promising dates or the 300-500-record target.
+The CLI and JSONL artifacts remain the reproducible research baseline; a local web UI is now planned as Phase pre-1 before prompt/context experiments. Keep its scope bounded to the workbench above. Controlled fault injection is optional and should run only in an isolated disposable cluster. One model family and a few carefully measured configurations are more realistic than a broad search. Check actual course deadlines and available compute before promising dates or the 300-500-record target.
