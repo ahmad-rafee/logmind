@@ -37,7 +37,13 @@ and the pinned model runtime. It retains every supplied fact; filtering follows
 as a separate experiment. On 50 validation cases, accuracy was 34% for the original
 JSON prompt and 36% for grouped evidence, with validity falling from 72% to 66%.
 See the [results and limitations](experiments/PHASE1_FORMAT_REPORT.md) and
-[fixed experiment protocol](experiments/PHASE1_PROTOCOL.md). Context selection is next.
+[fixed experiment protocol](experiments/PHASE1_PROTOCOL.md).
+
+The deterministic context selector is implemented with per-observation decision
+traces and full/selected comparison arms. Its conservative policy retains every
+observation in frozen v1 train/validation, so it currently gives no corpus
+compression benefit. A separate train-derived GPU probe verifies real filtering
+and token reduction. See the [selector report](experiments/PHASE1_CONTEXT_REPORT.md).
 
 ```bash
 make phase1-audit   # CPU-only representation/evidence audit; no inference
@@ -95,6 +101,9 @@ Run `make` or `make help` for the command list. Checks return a nonzero exit cod
 | `make web-browser-check` | Run isolated browser acceptance; WEB_MODEL=1 adds real GPU inference/cancellation. |
 | `make phase1-audit` | Verify full information/evidence retention in both prompt representations on CPU. |
 | `make phase1-run` | Run the fixed two-arm formatting experiment on the full validation split. |
+| `make context-audit` | Audit full/selected inputs, original-gold retention and selection decisions on validation. |
+| `make context-smoke` | Run the augmented train GPU integration probe; no quality metrics. |
+| `make context-run` | Run four full/selected validation arms with the fixed context policy. |
 
 Override `INCIDENTS`, `PREDICTIONS`, and `SCHEMA_DIR` with paths appropriate to your run; `UV` overrides the uv executable. `PREDICTIONS` has no default, so its validation target requires a path. These commands operate on paths relative to the project root. For example:
 

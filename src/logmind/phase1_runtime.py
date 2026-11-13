@@ -1,7 +1,9 @@
 """Instance-local message adapter around the unchanged Phase 0 generation runtime."""
 
+from time import perf_counter
+
 from logmind.local_model import LocalModel
-from logmind.phase1_prompts import experiment_messages
+from logmind.phase1_prompts import experiment_messages, presentation_input
 
 
 class PresentationTokenizer:
@@ -31,9 +33,19 @@ class PresentationModel:
 
     def predict(self, visible, run, variant):
         # One sequential experiment owns this model instance. No module globals are changed.
+        start = perf_counter()
+        visible, base_variant = presentation_input(visible, variant)
+        selection_seconds = perf_counter() - start if variant.startswith("selected-") else 0.0
         original = self.base.tokenizer
-        self.base.tokenizer = PresentationTokenizer(original, visible, variant)
+        self.base.tokenizer = PresentationTokenizer(original, visible, base_variant)
         try:
-            return self.base.predict(visible, run)
+            record, telemetry = self.base.predict(visible, run)
+            record.elapsed_seconds += selection_seconds
+            telemetry["elapsed_seconds"] = record.elapsed_seconds
+            telemetry["selection_seconds"] = selection_seconds
+            telemetry["generated_tokens_per_second"] = (
+                telemetry["output_tokens"] / record.elapsed_seconds
+            )
+            return record, telemetry
         finally:
             self.base.tokenizer = original

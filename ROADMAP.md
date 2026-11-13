@@ -182,7 +182,8 @@ any new test inference, disclosing the existing test visibility.
 
 - [x] Compare raw zero-shot input with structured status/events/logs.
   <!-- Completed 2026-11-13: phase1-format-v1 compared the exact full JSON reference with grouped evidence on all 50 validation incidents / 14 scenarios, using identical system instructions and the pinned model/runtime. Accuracy was 17/50 vs 18/50; validity was 36/50 vs 33/50. Both retained 659 observations and 166 gold excerpts. PHASE1_FORMAT_REPORT.md and the checksummed reports/phase1-format-v1 archive retain raw outputs, telemetry, source/configuration snapshots, and failed-attempt provenance. No final format selected; factual review, context selection, and final test confirmation remain pending. -->
-- [ ] Implement a context selector retaining termination reasons, warnings, errors, and nearby context.
+- [x] Implement a context selector retaining termination reasons, warnings, errors, and nearby context.
+  <!-- Completed 2026-11-13: context-v1 preserves metadata/status/termination, diagnostic signals, structured log measurements, stream boundaries and two same-stream neighbors; keeps ambiguity, logs all keep/drop reasons and falls back to full input. Four full/selected presentation arms have visibility-correct reference validation, per-arm input checksums and selection timing. Train/validation audits retain all 166 gold excerpts each, but also all 668/659 observations: this conservative policy gives no frozen-corpus compression. The separate augmented-train GPU probe drops six routine records and reduces input from 3535 to 3307 tokens without inference errors. PHASE1_CONTEXT_REPORT.md records the limitation and verification; final quality/review/benchmark work remains open. -->
 - [ ] Measure evidence retention, input tokens, accuracy, hallucinations, and latency on the same model revision and test set.
 
 ## Phase 2: LoRA or QLoRA

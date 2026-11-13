@@ -10,11 +10,18 @@ from uuid import uuid4
 
 from logmind import local_model, phase1_runtime, prompts
 from logmind.benchmark import percentile
+from logmind.context_selection import SelectorConfig, select_context
 from logmind.freezing import verify_frozen
 from logmind.jsonl import read_incidents, write_jsonl
 from logmind.local_model import read_config
 from logmind.model_pipeline import model_run_manifest
-from logmind.phase1_prompts import VARIANTS, experiment_messages, restore_input
+from logmind.phase1_prompts import (
+    CONTEXT_VARIANTS,
+    VARIANTS,
+    experiment_messages,
+    presentation_input,
+    restore_input,
+)
 from logmind.pipeline import evaluate_files
 
 
@@ -43,6 +50,13 @@ def settings(path):
         "context_selection": False,
     }
     supplied = json.loads(path.read_bytes())
+    if supplied.get("experiment_id") == "phase1-context-v1":
+        expected.update(
+            experiment_id="phase1-context-v1",
+            variants=list(CONTEXT_VARIANTS),
+            order="rotate_per_incident",
+            context_selection=SelectorConfig().model_dump(),
+        )
     if supplied != expected:
         raise ValueError(
             "Unknown experiment settings; create/version a separate experiment explicitly"
@@ -55,8 +69,10 @@ def audit_input(incident, variant):
     chat = experiment_messages(visible, variant)
     restored = restore_input(chat, variant)
     original = {item.id: item.model_dump() for item in visible.observations}
+    selected, _ = presentation_input(visible, variant)
+    expected = {item.id: item.model_dump() for item in selected.observations}
     actual = {item.id: item.model_dump() for item in restored.observations}
-    if visible.incident_id != restored.incident_id or original != actual:
+    if visible.incident_id != restored.incident_id or expected != actual:
         raise ValueError("Presentation changed or removed observations")
     return {
         "incident_id": incident.id,
@@ -98,7 +114,8 @@ def prepare(dataset, output, experiment, model_config, split="validation", smoke
             for category in sorted({item.category for item in incidents})
         ]
     audit = {
-        variant: [audit_input(incident, variant) for incident in incidents] for variant in VARIANTS
+        variant: [audit_input(incident, variant) for incident in incidents]
+        for variant in config["variants"]
     }
     output.mkdir(parents=True)
     if smoke:
@@ -114,12 +131,16 @@ def prepare(dataset, output, experiment, model_config, split="validation", smoke
         "phase1.py",
         "phase1_prompts.py",
         "phase1_runtime.py",
+        "context_selection.py",
         "prompts.py",
         "local_model.py",
         "model_pipeline.py",
         "evaluation.py",
         "rules.py",
         "schemas.py",
+        "pipeline.py",
+        "jsonl.py",
+        "benchmark.py",
     ):
         content = Path(__file__).with_name(name).read_bytes()
         (source_dir / name).write_bytes(content)
@@ -140,15 +161,26 @@ def prepare(dataset, output, experiment, model_config, split="validation", smoke
         "audit": audit,
         "reviewed_hallucination_rate": None,
         "policy": (
-            "All facts retained; no filtering, truncation, prompt repair, or final test selection. "
+            "Whole-observation selection only when configured; no text truncation, response "
+            "repair, or test selection. "
             "Gold is used for offline audit/evaluation only. One paired warm pass is not a "
             "repeated cold/warm benchmark."
         ),
     }
     save(output / "plan.json", plan)
-    for variant in VARIANTS:
+    for variant in config["variants"]:
         path = output / variant
         path.mkdir()
+        visible_incidents = [evaluation_incident(item, variant) for item in incidents]
+        if variant.startswith("selected-"):
+            write_jsonl(path / "inputs.jsonl", visible_incidents)
+        else:
+            (path / "inputs.jsonl").write_bytes((output / "inputs.jsonl").read_bytes())
+        if variant.startswith("selected-"):
+            write_jsonl(
+                path / "selection.jsonl",
+                [select_context(item.to_prompt_input()) for item in incidents],
+            )
         (path / "messages.jsonl").write_text(
             "".join(
                 json.dumps(
@@ -163,6 +195,22 @@ def prepare(dataset, output, experiment, model_config, split="validation", smoke
             )
         )
     return plan, incidents
+
+
+def evaluation_incident(incident, variant):
+    """Retain original gold category; restrict reference/review context to visible facts.
+
+    Original complete gold evidence remains in the root input for retention audits.
+    The per-arm evaluator input cannot contain gold excerpts from dropped observations.
+    """
+    visible, _ = presentation_input(incident.to_prompt_input(), variant)
+    identifiers = {item.id for item in visible.observations}
+    return incident.model_copy(
+        update={
+            "observations": visible.observations,
+            "evidence": [item for item in incident.evidence if item.observation_id in identifiers],
+        }
+    )
 
 
 def run_experiment(
@@ -187,6 +235,7 @@ def run_experiment(
 
 def run_prepared(dataset, output, plan, incidents, model_factory):
     split = plan["split"]
+    variants = tuple(plan["variants"])
     save(output / "progress.json", {"status": "loading", "completed_predictions": 0})
     config = read_config(output / "model-config.json")
     start = perf_counter()
@@ -195,11 +244,11 @@ def run_prepared(dataset, output, plan, incidents, model_factory):
     train = read_incidents(dataset / "train.jsonl")
     warmup = max(train, key=lambda item: len(json.dumps(item.to_prompt_input().model_dump())))
     write_jsonl(output / "warmup-input.jsonl", [warmup])
-    warmup_sha256 = sha((output / "warmup-input.jsonl").read_bytes())
     manifests, records, telemetry = {}, {}, {}
     identifier = uuid4().hex
-    for variant in VARIANTS:
-        manifest = model_run_manifest(config, model, plan["inputs_sha256"], split)
+    for variant in variants:
+        arm_checksum = sha((output / variant / "inputs.jsonl").read_bytes())
+        manifest = model_run_manifest(config, model, arm_checksum, split)
         manifest.run_id = f"phase1-{identifier}-{variant}"
         manifest.prompt_version = variant
         manifest.decoding_settings["prompt_version"] = variant
@@ -210,13 +259,19 @@ def run_prepared(dataset, output, plan, incidents, model_factory):
             adapter_source_sha256=plan["source_sha256"]["phase1_runtime.py"],
             runner_source_sha256=plan["source_sha256"]["phase1.py"],
             base_inference_source_sha256=sha(Path(local_model.__file__).read_bytes()),
+            context_selector_source_sha256=plan["source_sha256"]["context_selection.py"],
         )
         manifests[variant] = manifest
         records[variant], telemetry[variant] = [], []
         save(output / variant / "run.json", manifest.model_dump())
         warmup_run = manifest.model_copy(deep=True)
         warmup_run.run_id += "-discarded-warmup"
-        warmup_run.dataset_sha256 = warmup_sha256
+        warmup_path = output / variant / "warmup-input.jsonl"
+        if variant.startswith("selected-"):
+            write_jsonl(warmup_path, [evaluation_incident(warmup, variant)])
+        else:
+            warmup_path.write_bytes((output / "warmup-input.jsonl").read_bytes())
+        warmup_run.dataset_sha256 = sha(warmup_path.read_bytes())
         warmup_run.environment.update(split="train", scope="discarded-warmup")
         record, measurement = model.predict(warmup.to_prompt_input(), warmup_run, variant)
         save(
@@ -228,11 +283,15 @@ def run_prepared(dataset, output, plan, incidents, model_factory):
     progress = {
         "status": "running",
         "completed_predictions": 0,
-        "total_predictions": len(incidents) * 2,
+        "total_predictions": len(incidents) * len(variants),
     }
     save(output / "progress.json", progress)
     for index, incident in enumerate(incidents):
-        order = VARIANTS if index % 2 == 0 else tuple(reversed(VARIANTS))
+        if plan["order"] == "rotate_per_incident":
+            offset = index % len(variants)
+            order = variants[offset:] + variants[:offset]
+        else:
+            order = variants if index % 2 == 0 else tuple(reversed(variants))
         for variant in order:
             record, measurement = model.predict(
                 incident.to_prompt_input(), manifests[variant], variant
@@ -269,17 +328,17 @@ def run_prepared(dataset, output, plan, incidents, model_factory):
         "discarded_warmup_incident_id": warmup.id,
         "variants": {},
         "decision": (
-            "No final configuration selected; context selection, factual review, "
+            "No final configuration selected; context comparison, factual review, "
             "and the final experiment lock remain pending."
         ),
         "latency_policy": (
-            "One shared loaded model; one train warmup per arm; alternating order per incident. "
+            "One shared loaded model; one train warmup per arm; " + plan["order"] + ". "
             "Single-pass warm timings, not repeated benchmark results or Phase 0 cold comparisons."
         ),
     }
-    for variant in VARIANTS:
+    for variant in variants:
         path = output / variant
-        metrics, sample = evaluate_files(output / "inputs.jsonl", path / "records.jsonl")
+        metrics, sample = evaluate_files(path / "inputs.jsonl", path / "records.jsonl")
         save(path / "metrics.json", metrics)
         (path / "review-sample.jsonl").write_text(
             "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in sample)

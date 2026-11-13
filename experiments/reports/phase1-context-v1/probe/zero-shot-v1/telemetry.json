@@ -1,0 +1,13 @@
+{
+  "incident_id": "case-1a806ca0442bca0c3ad7c3f5",
+  "input_tokens": 3535,
+  "output_tokens": 221,
+  "elapsed_seconds": 11.32932909799274,
+  "generated_tokens_per_second": 19.506892075291148,
+  "peak_rss_bytes": 1856937984,
+  "process_lifetime_peak_rss_bytes": 4330016768,
+  "gpu_peak_allocated_bytes": 4053645824,
+  "gpu_peak_reserved_bytes": 4135583744,
+  "inference_error": null,
+  "selection_seconds": 0.0
+}

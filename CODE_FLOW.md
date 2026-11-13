@@ -90,7 +90,23 @@ around `LocalModel.predict`, then restores it in `finally`; the original legacy
 prompt/runtime files and generation settings remain unchanged. One shared model,
 discarded train warmups, and alternating arm order provide a matched development
 comparison. Raw records/errors/telemetry and review worksheets are saved per arm;
-unreviewed factual-support rates remain null. Context filtering is a later step.
+unreviewed factual-support rates remain null.
+
+`context_selection.select_context` accepts only `PromptInput`. It preserves anchors,
+diagnostic signals, structured log measurements, stream boundaries and two nearby
+event/log records in the same stream, while retaining original contents and order.
+Every observation has a keep/drop reason. Missing/conflicting targets are preserved;
+selection never calls the rules classifier or infers a cause. If no anchors/signals
+exist, it returns the full input explicitly.
+
+`phase1-context-v1.json` enables four full/selected arms with rotated order. Each
+arm has its own evaluator input and checksum. Selected runtime parsing and offline
+evaluation validate citations against the selected observations. Original full
+gold stays at the run root for retention audits; only available gold excerpts enter
+the arm's reference/review context. Selection time is added to selected-arm latency.
+The initial policy retains every observation in frozen v1 train/validation; its
+ability to remove routine interior logs is checked by a separate augmented-train
+probe in `scripts/check_context_selection.py`, without quality or benchmark claims.
 
 The record envelope retains a parsed response with the wrong incident ID when
 reference errors are present. Evaluation reparses its raw response, detects that

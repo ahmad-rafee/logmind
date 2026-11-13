@@ -1,5 +1,13 @@
 # Baseline experiments
 
+The context selector is implemented and audited; see
+[PHASE1_CONTEXT_REPORT.md](PHASE1_CONTEXT_REPORT.md) and its
+[fixed protocol](PHASE1_CONTEXT_PROTOCOL.md). `make context-audit` is CPU-only;
+`make context-smoke` checks an explicitly augmented train fixture on GPU.
+The four-arm `make context-run` command is available, but this policy retains
+all current train/validation observations, yielding identical within-format inputs.
+No new corpus-quality or latency benchmark claim follows from the integration probe.
+
 Phase 1 starts with the fixed full-information presentation comparison in
 [PHASE1_PROTOCOL.md](PHASE1_PROTOCOL.md). `make phase1-audit` checks both views on
 CPU; `make phase1-run` measures the matched full-validation comparison. Existing

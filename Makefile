@@ -23,9 +23,13 @@ BROWSER_EXECUTABLE ?=
 PHASE1_CONFIG ?= experiments/configs/phase1-format-v1.json
 PHASE1_AUDIT_DIR ?= experiments/runs/phase1-format-v1-audit
 PHASE1_RUN_DIR ?= experiments/runs/phase1-format-v1-validation
+CONTEXT_CONFIG ?= experiments/configs/phase1-context-v1.json
+CONTEXT_AUDIT_DIR ?= experiments/runs/phase1-context-v1-validation-audit
+CONTEXT_RUN_DIR ?= experiments/runs/phase1-context-v1-validation
+CONTEXT_PROBE_DIR ?= experiments/runs/phase1-context-v1-probe
 
 .DEFAULT_GOAL := help
-.PHONY: help setup test lint format format-check check build schemas validate validate-predictions cli generate freeze verify-dataset rules evaluate model-setup download-model model phase0-benchmark web-setup web web-model web-check web-browser-setup web-browser-check phase1-audit phase1-run
+.PHONY: help setup test lint format format-check check build schemas validate validate-predictions cli generate freeze verify-dataset rules evaluate model-setup download-model model phase0-benchmark web-setup web web-model web-check web-browser-setup web-browser-check phase1-audit phase1-run context-audit context-run context-smoke
 
 help: ## List available commands
 	@awk 'BEGIN {FS = ":.*## "; print "Usage: make <target> [VARIABLE=value]\n"} /^[a-z-]+:.*## / {printf "  %-23s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -120,3 +124,12 @@ phase1-audit: ## Audit both full-information prompt views on validation; CPU-onl
 
 phase1-run: ## Compare both prompt presentations on all 50 validation inputs using pinned GPU runtime
 	$(UV) run --locked --extra model logmind phase1-run --dataset "$(FROZEN_DIR)" --experiment "$(PHASE1_CONFIG)" --model-config "$(MODEL_CONFIG)" --output "$(PHASE1_RUN_DIR)"
+
+context-audit: ## Audit full/selected inputs in both formats on validation; CPU-only
+	$(UV) run --locked logmind phase1-audit --dataset "$(FROZEN_DIR)" --experiment "$(CONTEXT_CONFIG)" --model-config "$(MODEL_CONFIG)" --output "$(CONTEXT_AUDIT_DIR)"
+
+context-run: ## Run four full/selected validation arms; requires cached GPU model and fresh output
+	$(UV) run --locked --extra model logmind phase1-run --dataset "$(FROZEN_DIR)" --experiment "$(CONTEXT_CONFIG)" --model-config "$(MODEL_CONFIG)" --output "$(CONTEXT_RUN_DIR)"
+
+context-smoke: ## Verify actual selection/token reduction on an augmented train probe; no quality metrics
+	$(UV) run --locked --extra model python scripts/check_context_selection.py --output "$(CONTEXT_PROBE_DIR)"

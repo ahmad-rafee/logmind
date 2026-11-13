@@ -1,0 +1,19 @@
+{
+  "experiment_id": "phase1-context-v1",
+  "variants": [
+    "zero-shot-v1",
+    "grouped-evidence-v1",
+    "selected-zero-shot-v1",
+    "selected-grouped-evidence-v1"
+  ],
+  "dataset_manifest_sha256": "c60c7ebcdbcee390c571627dc1e2b444eb380e6197f64304eb42bc3d17b04d87",
+  "model_config_sha256": "63f3140f1dfdff742c21abd2baa2b304d3dc9259140953372284a9c63dd50040",
+  "order": "rotate_per_incident",
+  "warmup": "one_longest_train_input_per_variant",
+  "selection_metric": "full_denominator_validation_accuracy",
+  "repair": false,
+  "context_selection": {
+    "version": "context-v1",
+    "neighbors": 2
+  }
+}

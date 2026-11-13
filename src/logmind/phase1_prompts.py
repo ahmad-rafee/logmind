@@ -1,19 +1,32 @@
-"""Full-information presentation experiments; no selection, new instructions, or gold."""
+"""Full and selected presentations with identical instructions; no gold inputs."""
 
 import json
 from typing import Literal
 
+from logmind.context_selection import select_context
 from logmind.prompts import SYSTEM_PROMPT, messages
 from logmind.schemas import PromptInput
 
-Variant = Literal["zero-shot-v1", "grouped-evidence-v1"]
+Variant = Literal[
+    "zero-shot-v1", "grouped-evidence-v1", "selected-zero-shot-v1", "selected-grouped-evidence-v1"
+]
 VARIANTS = ("zero-shot-v1", "grouped-evidence-v1")
+CONTEXT_VARIANTS = (*VARIANTS, "selected-zero-shot-v1", "selected-grouped-evidence-v1")
 KINDS = ("metadata", "status", "termination", "event", "log")
 
 
-def experiment_messages(visible: PromptInput, variant: Variant) -> list[dict[str, str]]:
+def presentation_input(visible: PromptInput, variant: Variant) -> tuple[PromptInput, str]:
     if not isinstance(visible, PromptInput):
         raise TypeError("Presentation builders accept PromptInput only, never labeled incidents")
+    if variant not in CONTEXT_VARIANTS:
+        raise ValueError(f"Unknown presentation: {variant}")
+    if variant.startswith("selected-"):
+        return select_context(visible).visible, variant.removeprefix("selected-")
+    return visible, variant
+
+
+def experiment_messages(visible: PromptInput, variant: Variant) -> list[dict[str, str]]:
+    visible, variant = presentation_input(visible, variant)
     if variant == "zero-shot-v1":
         return messages(visible)
     if variant != "grouped-evidence-v1":
@@ -39,6 +52,7 @@ def experiment_messages(visible: PromptInput, variant: Variant) -> list[dict[str
 def restore_input(prompt: list[dict[str, str]], variant: Variant) -> PromptInput:
     """Audit-only reconstruction proves that each presentation retains all supplied facts."""
     content = json.loads(prompt[1]["content"])
+    variant = variant.removeprefix("selected-")
     if variant == "zero-shot-v1":
         return PromptInput.model_validate(content)
     if variant != "grouped-evidence-v1":

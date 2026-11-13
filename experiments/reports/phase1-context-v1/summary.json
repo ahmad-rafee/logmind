@@ -1,0 +1,35 @@
+{
+  "status": "implementation_verified",
+  "corpus_quality_metrics": null,
+  "reviewed_hallucination_rate": null,
+  "splits": {
+    "train": {
+      "incidents": 50,
+      "scenarios": 14,
+      "observations": 668,
+      "retained_observations": 668,
+      "gold_excerpts": 166,
+      "retained_gold_excerpts": 166,
+      "changed_cases": 0,
+      "full_selected_messages_identical_within_each_format": true
+    },
+    "validation": {
+      "incidents": 50,
+      "scenarios": 14,
+      "observations": 659,
+      "retained_observations": 659,
+      "gold_excerpts": 166,
+      "retained_gold_excerpts": 166,
+      "changed_cases": 0,
+      "full_selected_messages_identical_within_each_format": true
+    }
+  },
+  "probe": {
+    "scope": "augmented-train-integration-only",
+    "full_input_tokens": 3535,
+    "selected_input_tokens": 3307,
+    "dropped_probe_observations": 6,
+    "quality_metrics": null,
+    "latency_benchmark": false
+  }
+}

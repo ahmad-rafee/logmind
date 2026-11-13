@@ -36,7 +36,7 @@ def phase1_audit(
         str, typer.Option(help="train or validation; test is excluded")
     ] = "validation",
 ) -> None:
-    """Audit full-information presentations on CPU, before any model inference."""
+    """Audit configured presentations and selection on CPU, before any inference."""
     from logmind.phase1 import prepare
 
     try:
@@ -45,7 +45,7 @@ def phase1_audit(
         typer.echo(str(error), err=True)
         raise typer.Exit(1) from error
     typer.echo(
-        f"Audited {plan['n']} {split} inputs, two full-information presentations. No inference."
+        f"Audited {plan['n']} {split} inputs, {len(plan['variants'])} presentations. No inference."
     )
 
 

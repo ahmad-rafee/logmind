@@ -38,6 +38,15 @@ Automatically flag nonexistent evidence IDs, invented resource names, and claims
 
 Keep the test set untouched when tuning prompts and thresholds. Use validation for selection. Include sample counts and uncertainty intervals when feasible; avoid broad claims from a small synthetic sample.
 
+Context selection follows experiments/PHASE1_CONTEXT_PROTOCOL.md. Original full
+gold remains the denominator for evidence-retention audits. Each full/selected arm
+saves an evaluator input with the original category and its actually visible
+observations, so a citation to dropped evidence is invalid during both runtime
+parsing and raw-response re-evaluation. Only excerpts still present are copied into
+that arm's gold-evidence field; this is never the retention denominator. The first
+conservative policy retains all frozen train/validation observations. Its separate
+augmented train probe demonstrates filtering without estimating quality or latency.
+
 Phase 1 development is specified in experiments/PHASE1_PROTOCOL.md. The first
 two-arm experiment retains the original system instruction and all observations:
 the original full JSON input is compared with grouping by observation kind.

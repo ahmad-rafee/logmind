@@ -1,0 +1,8 @@
+{
+  "scope": "augmented-train-integration-only",
+  "full_input_tokens": 3535,
+  "selected_input_tokens": 3307,
+  "dropped_probe_observations": 6,
+  "quality_metrics": null,
+  "latency_benchmark": false
+}
