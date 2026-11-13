@@ -2,6 +2,7 @@
 
 import json
 from pathlib import Path
+from subprocess import CalledProcessError
 from typing import Annotated
 
 import typer
@@ -22,6 +23,39 @@ from logmind.schemas import (
 )
 
 app = typer.Typer(no_args_is_help=True)
+
+
+@app.command()
+def phase1_final_lock(
+    output: Annotated[Path, typer.Option(help="New final-lock JSON path")],
+) -> None:
+    """Lock the candidate, sources and benchmark subset before test inference."""
+    from logmind.phase1_final import create_lock
+
+    try:
+        lock = create_lock(Path.cwd(), output)
+    except (OSError, ValueError) as error:
+        typer.echo(str(error), err=True)
+        raise typer.Exit(1) from error
+    typer.echo(
+        f"Locked {lock['candidate']}; {len(lock['benchmark_incident_ids'])} benchmark cases."
+    )
+
+
+@app.command()
+def phase1_final_run(
+    output: Annotated[Path, typer.Option(help="New confirmation/benchmark output directory")],
+    lock: Annotated[Path, typer.Option()] = Path("experiments/configs/phase1-final-v1.json"),
+) -> None:
+    """Run locked test confirmation and three-repetition paired cold/warm benchmarks."""
+    from logmind.phase1_final import run_final
+
+    try:
+        run_final(Path.cwd(), output, lock)
+    except (OSError, ValueError, RuntimeError, CalledProcessError) as error:
+        typer.echo(str(error), err=True)
+        raise typer.Exit(1) from error
+    typer.echo("Phase 1 confirmation and repeated benchmarks complete.")
 
 
 @app.command()

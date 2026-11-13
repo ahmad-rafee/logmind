@@ -31,7 +31,7 @@ class PresentationModel:
         self.base = LocalModel(config)
         self.environment = self.base.environment
 
-    def predict(self, visible, run, variant):
+    def predict(self, visible, run, variant, reset_peak_memory=True):
         # One sequential experiment owns this model instance. No module globals are changed.
         start = perf_counter()
         visible, base_variant = presentation_input(visible, variant)
@@ -39,7 +39,10 @@ class PresentationModel:
         original = self.base.tokenizer
         self.base.tokenizer = PresentationTokenizer(original, visible, base_variant)
         try:
-            record, telemetry = self.base.predict(visible, run)
+            if reset_peak_memory:
+                record, telemetry = self.base.predict(visible, run)
+            else:
+                record, telemetry = self.base.predict(visible, run, reset_peak_memory=False)
             record.elapsed_seconds += selection_seconds
             telemetry["elapsed_seconds"] = record.elapsed_seconds
             telemetry["selection_seconds"] = selection_seconds

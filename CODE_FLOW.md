@@ -118,6 +118,16 @@ input tokens on CPU using the same template/special-token settings as inference.
 It saves per-case counts in `token-audit.json`, without loading model weights or
 generating predictions. The original gold remains the retention denominator.
 
+`phase1-final-lock` fixes the validation-selected original-JSON candidate, full
+reference, source/dependency/protocol/data hashes and eight benchmark cases.
+`phase1_final.py` prepares actual per-arm contexts and original-gold retention
+audits before weights load. Its worker runs the 100-prediction test confirmation,
+48 cold calls in fresh processes and 48 warm calls in one shared model. The cold
+adapter forwards `reset_peak_memory=False` to include model-load allocation peaks;
+warm behavior retains per-prediction resets. Repeated benchmark cases are summarized
+separately and never replace the full 50-case confirmation denominator. Worker
+input/source checks reject post-lock changes before loading the model.
+
 The record envelope retains a parsed response with the wrong incident ID when
 reference errors are present. Evaluation reparses its raw response, detects that
 mismatch again, and counts it as invalid in the full denominator. This lets an

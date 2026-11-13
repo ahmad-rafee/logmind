@@ -54,6 +54,12 @@ Sampled unsupported-claim counts stayed 3/13 and 5/13 respectively; timing showe
 no consistent benefit. Final configuration lock, repeated benchmarks and test
 confirmation remain pending.
 
+The [final protocol](experiments/PHASE1_FINAL_PROTOCOL.md) fixes selected original
+JSON against full original JSON, with source/configuration pins and an eight-case
+category-plus-long-context benchmark. `make phase1-final-run` performs the locked
+test confirmation and three cold/warm repetitions. Prior Phase 0/UI test visibility
+is disclosed; this is not a newly blinded test split.
+
 ```bash
 make phase1-audit   # CPU-only representation/evidence audit; no inference
 make phase1-run     # Paired comparison over all 50 validation inputs
@@ -116,6 +122,8 @@ Run `make` or `make help` for the command list. Checks return a nonzero exit cod
 | `make context-v2-audit` | Audit v2 note filtering and original-gold retention on validation. |
 | `make context-v2-tokens` | Count real cached-tokenizer inputs in a prepared v2 audit on CPU. |
 | `make context-v2-run` | Run the four-arm v2 validation comparison on the pinned model. |
+| `make phase1-final-lock` | Create a new final source/candidate/benchmark lock on CPU; never replaces an existing lock. |
+| `make phase1-final-run` | Run locked test confirmation and paired repeated cold/warm benchmarks in a new directory. |
 
 Override `INCIDENTS`, `PREDICTIONS`, and `SCHEMA_DIR` with paths appropriate to your run; `UV` overrides the uv executable. `PREDICTIONS` has no default, so its validation target requires a path. These commands operate on paths relative to the project root. For example:
 

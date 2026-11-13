@@ -188,11 +188,12 @@ any new test inference, disclosing the existing test visibility.
   <!-- Completed 2026-11-13: context-v2 drops only allowlisted complete documentation/display notes with matching source/details/text and no diagnostic signal. Unknown metadata/configuration and context-v1 behavior remain protected. Train retains 246/668 observations; validation retains 242/659; both retain all 166 original gold excerpts. Cached-tokenizer validation totals fall 35.64% in original JSON and 33.94% in grouped format, without model weights or inference. PHASE1_CONTEXT_V2_REPORT.md and its checksummed audit archive record source/configuration pins, decision traces and all token counts. Model-quality, factual-review and latency conclusions remain pending. -->
 - [x] Run the matched context-v2 validation comparison and complete factual review.
   <!-- Completed 2026-11-13: all four fixed arms ran on 50 validation incidents / 14 scenarios (200 predictions, no inference errors). Full/selected JSON accuracy was 17/50 vs 19/50 with validity 36/50 vs 37/50; grouped accuracy was 18/50 vs 18/50 with validity 33/50 vs 37/50. Selected arms retain all 166 original gold excerpts and save 35.64% / 33.94% input tokens. All 52 outcome-stratified reviews passed validation: sampled unsupported claims 3/13 vs 3/13 for JSON and 5/13 vs 5/13 for grouped; one Codex agent, not independent human review. Single-pass warm latency did not show a consistent benefit. PHASE1_CONTEXT_V2_VALIDATION_REPORT.md and the checksummed raw/review archive retain the complete evidence. Final configuration, repeated benchmarks and test confirmation remain open. -->
+- [x] Lock the validation-selected candidate and final confirmation/benchmark protocol.
+  <!-- Completed 2026-11-14: selected-v2-zero-shot-v1 is the provisional candidate by the preregistered validation-accuracy metric (19/50 vs 17/50 reference), with the same sampled unsupported-claim count. PHASE1_FINAL_PROTOCOL.md and phase1-final-v1.json fix reference/candidate, runtime/source/dependency/data pins, prior test visibility, exact eight-case category/hash-plus-long-context benchmark subset, three cold/warm repetitions and unchanged factual-review policy before new test inference. The separate final runner rejects post-lock source/input/config changes; cold memory includes model load. -->
 - [ ] Measure evidence retention, input tokens, accuracy, hallucinations, and latency on the same model revision and test set.
 
-Next: choose the provisional candidate from the validation tradeoffs, lock final
-comparison/benchmark configurations, then run repeated measurements and test
-confirmation with prior test visibility disclosed.
+Next: execute the locked repeated measurements and test confirmation, review both
+final outputs and report tradeoffs with prior test visibility disclosed.
 
 ## Phase 2: LoRA or QLoRA
 

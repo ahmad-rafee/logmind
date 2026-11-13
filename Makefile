@@ -30,9 +30,11 @@ CONTEXT_PROBE_DIR ?= experiments/runs/phase1-context-v1-probe
 CONTEXT_V2_CONFIG ?= experiments/configs/phase1-context-v2.json
 CONTEXT_V2_AUDIT_DIR ?= experiments/runs/phase1-context-v2-validation-audit
 CONTEXT_V2_RUN_DIR ?= experiments/runs/phase1-context-v2-validation
+PHASE1_FINAL_LOCK ?= experiments/configs/phase1-final-v1.json
+PHASE1_FINAL_RUN_DIR ?= experiments/runs/phase1-final-v1
 
 .DEFAULT_GOAL := help
-.PHONY: help setup test lint format format-check check build schemas validate validate-predictions cli generate freeze verify-dataset rules evaluate model-setup download-model model phase0-benchmark web-setup web web-model web-check web-browser-setup web-browser-check phase1-audit phase1-run context-audit context-run context-smoke context-v2-audit context-v2-tokens context-v2-run
+.PHONY: help setup test lint format format-check check build schemas validate validate-predictions cli generate freeze verify-dataset rules evaluate model-setup download-model model phase0-benchmark web-setup web web-model web-check web-browser-setup web-browser-check phase1-audit phase1-run context-audit context-run context-smoke context-v2-audit context-v2-tokens context-v2-run phase1-final-lock phase1-final-run
 
 help: ## List available commands
 	@awk 'BEGIN {FS = ":.*## "; print "Usage: make <target> [VARIABLE=value]\n"} /^[a-zA-Z0-9_-]+:.*## / {printf "  %-23s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -145,3 +147,9 @@ context-v2-tokens: ## Count cached-tokenizer inputs in a prepared v2 audit; CPU,
 
 context-v2-run: ## Run four full/selected-v2 validation arms using the pinned GPU model
 	$(UV) run --locked --extra model logmind phase1-run --dataset "$(FROZEN_DIR)" --experiment "$(CONTEXT_V2_CONFIG)" --model-config "$(MODEL_CONFIG)" --output "$(CONTEXT_V2_RUN_DIR)"
+
+phase1-final-lock: ## Create a new immutable candidate/source/benchmark lock on CPU; refuses replacement
+	$(UV) run --locked logmind phase1-final-lock --output "$(PHASE1_FINAL_LOCK)"
+
+phase1-final-run: ## Run locked paired test confirmation and three-repetition cold/warm GPU benchmarks
+	$(UV) run --locked --extra model logmind phase1-final-run --lock "$(PHASE1_FINAL_LOCK)" --output "$(PHASE1_FINAL_RUN_DIR)"
