@@ -214,16 +214,16 @@
   }
 
   function navigate() {
-    const browser = location.hash === "#incidents";
-    byId("overview-view").hidden = browser;
-    byId("incidents-view").hidden = !browser;
-    show("breadcrumb", browser ? "/ Incidents" : "/ Overview");
-    for (const [id, active] of [["overview-nav", !browser], ["incidents-nav", browser]]) {
+    const target = ["incidents", "comparison", "review"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "overview";
+    for (const view of ["overview", "incidents", "comparison", "review"]) byId(`${view}-view`).hidden = view !== target;
+    show("breadcrumb", `/ ${{overview: "Overview", incidents: "Incidents", comparison: "Compare", review: "Review"}[target]}`);
+    for (const view of ["overview", "incidents", "comparison", "review"]) {
+      const id = `${view}-nav`, active = view === target;
       byId(id).classList.toggle("active", active);
       if (active) byId(id).setAttribute("aria-current", "page");
       else byId(id).removeAttribute("aria-current");
     }
-    if (browser && !state.loaded) loadCollection();
+    if (target === "incidents" && !state.loaded) loadCollection();
   }
 
   window.addEventListener("logmind:run-input", event => {

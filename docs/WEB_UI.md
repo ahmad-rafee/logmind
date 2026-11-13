@@ -4,7 +4,8 @@ Phase pre-1 adds a local browser interface around LogMind. The workspace overvie
 and incident browser are implemented, including JSON/JSONL import, grouped evidence,
 and a separate gold-label view. The diagnosis workspace runs independent rules or
 pinned-model jobs with cancellation, citations, telemetry, and saved exports.
-Comparison and review remain subsequent roadmap steps.
+Comparison and review now present the pinned Phase 0 archive and editable rating
+worksheets. Final complete-workbench verification/handoff remains the next step.
 
 ## Stack decision
 
@@ -187,6 +188,85 @@ response record; the saved job error, inputs, and available setup artifacts expl
 
 ![Diagnosis workspace preserving invalid model output and telemetry](screenshots/diagnosis-workspace.png)
 
+## Compare the published baselines
+
+Open **Compare** (or `/#comparison`). Before results appear, the server verifies
+the external frozen-dataset pin, the published archive-index pin, and the exact
+inventory and bytes of all 217 archived artifacts. Verification failures hide
+published results; **Verify & refresh** retries. The displayed verification time
+identifies the trusted snapshot, rather than claiming continuous filesystem monitoring.
+
+The quality table keeps the original evaluator's **N=50** for both backends,
+including invalid outputs, with six-class macro-F1, validity, and abstention.
+Expand supports/confusion matrices to inspect all class counts and the invalid
+column. The original evaluator's reviewed rate stays null. Separate completed
+single-agent review summaries show **0/14 rules** and **9/14 model** unsupported
+claims; automatic flags are explicitly not factual review. The correlated,
+unweighted stratified review sample is not a production estimate or independent
+human review.
+
+Benchmark rows keep cold and warm modes separate and expose N=21 measurements
+per backend/mode, seven fixed held-out inputs, three repetitions, median/p95,
+memory, and token ranges. The original benchmark policy and hardware/environment
+are available in a disclosure. These measurements do not replace full-test
+quality, and interactive diagnosis timings do not become new benchmark results.
+
+Choose a held-out incident to see matching rules/model records side by side.
+Both cards link to the same shared observations; unknown citations remain
+visible. Raw invalid responses and their original errors are preserved. A separate
+gold disclosure contains the cause and expected checks. Completed per-case agent
+review appears only where it exists; missing per-case review is not shown as a
+zero reviewed rate. Report links download verified archived bytes. This view
+performs no inference and does not change any model, prompt, score, or archive.
+
+![Verified full-N comparison and separate reviewed rates](screenshots/comparison-workspace.png)
+
+![Matching baseline outputs with shared evidence citations](screenshots/comparison-pair.png)
+
+## Review worksheet walkthrough
+
+1. Open **Review** (or `/#review`) and choose rules/model. **Blank** starts with
+   unanswered ratings. **Copy published single-agent ratings** explicitly copies
+   the existing agent ratings, reviewer identity/type/date, and notes; it does not
+   create independent human review. Create a new worksheet or load a saved one.
+2. Select one of the unchanged 14 preregistered cases. Original observations,
+   prediction/raw response, validation errors, automatic flags, and gold category
+   are read only. Evidence citations open/focus the exact original observation,
+   including when its parent disclosure was closed.
+3. Edit only factual-support rating, unsupported-claim/relevance/safety answers,
+   reviewer identity/type/date, and notes. Boolean questions have an unanswered
+   option; no false rating is manufactured. **Save row ratings** persists that
+   row. Partial drafts are allowed but have no reviewed rate. Save or discard
+   before switching cases or validating; navigation preserves unsaved form data
+   in the tab. Conflicting changes from another tab return a revision conflict
+   rather than overwrite newer work. **Discard edits / reload** restores the
+   latest saved version.
+4. **Validate complete sample & export** runs the existing `CompletedReview` and
+   `summarize_reviews` checks against an exact-byte copy of the preregistered
+   sample. Missing/inconsistent ratings fail validation. Even a fully populated
+   copied template has no current rate until this full-sample validation succeeds.
+5. Successful validation shows numerator/denominator, declared reviewer types,
+   and review limitations. Download `completed.jsonl`, `summary.json`, the
+   unchanged `sample.jsonl`, and `provenance.json`. Human/agent type is a reviewer
+   declaration, not proof of independence. Editing any saved ratings clears the
+   current summary/rate and requires a new validation.
+
+Worksheets live in `experiments/runs/reviews/<uuid>/worksheet.json`. Only editable
+ratings are stored over canonical sample facts; clients cannot replace observations,
+raw outputs, flags, or sample membership. An expected revision plus a store lock
+serializes updates across tabs/processes. Validating writes a new UUID directory
+under `exports/`, then records its file hashes and provenance. Earlier snapshots
+remain downloadable after edits; the API never overwrites them. Downloads check
+the recorded hashes. Drafts and exports survive server restart. The UI lists the
+most recent 100 worksheets, with older UUID worksheets available through the API.
+
+Every comparison, worksheet, archived-report, and review-export request verifies the baseline archive and
+frozen data; changed, missing, extra, or symlinked archive files block access to
+published evidence. New drafts and exports never modify archived samples, original
+completed reviews, source snapshots, checksum inventories, or published metrics.
+
+![Review worksheet with original facts, permitted ratings, and a validated summary](screenshots/review-workspace.png)
+
 ## Code and service boundary
 
 | Location | Responsibility |
@@ -196,6 +276,7 @@ response record; the saved job error, inputs, and available setup artifacts expl
 | `src/logmind/web/service.py` | Read-only workspace adapter to existing core functions. |
 | `src/logmind/web/jobs.py` | Strict diagnosis requests, pinned config/cache checks, locking, subprocess ownership, persistence, and cancellation. |
 | `src/logmind/web/worker.py` | Independent core predictor adapter, source snapshots, manifests, and atomic progress/record/telemetry writes. |
+| `src/logmind/web/comparison.py` | Pinned archive snapshots, matching records, strict rating patches, revision locking, and core-validated review exports. |
 | `src/logmind/web/static/` | Presentation, interaction, and escaped text rendering. |
 
 Implemented API:
@@ -216,12 +297,22 @@ Implemented API:
 | `GET /api/diagnosis/jobs/{uuid}` | State, inputs, raw records, telemetry, and available export names. |
 | `POST /api/diagnosis/jobs/{uuid}/cancel` | Stop the owned worker; preserves completed snapshots. |
 | `GET /api/diagnosis/jobs/{uuid}/export/{name}` | Allowlisted artifact or derived valid-only predictions; no arbitrary filesystem paths. |
+| `GET /api/comparison/phase0` | Verified original evaluator/review/benchmark/hardware data and integrity pins. |
+| `GET /api/comparison/incidents` | All 50 archived held-out case summaries, separate from development browsing. |
+| `GET /api/comparison/incidents/{id}` | Same-incident independent records, shared evidence, gold disclosure data, and available completed agent review. |
+| `GET /api/comparison/reports/{name}` | Allowlisted original report bytes after full verification. |
+| `GET /api/reviews` | Recent worksheet metadata; baseline must pass verification. |
+| `POST /api/reviews` | New rules/model worksheet, blank or explicitly copied published-agent ratings. |
+| `GET /api/reviews/{uuid}` | Canonical original facts plus saved rating overlay; null rate until fully validated. |
+| `PATCH /api/reviews/{uuid}` | Expected revision and rating-only updates; rejects sample outsiders, extra fields, and stale revisions. |
+| `POST /api/reviews/{uuid}/validate` | Existing full-sample validation; creates a new export instead of rewriting a previous artifact. |
+| `GET /api/reviews/{uuid}/exports/{export_uuid}/{name}` | Allowlisted completed/sample/summary/provenance artifact with checksum verification. |
 
 The browser already reuses `Incident`/`PromptInput`, `Incident.to_prompt_input`,
 `read_incidents`, `read_jsonl`, and `verify_frozen`.
 The worker reuses `rules.predict`, `LocalModel.predict`, `model_run_manifest`, and
-`parse_response`. Subsequent comparison/review adapters will reuse `evaluate_files`
-and `summarize_reviews`. The UI does not duplicate
+`parse_response`. Comparison renders existing archived evaluator outputs, and
+review validation calls `CompletedReview`/`summarize_reviews`. The UI does not duplicate
 diagnosis, parsing, factual review validation, or scoring logic. Only `PromptInput`
 may cross the predictor boundary; gold fields remain a separate evaluation resource.
 
@@ -229,13 +320,13 @@ Long-running work uses a managed subprocess with polling and explicit cancellati
 New runs go into `experiments/runs/`, leaving frozen/published evidence untouched.
 Completed records remain exportable after cancellation.
 
-Cross-origin import, diagnosis, and cancellation requests are rejected. Real workplace
+Cross-origin import, diagnosis, cancellation, and review mutations are rejected. Real workplace
 snapshots require authorization and redaction before import;
 do not paste cluster credentials, secrets, or unapproved operational data.
 
-Phase 0 snapshots and checksum inventories remain unchanged. Dataset verification
-does not verify the experiment archive; the comparison step must independently
-verify its published index pin before calling results the published baseline.
+Phase 0 snapshots and checksum inventories remain unchanged. Comparison/review
+independently verifies the archive-index pin and full inventory in addition to
+the frozen-data pin before presenting results as the published baseline.
 
 ## Verification so far
 
@@ -269,8 +360,19 @@ Worker tests run real CPU subprocesses and deterministic failure/blocking adapte
 they verify atomic partial-record preservation, cross-server locking, duplicate
 rejection, graceful shutdown, forced termination, restart recovery, unchanged config
 pins, model setup/inference failures, invalid/reference-error exports, and sharded
-cache checks. They require no model runtime or GPU. The full comparison/review
-browser-flow and handoff checklist remains open. All 16 worker tests also passed in
+cache checks. They require no model runtime or GPU. All 16 worker tests also passed in
 a fresh locked web environment with Torch and Transformers absent. Saved GPU output
 was reopened after a real server restart, and a temporary status-request failure
 recovered without losing the saved result.
+
+Comparison/review Chromium checks cover full-N and benchmark tables, shared
+citations, invalid output, gold disclosure, original report downloads, unanswered
+drafts, partial ratings, retained agent attribution, full validation, all four
+downloads, immutable earlier exports, concurrent-edit recovery, page reload, and
+390px layouts. A simulated integrity failure hides published results and recovers
+after a successful refresh. No inference requests or browser script errors occurred.
+The browser-downloaded completed review recomputed exactly with the core validator.
+API tests verify all integrity-failure modes, full denominator parity with the
+existing evaluator, permitted fields only, revision serialization, inconsistent
+rating rejection, exact sample bytes, and artifact preservation/checksums.
+Complete-workbench final verification/handoff remains step 5.

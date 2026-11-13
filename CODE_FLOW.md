@@ -7,7 +7,7 @@ package metadata and `/api/dataset` for counts. `web/service.py` calls the exist
 `verify_frozen` with the published v1 manifest pin before returning those counts;
 verification failure returns an unavailable state without counts. Startup does not
 import Torch or load model weights. Core CLI execution does not import the web
-package. Diagnosis is integrated; comparison/review integration remains pending. See
+package. Browsing, diagnosis, comparison, and review are integrated. See
 [web architecture and usage](docs/WEB_UI.md) for its boundaries.
 
 The incident browser calls `/api/incidents` with a validation default and explicit
@@ -46,6 +46,26 @@ renders raw responses as text. Authoritative record downloads retain failed/inva
 outputs; valid-only prediction exports omit parse/schema/reference failures.
 Interactive jobs compute no quality metrics and do not alter published Phase 0
 artifacts. [Web documentation](docs/WEB_UI.md) explains the workflow and limitations.
+
+`web/comparison.py` adds the published comparison boundary. Every comparison,
+worksheet, and associated export request first calls `verify_frozen` against the
+published dataset pin, verifies the external SHA-256 pin for the archive's
+`SHA256SUMS`, and checks the exact inventory and bytes of all 217 artifacts.
+Only those verified in-memory bytes are parsed or downloaded. The UI renders
+original evaluator metrics at N=50 and separate completed agent-review summaries
+at N=14; it does not rescore outputs, repair invalid predictions, or interpret a
+null reviewed rate as zero. Cold/warm benchmark results retain their own subset,
+repetitions, tokens, timing policy, and environment.
+
+Side-by-side records share the same frozen incident and observations. Review
+worksheets persist only permitted rating/reviewer fields over the canonical
+preregistered sample. A POSIX store lock plus expected revisions prevents lost
+updates. Validation reconstructs all original facts, calls `CompletedReview` and
+`summarize_reviews` on an exact-byte sample copy, and publishes a new UUID export
+under `experiments/runs/reviews/`. The reviewed rate remains null until the whole
+sample passes. Editing ratings invalidates the current summary while retaining
+earlier export snapshots; stored hashes are checked before downloads. No source
+archive, sample, checksum inventory, or published metric is overwritten.
 
 LogMind takes a supplied Kubernetes incident snapshot and returns a diagnosis with supporting observation IDs and read-only checks. It does not collect live cluster data or execute repairs. Phase 0 compares two independent baselines on the same frozen incidents: deterministic Python rules and an unmodified local Qwen3-1.7B instruction model.
 

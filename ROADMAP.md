@@ -95,14 +95,14 @@ Done means another person can regenerate the data and rerun both baselines and m
 
 ## Phase pre-1: local web UI
 
-Build a local diagnosis and experiment workbench before Phase 1. The UI presents the existing Python pipeline and archived results; Phase 0 data, source pins, metrics, and evidence remain unchanged. The workspace shell, incident browser, and diagnosis workspace are implemented; the unchecked items below remain requirements.
+Build a local diagnosis and experiment workbench before Phase 1. The UI presents the existing Python pipeline and archived results; Phase 0 data, source pins, metrics, and evidence remain unchanged. The workspace, incident browser, diagnosis, comparison, and review workflows are implemented; final verification/handoff remains open below.
 
 ### 1. Scope and architecture
 
 - [x] Select and document a lightweight UI stack, screen layout, and API/service boundaries before implementation.
   <!-- Completed 2026-11-12: docs/WEB_UI.md selects FastAPI/Uvicorn with packaged HTML/CSS/JavaScript, a responsive workspace shell, and Python service adapters. src/logmind/web implements the initial overview and read-only status/dataset endpoints. -->
-- [ ] Reuse existing schemas, predictors, evaluator, review validator, and frozen-data verification; keep diagnosis/scoring logic out of UI components.
-  <!-- In progress: frozen reads/imports reuse existing verification/contracts/readers; diagnosis workers now reuse rules.predict, LocalModel.predict, model_run_manifest, and parse_response. Evaluator/review integration follows in step 4. -->
+- [x] Reuse existing schemas, predictors, evaluator, review validator, and frozen-data verification; keep diagnosis/scoring logic out of UI components.
+  <!-- Completed 2026-11-13: core schemas/readers, verify_frozen, rules.predict, LocalModel.predict, model_run_manifest, and parse_response serve browsing/inference. Comparison renders original archived evaluator results with full denominators; new worksheets use CompletedReview/summarize_reviews. UI components format data without implementing scoring/diagnosis. -->
 - [x] Make UI dependencies optional so CPU CLI commands remain usable without the web or model extras.
   <!-- Completed 2026-11-12: pyproject.toml defines a separate web extra, web-test group, and logmind-web entry point; core imports and CLI dependencies remain independent. Exact packages are locked in uv.lock. -->
 - [x] Run locally on loopback by default; defer hosted deployment, multi-user accounts, and live-cluster collection to separate scope.
@@ -144,12 +144,18 @@ Build a local diagnosis and experiment workbench before Phase 1. The UI presents
 
 ### 4. Comparison and review
 
-- [ ] Open archived Phase 0 reports read-only and compare rules/model outputs for the same incident side by side with shared evidence.
-- [ ] Display full-N accuracy, macro-F1, supports/confusion matrix, validity, abstention, and reviewed numerator/denominator using existing evaluator results.
-- [ ] Show cold/warm benchmark results separately and disclose subset size, repetitions, token range, and environment; do not present a single interactive request as a benchmark.
-- [ ] Distinguish automatic flags from completed factual review, and agent review from independent human review; incomplete reviews must not appear as zero hallucinations.
-- [ ] Support editing only review-rating fields, reviewer identity/type/date, and notes; validate against the unchanged preregistered sample before summarizing/exporting a new review artifact.
-- [ ] Verify frozen/archive integrity before presenting results as the published baseline, and preserve all existing snapshots and checksum inventories.
+- [x] Open archived Phase 0 reports read-only and compare rules/model outputs for the same incident side by side with shared evidence.
+  <!-- Completed 2026-11-13: Compare lists all 50 held-out cases, displays matching raw/parsed records with shared evidence/citations and a separate gold disclosure, and downloads verified archived reports without running inference. -->
+- [x] Display full-N accuracy, macro-F1, supports/confusion matrix, validity, abstention, and reviewed numerator/denominator using existing evaluator results.
+  <!-- Completed 2026-11-13: original evaluator artifacts retain N=50, six-class supports/macro-F1, full confusion matrices including invalid outputs, validity, and abstention. Separate completed agent-review summaries show 0/14 and 9/14; original null reviewed rates remain null. Tests compare displayed source values with the existing evaluator. -->
+- [x] Show cold/warm benchmark results separately and disclose subset size, repetitions, token range, and environment; do not present a single interactive request as a benchmark.
+  <!-- Completed 2026-11-13: benchmark tables separate backend/mode, 21 measurements per mode, seven inputs, three repetitions, median/p95, RSS/CUDA allocation, and input/output token ranges. Policy/environment remain inspectable; interactive diagnosis timings remain separate. -->
+- [x] Distinguish automatic flags from completed factual review, and agent review from independent human review; incomplete reviews must not appear as zero hallucinations.
+  <!-- Completed 2026-11-13: explicit single-agent attribution/limitations and automatic-flag caveats accompany published rates. Blank/partial/copied-but-unvalidated worksheets have null rates. Agent templates retain reviewer identity/type/date/notes; newly declared reviewer types do not imply independence. -->
+- [x] Support editing only review-rating fields, reviewer identity/type/date, and notes; validate against the unchanged preregistered sample before summarizing/exporting a new review artifact.
+  <!-- Completed 2026-11-13: strict rating-only patches preserve canonical sample facts, reject outsiders/unknown fields, and require matching revisions. CompletedReview/summarize_reviews validate all 14 original rows before a new UUID export is written. Later edits clear the current summary and preserve earlier checksum-verified exports. -->
+- [x] Verify frozen/archive integrity before presenting results as the published baseline, and preserve all existing snapshots and checksum inventories.
+  <!-- Completed 2026-11-13: every published comparison/review/report/export request verifies the external dataset/index pins and all 217 archive files, rejecting changed/missing/extra files and symlinks. New worksheets/exports stay under experiments/runs/reviews; tamper tests and before/after archive digests confirm snapshots remain unchanged. -->
 
 ### 5. Verification and handoff
 
@@ -159,7 +165,7 @@ Build a local diagnosis and experiment workbench before Phase 1. The UI presents
 - [ ] Check useful empty/error states, keyboard navigation, and readable layouts for long logs on desktop and narrow screens.
 - [ ] Confirm UI integration does not leak gold fields, alter full-denominator scoring, execute repairs, or change frozen artifacts; retain the existing CLI/test checks.
 - [ ] Record screenshots and a short walkthrough; update README and CODE_FLOW.md with the implemented UI/service flow.
-  <!-- In progress: docs/screenshots captures overview, browser, and diagnosis; docs/WEB_UI.md walks through import, independent inference, cancellation, citations, and exports. README/CODE_FLOW.md cover the implemented adapters. Comparison/review walkthroughs follow step 4. -->
+  <!-- In progress: docs/screenshots and docs/WEB_UI.md now cover browsing, diagnosis, comparison, and review. README/CODE_FLOW.md describe all implemented adapters. Final complete-workbench verification and handoff remain step 5. -->
 
 Done means a user can start the local UI, inspect a supplied incident, run an available baseline, trace its evidence, compare saved outputs, and export a validated run/review without using CLI commands for those interactions. UI work must not introduce new prompt/model configurations or change the published Phase 0 comparison; such experiments belong to Phase 1.
 

@@ -118,7 +118,14 @@ class Workspace:
             "model_runtime_installed": all(packages.values()),
             "model_packages": packages,
             "model_readiness": "Cache and device availability are not checked at startup.",
-            "implemented": ["workspace", "incidents", "import"],
+            "implemented": [
+                "workspace",
+                "incidents",
+                "import",
+                "diagnosis",
+                "comparison",
+                "review",
+            ],
             "import_limits": {"bytes": MAX_IMPORT_BYTES, "records": MAX_IMPORT_RECORDS},
         }
 

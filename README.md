@@ -7,9 +7,10 @@ Read [Algorithm and code flow](CODE_FLOW.md) for the diagnosis logic, module res
 The optional local web workbench is in **Phase pre-1**. It provides a workspace
 overview and an incident browser with verified frozen-data filters, JSON/JSONL
 import, grouped evidence, a separate evaluation-label view, and a diagnosis workspace
-with independent rules/model runs, cancellation, citations, and saved-run exports. See
-[web UI architecture and usage](docs/WEB_UI.md) for a walkthrough and the remaining
-comparison and review workflows.
+with independent rules/model runs, cancellation, citations, and saved-run exports.
+**Compare** opens verified Phase 0 metrics and matching outputs; **Review** creates
+editable rating worksheets and validated exports from the unchanged preregistered
+samples. See [web UI architecture and usage](docs/WEB_UI.md) for the walkthrough.
 
 ```bash
 make web-setup
@@ -25,6 +26,8 @@ Open **Incidents** to browse validation data by default. Import approved, redact
 imports are limited to 1 MiB / 200 records and are not saved to the dataset.
 Choose a case and run a baseline in **Diagnosis workspace**. Runs are saved under
 `experiments/runs/web/`; **Saved runs** restores their exact evidence and exports.
+Comparison/review works on CPU without model weights. The published archive is
+read-only; new worksheets and exports are saved under `experiments/runs/reviews/`.
 
 ## Setup and commands
 

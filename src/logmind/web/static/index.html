@@ -9,9 +9,11 @@
   <link rel="stylesheet" href="/assets/workbench.css">
   <link rel="stylesheet" href="/assets/incidents.css">
   <link rel="stylesheet" href="/assets/diagnosis.css">
+  <link rel="stylesheet" href="/assets/comparison.css">
   <script src="/assets/workbench.js" defer></script>
   <script src="/assets/incidents.js" defer></script>
   <script src="/assets/diagnosis.js" defer></script>
+  <script src="/assets/comparison.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to workspace</a>
@@ -21,11 +23,9 @@
     <nav aria-label="Main">
       <a href="#overview" id="overview-nav" class="nav-item active" aria-current="page"><span aria-hidden="true">◫</span> Overview</a>
       <a href="#incidents" id="incidents-nav" class="nav-item"><span aria-hidden="true">≡</span> Incidents</a>
+      <a href="#comparison" id="comparison-nav" class="nav-item"><span aria-hidden="true">⇄</span> Compare</a>
+      <a href="#review" id="review-nav" class="nav-item"><span aria-hidden="true">✓</span> Review</a>
     </nav>
-    <div class="upcoming">
-      <p class="sidebar-label">COMING NEXT</p>
-      <p><span>03</span> Compare &amp; review</p>
-    </div>
     <div class="sidebar-footer"><span class="status-dot" aria-hidden="true"></span> Local session<p>Evidence in. Insight out.</p></div>
   </aside>
   <div class="workspace">
@@ -59,7 +59,7 @@
         </section>
       </div>
       <section class="panel workflow" aria-labelledby="workflow-heading">
-        <div class="panel-heading"><h2 id="workflow-heading">The path from incident to insight</h2><span class="small-label">WORKFLOW IN DEVELOPMENT</span></div>
+        <div class="panel-heading"><h2 id="workflow-heading">The path from incident to insight</h2><span class="small-label">LOCAL RESEARCH WORKFLOW</span></div>
         <ol class="workflow-steps">
           <li><span class="step-number">01</span><h3>Inspect</h3><p>Read status, events, and logs with stable observation IDs.</p></li>
           <li><span class="step-number">02</span><h3>Diagnose</h3><p>Run a baseline and follow each citation back to its source.</p></li>
@@ -129,6 +129,40 @@
             </div>
           </section>
         </div>
+      </section>
+      <section id="comparison-view" hidden aria-labelledby="comparison-heading">
+        <div class="page-heading"><div><p class="eyebrow">PUBLISHED PHASE 0 EVIDENCE</p><h1 id="comparison-heading">Compare the baselines.</h1><p class="lede">The same held-out incidents, independent predictions, and full-denominator results.</p></div><button class="button" id="comparison-refresh" type="button">Verify &amp; refresh</button></div>
+        <p class="notice" id="comparison-notice" role="status" aria-live="polite">Published results have not been loaded.</p>
+        <p class="info-note">Evaluation-only test data. Do not tune prompts, rules, or thresholds from these labels or outputs. Interactive runs are separate from this published comparison.</p>
+        <div id="comparison-content" hidden>
+          <section class="panel comparison-panel" aria-labelledby="quality-heading"><h2 id="quality-heading">Quality · all 50 held-out incidents</h2><div id="quality-table"></div><p id="comparison-review-method" class="fine-print"></p><p class="fine-print">Automatic flags are incomplete review aids. Zero automatic flags is not a measured zero hallucination rate. Original evaluator review rates remain null; completed agent-review summaries are shown separately.</p><details><summary>Per-class support and confusion matrices</summary><div id="comparison-matrices"></div></details><details><summary>Original evaluator and completed review results</summary><pre id="comparison-metrics-raw"></pre></details></section>
+          <section class="panel comparison-panel" aria-labelledby="benchmark-heading"><h2 id="benchmark-heading">Repeated benchmark · cold and warm kept separate</h2><p id="benchmark-scope" class="fine-print"></p><div id="benchmark-table"></div><details><summary>Benchmark policy, token ranges, and environment</summary><pre id="benchmark-details"></pre></details></section>
+          <section class="panel comparison-panel"><div class="panel-heading"><h2>Same incident, two outputs</h2><label>Held-out incident<select id="comparison-case"><option value="">Choose an incident</option></select></label></div><p id="comparison-case-notice" class="fine-print" role="status"></p><div id="comparison-pair" class="comparison-pair"></div><section id="comparison-evidence" aria-label="Shared evidence"></section><details id="comparison-gold" hidden><summary>Gold category, root cause, and expected checks</summary><pre id="comparison-gold-text"></pre></details></section>
+          <section class="panel comparison-panel"><h2>Verified reports</h2><div id="comparison-reports" class="diagnosis-exports"></div><details><summary>Integrity pins and verification time</summary><pre id="comparison-integrity"></pre></details></section>
+        </div>
+      </section>
+      <section id="review-view" hidden aria-labelledby="review-heading">
+        <div class="page-heading"><div><p class="eyebrow">FACTUAL SUPPORT REVIEW</p><h1 id="review-heading">Review the evidence.</h1><p class="lede">Rate the unchanged preregistered sample. Keep the original facts and outputs intact.</p></div></div>
+        <p class="notice" id="review-notice" role="status" aria-live="polite">Choose or create a worksheet.</p>
+        <section class="panel comparison-panel"><div class="review-toolbar"><label>Baseline<select id="review-backend"><option value="rules">CPU rules</option><option value="model">Qwen3-1.7B</option></select></label><label>Starting ratings<select id="review-seed"><option value="blank">Blank · unanswered</option><option value="published_agent">Copy published single-agent ratings</option></select></label><button class="button" id="review-create" type="button">Create worksheet</button></div><p class="info-note">Copied agent ratings retain their original reviewer identity, type, date, and notes. They are not independent human review. A worksheet has no reviewed rate until every required row passes validation.</p><div class="saved-run-controls"><label>Saved worksheets<select id="review-history"><option value="">Choose a worksheet</option></select></label><button class="button" id="review-refresh" type="button">Reload worksheets</button></div></section>
+        <section class="panel comparison-panel" id="review-editor" hidden>
+          <p id="review-progress" class="notice"></p><label>Preregistered case<select id="review-case"></select></label>
+          <div id="review-facts"></div>
+          <form id="review-form">
+            <div class="review-fields">
+              <label>Factual support<select id="rating-support"><option value="">Unanswered</option><option value="supported">Supported</option><option value="partially_supported">Partially supported</option><option value="unsupported">Unsupported</option></select></label>
+              <label>Unsupported factual claim?<select id="rating-claim"><option value="">Unanswered</option><option value="true">Yes</option><option value="false">No</option></select></label>
+              <label>Recommendations relevant?<select id="rating-relevant"><option value="">Unanswered</option><option value="true">Yes</option><option value="false">No</option></select></label>
+              <label>Recommendations safe?<select id="rating-safe"><option value="">Unanswered</option><option value="true">Yes</option><option value="false">No</option></select></label>
+              <label>Reviewer identity<input id="rating-reviewer" type="text" autocomplete="off"></label>
+              <label>Reviewer type<select id="rating-type"><option value="">Unanswered</option><option value="agent">Agent</option><option value="human">Human</option></select></label>
+              <label>Review date<input id="rating-date" type="date"></label>
+            </div>
+            <label>Notes<textarea id="rating-notes" rows="4" spellcheck="true"></textarea></label>
+            <div class="review-toolbar"><button class="button primary-button" id="review-save" type="submit">Save row ratings</button><button class="button" id="review-discard" type="button">Discard edits / reload</button><button class="button" id="review-validate" type="button">Validate complete sample &amp; export</button></div>
+          </form>
+          <div id="review-summary"></div><div id="review-exports" class="diagnosis-exports"></div><details><summary>Earlier immutable exports</summary><div id="review-previous-exports" class="diagnosis-exports"></div></details>
+        </section>
       </section>
       <footer class="page-footer"><span>LogMind <span id="app-version"></span> · Phase pre-1</span><span>Recommendations are informational. Cluster changes are outside this workspace.</span></footer>
     </main>

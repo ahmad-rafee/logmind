@@ -12,6 +12,15 @@ from starlette.concurrency import run_in_threadpool
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from logmind.schemas import Category
+from logmind.web.comparison import (
+    REPORTS,
+    Archive,
+    CreateReview,
+    PatchReview,
+    ReviewStore,
+    Revision,
+    RevisionConflict,
+)
 from logmind.web.jobs import EXPORTS, BusyError, DiagnosisRequest, JobManager, model_availability
 from logmind.web.service import (
     MAX_IMPORT_BYTES,
@@ -29,6 +38,8 @@ Split = Literal["train", "validation", "test"]
 def create_app(project: Path | None = None) -> FastAPI:
     workspace = Workspace(project or Path.cwd())
     jobs = JobManager(workspace.project)
+    archive = Archive(workspace.project)
+    reviews = ReviewStore(workspace.project)
 
     @asynccontextmanager
     async def lifespan(app):
@@ -133,6 +144,102 @@ def create_app(project: Path | None = None) -> FastAPI:
                 raise HTTPException(413, "Request exceeds the 1 MiB limit")
             content.extend(chunk)
         return bytes(content)
+
+    def published_snapshot():
+        try:
+            return archive.snapshot()
+        except (OSError, ValueError) as error:
+            raise HTTPException(503, f"Published baseline unavailable: {error}") from error
+
+    @app.get("/api/comparison/phase0")
+    def published_results():
+        return archive.overview(published_snapshot())
+
+    @app.get("/api/comparison/incidents")
+    def comparison_incidents():
+        return {"items": [summary(row) for row in archive.inputs(published_snapshot())]}
+
+    @app.get("/api/comparison/incidents/{identifier}")
+    def comparison_incident(identifier: str):
+        try:
+            return archive.incident(published_snapshot(), identifier)
+        except FileNotFoundError as error:
+            raise HTTPException(404, str(error)) from error
+
+    def download(content: bytes, name: str):
+        media_type = (
+            "application/x-ndjson"
+            if name.endswith(".jsonl")
+            else "application/json"
+            if name.endswith(".json")
+            else "text/plain"
+        )
+        return Response(
+            content,
+            media_type=media_type,
+            headers={"Content-Disposition": f'attachment; filename="{name}"'},
+        )
+
+    @app.get("/api/comparison/reports/{name}")
+    def archived_report(name: str):
+        if name not in REPORTS:
+            raise HTTPException(404, "Report not found")
+        return download(published_snapshot()[REPORTS[name]], name)
+
+    async def review_payload(request, schema):
+        content = await bounded_body(request)
+        try:
+            return schema.model_validate_json(content)
+        except (ValueError, RecursionError) as error:
+            raise HTTPException(422, str(error)) from error
+
+    def review_operation(function, *args):
+        try:
+            return function(*args)
+        except RevisionConflict as error:
+            raise HTTPException(409, str(error)) from error
+        except FileNotFoundError as error:
+            raise HTTPException(404, str(error)) from error
+        except ValueError as error:
+            raise HTTPException(422, str(error)) from error
+        except OSError as error:
+            raise HTTPException(503, f"Review store unavailable: {error}") from error
+
+    @app.get("/api/reviews")
+    def review_history():
+        published_snapshot()
+        return {"items": review_operation(reviews.history)}
+
+    @app.post("/api/reviews", status_code=201)
+    async def create_review(request: Request):
+        payload = await review_payload(request, CreateReview)
+        data = await run_in_threadpool(published_snapshot)
+        return await run_in_threadpool(review_operation, reviews.create, payload, data)
+
+    @app.get("/api/reviews/{identifier}")
+    def get_review(identifier: str):
+        return review_operation(reviews.get, identifier, published_snapshot())
+
+    @app.patch("/api/reviews/{identifier}")
+    async def patch_review(identifier: str, request: Request):
+        payload = await review_payload(request, PatchReview)
+        data = await run_in_threadpool(published_snapshot)
+        return await run_in_threadpool(review_operation, reviews.patch, identifier, payload, data)
+
+    @app.post("/api/reviews/{identifier}/validate")
+    async def validate_review(identifier: str, request: Request):
+        payload = await review_payload(request, Revision)
+        data = await run_in_threadpool(published_snapshot)
+        return await run_in_threadpool(
+            review_operation, reviews.validate, identifier, payload, data
+        )
+
+    @app.get("/api/reviews/{identifier}/exports/{export_id}/{name}")
+    def export_review(identifier: str, export_id: str, name: str):
+        content = review_operation(
+            reviews.export, identifier, export_id, name, published_snapshot()
+        )
+        return download(content, name)
 
     @app.get("/api/diagnosis/status")
     def diagnosis_status():
