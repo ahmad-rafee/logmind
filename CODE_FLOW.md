@@ -7,7 +7,7 @@ package metadata and `/api/dataset` for counts. `web/service.py` calls the exist
 `verify_frozen` with the published v1 manifest pin before returning those counts;
 verification failure returns an unavailable state without counts. Startup does not
 import Torch or load model weights. Core CLI execution does not import the web
-package. Predictor/review integration is still pending; see
+package. Diagnosis is integrated; comparison/review integration remains pending. See
 [web architecture and usage](docs/WEB_UI.md) for its boundaries.
 
 The incident browser calls `/api/incidents` with a validation default and explicit
@@ -22,7 +22,30 @@ IDs, gold references, and labeled scenario split isolation. The result separates
 safe predictor input from supplied evaluation labels. Temporary files are removed;
 the browser keeps the validated collection only for the tab's lifetime. The UI
 groups observations without changing their text/details and uses text nodes for
-all supplied content. No prediction or scoring occurs in this browser step.
+all supplied content. Browsing/import validation itself does not predict or score.
+
+The diagnosis workspace posts a strict `DiagnosisRequest` (backend plus evidence-only
+`PromptInput` objects) to `/api/diagnosis/jobs`. `web/jobs.py` acquires a shared
+workspace worker lock, writes a new UUID run directory, and launches
+`python -m logmind.web.worker` using the current Python environment. The HTTP
+process polls atomic job/progress snapshots without importing Torch. The worker
+inherits the lock descriptor until exit, so another web process using this
+checkout cannot overlap it. CPU rules use `rules.predict` plus `parse_response`;
+model work loads the checksum-pinned existing config, then uses `LocalModel.predict`
+and `model_run_manifest`. The two branches have no fallback or output repair.
+
+Each worker captures source hashes and input bytes; `RunManifest.dataset_sha256`
+hashes the saved evidence-only `inputs.jsonl`, not a frozen evaluation split.
+Records and telemetry are atomically replaced after every completed prediction.
+Cancellation terminates the worker, escalates to kill after three seconds if
+needed, and retains earlier snapshots. Lifespan shutdown also stops/reaps the
+owned worker. Saved records survive restart; orphaned unfinished runs are marked
+interrupted. The browser restores a saved run's own input before enabling its
+citations, distinguishes invalid output from abstention and execution failure, and
+renders raw responses as text. Authoritative record downloads retain failed/invalid
+outputs; valid-only prediction exports omit parse/schema/reference failures.
+Interactive jobs compute no quality metrics and do not alter published Phase 0
+artifacts. [Web documentation](docs/WEB_UI.md) explains the workflow and limitations.
 
 LogMind takes a supplied Kubernetes incident snapshot and returns a diagnosis with supporting observation IDs and read-only checks. It does not collect live cluster data or execute repairs. Phase 0 compares two independent baselines on the same frozen incidents: deterministic Python rules and an unmodified local Qwen3-1.7B instruction model.
 

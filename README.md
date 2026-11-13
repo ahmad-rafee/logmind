@@ -6,9 +6,10 @@ Read [Algorithm and code flow](CODE_FLOW.md) for the diagnosis logic, module res
 
 The optional local web workbench is in **Phase pre-1**. It provides a workspace
 overview and an incident browser with verified frozen-data filters, JSON/JSONL
-import, grouped evidence, and a separate evaluation-label view. See
+import, grouped evidence, a separate evaluation-label view, and a diagnosis workspace
+with independent rules/model runs, cancellation, citations, and saved-run exports. See
 [web UI architecture and usage](docs/WEB_UI.md) for a walkthrough and the remaining
-diagnosis, comparison, and review workflows.
+comparison and review workflows.
 
 ```bash
 make web-setup
@@ -16,11 +17,14 @@ make web
 # Open http://127.0.0.1:8000; stop with Ctrl-C
 ```
 
-The UI runs on CPU without the model extra. To keep the GPU runtime installed,
-start with `uv run --locked --extra web --extra model logmind-web`.
+The UI and rules run on CPU without the model extra. Use `make web-model` to start
+with both web and GPU model extras; cache the pinned weights first with
+`make download-model`. The model is loaded only when explicitly selected.
 Open **Incidents** to browse validation data by default. Import approved, redacted
 `Incident` or evidence-only `PromptInput` objects through file upload or paste;
 imports are limited to 1 MiB / 200 records and are not saved to the dataset.
+Choose a case and run a baseline in **Diagnosis workspace**. Runs are saved under
+`experiments/runs/web/`; **Saved runs** restores their exact evidence and exports.
 
 ## Setup and commands
 
@@ -63,6 +67,7 @@ Run `make` or `make help` for the command list. Checks return a nonzero exit cod
 | `make cli` | Show CLI commands and usage. |
 | `make web-setup` | Install the optional web runtime and API test dependencies. |
 | `make web` | Start the loopback-only web workbench; override WEB_PORT if needed. |
+| `make web-model` | Start the workbench retaining both web and pinned CUDA model extras. |
 | `make web-check` | Run lint, formatting, and all tests including optional web API tests. |
 
 Override `INCIDENTS`, `PREDICTIONS`, and `SCHEMA_DIR` with paths appropriate to your run; `UV` overrides the uv executable. `PREDICTIONS` has no default, so its validation target requires a path. These commands operate on paths relative to the project root. For example:

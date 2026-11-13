@@ -26,6 +26,7 @@
   function clearSelection() {
     state.selectionVersion += 1;
     state.selected = null;
+    window.dispatchEvent(new CustomEvent("logmind:input", { detail: null }));
     byId("incident-detail").hidden = true;
     byId("evidence-empty").hidden = false;
     show("evidence-empty", "Select an incident to inspect its observations.");
@@ -157,6 +158,7 @@
       byId("no-gold").hidden = !byId("gold-view").hidden;
       byId("incident-detail").hidden = false;
       byId("evidence-empty").hidden = true;
+      window.dispatchEvent(new CustomEvent("logmind:input", { detail: result.input }));
     } catch (error) {
       if (version !== state.selectionVersion) return;
       show("evidence-empty", `Unable to load evidence: ${error.message}`);
@@ -223,6 +225,20 @@
     }
     if (browser && !state.loaded) loadCollection();
   }
+
+  window.addEventListener("logmind:run-input", event => {
+    clearSelection();
+    const input = event.detail;
+    show("selected-id", input.incident_id);
+    show("selected-context", "Saved interactive run · evidence-only snapshot");
+    observations(input);
+    show("raw-input-text", JSON.stringify(input, null, 2));
+    byId("gold-view").hidden = true;
+    byId("no-gold").hidden = false;
+    byId("incident-detail").hidden = false;
+    byId("evidence-empty").hidden = true;
+    window.dispatchEvent(new CustomEvent("logmind:input", { detail: input }));
+  });
 
   byId("incident-source").addEventListener("change", loadCollection);
   byId("incident-split").addEventListener("change", () => {

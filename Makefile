@@ -20,7 +20,7 @@ BENCHMARK_DIR ?= experiments/runs/phase0-benchmark
 WEB_PORT ?= 8000
 
 .DEFAULT_GOAL := help
-.PHONY: help setup test lint format format-check check build schemas validate validate-predictions cli generate freeze verify-dataset rules evaluate model-setup download-model model phase0-benchmark web-setup web web-check
+.PHONY: help setup test lint format format-check check build schemas validate validate-predictions cli generate freeze verify-dataset rules evaluate model-setup download-model model phase0-benchmark web-setup web web-model web-check
 
 help: ## List available commands
 	@awk 'BEGIN {FS = ":.*## "; print "Usage: make <target> [VARIABLE=value]\n"} /^[a-z-]+:.*## / {printf "  %-23s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -92,6 +92,9 @@ web-setup: ## Install the optional CPU web runtime and web test dependencies
 
 web: ## Start the local workspace at http://127.0.0.1:8000; override WEB_PORT
 	$(UV) run --locked --extra web logmind-web --port "$(WEB_PORT)"
+
+web-model: ## Start the workspace with both web and pinned CUDA model extras retained
+	$(UV) run --locked --extra web --extra model logmind-web --port "$(WEB_PORT)"
 
 web-check: ## Run all checks, including optional web API tests
 	$(UV) run --locked --extra web --group web-test ruff check .

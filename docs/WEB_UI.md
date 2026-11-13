@@ -2,8 +2,9 @@
 
 Phase pre-1 adds a local browser interface around LogMind. The workspace overview
 and incident browser are implemented, including JSON/JSONL import, grouped evidence,
-and a separate gold-label view. Diagnosis, comparison, and review remain subsequent
-roadmap steps; the navigation labels those workflows as coming next.
+and a separate gold-label view. The diagnosis workspace runs independent rules or
+pinned-model jobs with cancellation, citations, telemetry, and saved exports.
+Comparison and review remain subsequent roadmap steps.
 
 ## Stack decision
 
@@ -39,18 +40,21 @@ checkout containing the frozen data. Assets are loaded from the installed packag
 not the working directory. A missing or changed dataset displays an error while
 the shell and CPU runtime status remain available.
 
-To keep the optional GPU runtime installed too:
+For the optional GPU model, explicitly cache its pinned weights and retain both extras:
 
 ```bash
-uv sync --locked --extra web --extra model --group web-test
-uv run --locked --extra web --extra model logmind-web
+make download-model
+make web-model
 ```
 
 As with other uv commands, a sync/run requesting only one extra can remove another
 extra from the environment. Startup checks installed package metadata, without
 importing Torch or loading weights. An installed runtime is **not** a claim that
-CUDA or the pinned model cache is ready. Model setup and downloads remain the
-existing explicit commands until the diagnosis step is implemented.
+CUDA is ready. The diagnosis workspace checks cached model/tokenizer files,
+including all weight shards, without importing Torch. The device is checked only
+when a model worker loads. Inference is cache-only and never downloads weights.
+The worker lock uses POSIX file descriptors: this implementation is verified on
+Linux/WSL. It is not a native Windows server implementation.
 
 ## Screen layout and scope
 
@@ -117,7 +121,71 @@ Supplied evaluation labels are a distinct response field, rendered only in the
 evaluation disclosure. All displayed supplied strings use text nodes, including
 observation IDs, logs, details, validation errors, and gold fields.
 
+Choosing **Run selected incident** explicitly persists that incident's evidence-only
+snapshot and its inference artifacts as a new run. This is distinct from import
+validation, which does not retain a collection on the server.
+
 ![Incident browser with grouped evidence](screenshots/incident-browser.png)
+
+## Diagnosis walkthrough
+
+1. Select a frozen or supplied incident. In **Diagnosis workspace**, choose **CPU
+   rules** or **Qwen3-1.7B** and press **Run selected incident**. The request contains
+   only the backend and `PromptInput`; labels and expected checks are excluded.
+   Rules require no GPU/model packages. The model uses the existing config whose
+   exact bytes are checked against the published Phase 0 config checksum.
+2. Watch starting, loading, running, and finishing states, elapsed wall time, and
+   completed/requested record counts. Browsing remains responsive. Duplicate
+   submissions are disabled in the UI and rejected by the service while a worker
+   is active. There is no rules fallback if model setup or inference fails.
+3. Use **Cancel active run** to terminate the worker. If it ignores termination,
+   it is killed after three seconds. Only fully saved records survive; an
+   interrupted prediction has no manufactured answer. Atomic record snapshots
+   preserve earlier completed inputs. Closing a tab does not cancel a run;
+   stopping the server gracefully cancels/reaps its active worker.
+4. Inspect category, root cause, uncertainty, explanation, and informational checks.
+   A valid structured result is not a factual-support review or a claim of correct
+   classification. Abstention, invalid output, setup failure, and inference
+   failure have distinct presentations. Raw malformed responses are never
+   repaired, unwrapped, or replaced with a different baseline.
+5. Follow an evidence citation to focus/highlight the exact observation. Unknown
+   IDs are visibly labeled nonexistent. Raw response, parse/schema/reference errors,
+   timing/tokens/memory, and complete run provenance have expandable disclosures.
+   Unmeasured fields are identified as unavailable; a null inference-error field
+   means no inference error. The controls do not execute recommended checks.
+6. Download **Authoritative records.jsonl** to retain every completed envelope,
+   including invalid outputs and inference failures. **Predictions · valid only**
+   omits all parse/schema/reference failures and may be empty. Inputs, manifest,
+   config (model only), job/progress state, source hashes, telemetry, and worker log
+   are also downloadable when present.
+7. **Saved runs** opens the run's own evidence snapshot. Changing the browser
+   selection hides mismatched answers/citations; **Open run evidence** restores the
+   correct input. Saved outputs survive page reload and server restart. The browser
+   shows the most recent 100 jobs; older UUID jobs remain available through the API.
+
+Each submission creates `experiments/runs/web/<uuid>/`. It captures evidence-only
+`inputs.jsonl`, job metadata, and available results. Source copies are in `source/`
+with `source-sha256.json`. `run.json` uses the existing `RunManifest`: its dataset
+checksum hashes the exact saved **PromptInput JSONL**, not a frozen `Incident`
+split. Environment metadata explicitly marks `web_interactive`; these selected
+runs are not a new published Phase 0 evaluation. No interactive quality metrics
+are computed. The existing full-N evaluator and archived metrics remain unchanged.
+
+Every model submission loads a fresh process/model and exits afterward. Job wall
+time includes process startup, model loading, inference, and artifact work. Model
+load and inference timings are separately exposed. These one-off measurements
+are not the repeated cold/warm benchmark and must not be compared as such.
+
+A shared OS file lock serializes **web workers using this checkout**; the inherited
+descriptor remains held until the child exits, even if its parent server dies.
+Other checkouts and CLI jobs are not coordinated by this lock. A run owned by
+another still-running server can be viewed but must be cancelled from that server.
+After a restart, completed worker snapshots are recovered and unfinished orphaned
+jobs become interrupted; their completed records remain available. Restart does
+not resume inference automatically. A loading failure may have no manifest or
+response record; the saved job error, inputs, and available setup artifacts explain it.
+
+![Diagnosis workspace preserving invalid model output and telemetry](screenshots/diagnosis-workspace.png)
 
 ## Code and service boundary
 
@@ -126,6 +194,8 @@ observation IDs, logs, details, validation errors, and gold fields.
 | `src/logmind/web/server.py` | Optional entry point and loopback-only server settings. |
 | `src/logmind/web/app.py` | HTTP routes, response headers, and packaged assets. |
 | `src/logmind/web/service.py` | Read-only workspace adapter to existing core functions. |
+| `src/logmind/web/jobs.py` | Strict diagnosis requests, pinned config/cache checks, locking, subprocess ownership, persistence, and cancellation. |
+| `src/logmind/web/worker.py` | Independent core predictor adapter, source snapshots, manifests, and atomic progress/record/telemetry writes. |
 | `src/logmind/web/static/` | Presentation, interaction, and escaped text rendering. |
 
 Implemented API:
@@ -140,22 +210,26 @@ Implemented API:
 | `GET /api/incidents/{id}` | Selected-split context and evidence-only `PromptInput`; no gold fields. |
 | `GET /api/incidents/{id}/gold` | Separate evaluation-label resource for the selected incident/split. |
 | `POST /api/import/validate?contract=incident\|input` | Size-bounded raw JSON/JSONL body; validates with core readers, returns separate context/input/evaluation fields, retains no collection on the server. |
+| `GET /api/diagnosis/status` | Active worker ID and model runtime/pinned-cache availability; no Torch import or downloads. |
+| `POST /api/diagnosis/jobs` | New run from a strict backend plus 1–200 unique `PromptInput` objects; 1 MiB streamed request limit; rejects overlap with HTTP 409. UI submits only the selected input. |
+| `GET /api/diagnosis/jobs` | Most recent 100 saved job metadata entries. |
+| `GET /api/diagnosis/jobs/{uuid}` | State, inputs, raw records, telemetry, and available export names. |
+| `POST /api/diagnosis/jobs/{uuid}/cancel` | Stop the owned worker; preserves completed snapshots. |
+| `GET /api/diagnosis/jobs/{uuid}/export/{name}` | Allowlisted artifact or derived valid-only predictions; no arbitrary filesystem paths. |
 
 The browser already reuses `Incident`/`PromptInput`, `Incident.to_prompt_input`,
 `read_incidents`, `read_jsonl`, and `verify_frozen`.
-Subsequent API adapters will reuse `rules.predict`, `LocalModel.predict`, `parse_response`,
-`evaluate_files`, `summarize_reviews`, and `verify_frozen`. The UI will not duplicate
+The worker reuses `rules.predict`, `LocalModel.predict`, `model_run_manifest`, and
+`parse_response`. Subsequent comparison/review adapters will reuse `evaluate_files`
+and `summarize_reviews`. The UI does not duplicate
 diagnosis, parsing, factual review validation, or scoring logic. Only `PromptInput`
 may cross the predictor boundary; gold fields remain a separate evaluation resource.
 
-Long-running model work will execute outside request handlers in one managed worker
-at a time, with polling and explicit cancellation. New runs/reviews will go into
-`experiments/runs/`, never frozen data or published evidence. Completed records must
-remain exportable after cancellation. The adapter must preserve raw authoritative
-records and distinguish invalid output, abstention, and execution failure.
+Long-running work uses a managed subprocess with polling and explicit cancellation.
+New runs go into `experiments/runs/`, leaving frozen/published evidence untouched.
+Completed records remain exportable after cancellation.
 
-The browser reads frozen data and submits bounded validation requests; it does not
-run predictors yet. Cross-origin import requests are rejected. Real workplace
+Cross-origin import, diagnosis, and cancellation requests are rejected. Real workplace
 snapshots require authorization and redaction before import;
 do not paste cluster credentials, secrets, or unapproved operational data.
 
@@ -182,5 +256,21 @@ request; and recovery using the supplied collection. No script errors occurred.
 API tests cover these contracts, missing/changed frozen data, size/record bounds,
 duplicate and split/reference validation, unknown IDs, and origin restrictions.
 
-These checks cover the overview and incident browser. The roadmap's full
-diagnosis/comparison/review browser-flow and handoff checklist remains open.
+Diagnosis checks include actual CPU rules and pinned CUDA model inference through
+Chromium, starting/loading/running/finishing states, cancellation, source switching,
+downloads, reopening saved evidence, keyboard submission, and 390px layout. The
+GPU smoke on validation case `config-03` used 792 input / 247 output tokens; its
+fenced JSON was correctly retained as invalid output. That is integration evidence,
+not a new quality result or benchmark. Fault-injected browser responses additionally
+checked setup failure, inference failure, nonexistent citations, and HTML-like raw
+text. A real rules abstention was also checked. No browser script errors occurred.
+
+Worker tests run real CPU subprocesses and deterministic failure/blocking adapters:
+they verify atomic partial-record preservation, cross-server locking, duplicate
+rejection, graceful shutdown, forced termination, restart recovery, unchanged config
+pins, model setup/inference failures, invalid/reference-error exports, and sharded
+cache checks. They require no model runtime or GPU. The full comparison/review
+browser-flow and handoff checklist remains open. All 16 worker tests also passed in
+a fresh locked web environment with Torch and Transformers absent. Saved GPU output
+was reopened after a real server restart, and a temporary status-request failure
+recovered without losing the saved result.

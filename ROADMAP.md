@@ -95,14 +95,14 @@ Done means another person can regenerate the data and rerun both baselines and m
 
 ## Phase pre-1: local web UI
 
-Build a local diagnosis and experiment workbench before Phase 1. The UI presents the existing Python pipeline and archived results; Phase 0 data, source pins, metrics, and evidence remain unchanged. The workspace shell and incident browser are implemented; the unchecked items below remain requirements.
+Build a local diagnosis and experiment workbench before Phase 1. The UI presents the existing Python pipeline and archived results; Phase 0 data, source pins, metrics, and evidence remain unchanged. The workspace shell, incident browser, and diagnosis workspace are implemented; the unchecked items below remain requirements.
 
 ### 1. Scope and architecture
 
 - [x] Select and document a lightweight UI stack, screen layout, and API/service boundaries before implementation.
   <!-- Completed 2026-11-12: docs/WEB_UI.md selects FastAPI/Uvicorn with packaged HTML/CSS/JavaScript, a responsive workspace shell, and Python service adapters. src/logmind/web implements the initial overview and read-only status/dataset endpoints. -->
 - [ ] Reuse existing schemas, predictors, evaluator, review validator, and frozen-data verification; keep diagnosis/scoring logic out of UI components.
-  <!-- In progress: workspace/browser reads call verify_frozen with the published manifest pin; imports reuse Incident/PromptInput and existing JSONL readers. Predictor, evaluator, and review integration follow in steps 3–4. -->
+  <!-- In progress: frozen reads/imports reuse existing verification/contracts/readers; diagnosis workers now reuse rules.predict, LocalModel.predict, model_run_manifest, and parse_response. Evaluator/review integration follows in step 4. -->
 - [x] Make UI dependencies optional so CPU CLI commands remain usable without the web or model extras.
   <!-- Completed 2026-11-12: pyproject.toml defines a separate web extra, web-test group, and logmind-web entry point; core imports and CLI dependencies remain independent. Exact packages are locked in uv.lock. -->
 - [x] Run locally on loopback by default; defer hosted deployment, multi-user accounts, and live-cluster collection to separate scope.
@@ -125,14 +125,22 @@ Build a local diagnosis and experiment workbench before Phase 1. The UI presents
 
 ### 3. Diagnosis workspace
 
-- [ ] Run CPU rules or the pinned local model on the selected incident; preserve the independent baseline paths without a silent rules fallback.
-- [ ] Show model availability, loading/running/completed/failed states, elapsed time, and useful errors without blocking the UI.
-- [ ] Serialize model work on the single GPU and prevent duplicate submissions; define cancellation behavior and retain completed records if a job is stopped.
-- [ ] Present category, root cause, uncertainty, explanation, and read-only recommended checks; clearly distinguish abstention, invalid output, and inference failure.
-- [ ] Make evidence citations clickable so each opens the exact supporting observation; identify nonexistent references instead of hiding them.
-- [ ] Expose raw response as escaped text, parse/schema/reference errors, token counts, memory/timing data, and configuration/revision details where available; show unavailable values explicitly.
-- [ ] Save each new run separately with existing provenance fields; export authoritative records.jsonl and label valid-only prediction exports clearly.
-- [ ] Keep recommendations informational; provide no cluster-change or repair execution controls.
+- [x] Run CPU rules or the pinned local model on the selected incident; preserve the independent baseline paths without a silent rules fallback.
+  <!-- Completed 2026-11-13: evidence-only diagnosis requests launch independent core rules/model adapters in web/worker.py. Model config bytes are checked against the published Phase 0 pin; no prompt changes, repairs, or fallback are introduced. Actual CPU and cached CUDA inference passed through Chromium. -->
+- [x] Show model availability, loading/running/completed/failed states, elapsed time, and useful errors without blocking the UI.
+  <!-- Completed 2026-11-13: lightweight package/cache checks include all weight shards; device checks/model loading happen only in a subprocess. Polling exposes starting/loading/running/finishing and terminal states, progress, elapsed time, setup/inference errors, and saved failure artifacts. -->
+- [x] Serialize model work on the single GPU and prevent duplicate submissions; define cancellation behavior and retain completed records if a job is stopped.
+  <!-- Completed 2026-11-13: one worker per checkout, enforced across web processes by inherited POSIX flock; overlapping submissions get HTTP 409. Cancel sends terminate then kill after 3 seconds; graceful server shutdown reaps its worker. Tests verify lock ownership, forced stop, and completed-record retention during a partially finished multi-input job. CLI/other-checkout jobs are outside this lock. -->
+- [x] Present category, root cause, uncertainty, explanation, and read-only recommended checks; clearly distinguish abstention, invalid output, and inference failure.
+  <!-- Completed 2026-11-13: structured fields/checks and factual-review caveat are displayed; valid abstention, invalid JSON/schema/references, setup failure, and inference failure are distinct. A real Qwen smoke returned fenced JSON, correctly retained as invalid without a synthesized answer. -->
+- [x] Make evidence citations clickable so each opens the exact supporting observation; identify nonexistent references instead of hiding them.
+  <!-- Completed 2026-11-13: citations focus/highlight exact stable observation IDs. Saved runs restore their own input before rendering links; selecting different evidence hides mismatched answers. Browser/worker tests confirm missing IDs remain visible and invalid. -->
+- [x] Expose raw response as escaped text, parse/schema/reference errors, token counts, memory/timing data, and configuration/revision details where available; show unavailable values explicitly.
+  <!-- Completed 2026-11-13: expandable text-only disclosures retain raw/errors/telemetry and RunManifest/config/source hashes. Unmeasured values are explicitly unavailable; job wall/model load/inference times are separate and not labeled benchmarks. HTML-like raw output and 390px layouts were verified. -->
+- [x] Save each new run separately with existing provenance fields; export authoritative records.jsonl and label valid-only prediction exports clearly.
+  <!-- Completed 2026-11-13: UUID directories under experiments/runs/web capture exact PromptInput bytes/checksum, source snapshots/hashes, manifests, records, telemetry, config, and job state. Atomic snapshots preserve partial work; history survives restart. Authoritative exports retain invalid/failed envelopes; valid-only exports exclude parse/schema/reference failures. -->
+- [x] Keep recommendations informational; provide no cluster-change or repair execution controls.
+  <!-- Completed 2026-11-13: recommended checks are read-only text; service routes only validate, diagnose, inspect, cancel owned workers, and export local artifacts. No cluster client or repair execution is added. -->
 
 ### 4. Comparison and review
 
@@ -151,7 +159,7 @@ Build a local diagnosis and experiment workbench before Phase 1. The UI presents
 - [ ] Check useful empty/error states, keyboard navigation, and readable layouts for long logs on desktop and narrow screens.
 - [ ] Confirm UI integration does not leak gold fields, alter full-denominator scoring, execute repairs, or change frozen artifacts; retain the existing CLI/test checks.
 - [ ] Record screenshots and a short walkthrough; update README and CODE_FLOW.md with the implemented UI/service flow.
-  <!-- In progress: docs/screenshots captures the workspace and incident browser; docs/WEB_UI.md includes a browse/import walkthrough. README and CODE_FLOW.md explain the implemented adapters. Diagnosis/comparison/review walkthroughs follow later steps. -->
+  <!-- In progress: docs/screenshots captures overview, browser, and diagnosis; docs/WEB_UI.md walks through import, independent inference, cancellation, citations, and exports. README/CODE_FLOW.md cover the implemented adapters. Comparison/review walkthroughs follow step 4. -->
 
 Done means a user can start the local UI, inspect a supplied incident, run an available baseline, trace its evidence, compare saved outputs, and export a validated run/review without using CLI commands for those interactions. UI work must not introduce new prompt/model configurations or change the published Phase 0 comparison; such experiments belong to Phase 1.
 

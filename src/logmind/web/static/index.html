@@ -8,8 +8,10 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="/assets/workbench.css">
   <link rel="stylesheet" href="/assets/incidents.css">
+  <link rel="stylesheet" href="/assets/diagnosis.css">
   <script src="/assets/workbench.js" defer></script>
   <script src="/assets/incidents.js" defer></script>
+  <script src="/assets/diagnosis.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to workspace</a>
@@ -22,7 +24,6 @@
     </nav>
     <div class="upcoming">
       <p class="sidebar-label">COMING NEXT</p>
-      <p><span>02</span> Diagnosis</p>
       <p><span>03</span> Compare &amp; review</p>
     </div>
     <div class="sidebar-footer"><span class="status-dot" aria-hidden="true"></span> Local session<p>Evidence in. Insight out.</p></div>
@@ -91,6 +92,29 @@
             <details class="contract-help"><summary>Evidence-only format example</summary><pre>{"incident_id":"supplied-01","observations":[{"id":"event-1","kind":"event","text":"Warning FailedMount: ConfigMap demo-settings not found.","details":{"container":"api"}}]}</pre><p>For labeled Incident records, use the existing schema and fields from the dataset. Choose the matching data contract above.</p></details>
             <pre id="import-errors" class="import-errors" role="alert" hidden></pre>
           </details>
+        </section>
+        <section id="diagnosis-workspace" class="panel diagnosis-workspace" aria-labelledby="diagnosis-heading">
+          <div class="panel-heading"><h2 id="diagnosis-heading">Diagnosis workspace</h2><span class="small-label">INDEPENDENT BASELINES</span></div>
+          <p id="diagnosis-selection" class="fine-print">Select an incident below to run a diagnosis.</p>
+          <div class="diagnosis-controls">
+            <label>Baseline<select id="diagnosis-backend"><option value="rules">CPU rules</option><option value="model">Qwen3-1.7B · pinned local model</option></select></label>
+            <button id="diagnosis-run" class="button primary-button" type="button" disabled>Run selected incident</button>
+            <button id="diagnosis-cancel" class="button" type="button" hidden>Cancel active run</button>
+          </div>
+          <p id="model-availability" class="fine-print">Checking model runtime and pinned cache…</p>
+          <p class="info-note">Checks are informational. Single interactive runs are not cold/warm benchmarks. Model runs load a fresh worker and never fall back to rules.</p>
+          <p id="diagnosis-status" class="notice" role="status" aria-live="polite">Ready to inspect saved runs or diagnose a selected incident.</p>
+          <div class="saved-run-controls"><label>Saved runs<select id="diagnosis-history"><option value="">Choose a saved run</option></select></label><button class="button" id="diagnosis-reload" type="button">Refresh runs</button><button class="button" id="diagnosis-open" type="button" hidden>Open run evidence</button></div>
+          <div id="diagnosis-result" hidden>
+            <label id="diagnosis-record-field">Run input<select id="diagnosis-record"></select></label>
+            <p id="diagnosis-outcome" class="result-outcome"></p>
+            <div id="diagnosis-answer"></div>
+            <details id="diagnosis-errors"><summary>Parse, schema, and reference errors</summary><pre id="diagnosis-errors-text"></pre></details>
+            <details><summary>Raw response · escaped text</summary><pre id="diagnosis-raw"></pre></details>
+            <details><summary>Timing, tokens, and memory</summary><pre id="diagnosis-telemetry"></pre></details>
+            <details><summary>Run provenance and configuration</summary><pre id="diagnosis-provenance"></pre></details>
+          </div>
+          <div id="diagnosis-exports" class="diagnosis-exports"></div>
         </section>
         <div class="incident-layout">
           <section class="panel incident-list-panel" aria-labelledby="collection-heading"><div class="panel-heading"><h2 id="collection-heading">Incidents</h2><span id="result-count" class="small-label">0 CASES</span></div><p id="list-empty" class="empty-state">Loading incidents…</p><ul id="incident-list" class="incident-list"></ul></section>
