@@ -1,0 +1,310 @@
+{
+  "format_version": 1,
+  "phase": "pre-1",
+  "status": "complete",
+  "completed_at_utc": "2026-11-13T07:17:29.956411+00:00",
+  "verification": {
+    "core_only": {
+      "command": "make check",
+      "passed": 181,
+      "skipped_web_modules": 3,
+      "fastapi_installed": false,
+      "torch_installed": false
+    },
+    "cpu_web": {
+      "command": "make web-check",
+      "passed": 235,
+      "torch_installed": false,
+      "transformers_installed": false
+    },
+    "installed_wheel": {
+      "passed": true,
+      "checks": [
+        "installed package path outside source checkout",
+        "packaged HTML/JS/CSS serve successfully",
+        "verified comparison loads with N=50"
+      ]
+    },
+    "phase0_active_source_pins": {
+      "matched": 7,
+      "pins": {
+        "experiments/configs/qwen3-1.7b-zero-shot-v1.json": "63f3140f1dfdff742c21abd2baa2b304d3dc9259140953372284a9c63dd50040",
+        "src/logmind/prompts.py": "4e7350234cdff042a02020c4e55779a3f1b5224d8f4b0b51ec5fe81ed60872cb",
+        "src/logmind/local_model.py": "7e29c1539a570c89c642044b6bf1fb8bcfa7cae82ef3e06ba57668ae5df86ad7",
+        "src/logmind/rules.py": "455e661f8bb034a21f4e9f634faa8061230e159cd1bd8925a9af3314c2d52a0a",
+        "src/logmind/evaluation.py": "7fc01d86e728497676d6f6341a8d82736361307d24431abbbddbccfd51a9bcd2",
+        "src/logmind/benchmark.py": "010e50ee2bb42a5b791433bffa2f9f5203320356e915c174c7c9db20abddf77d",
+        "src/logmind/benchmark_worker.py": "e85f020a896349c4a6e43573f834aebc89b2a3ac4635820e82c775740f39b74e"
+      }
+    }
+  },
+  "source_sha256": {
+    "src/logmind/evaluation.py": "7fc01d86e728497676d6f6341a8d82736361307d24431abbbddbccfd51a9bcd2",
+    "src/logmind/__main__.py": "4a3e01b22a22279b28e06204878233d27dc71cbd1316bac2cd3349d6b8fc29cf",
+    "src/logmind/benchmark.py": "010e50ee2bb42a5b791433bffa2f9f5203320356e915c174c7c9db20abddf77d",
+    "src/logmind/pipeline.py": "7fa9e8f64dc407b058c796c9204c743efb3434107e7f2a568baae43918762226",
+    "src/logmind/rules.py": "455e661f8bb034a21f4e9f634faa8061230e159cd1bd8925a9af3314c2d52a0a",
+    "src/logmind/review.py": "400616c598893df1d541e0b99d8967afcab567044c91813fb79fe71d7cc73564",
+    "src/logmind/__init__.py": "988c655169cd7bb24d5e0b382990f0a5924452e13b8e4bc755e62575777dcc38",
+    "src/logmind/benchmark_worker.py": "e85f020a896349c4a6e43573f834aebc89b2a3ac4635820e82c775740f39b74e",
+    "src/logmind/freezing.py": "328ac90f21f0ca0ce38e710f2ae002b97c42206d23bee7357ad1dc7680ba996d",
+    "src/logmind/generation.py": "778863460e1299257cbfe779d2a4ad28a8504fe7067b447727d3eb30d26f17c8",
+    "src/logmind/jsonl.py": "23a0434a3f2b4ffc2b62b2914a5e38173ea47b3ee1e60ba4f87dc0085a620859",
+    "src/logmind/cli.py": "cb7a76a731977f18edec3a5ad6adcd5034615a2c758df1c1ebafb7ec8d79ee15",
+    "src/logmind/prompts.py": "4e7350234cdff042a02020c4e55779a3f1b5224d8f4b0b51ec5fe81ed60872cb",
+    "src/logmind/model_pipeline.py": "c40261f9a98e305317c90f54bbfb8d1265ccb1f247fb9d3fdd795c06ceb27588",
+    "src/logmind/local_model.py": "7e29c1539a570c89c642044b6bf1fb8bcfa7cae82ef3e06ba57668ae5df86ad7",
+    "src/logmind/schemas.py": "9b645de0fc8f1880bc1f2195c49a59b17aebd24687d069dccf88a26ba196e4c1",
+    "src/logmind/web/service.py": "05ecca478d25b99e33f92390dbaa3381d56abf885cf6d43b7355e9fcb4e75768",
+    "src/logmind/web/worker.py": "f9e5696622b581a09ad9f712b75ae98298ace84b03284ef83d0992199595c74a",
+    "src/logmind/web/jobs.py": "88f35836a0747547318a536f4693be067ad340ab6f2d0b42ede01b7a68ec3fd0",
+    "src/logmind/web/__init__.py": "fbe799c43b67a8b6c189077f3e14e7be7bcccb72bc4599feb33f0bd629de2c3f",
+    "src/logmind/web/app.py": "2bd0e1ebd5c2af6a4cd62c3849639cefc5e05e803dec0d797a26a5c07a216fb9",
+    "src/logmind/web/server.py": "a791dc4e0df92fa4dfff882c11dde7467388084d4b5d70c511073a2cf5d5a463",
+    "src/logmind/web/comparison.py": "7f4406ad5a0a2168cc5907411c20d02b5f7f88ca3ac28cb95367933c951a5583",
+    "src/logmind/web/static/workbench.css": "7160aff3e7ef00cee0655b2aa2e94ab3456b2363b1d5926d8b2b53fedc019df4",
+    "src/logmind/web/static/incidents.css": "6db14381b30a87acf13c5ee2a87291b88d71bfcd246415d7d0c09ba4f3fbf5ec",
+    "src/logmind/web/static/workbench.js": "3beb00ad6a16dd6dc8bba1c537efbe3f7b3b6017967d0803a81a399bb476b5a1",
+    "src/logmind/web/static/comparison.css": "270f7e53749a22bf917581d58dfcfc5e96b3022cbf8e91397c52c3e697f5296d",
+    "src/logmind/web/static/diagnosis.js": "769347f87062ea79f41373fbb96dd5348faa297d9e58c0df130e9075bd95d738",
+    "src/logmind/web/static/incidents.js": "2b5f816cc078caf7fa8eaf1286465b67bee0dc2bbe7791b3f65b3fccfa23b621",
+    "src/logmind/web/static/comparison.js": "1892ff9ea1c6fadf731995dd7345f070fa4eb2c15ecf00ed0fc5822ddd7d7e9f",
+    "src/logmind/web/static/index.html": "0e7c7ce4649de98b890ed303776497d2b31c783b3acb94068f58ec354ea104ce",
+    "src/logmind/web/static/diagnosis.css": "9757e3f34ce86d062f0e42702a14cb1dcb30da057561300c3900a10820c7ab55",
+    "pyproject.toml": "bdbc25883e042485f746e58da399a2c941c9256f5112c563159ebd19025f2d3e",
+    "uv.lock": "0a71d876f6d5a3431af8300474c8b9960fefe95a0aa68683ced5a1de07c57ce6",
+    "scripts/check_web_ui.py": "0ad4867264a64eaf92ae0a9cda1e4e94e918fa9b05ab7792433ec9018502368a"
+  },
+  "browser_runs": {
+    "cpu": {
+      "status": "passed",
+      "mode": "cpu",
+      "checks": [
+        {
+          "name": "overview_keyboard_development_defaults_gold_separation",
+          "status": "passed",
+          "details": {}
+        },
+        {
+          "name": "rules_prediction_citations_authoritative_download",
+          "status": "passed",
+          "details": {
+            "backend": "rules"
+          }
+        },
+        {
+          "name": "supplied_incident_prediction_exact_evidence_export",
+          "status": "passed",
+          "details": {}
+        },
+        {
+          "name": "file_paste_errors_escaped_long_logs_unlabeled_abstention_narrow_layout",
+          "status": "passed",
+          "details": {}
+        },
+        {
+          "name": "full_n_comparison_shared_citations_cold_warm_narrow_matrices",
+          "status": "passed",
+          "details": {}
+        },
+        {
+          "name": "null_partial_review_rates_agent_attribution_full_validation_exports_reload",
+          "status": "passed",
+          "details": {
+            "unsupported": 9,
+            "reviewed": 14
+          }
+        },
+        {
+          "name": "saved_review_survives_server_restart",
+          "status": "passed",
+          "details": {}
+        },
+        {
+          "name": "missing_dataset_import_recovery_model_failure_without_fallback_unavailable_archive",
+          "status": "passed",
+          "details": {}
+        },
+        {
+          "name": "gold_allowlist_no_repairs_original_sealed_artifacts_unchanged_no_browser_errors",
+          "status": "passed",
+          "details": {
+            "submissions": 4
+          }
+        }
+      ],
+      "environment": {
+        "python": "3.12.13",
+        "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+        "playwright": "1.65.1",
+        "chromium": "156.0.8078.4"
+      },
+      "baseline_integrity": {
+        "frozen_manifest_sha256": "c60c7ebcdbcee390c571627dc1e2b444eb380e6197f64304eb42bc3d17b04d87",
+        "archive_index_sha256": "b0283eb6c34bd9401a2ae13d76cb074588f7fb4cc990ed5ffda5990f931202eb",
+        "archive_files": 217,
+        "unchanged": true
+      },
+      "completed_at_utc": "2026-11-13T07:17:01.099692+00:00",
+      "artifacts_sha256": {
+        "narrow-evidence.png": "a585e9495166268fe43c918f5928d0fc43d94907e65cdd839deceee50631ff0d",
+        "comparison.png": "589d6b2e290d8c5da0a02a2592457b5de98c45d5ddc464a56b724c4b6f65e4f7",
+        "review-provenance.json": "3b680830bd4f5c8e53ca3349356e6eb562e10e1d1d9aa46d96a5532c4a1b0951",
+        "unavailable.png": "43ef0f617704343670d1ca098f168cca12c965ffacc60a33b5a3f8bdf1662ea2",
+        "review-completed.jsonl": "826091266b020217605535823ba2f0040fedd1e1a9a9d536627895c623dddc4f",
+        "rules-records.jsonl": "94ca65522fa7455c13112f6185c61f9ced37e211a3bd07f0c2f0b256f89dbfa0",
+        "server.log": "f02d45553d73ac74d12d927e03f0702359adb00ccf868ea521581b5159e5758e",
+        "review.png": "b58005253ff9fdd1ac5a041a585953ece5fb97a3272457c210b9027ff3562493",
+        "review-sample.jsonl": "af9d8cbacc51a90daad4064acf3e83bcc7e3f12db7c218d2f00c1dccdad3fbf2",
+        "supplied.jsonl": "34e2941fe87e6fa3a4b407124141383afa13610ea9a4a997b77157c968a78b6f",
+        "supplied-rules-records.jsonl": "d272578fc70146595081356a20dcfd10567cd2dd48503ca5eb7dd57bdd1c08e3",
+        "overview.png": "9460459daa3836421381bd5e58f13b8e4a962a852d950137afa019e6a518e62e",
+        "restarted-server.log": "30560e945c237f2ea81632bf2cb8f0c7392cf830f8aa167586ec6fe1081fd14e",
+        "unavailable-server.log": "64e1618ab0e57cd54678a6cb99cf829acb48bad1977202167f082d883648129b",
+        "review-summary.json": "9f6d2179366fa4b6fc0f2d21dca20256f88e3f50ad0ca4407a117cb8954cc5d8"
+      }
+    },
+    "model": {
+      "status": "passed",
+      "mode": "model",
+      "checks": [
+        {
+          "name": "overview_keyboard_development_defaults_gold_separation",
+          "status": "passed",
+          "details": {}
+        },
+        {
+          "name": "rules_prediction_citations_authoritative_download",
+          "status": "passed",
+          "details": {
+            "backend": "rules"
+          }
+        },
+        {
+          "name": "supplied_incident_prediction_exact_evidence_export",
+          "status": "passed",
+          "details": {}
+        },
+        {
+          "name": "file_paste_errors_escaped_long_logs_unlabeled_abstention_narrow_layout",
+          "status": "passed",
+          "details": {}
+        },
+        {
+          "name": "full_n_comparison_shared_citations_cold_warm_narrow_matrices",
+          "status": "passed",
+          "details": {}
+        },
+        {
+          "name": "null_partial_review_rates_agent_attribution_full_validation_exports_reload",
+          "status": "passed",
+          "details": {
+            "unsupported": 9,
+            "reviewed": 14
+          }
+        },
+        {
+          "name": "actual_gpu_loading_inference_cancellation_record_preservation",
+          "status": "passed",
+          "details": {
+            "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "phases": [
+              "completed",
+              "finishing",
+              "loading",
+              "running",
+              "starting"
+            ],
+            "input_tokens": 792,
+            "output_tokens": 247,
+            "valid_output": false,
+            "inference_error": null
+          }
+        },
+        {
+          "name": "saved_review_survives_server_restart",
+          "status": "passed",
+          "details": {}
+        },
+        {
+          "name": "missing_dataset_import_recovery_model_failure_without_fallback_unavailable_archive",
+          "status": "passed",
+          "details": {}
+        },
+        {
+          "name": "gold_allowlist_no_repairs_original_sealed_artifacts_unchanged_no_browser_errors",
+          "status": "passed",
+          "details": {
+            "submissions": 6
+          }
+        }
+      ],
+      "environment": {
+        "python": "3.12.13",
+        "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+        "playwright": "1.65.1",
+        "chromium": "156.0.8078.4"
+      },
+      "model": {
+        "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "phases": [
+          "completed",
+          "finishing",
+          "loading",
+          "running",
+          "starting"
+        ],
+        "input_tokens": 792,
+        "output_tokens": 247,
+        "valid_output": false,
+        "inference_error": null
+      },
+      "baseline_integrity": {
+        "frozen_manifest_sha256": "c60c7ebcdbcee390c571627dc1e2b444eb380e6197f64304eb42bc3d17b04d87",
+        "archive_index_sha256": "b0283eb6c34bd9401a2ae13d76cb074588f7fb4cc990ed5ffda5990f931202eb",
+        "archive_files": 217,
+        "unchanged": true
+      },
+      "completed_at_utc": "2026-11-13T07:17:29.956411+00:00",
+      "artifacts_sha256": {
+        "model-inputs.jsonl": "5ae76d23b3e3a3578fb828ab474a04b7b9cd8bb64e6a5d6652ea4a0124b35e8b",
+        "narrow-evidence.png": "970796844a94d031209c26977f45e4d51b0dd17215e15ed6db1b48077ba0b0d9",
+        "model-telemetry.jsonl": "692778c5b67f871a99d6bad53615f7095910873ad07148137d90ab7764389874",
+        "comparison.png": "589d6b2e290d8c5da0a02a2592457b5de98c45d5ddc464a56b724c4b6f65e4f7",
+        "review-provenance.json": "16ab4deead440cfee74dc6e0d3bd895c3ad3ec3ec0ffc7c08063e4dfcad83336",
+        "model-run.json": "1347a7f8a133cc0ed197d28aa2c46fad1ef10c2db98cf3ef96e474bd2e1ea5bd",
+        "unavailable.png": "cb1160665591095be1e921fa40c89a2940b826c2deb8d2b7238d7f3921a1b6ee",
+        "review-completed.jsonl": "826091266b020217605535823ba2f0040fedd1e1a9a9d536627895c623dddc4f",
+        "rules-records.jsonl": "3525fbacd7826b25c45a0b0e19d6ebd43d6846df09f94acbf9f24f0cf074f81c",
+        "model-config.json": "63f3140f1dfdff742c21abd2baa2b304d3dc9259140953372284a9c63dd50040",
+        "server.log": "46ce69a0ae2611d71c6c5863d40eb9a5c088e647d41fab23ba04cc936cb572eb",
+        "review.png": "b58005253ff9fdd1ac5a041a585953ece5fb97a3272457c210b9027ff3562493",
+        "review-sample.jsonl": "af9d8cbacc51a90daad4064acf3e83bcc7e3f12db7c218d2f00c1dccdad3fbf2",
+        "supplied.jsonl": "34e2941fe87e6fa3a4b407124141383afa13610ea9a4a997b77157c968a78b6f",
+        "model-records.jsonl": "cfb5fd962b10ae14378f8acd5a34520da6f2ffaad103eacd4f3b637687b4952e",
+        "supplied-rules-records.jsonl": "bf74b07c9b2ecfb46ce009bc96eb8b40894f9f21cfe5f5800a704ffe690029ae",
+        "overview.png": "0a8546a7c0782b154c31c7c6df28a16b1cc8bc29b8bde5d08e34ff768d5f0b83",
+        "restarted-server.log": "531ed7a13bab4c23b58716d9708bd164f4842c4ad851ecb208d24f2692eca17c",
+        "model.png": "dca5c1f3b02c25b62f5f8576e6b7a7dd3f2e98fd4114ad9f0241f5e37a27cf83",
+        "unavailable-server.log": "62c3ea13e9b6abc34cf0e6740e2c6bd6d9292655fe95ca84f853f9c33aadaf40",
+        "review-summary.json": "9f6d2179366fa4b6fc0f2d21dca20256f88e3f50ad0ca4407a117cb8954cc5d8"
+      }
+    }
+  },
+  "raw_reports": {
+    "cpu": {
+      "path": "experiments/runs/web-acceptance/20261113T071646Z-af9b80dc/report.json",
+      "sha256": "e63dd1c1e67f3fe3b3373bd3a3458a84592d608d8b1b6322c5f9f85289fc4f30"
+    },
+    "model": {
+      "path": "experiments/runs/web-acceptance/20261113T071647Z-7ef4e534/report.json",
+      "sha256": "32df7461dac67c2ee07f70ff4471fdbd8c8b83e5d5ab4fdb94135293dfc4c42f"
+    }
+  },
+  "limitations": [
+    "Linux/WSL and headless Chromium only; no native Windows or hosted deployment acceptance.",
+    "The GPU smoke uses one validation input; it is not a quality evaluation or repeated benchmark.",
+    "Copied published agent ratings are used only to exercise review/export; no independent human review is claimed.",
+    "Browser checks use an explicitly selected existing Chromium executable; default setup can install the SDK-matched browser."
+  ]
+}

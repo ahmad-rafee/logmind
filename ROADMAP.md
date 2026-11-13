@@ -93,9 +93,9 @@ Checked items are complete; unchecked items remain open. Each completed item has
 
 Done means another person can regenerate the data and rerun both baselines and metrics from documented commands. The rules baseline should work on CPU without a live Kubernetes cluster.
 
-## Phase pre-1: local web UI
+## Phase pre-1: local web UI (complete)
 
-Build a local diagnosis and experiment workbench before Phase 1. The UI presents the existing Python pipeline and archived results; Phase 0 data, source pins, metrics, and evidence remain unchanged. The workspace, incident browser, diagnosis, comparison, and review workflows are implemented; final verification/handoff remains open below.
+The local diagnosis and experiment workbench is complete and verified before Phase 1. It presents the existing Python pipeline and archived results; Phase 0 data, source pins, metrics, and evidence remain unchanged. docs/WEB_UI_HANDOFF.md documents usage, supported scope, and repeatable acceptance; docs/WEB_UI_ACCEPTANCE.json retains the verification matrix and exact runtime source fingerprints.
 
 ### 1. Scope and architecture
 
@@ -161,11 +161,14 @@ Build a local diagnosis and experiment workbench before Phase 1. The UI presents
 
 - [x] Add documented installation/start commands and a Make target, including CPU-only UI use and optional model setup.
   <!-- Completed 2026-11-12: Makefile adds web-setup, web, and web-check; README and docs/WEB_UI.md document loopback startup, alternate ports/project paths, CPU-only use, and retaining the optional model runtime. -->
-- [ ] Verify browser flows for incident loading, malformed input, rules prediction, model loading/failure, citation navigation, comparison, review validation, and export.
-- [ ] Check useful empty/error states, keyboard navigation, and readable layouts for long logs on desktop and narrow screens.
-- [ ] Confirm UI integration does not leak gold fields, alter full-denominator scoring, execute repairs, or change frozen artifacts; retain the existing CLI/test checks.
-- [ ] Record screenshots and a short walkthrough; update README and CODE_FLOW.md with the implemented UI/service flow.
-  <!-- In progress: docs/screenshots and docs/WEB_UI.md now cover browsing, diagnosis, comparison, and review. README/CODE_FLOW.md describe all implemented adapters. Final complete-workbench verification and handoff remain step 5. -->
+- [x] Verify browser flows for incident loading, malformed input, rules prediction, model loading/failure, citation navigation, comparison, review validation, and export.
+  <!-- Completed 2026-11-13: scripts/check_web_ui.py provides repeatable isolated acceptance; CPU mode passed 9 checks and GPU mode passed 10. Verified supplied/frozen inputs, actual rules and pinned CUDA inference/cancellation, setup failure without fallback, citations, N=50 comparison, full-sample review exports, reload, and server restart. docs/WEB_UI_ACCEPTANCE.json records exact outcomes/source hashes. -->
+- [x] Check useful empty/error states, keyboard navigation, and readable layouts for long logs on desktop and narrow screens.
+  <!-- Completed 2026-11-13: headless Chromium acceptance at 1440px/390px verifies keyboard skip/navigation/submission, long unbroken logs, escaped HTML-like evidence, unavailable data/archive/model states, unchanged prior collections after malformed import, narrow tables/forms, and no page-script errors. Earlier API/browser checks cover empty filters and revision conflicts. -->
+- [x] Confirm UI integration does not leak gold fields, alter full-denominator scoring, execute repairs, or change frozen artifacts; retain the existing CLI/test checks.
+  <!-- Completed 2026-11-13: every acceptance prediction submission is restricted to backend plus PromptInput; published N=50 metrics and existing full-sample review validation are preserved. Both browser modes verify before/after sealed inventories; all 7 active Phase 0 source/config pins remain unchanged. Fresh core-only make check passes 181 tests with 3 optional web modules skipped; CPU web make web-check passes all 235 tests. Installed wheel serves packaged assets and verified comparison. No repair controls/routes were added. -->
+- [x] Record screenshots and a short walkthrough; update README and CODE_FLOW.md with the implemented UI/service flow.
+  <!-- Completed 2026-11-13: docs/screenshots and docs/WEB_UI.md cover all four workflows; docs/WEB_UI_HANDOFF.md gives the short walkthrough, commands, limits, and verification matrix. docs/WEB_UI_ACCEPTANCE.json records both browser runs, artifact hashes, environment, and source fingerprints. README/CODE_FLOW.md explain startup, adapters, and the optional acceptance runner. -->
 
 Done means a user can start the local UI, inspect a supplied incident, run an available baseline, trace its evidence, compare saved outputs, and export a validated run/review without using CLI commands for those interactions. UI work must not introduce new prompt/model configurations or change the published Phase 0 comparison; such experiments belong to Phase 1.
 
@@ -191,4 +194,4 @@ Done means a user can start the local UI, inspect a supplied incident, run an av
 
 ## Course scope
 
-The CLI and JSONL artifacts remain the reproducible research baseline; a local web UI is now planned as Phase pre-1 before prompt/context experiments. Keep its scope bounded to the workbench above. Controlled fault injection is optional and should run only in an isolated disposable cluster. One model family and a few carefully measured configurations are more realistic than a broad search. Check actual course deadlines and available compute before promising dates or the 300-500-record target.
+The CLI and JSONL artifacts remain the reproducible research baseline; the local Phase pre-1 workbench is complete before prompt/context experiments. Keep its scope bounded to the workbench above. Controlled fault injection is optional and should run only in an isolated disposable cluster. One model family and a few carefully measured configurations are more realistic than a broad search. Check actual course deadlines and available compute before promising dates or the 300-500-record target.

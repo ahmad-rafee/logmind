@@ -67,6 +67,18 @@ sample passes. Editing ratings invalidates the current summary while retaining
 earlier export snapshots; stored hashes are checked before downloads. No source
 archive, sample, checksum inventory, or published metric is overwritten.
 
+Final browser acceptance is a separate development path:
+`scripts/check_web_ui.py` copies the frozen dataset, archive, and fixed configs into
+a temporary workspace, starts/stops its own loopback servers, and drives the real
+UI with optional Playwright tooling. It verifies downloaded records/reviews using
+the core contracts/validator and checks the original sealed inventories before and
+afterward. CPU mode covers the complete workbench; explicit model mode adds actual
+pinned CUDA loading, inference, and cancellation. Screenshots, exports, logs, and
+a success/failure report go into ignored acceptance-run directories. The optional
+`browser-test` dependency group is not required by the CLI or web runtime.
+[Handoff](docs/WEB_UI_HANDOFF.md) and [recorded evidence](docs/WEB_UI_ACCEPTANCE.json)
+capture the completed Phase pre-1 verification.
+
 LogMind takes a supplied Kubernetes incident snapshot and returns a diagnosis with supporting observation IDs and read-only checks. It does not collect live cluster data or execute repairs. Phase 0 compares two independent baselines on the same frozen incidents: deterministic Python rules and an unmodified local Qwen3-1.7B instruction model.
 
 ```mermaid

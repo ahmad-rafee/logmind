@@ -18,9 +18,11 @@ MODEL_CONFIG ?= experiments/configs/qwen3-1.7b-zero-shot-v1.json
 MODEL_RUN_DIR ?= experiments/runs/qwen3-1.7b-v1-test
 BENCHMARK_DIR ?= experiments/runs/phase0-benchmark
 WEB_PORT ?= 8000
+WEB_MODEL ?= 0
+BROWSER_EXECUTABLE ?=
 
 .DEFAULT_GOAL := help
-.PHONY: help setup test lint format format-check check build schemas validate validate-predictions cli generate freeze verify-dataset rules evaluate model-setup download-model model phase0-benchmark web-setup web web-model web-check
+.PHONY: help setup test lint format format-check check build schemas validate validate-predictions cli generate freeze verify-dataset rules evaluate model-setup download-model model phase0-benchmark web-setup web web-model web-check web-browser-setup web-browser-check
 
 help: ## List available commands
 	@awk 'BEGIN {FS = ":.*## "; print "Usage: make <target> [VARIABLE=value]\n"} /^[a-z-]+:.*## / {printf "  %-23s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -100,3 +102,12 @@ web-check: ## Run all checks, including optional web API tests
 	$(UV) run --locked --extra web --group web-test ruff check .
 	$(UV) run --locked --extra web --group web-test ruff format --check .
 	$(UV) run --locked --extra web --group web-test pytest
+
+web-browser-setup: ## Install the optional browser tooling and its matching Chromium binary
+	$(UV) run --locked --extra web --group browser-test $(if $(filter 1,$(WEB_MODEL)),--extra model,) playwright install chromium
+
+# Starts/stops its own loopback servers against disposable data copies; no existing server needed.
+# WEB_MODEL=1 retains model packages and adds actual CUDA inference/cancellation checks.
+# BROWSER_EXECUTABLE can select an already installed Chromium instead of downloading one.
+web-browser-check: ## Run isolated browser acceptance; WEB_MODEL=1 adds GPU checks
+	$(UV) run --locked --extra web --group web-test --group browser-test $(if $(filter 1,$(WEB_MODEL)),--extra model,) python scripts/check_web_ui.py $(if $(filter 1,$(WEB_MODEL)),--model,) $(if $(BROWSER_EXECUTABLE),--browser-executable "$(BROWSER_EXECUTABLE)",)

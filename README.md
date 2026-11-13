@@ -4,13 +4,15 @@ LogMind is a read-only Kubernetes incident diagnosis project for the MSGAI cours
 
 Read [Algorithm and code flow](CODE_FLOW.md) for the diagnosis logic, module responsibilities, and end-to-end execution path.
 
-The optional local web workbench is in **Phase pre-1**. It provides a workspace
+**Phase pre-1 is complete:** the optional local web workbench provides a workspace
 overview and an incident browser with verified frozen-data filters, JSON/JSONL
 import, grouped evidence, a separate evaluation-label view, and a diagnosis workspace
 with independent rules/model runs, cancellation, citations, and saved-run exports.
 **Compare** opens verified Phase 0 metrics and matching outputs; **Review** creates
 editable rating worksheets and validated exports from the unchanged preregistered
-samples. See [web UI architecture and usage](docs/WEB_UI.md) for the walkthrough.
+samples. See [web UI architecture and usage](docs/WEB_UI.md) for the walkthrough
+and [verification and handoff](docs/WEB_UI_HANDOFF.md) for acceptance evidence,
+supported scope, and repeatable browser checks.
 
 ```bash
 make web-setup
@@ -72,6 +74,8 @@ Run `make` or `make help` for the command list. Checks return a nonzero exit cod
 | `make web` | Start the loopback-only web workbench; override WEB_PORT if needed. |
 | `make web-model` | Start the workbench retaining both web and pinned CUDA model extras. |
 | `make web-check` | Run lint, formatting, and all tests including optional web API tests. |
+| `make web-browser-setup` | Install optional Playwright tooling and matching Chromium; WEB_MODEL=1 retains model packages. |
+| `make web-browser-check` | Run isolated browser acceptance; WEB_MODEL=1 adds real GPU inference/cancellation. |
 
 Override `INCIDENTS`, `PREDICTIONS`, and `SCHEMA_DIR` with paths appropriate to your run; `UV` overrides the uv executable. `PREDICTIONS` has no default, so its validation target requires a path. These commands operate on paths relative to the project root. For example:
 

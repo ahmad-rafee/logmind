@@ -29,6 +29,7 @@ logmind-web = "logmind.web.server:main"
 [dependency-groups]
 dev = ["pytest>=8,<10", "ruff>=0.14,<1"]
 web-test = ["httpx>=0.28,<1"]
+browser-test = ["playwright>=1.50,<2"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

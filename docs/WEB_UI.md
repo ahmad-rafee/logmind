@@ -4,8 +4,9 @@ Phase pre-1 adds a local browser interface around LogMind. The workspace overvie
 and incident browser are implemented, including JSON/JSONL import, grouped evidence,
 and a separate gold-label view. The diagnosis workspace runs independent rules or
 pinned-model jobs with cancellation, citations, telemetry, and saved exports.
-Comparison and review now present the pinned Phase 0 archive and editable rating
-worksheets. Final complete-workbench verification/handoff remains the next step.
+Comparison and review present the pinned Phase 0 archive and editable rating
+worksheets. Phase pre-1 is complete; [verification and handoff](WEB_UI_HANDOFF.md)
+records the final acceptance results and supported scope.
 
 ## Stack decision
 
@@ -375,4 +376,10 @@ The browser-downloaded completed review recomputed exactly with the core validat
 API tests verify all integrity-failure modes, full denominator parity with the
 existing evaluator, permitted fields only, revision serialization, inconsistent
 rating rejection, exact sample bytes, and artifact preservation/checksums.
-Complete-workbench final verification/handoff remains step 5.
+Final acceptance passed in fresh core/CPU web environments and through actual
+GPU/browser flows. [WEB_UI_HANDOFF.md](WEB_UI_HANDOFF.md) gives the short walkthrough
+and optional `make web-browser-setup` / `make web-browser-check` commands.
+[WEB_UI_ACCEPTANCE.json](WEB_UI_ACCEPTANCE.json) retains 9-check CPU and 10-check
+GPU browser results with exact runtime source fingerprints. Browser artifacts are
+written under `experiments/runs/web-acceptance/` against disposable data copies;
+they do not add QA worksheets/runs to the user's workbench history.
