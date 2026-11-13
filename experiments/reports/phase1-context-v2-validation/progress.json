@@ -1,0 +1,7 @@
+{
+  "status": "complete",
+  "completed_predictions": 200,
+  "total_predictions": 200,
+  "incident_id": "case-f7f2dd2a1b87295db70d47fe",
+  "variant": "zero-shot-v1"
+}

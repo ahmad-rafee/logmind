@@ -47,8 +47,12 @@ and token reduction. See the [v1 selector report](experiments/PHASE1_CONTEXT_REP
 `context-v2` adds a narrow allowlist for non-diagnostic documentation/display
 notes. Validation retains all 166 gold excerpts while reducing total input tokens
 by 35.6% in original JSON and 33.9% in grouped format. See the
-[v2 input audit](experiments/PHASE1_CONTEXT_V2_REPORT.md); model-quality comparison
-is the next step.
+[v2 input audit](experiments/PHASE1_CONTEXT_V2_REPORT.md). The completed
+[validation comparison and agent review](experiments/PHASE1_CONTEXT_V2_VALIDATION_REPORT.md)
+found 34% → 38% accuracy for original JSON and 36% → 36% for grouped input.
+Sampled unsupported-claim counts stayed 3/13 and 5/13 respectively; timing showed
+no consistent benefit. Final configuration lock, repeated benchmarks and test
+confirmation remain pending.
 
 ```bash
 make phase1-audit   # CPU-only representation/evidence audit; no inference

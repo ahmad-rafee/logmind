@@ -5,8 +5,12 @@ allowlisted documentation/display notes and retains all original gold excerpts.
 Validation token reduction is 35.6% for original JSON and 33.9% for grouped input.
 Use `make context-v2-audit`, then `make context-v2-tokens`; both operate on inputs
 only. The [protocol](PHASE1_CONTEXT_V2_PROTOCOL.md) defines the frozen policy.
-`make context-v2-run` is the next matched model-quality comparison; no new
-inference-quality or latency results are claimed by the input audit.
+The separate [matched validation comparison](PHASE1_CONTEXT_V2_VALIDATION_REPORT.md)
+is now complete: 200 predictions and 52 validated single-agent reviews.
+Selected original JSON scored 38% versus 34% full; grouped remained 36%.
+Sampled unsupported-claim counts were unchanged within format and timing showed
+no consistent benefit. `make context-v2-run` reproduces the experiment in a new
+directory. Final configuration lock, repeated benchmarks and confirmation remain.
 
 The context selector is implemented and audited; see
 [PHASE1_CONTEXT_REPORT.md](PHASE1_CONTEXT_REPORT.md) and its

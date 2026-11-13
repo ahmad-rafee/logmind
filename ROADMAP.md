@@ -186,10 +186,13 @@ any new test inference, disclosing the existing test visibility.
   <!-- Completed 2026-11-13: context-v1 preserves metadata/status/termination, diagnostic signals, structured log measurements, stream boundaries and two same-stream neighbors; keeps ambiguity, logs all keep/drop reasons and falls back to full input. Four full/selected presentation arms have visibility-correct reference validation, per-arm input checksums and selection timing. Train/validation audits retain all 166 gold excerpts each, but also all 668/659 observations: this conservative policy gives no frozen-corpus compression. The separate augmented-train GPU probe drops six routine records and reduces input from 3535 to 3307 tokens without inference errors. PHASE1_CONTEXT_REPORT.md records the limitation and verification; final quality/review/benchmark work remains open. -->
 - [x] Add a versioned policy for filtering non-diagnostic workload notes and audit its reduction.
   <!-- Completed 2026-11-13: context-v2 drops only allowlisted complete documentation/display notes with matching source/details/text and no diagnostic signal. Unknown metadata/configuration and context-v1 behavior remain protected. Train retains 246/668 observations; validation retains 242/659; both retain all 166 original gold excerpts. Cached-tokenizer validation totals fall 35.64% in original JSON and 33.94% in grouped format, without model weights or inference. PHASE1_CONTEXT_V2_REPORT.md and its checksummed audit archive record source/configuration pins, decision traces and all token counts. Model-quality, factual-review and latency conclusions remain pending. -->
+- [x] Run the matched context-v2 validation comparison and complete factual review.
+  <!-- Completed 2026-11-13: all four fixed arms ran on 50 validation incidents / 14 scenarios (200 predictions, no inference errors). Full/selected JSON accuracy was 17/50 vs 19/50 with validity 36/50 vs 37/50; grouped accuracy was 18/50 vs 18/50 with validity 33/50 vs 37/50. Selected arms retain all 166 original gold excerpts and save 35.64% / 33.94% input tokens. All 52 outcome-stratified reviews passed validation: sampled unsupported claims 3/13 vs 3/13 for JSON and 5/13 vs 5/13 for grouped; one Codex agent, not independent human review. Single-pass warm latency did not show a consistent benefit. PHASE1_CONTEXT_V2_VALIDATION_REPORT.md and the checksummed raw/review archive retain the complete evidence. Final configuration, repeated benchmarks and test confirmation remain open. -->
 - [ ] Measure evidence retention, input tokens, accuracy, hallucinations, and latency on the same model revision and test set.
 
-Next: run the matched four-arm context-v2 comparison on validation and review
-factual support before selecting and locking the final test configuration.
+Next: choose the provisional candidate from the validation tradeoffs, lock final
+comparison/benchmark configurations, then run repeated measurements and test
+confirmation with prior test visibility disclosed.
 
 ## Phase 2: LoRA or QLoRA
 

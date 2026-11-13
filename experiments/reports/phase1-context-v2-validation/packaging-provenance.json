@@ -1,0 +1,9 @@
+{
+  "source_capture": "The runner captures its source/configuration/input/messages before model load. Review protocol/validator lock precedes factual review. Packaging protocol/dependency/validator copies follow inference.",
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "driver": "621.14",
+  "gpu_memory_mib": 8151,
+  "reviewer": "Codex",
+  "reviewer_type": "agent",
+  "review_date": "2026-11-13"
+}

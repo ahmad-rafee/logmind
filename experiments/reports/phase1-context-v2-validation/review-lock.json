@@ -1,0 +1,9 @@
+{
+  "recorded_at": "2026-11-13T20:44:37.372671+00:00",
+  "scope": "Review policy and validator locked before factual review; inference source/configuration lock is in plan.json.",
+  "sha256": {
+    "review_protocol": "41c57eb47d10a2cbce34c0aa963995c1a15880894174d99013dc7eea502b6bc3",
+    "review_validator": "400616c598893df1d541e0b99d8967afcab567044c91813fb79fe71d7cc73564",
+    "comparison_protocol": "d57d7cdd372608bdf7c35bcd9cfced76aeb7800a1886307ed26aca69774538c1"
+  }
+}

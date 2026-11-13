@@ -1,0 +1,197 @@
+{
+  "n": 50,
+  "scenarios": 14,
+  "responses": 50,
+  "missing_outputs": 0,
+  "correct": 17,
+  "accuracy": 0.34,
+  "answerable_support": 48,
+  "answerable_accuracy": 0.3541666666666667,
+  "macro_f1_six_classes": 0.3655677655677656,
+  "per_class": {
+    "container_crash": {
+      "support": 8,
+      "precision": 0.2,
+      "recall": 0.5,
+      "f1": 0.2857142857142857
+    },
+    "oom_killed": {
+      "support": 8,
+      "precision": 0.4,
+      "recall": 0.25,
+      "f1": 0.3076923076923077
+    },
+    "image_pull_failure": {
+      "support": 8,
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6666666666666666
+    },
+    "probe_failure": {
+      "support": 8,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "missing_config": {
+      "support": 8,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "scheduling_failure": {
+      "support": 8,
+      "precision": 1.0,
+      "recall": 0.875,
+      "f1": 0.9333333333333333
+    }
+  },
+  "confusion_matrix": {
+    "container_crash": {
+      "container_crash": 4,
+      "oom_killed": 0,
+      "image_pull_failure": 0,
+      "probe_failure": 0,
+      "missing_config": 0,
+      "scheduling_failure": 0,
+      "insufficient_evidence": 0,
+      "invalid": 4
+    },
+    "oom_killed": {
+      "container_crash": 3,
+      "oom_killed": 2,
+      "image_pull_failure": 0,
+      "probe_failure": 0,
+      "missing_config": 0,
+      "scheduling_failure": 0,
+      "insufficient_evidence": 0,
+      "invalid": 3
+    },
+    "image_pull_failure": {
+      "container_crash": 1,
+      "oom_killed": 2,
+      "image_pull_failure": 4,
+      "probe_failure": 0,
+      "missing_config": 0,
+      "scheduling_failure": 0,
+      "insufficient_evidence": 0,
+      "invalid": 1
+    },
+    "probe_failure": {
+      "container_crash": 7,
+      "oom_killed": 0,
+      "image_pull_failure": 0,
+      "probe_failure": 0,
+      "missing_config": 0,
+      "scheduling_failure": 0,
+      "insufficient_evidence": 0,
+      "invalid": 1
+    },
+    "missing_config": {
+      "container_crash": 3,
+      "oom_killed": 1,
+      "image_pull_failure": 0,
+      "probe_failure": 0,
+      "missing_config": 0,
+      "scheduling_failure": 0,
+      "insufficient_evidence": 0,
+      "invalid": 4
+    },
+    "scheduling_failure": {
+      "container_crash": 0,
+      "oom_killed": 0,
+      "image_pull_failure": 0,
+      "probe_failure": 0,
+      "missing_config": 0,
+      "scheduling_failure": 7,
+      "insufficient_evidence": 0,
+      "invalid": 1
+    },
+    "insufficient_evidence": {
+      "container_crash": 2,
+      "oom_killed": 0,
+      "image_pull_failure": 0,
+      "probe_failure": 0,
+      "missing_config": 0,
+      "scheduling_failure": 0,
+      "insufficient_evidence": 0,
+      "invalid": 0
+    }
+  },
+  "json_parse_success_rate": 0.74,
+  "strict_schema_success_rate": 0.74,
+  "valid_outputs": 36,
+  "valid_output_rate": 0.72,
+  "reference_success_rate": 0.72,
+  "abstentions": 0,
+  "abstention_rate": 0.0,
+  "answerable_abstentions": 0,
+  "ambiguous_support": 2,
+  "correct_abstention_rate": 0.0,
+  "abstention_groups": {
+    "missing_diagnostics": {
+      "support": 2,
+      "correct_abstentions": 0,
+      "correct_abstention_rate": 0.0
+    },
+    "target_ambiguity": {
+      "support": 0,
+      "correct_abstentions": 0,
+      "correct_abstention_rate": null
+    }
+  },
+  "automatic_flagged_predictions": 0,
+  "automatic_flags_by_code": {},
+  "reviewed_hallucination_rate": null,
+  "metric_policy": "Invalid or missing outputs are incorrect. Reference failures invalidate classification even if JSON/schema pass. Macro-F1 averages six classes, including zero-support classes as zero; abstentions on answerable cases are false negatives and class predictions on abstention cases are false positives. Automatic flags are incomplete review aids, not reviewed hallucination measurements. Variants are not independent scenarios.",
+  "dataset_sha256": "05ec83ee5e99ea8edc1efb9fd3671ffc66f6dbc02ef9e38306b7574a4095e34c",
+  "records_sha256": "49c14e190dac9d36493006ba795169b181079ee0d76818e1a20a47c7b7eefaeb",
+  "evaluator_sha256": "7fc01d86e728497676d6f6341a8d82736361307d24431abbbddbccfd51a9bcd2",
+  "selector_sha256": "455e661f8bb034a21f4e9f634faa8061230e159cd1bd8925a9af3314c2d52a0a",
+  "run": {
+    "run_id": "phase1-196650397e024669af1e6d3160f807e6-zero-shot-v1",
+    "backend_id": "transformers/Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "prompt_version": "zero-shot-v1",
+    "decoding_settings": {
+      "model_id": "Qwen/Qwen3-1.7B",
+      "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "dtype": "bfloat16",
+      "device": "cuda",
+      "attention": "sdpa",
+      "threads": 4,
+      "seed": 42,
+      "max_input_tokens": 16384,
+      "max_new_tokens": 512,
+      "do_sample": false,
+      "enable_thinking": false,
+      "prompt_version": "zero-shot-v1"
+    },
+    "seed": 42,
+    "dataset_sha256": "05ec83ee5e99ea8edc1efb9fd3671ffc66f6dbc02ef9e38306b7574a4095e34c",
+    "environment": {
+      "python": "3.12.13",
+      "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+      "cpu": "x86_64",
+      "torch": "2.7.1+cu128",
+      "transformers": "4.57.6",
+      "cuda_runtime": "12.8",
+      "threads": "4",
+      "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "precision": "bfloat16",
+      "attention": "sdpa",
+      "split": "validation",
+      "prompt_sha256": "4e7350234cdff042a02020c4e55779a3f1b5224d8f4b0b51ec5fe81ed60872cb",
+      "inference_source_sha256": "7e29c1539a570c89c642044b6bf1fb8bcfa7cae82ef3e06ba57668ae5df86ad7",
+      "experiment_id": "phase1-context-v2",
+      "presentation": "zero-shot-v1",
+      "presentation_source_sha256": "0b92bfb73a87d81781f02693e6c6c6170caf0cbbaf626236e8f03ea20c0058ba",
+      "adapter_source_sha256": "158892285a68e910437af8dd8ed132b55bbd190a287719bf7ce8d29a0bb227f1",
+      "runner_source_sha256": "6f4872765816b22917e45556b8a7d875e40eddbaa4b163cf1a40d2d1f35c580c",
+      "base_inference_source_sha256": "7e29c1539a570c89c642044b6bf1fb8bcfa7cae82ef3e06ba57668ae5df86ad7",
+      "context_selector_source_sha256": "fe1052dd4569a6413afa8959600940dda6590d55b54cdec5046e821766aa0f19"
+    }
+  }
+}

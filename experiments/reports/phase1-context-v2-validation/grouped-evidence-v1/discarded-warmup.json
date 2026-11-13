@@ -1,0 +1,85 @@
+{
+  "record": {
+    "incident_id": "case-376250c49bb6718b1dc90206",
+    "run": {
+      "run_id": "phase1-196650397e024669af1e6d3160f807e6-grouped-evidence-v1-discarded-warmup",
+      "backend_id": "transformers/Qwen/Qwen3-1.7B",
+      "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "prompt_version": "grouped-evidence-v1",
+      "decoding_settings": {
+        "model_id": "Qwen/Qwen3-1.7B",
+        "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "dtype": "bfloat16",
+        "device": "cuda",
+        "attention": "sdpa",
+        "threads": 4,
+        "seed": 42,
+        "max_input_tokens": 16384,
+        "max_new_tokens": 512,
+        "do_sample": false,
+        "enable_thinking": false,
+        "prompt_version": "grouped-evidence-v1"
+      },
+      "seed": 42,
+      "dataset_sha256": "d1e0353bbbad5369d97c7c3d4950cc7662cc7c3a9e4490d1f67f1ac2c6ce587c",
+      "environment": {
+        "python": "3.12.13",
+        "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+        "cpu": "x86_64",
+        "torch": "2.7.1+cu128",
+        "transformers": "4.57.6",
+        "cuda_runtime": "12.8",
+        "threads": "4",
+        "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+        "precision": "bfloat16",
+        "attention": "sdpa",
+        "split": "train",
+        "prompt_sha256": "4e7350234cdff042a02020c4e55779a3f1b5224d8f4b0b51ec5fe81ed60872cb",
+        "inference_source_sha256": "7e29c1539a570c89c642044b6bf1fb8bcfa7cae82ef3e06ba57668ae5df86ad7",
+        "experiment_id": "phase1-context-v2",
+        "presentation": "grouped-evidence-v1",
+        "presentation_source_sha256": "0b92bfb73a87d81781f02693e6c6c6170caf0cbbaf626236e8f03ea20c0058ba",
+        "adapter_source_sha256": "158892285a68e910437af8dd8ed132b55bbd190a287719bf7ce8d29a0bb227f1",
+        "runner_source_sha256": "6f4872765816b22917e45556b8a7d875e40eddbaa4b163cf1a40d2d1f35c580c",
+        "base_inference_source_sha256": "7e29c1539a570c89c642044b6bf1fb8bcfa7cae82ef3e06ba57668ae5df86ad7",
+        "context_selector_source_sha256": "fe1052dd4569a6413afa8959600940dda6590d55b54cdec5046e821766aa0f19",
+        "scope": "discarded-warmup"
+      }
+    },
+    "raw_response": "{\n  \"incident_id\": \"case-376250c49bb6718b1dc90206\",\n  \"category\": \"oom_killed\",\n  \"root_cause\": \"The pod inventory-api-m9t2v is in a Pending state with a container api that has not started, and the event shows a 'BackOff' reason for image pull, indicating the container failed to pull the image due to an unauthorized access error.\",\n  \"evidence_ids\": [\"status-1\", \"event-2\"],\n  \"explanation\": \"The event shows a 'Failed' reason for image pull with an 'UNAUTHORIZED' error, indicating the container failed to pull the image due to an unauthorized access. The 'BackOff' reason suggests the container is trying to pull the image again, but the unauthorized access error prevents the pull from succeeding.\",\n  \"recommended_checks\": [\n    \"Verify the credential object for the demo-registry-access is correctly configured and accessible.\",\n    \"Check the repository access permissions for the private repository 'inventory-api' in the registry.\"\n  ],\n  \"uncertain\": true\n}",
+    "prediction": {
+      "incident_id": "case-376250c49bb6718b1dc90206",
+      "category": "oom_killed",
+      "root_cause": "The pod inventory-api-m9t2v is in a Pending state with a container api that has not started, and the event shows a 'BackOff' reason for image pull, indicating the container failed to pull the image due to an unauthorized access error.",
+      "evidence_ids": [
+        "status-1",
+        "event-2"
+      ],
+      "explanation": "The event shows a 'Failed' reason for image pull with an 'UNAUTHORIZED' error, indicating the container failed to pull the image due to an unauthorized access. The 'BackOff' reason suggests the container is trying to pull the image again, but the unauthorized access error prevents the pull from succeeding.",
+      "recommended_checks": [
+        "Verify the credential object for the demo-registry-access is correctly configured and accessible.",
+        "Check the repository access permissions for the private repository 'inventory-api' in the registry."
+      ],
+      "uncertain": true
+    },
+    "parse_errors": [],
+    "schema_errors": [],
+    "reference_errors": [],
+    "elapsed_seconds": 9.896825414999967
+  },
+  "measurement": {
+    "incident_id": "case-376250c49bb6718b1dc90206",
+    "input_tokens": 3540,
+    "output_tokens": 237,
+    "elapsed_seconds": 9.896825414999967,
+    "generated_tokens_per_second": 23.947072931163838,
+    "peak_rss_bytes": 1805795328,
+    "process_lifetime_peak_rss_bytes": 4322299904,
+    "gpu_peak_allocated_bytes": 4046660096,
+    "gpu_peak_reserved_bytes": 4217372672,
+    "inference_error": null,
+    "selection_seconds": 0.0
+  }
+}
