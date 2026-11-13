@@ -37,7 +37,7 @@ testpaths = ["tests"]
 [tool.ruff]
 target-version = "py312"
 line-length = 100
-extend-exclude = ["data/frozen", "experiments/reports/phase0"]
+extend-exclude = ["data/frozen", "experiments/reports"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]

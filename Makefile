@@ -20,9 +20,12 @@ BENCHMARK_DIR ?= experiments/runs/phase0-benchmark
 WEB_PORT ?= 8000
 WEB_MODEL ?= 0
 BROWSER_EXECUTABLE ?=
+PHASE1_CONFIG ?= experiments/configs/phase1-format-v1.json
+PHASE1_AUDIT_DIR ?= experiments/runs/phase1-format-v1-audit
+PHASE1_RUN_DIR ?= experiments/runs/phase1-format-v1-validation
 
 .DEFAULT_GOAL := help
-.PHONY: help setup test lint format format-check check build schemas validate validate-predictions cli generate freeze verify-dataset rules evaluate model-setup download-model model phase0-benchmark web-setup web web-model web-check web-browser-setup web-browser-check
+.PHONY: help setup test lint format format-check check build schemas validate validate-predictions cli generate freeze verify-dataset rules evaluate model-setup download-model model phase0-benchmark web-setup web web-model web-check web-browser-setup web-browser-check phase1-audit phase1-run
 
 help: ## List available commands
 	@awk 'BEGIN {FS = ":.*## "; print "Usage: make <target> [VARIABLE=value]\n"} /^[a-z-]+:.*## / {printf "  %-23s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -111,3 +114,9 @@ web-browser-setup: ## Install the optional browser tooling and its matching Chro
 # BROWSER_EXECUTABLE can select an already installed Chromium instead of downloading one.
 web-browser-check: ## Run isolated browser acceptance; WEB_MODEL=1 adds GPU checks
 	$(UV) run --locked --extra web --group web-test --group browser-test $(if $(filter 1,$(WEB_MODEL)),--extra model,) python scripts/check_web_ui.py $(if $(filter 1,$(WEB_MODEL)),--model,) $(if $(BROWSER_EXECUTABLE),--browser-executable "$(BROWSER_EXECUTABLE)",)
+
+phase1-audit: ## Audit both full-information prompt views on validation; CPU-only, no inference
+	$(UV) run --locked logmind phase1-audit --dataset "$(FROZEN_DIR)" --experiment "$(PHASE1_CONFIG)" --model-config "$(MODEL_CONFIG)" --output "$(PHASE1_AUDIT_DIR)"
+
+phase1-run: ## Compare both prompt presentations on all 50 validation inputs using pinned GPU runtime
+	$(UV) run --locked --extra model logmind phase1-run --dataset "$(FROZEN_DIR)" --experiment "$(PHASE1_CONFIG)" --model-config "$(MODEL_CONFIG)" --output "$(PHASE1_RUN_DIR)"

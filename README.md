@@ -31,6 +31,23 @@ Choose a case and run a baseline in **Diagnosis workspace**. Runs are saved unde
 Comparison/review works on CPU without model weights. The published archive is
 read-only; new worksheets and exports are saved under `experiments/runs/reviews/`.
 
+**Phase 1 is underway:** the first completed experiment compares the exact full-input
+zero-shot JSON prompt with grouped evidence, using identical system instructions
+and the pinned model runtime. It retains every supplied fact; filtering follows
+as a separate experiment. On 50 validation cases, accuracy was 34% for the original
+JSON prompt and 36% for grouped evidence, with validity falling from 72% to 66%.
+See the [results and limitations](experiments/PHASE1_FORMAT_REPORT.md) and
+[fixed experiment protocol](experiments/PHASE1_PROTOCOL.md). Context selection is next.
+
+```bash
+make phase1-audit   # CPU-only representation/evidence audit; no inference
+make phase1-run     # Paired comparison over all 50 validation inputs
+```
+
+Both commands require a new output path; override `PHASE1_AUDIT_DIR` or
+`PHASE1_RUN_DIR` when rerunning. Development commands reject the test split.
+The existing UI and published Phase 0 comparison keep their fixed configuration.
+
 ## Setup and commands
 
 Install [uv](https://docs.astral.sh/uv/) and GNU Make, then run these commands from the project root:
@@ -76,6 +93,8 @@ Run `make` or `make help` for the command list. Checks return a nonzero exit cod
 | `make web-check` | Run lint, formatting, and all tests including optional web API tests. |
 | `make web-browser-setup` | Install optional Playwright tooling and matching Chromium; WEB_MODEL=1 retains model packages. |
 | `make web-browser-check` | Run isolated browser acceptance; WEB_MODEL=1 adds real GPU inference/cancellation. |
+| `make phase1-audit` | Verify full information/evidence retention in both prompt representations on CPU. |
+| `make phase1-run` | Run the fixed two-arm formatting experiment on the full validation split. |
 
 Override `INCIDENTS`, `PREDICTIONS`, and `SCHEMA_DIR` with paths appropriate to your run; `UV` overrides the uv executable. `PREDICTIONS` has no default, so its validation target requires a path. These commands operate on paths relative to the project root. For example:
 
@@ -112,7 +131,7 @@ Reproducibility uses local per-scenario random generators, stable input/output o
 
 ### Frozen dataset v1
 
-Use `data/frozen/v1/train.jsonl` for training/rule development, `validation.jsonl` for selection, and `test.jsonl` only for held-out evaluation. Each contains 50 records across 14 scenarios; combined there are 150 records across 42 scenarios. No baseline has been evaluated yet. Do not tune rules, prompts, or thresholds on test labels or outputs.
+Use `data/frozen/v1/train.jsonl` for training/rule development, `validation.jsonl` for selection, and `test.jsonl` only for held-out evaluation. Each contains 50 records across 14 scenarios; combined there are 150 records across 42 scenarios. Phase 0 held-out results are already published; Phase 1 development uses train/validation and discloses that prior test visibility. Do not tune rules, prompts, or thresholds on test labels or outputs.
 
 ```bash
 make verify-dataset

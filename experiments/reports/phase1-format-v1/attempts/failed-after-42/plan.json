@@ -1,0 +1,943 @@
+{
+  "experiment_id": "phase1-format-v1",
+  "variants": [
+    "zero-shot-v1",
+    "grouped-evidence-v1"
+  ],
+  "dataset_manifest_sha256": "c60c7ebcdbcee390c571627dc1e2b444eb380e6197f64304eb42bc3d17b04d87",
+  "model_config_sha256": "63f3140f1dfdff742c21abd2baa2b304d3dc9259140953372284a9c63dd50040",
+  "order": "alternate_per_incident",
+  "warmup": "one_longest_train_input_per_variant",
+  "selection_metric": "full_denominator_validation_accuracy",
+  "repair": false,
+  "context_selection": false,
+  "status": "prepared_before_inference",
+  "created_at": "2026-11-13T07:47:33.143181+00:00",
+  "split": "validation",
+  "scope": "full-validation",
+  "n": 50,
+  "scenarios": 14,
+  "inputs_sha256": "05ec83ee5e99ea8edc1efb9fd3671ffc66f6dbc02ef9e38306b7574a4095e34c",
+  "split_sha256": "05ec83ee5e99ea8edc1efb9fd3671ffc66f6dbc02ef9e38306b7574a4095e34c",
+  "source_sha256": {
+    "phase1.py": "e8eaa4be999f044c1c2d88e60ddb3f43526eaf03acc55eec437457e19b346574",
+    "phase1_prompts.py": "c2393df6495350b124463658f36c450953aeef37cbdff9093207793eafd47659",
+    "phase1_runtime.py": "4366b0ead659caff6b494cd946cc9689af034688f3f12b9ba515ce67c88a865e",
+    "prompts.py": "4e7350234cdff042a02020c4e55779a3f1b5224d8f4b0b51ec5fe81ed60872cb",
+    "local_model.py": "7e29c1539a570c89c642044b6bf1fb8bcfa7cae82ef3e06ba57668ae5df86ad7",
+    "model_pipeline.py": "c40261f9a98e305317c90f54bbfb8d1265ccb1f247fb9d3fdd795c06ceb27588",
+    "evaluation.py": "7fc01d86e728497676d6f6341a8d82736361307d24431abbbddbccfd51a9bcd2",
+    "rules.py": "455e661f8bb034a21f4e9f634faa8061230e159cd1bd8925a9af3314c2d52a0a",
+    "schemas.py": "9b645de0fc8f1880bc1f2195c49a59b17aebd24687d069dccf88a26ba196e4c1"
+  },
+  "experiment_sha256": "b59fcf205b903701abc56dce6051b58332f61021083e6e86c160652e3b8279f1",
+  "system_prompt_sha256": "c0c90e545c0483468897ee5ba9bf3d82b676c2fc528b89f26615820d5474117a",
+  "audit": {
+    "zero-shot-v1": [
+      {
+        "incident_id": "case-03540e25692344809d0ea340",
+        "observations": 5,
+        "retained_observations": 5,
+        "gold_evidence": 2,
+        "retained_gold_excerpts": 2,
+        "user_utf8_bytes": 2807,
+        "messages_sha256": "4dc5a757bb6aca481a37181fddd8cd68735d23299eb9c7d8d09caa13033c6ecf"
+      },
+      {
+        "incident_id": "case-08fedfc6de945bf09a149c31",
+        "observations": 4,
+        "retained_observations": 4,
+        "gold_evidence": 3,
+        "retained_gold_excerpts": 3,
+        "user_utf8_bytes": 1763,
+        "messages_sha256": "bca0e41b9bdf621bb07900a10f7ae5c3b7ea71b5a4419817981c37c09e054b65"
+      },
+      {
+        "incident_id": "case-0958fe3cc89d77774873ee95",
+        "observations": 7,
+        "retained_observations": 7,
+        "gold_evidence": 3,
+        "retained_gold_excerpts": 3,
+        "user_utf8_bytes": 4110,
+        "messages_sha256": "2573478712cfff5240d0f608e6e02ef845125a9c1f38c112d34bc3c54d7a4d07"
+      },
+      {
+        "incident_id": "case-0dbb0d05db8edbb72bcfecf0",
+        "observations": 38,
+        "retained_observations": 38,
+        "gold_evidence": 6,
+        "retained_gold_excerpts": 6,
+        "user_utf8_bytes": 12583,
+        "messages_sha256": "ef6ae72c8fb0b5049e34feef8af7eeba9c46508af16df4bc3b1cbfe679d4faa8"
+      },
+      {
+        "incident_id": "case-1004f104cd1ed6369d1cacac",
+        "observations": 6,
+        "retained_observations": 6,
+        "gold_evidence": 2,
+        "retained_gold_excerpts": 2,
+        "user_utf8_bytes": 2474,
+        "messages_sha256": "ee5772128ae91184a4b40a53a9fe3168aa240c13d11cf1a2650fe4ba91682021"
+      },
+      {
+        "incident_id": "case-12ab5ea1b31981df30470329",
+        "observations": 36,
+        "retained_observations": 36,
+        "gold_evidence": 3,
+        "retained_gold_excerpts": 3,
+        "user_utf8_bytes": 11664,
+        "messages_sha256": "baa29c027a9e26ac2885e6fe6682a805cb80a299f7014543feb6a7cb47036da7"
+      },
+      {
+        "incident_id": "case-13239612d74de2140bff1738",
+        "observations": 8,
+        "retained_observations": 8,
+        "gold_evidence": 6,
+        "retained_gold_excerpts": 6,
+        "user_utf8_bytes": 3193,
+        "messages_sha256": "992c92ae2f2da682e25e2e18a14987bec5b2021962e53b5cf84714e20fef0d82"
+      },
+      {
+        "incident_id": "case-15c3897e9873636c5480c8eb",
+        "observations": 4,
+        "retained_observations": 4,
+        "gold_evidence": 3,
+        "retained_gold_excerpts": 3,
+        "user_utf8_bytes": 2984,
+        "messages_sha256": "c30ea1bd44897f73e4c99e2ac69fc0f97a84fa00d9f8e48f772c03afd7c7cb48"
+      },
+      {
+        "incident_id": "case-1710bcf16c21797d8c0ab4e0",
+        "observations": 4,
+        "retained_observations": 4,
+        "gold_evidence": 3,
+        "retained_gold_excerpts": 3,
+        "user_utf8_bytes": 2964,
+        "messages_sha256": "80295df97b3474498a1c2188872204fb1563b370c225bacde39f7710b4aed20e"
+      },
+      {
+        "incident_id": "case-24bfff9df5d6096e3f4a4999",
+        "observations": 5,
+        "retained_observations": 5,
+        "gold_evidence": 2,
+        "retained_gold_excerpts": 2,
+        "user_utf8_bytes": 2764,
+        "messages_sha256": "18ef30915aad1a658c02d723e3d450d043b8730c10898240474d7de24eec192f"
+      },
+      {
+        "incident_id": "case-2ac537b05a59297b8b0fbfe4",
+        "observations": 6,
+        "retained_observations": 6,
+        "gold_evidence": 3,
+        "retained_gold_excerpts": 3,
+        "user_utf8_bytes": 3600,
+        "messages_sha256": "64be1f3ae2a90f9bff04ccc7e522fcfd4e3b26a554260724886c700cdda362ca"
+      },
+      {
+        "incident_id": "case-4603d2ed2e64629e73a94e89",
+        "observations": 11,
+        "retained_observations": 11,
+        "gold_evidence": 7,
+        "retained_gold_excerpts": 7,
+        "user_utf8_bytes": 4320,
+        "messages_sha256": "b65504bf3451d3f4f678d432bd09ed93481a247890e305c8cb456afa41214e70"
+      },
+      {
+        "incident_id": "case-4bc1c13151804b8c193396ec",
+        "observations": 8,
+        "retained_observations": 8,
+        "gold_evidence": 7,
+        "retained_gold_excerpts": 7,
+        "user_utf8_bytes": 3388,
+        "messages_sha256": "93ece99a6f60b4d0dc9fdc205910488895d846da4ce5bd8f64a31f79d3c0400e"
+      },
+      {
+        "incident_id": "case-4bd14ac8f62e924f6944d134",
+        "observations": 3,
+        "retained_observations": 3,
+        "gold_evidence": 2,
+        "retained_gold_excerpts": 2,
+        "user_utf8_bytes": 1538,
+        "messages_sha256": "756309aa151f9c013b52042fda5afc7c8c1c10d6beec5de40f24bf8f315c1fbe"
+      },
+      {
+        "incident_id": "case-4dc9103fceec1fcc001e4d9c",
+        "observations": 4,
+        "retained_observations": 4,
+        "gold_evidence": 3,
+        "retained_gold_excerpts": 3,
+        "user_utf8_bytes": 1692,
+        "messages_sha256": "3ee7ccc5d6d0b0f7c11174e3f43801f71a94d7a6d06e59466883834f506c0cc1"
+      },
+      {
+        "incident_id": "case-4de37c30b016b299762d132b",
+        "observations": 37,
+        "retained_observations": 37,
+        "gold_evidence": 2,
+        "retained_gold_excerpts": 2,
+        "user_utf8_bytes": 12788,
+        "messages_sha256": "3efbbb53f124666d38762a5785c0d02503e6c9cf742e53ff917ddd7d6fa5503d"
+      },
+      {
+        "incident_id": "case-5785083e45a73b82b371cb32",
+        "observations": 40,
+        "retained_observations": 40,
+        "gold_evidence": 7,
+        "retained_gold_excerpts": 7,
+        "user_utf8_bytes": 13276,
+        "messages_sha256": "0fd263225f6f5d98f5730ae598a3b63778d73d5a8c9b73efa5e2a80d16871cb0"
+      },
+      {
+        "incident_id": "case-5f754aacc620f9581ad54b39",
+        "observations": 5,
+        "retained_observations": 5,
+        "gold_evidence": 3,
+        "retained_gold_excerpts": 3,
+        "user_utf8_bytes": 2356,
+        "messages_sha256": "57b3f521cd09a80685084b116df53e8b6f06fea282918c9f56d28e80c31dd59e"
+      },
+      {
+        "incident_id": "case-5fd3176afd821ce8313ccaca",
+        "observations": 3,
+        "retained_observations": 3,
+        "gold_evidence": 2,
+        "retained_gold_excerpts": 2,
+        "user_utf8_bytes": 1558,
+        "messages_sha256": "8508849fd91583c7a508dafc3e89a04de65f166901b4fb644c2b3b929e3a9193"
+      },
+      {
+        "incident_id": "case-66539f38211d7f9f2786bdda",
+        "observations": 35,
+        "retained_observations": 35,
+        "gold_evidence": 2,
+        "retained_gold_excerpts": 2,
+        "user_utf8_bytes": 11538,
+        "messages_sha256": "4788f7f6709e09ddc84e9f9e3e8074f93caf3808090f75c1b978271db6393e71"
+      },
+      {
+        "incident_id": "case-66812a77c06efb1193524933",
+        "observations": 36,
+        "retained_observations": 36,
+        "gold_evidence": 3,
+        "retained_gold_excerpts": 3,
+        "user_utf8_bytes": 11809,
+        "messages_sha256": "a61295ce948954a42b599a68e906c87a6d478e51fbb637e76021e91c355b8625"
+      },
+      {
+        "incident_id": "case-6705000132198dadfe0c88f6",
+        "observations": 8,
+        "retained_observations": 8,
+        "gold_evidence": 3,
+        "retained_gold_excerpts": 3,
+        "user_utf8_bytes": 3280,
+        "messages_sha256": "c4b8a1d35f9c6e269556c6675dff60b1c4faa2a42cce2026a24766b3e37c4d80"
+      },
+      {
+        "incident_id": "case-75ce4ff25a7e483cd0ebb9b9",
+        "observations": 10,
+        "retained_observations": 10,
+        "gold_evidence": 5,
+        "retained_gold_excerpts": 5,
+        "user_utf8_bytes": 4630,
+        "messages_sha256": "bd8b25c06784481b00b88101f1c91b7ca524e54bb84638b95ca83247ed05adbc"
+      },
+      {
+        "incident_id": "case-818befce3f972f97cfc73974",
+        "observations": 36,
+        "retained_observations": 36,
+        "gold_evidence": 3,
+        "retained_gold_excerpts": 3,
+        "user_utf8_bytes": 13234,
+        "messages_sha256": "7d5bdc8b4234e815c441d275de1a2604f876cf719034292365c0caa62c0c23f3"
+      },
+      {
+        "incident_id": "case-877b92d948bd07be84e38d6e",
+        "observations": 8,
+        "retained_observations": 8,
+        "gold_evidence": 2,
+        "retained_gold_excerpts": 2,
+        "user_utf8_bytes": 3720,
+        "messages_sha256": "6116067b277bf90e040afe4817be484b15c0016392f4f6e258244e9505325fd2"
+      },
+      {
+        "incident_id": "case-882aabd2e7e873b4d268a039",
+        "observations": 5,
+        "retained_observations": 5,
+        "gold_evidence": 2,
+        "retained_gold_excerpts": 2,
+        "user_utf8_bytes": 2788,
+        "messages_sha256": "965a0b3933597061d8d118d44c06ee9e5c3daa25e70e7e4a579ab5092642fbb6"
+      },
+      {
+        "incident_id": "case-8d34f785254417e5bef152e6",
+        "observations": 39,
+        "retained_observations": 39,
+        "gold_evidence": 5,
+        "retained_gold_excerpts": 5,
+        "user_utf8_bytes": 13678,
+        "messages_sha256": "754b11dc4c455f8b2e51b76a4c91fd25910fab77a777cfed9d2d4f5cecdb6719"
+      },
+      {
+        "incident_id": "case-97aab735d44d5f129a77d9d3",
+        "observations": 4,
+        "retained_observations": 4,
+        "gold_evidence": 3,
+        "retained_gold_excerpts": 3,
+        "user_utf8_bytes": 1743,
+        "messages_sha256": "c720659ac15d95421d1266602d68875326df310d36a146aad3690f78d3b928b7"
+      },
+      {
+        "incident_id": "case-97d367c9e42f77c6e8dc9c17",
+        "observations": 37,
+        "retained_observations": 37,
+        "gold_evidence": 3,
+        "retained_gold_excerpts": 3,
+        "user_utf8_bytes": 12292,
+        "messages_sha256": "5d8c55b09612dce17ef13719f0b3aef11168681f172f0cbc5b25153d027789d0"
+      },
+      {
+        "incident_id": "case-9990f82a4fdce4565743fb6e",
+        "observations": 8,
+        "retained_observations": 8,
+        "gold_evidence": 7,
+        "retained_gold_excerpts": 7,
+        "user_utf8_bytes": 3416,
+        "messages_sha256": "4f0f7999cf172b361ad685b7f0e9d3d7dc1560842fe1cbcf0ee8025b1aef8041"
+      },
+      {
+        "incident_id": "case-9d0392e8070598be0667744f",
+        "observations": 37,
+        "retained_observations": 37,
+        "gold_evidence": 2,
+        "retained_gold_excerpts": 2,
+        "user_utf8_bytes": 12082,
+        "messages_sha256": "a51a42db0923685321e870a797b83b6fd762b00d5b885cb94d9fc01e9a43e295"
+      },
+      {
+        "incident_id": "case-a05e10428a909747fc1dafa7",
+        "observations": 1,
+        "retained_observations": 1,
+        "gold_evidence": 1,
+        "retained_gold_excerpts": 1,
+        "user_utf8_bytes": 408,
+        "messages_sha256": "2a28c2c02e8270edad8f7068125e6405adade59e57d06d3e1891d2c0c2bb8807"
+      },
+      {
+        "incident_id": "case-a12f333972fef14445418e75",
+        "observations": 4,
+        "retained_observations": 4,
+        "gold_evidence": 3,
+        "retained_gold_excerpts": 3,
+        "user_utf8_bytes": 3194,
+        "messages_sha256": "b8afad20a8ba42081c1fc6c3c0f576eb1566aaa35e556cc2618cd69f3020a14b"
+      },
+      {
+        "incident_id": "case-a59d3a35530e59cd8baba46f",
+        "observations": 5,
+        "retained_observations": 5,
+        "gold_evidence": 3,
+        "retained_gold_excerpts": 3,
+        "user_utf8_bytes": 2328,
+        "messages_sha256": "11bfe3dae80a4430f3449807a32f9221816f8716b8a8192e374fb80fa4db1452"
+      },
+      {
+        "incident_id": "case-af07e206bd458dd0236f17fc",
+        "observations": 5,
+        "retained_observations": 5,
+        "gold_evidence": 2,
+        "retained_gold_excerpts": 2,
+        "user_utf8_bytes": 2783,
+        "messages_sha256": "755e922f9387095d68321450895051ab73cf6c0a3dfac9883560a73af6f161c3"
+      },
+      {
+        "incident_id": "case-af6de43bc84453dfeb7254aa",
+        "observations": 36,
+        "retained_observations": 36,
+        "gold_evidence": 3,
+        "retained_gold_excerpts": 3,
+        "user_utf8_bytes": 12934,
+        "messages_sha256": "db7f0c481c6658535d5ad31f079c85c4ed0707c7d373ce0c8f5b79754f40b5d4"
+      },
+      {
+        "incident_id": "case-b1f62e6d7ec8a9dea754b36e",
+        "observations": 5,
+        "retained_observations": 5,
+        "gold_evidence": 2,
+        "retained_gold_excerpts": 2,
+        "user_utf8_bytes": 2144,
+        "messages_sha256": "d54bda8f626bcc43bca9d9e98ccfca681007d3e1a6ef0601f2a0a7db97c67406"
+      },
+      {
+        "incident_id": "case-b82c24de30740ef5967e5615",
+        "observations": 7,
+        "retained_observations": 7,
+        "gold_evidence": 3,
+        "retained_gold_excerpts": 3,
+        "user_utf8_bytes": 2630,
+        "messages_sha256": "66b7a1132260a934b4125bbe854387c912c3bbd4e28ac14431d43fa40f9b16ae"
+      },
+      {
+        "incident_id": "case-b8c3d74058f25cfb8539e944",
+        "observations": 4,
+        "retained_observations": 4,
+        "gold_evidence": 3,
+        "retained_gold_excerpts": 3,
+        "user_utf8_bytes": 1712,
+        "messages_sha256": "0e441052ba369e49608d991ba7722ece6799587c45f35a9bda79861777bb79f1"
+      },
+      {
+        "incident_id": "case-c1ed947220acc40545b52aec",
+        "observations": 7,
+        "retained_observations": 7,
+        "gold_evidence": 2,
+        "retained_gold_excerpts": 2,
+        "user_utf8_bytes": 3380,
+        "messages_sha256": "1f4fbe9f6cbc8adb9a9639ede18936e3ce2a8cb9b738a63a1472e4a63cba4995"
+      },
+      {
+        "incident_id": "case-c6f4c781a26d1f0487c1b90b",
+        "observations": 7,
+        "retained_observations": 7,
+        "gold_evidence": 2,
+        "retained_gold_excerpts": 2,
+        "user_utf8_bytes": 2768,
+        "messages_sha256": "789ddd9c88173bf6da0f7523a9da58b6a5b0c1fe3dd3249f6cabe2a13a34a7c9"
+      },
+      {
+        "incident_id": "case-cdeff90b3239c784584865a6",
+        "observations": 1,
+        "retained_observations": 1,
+        "gold_evidence": 1,
+        "retained_gold_excerpts": 1,
+        "user_utf8_bytes": 455,
+        "messages_sha256": "06abe1ad2ddcb4fbd43d461dc06c05496c1b3d83bd9fb98a35823fba4edfb830"
+      },
+      {
+        "incident_id": "case-d3d74b816d10e5a0bb5ddb5a",
+        "observations": 37,
+        "retained_observations": 37,
+        "gold_evidence": 2,
+        "retained_gold_excerpts": 2,
+        "user_utf8_bytes": 12798,
+        "messages_sha256": "95e72b69114c52013cd40fef67f1e4cf73b89fbe99bc1a65fe01e94842e114c4"
+      },
+      {
+        "incident_id": "case-dc77badccbc5f94d22d277a4",
+        "observations": 4,
+        "retained_observations": 4,
+        "gold_evidence": 3,
+        "retained_gold_excerpts": 3,
+        "user_utf8_bytes": 3205,
+        "messages_sha256": "0310626899736555b5f94d81080345c580a8ad4f0f3dd103cc55aeb883817378"
+      },
+      {
+        "incident_id": "case-dc9c9babdc96a68caa843a04",
+        "observations": 6,
+        "retained_observations": 6,
+        "gold_evidence": 6,
+        "retained_gold_excerpts": 6,
+        "user_utf8_bytes": 2594,
+        "messages_sha256": "0bde809c5e8c981c5385d576fc243e9dc216e853717260fc14c83306445a13ce"
+      },
+      {
+        "incident_id": "case-e0048240a8b82886a073f726",
+        "observations": 7,
+        "retained_observations": 7,
+        "gold_evidence": 5,
+        "retained_gold_excerpts": 5,
+        "user_utf8_bytes": 3696,
+        "messages_sha256": "9d0edd5dbe0a7ca5b5cba811ee35e4520efade27002d4d84718b8afe175c60a9"
+      },
+      {
+        "incident_id": "case-e8e2c90e662e12e1ba2dc224",
+        "observations": 7,
+        "retained_observations": 7,
+        "gold_evidence": 5,
+        "retained_gold_excerpts": 5,
+        "user_utf8_bytes": 3716,
+        "messages_sha256": "3c1787ed7b8d2cdcfb2c026afa88dd4160d848ea5814f77112d6d342d43ec668"
+      },
+      {
+        "incident_id": "case-efa453f718daae1213a01309",
+        "observations": 6,
+        "retained_observations": 6,
+        "gold_evidence": 6,
+        "retained_gold_excerpts": 6,
+        "user_utf8_bytes": 2575,
+        "messages_sha256": "90f2184171751ea9dfb12f35115d2f636d43c31321d3e7d9a03a0e5bf0dbe6ea"
+      },
+      {
+        "incident_id": "case-f4e9d1f8aa8a100cd35e91e2",
+        "observations": 8,
+        "retained_observations": 8,
+        "gold_evidence": 3,
+        "retained_gold_excerpts": 3,
+        "user_utf8_bytes": 2977,
+        "messages_sha256": "ad7109bdebe6b97f005381dc53e4102c88ef3671e3550d3079abc9c520377fd9"
+      },
+      {
+        "incident_id": "case-f7f2dd2a1b87295db70d47fe",
+        "observations": 5,
+        "retained_observations": 5,
+        "gold_evidence": 2,
+        "retained_gold_excerpts": 2,
+        "user_utf8_bytes": 2164,
+        "messages_sha256": "53bf0274da18d16040a9dbf174492a606531480f56070c5bcc58680f7ad9098e"
+      }
+    ],
+    "grouped-evidence-v1": [
+      {
+        "incident_id": "case-03540e25692344809d0ea340",
+        "observations": 5,
+        "retained_observations": 5,
+        "gold_evidence": 2,
+        "retained_gold_excerpts": 2,
+        "user_utf8_bytes": 2793,
+        "messages_sha256": "3bd70f38200c5f9da2f276c060fed61358e0c6ea0445314f67962eb1e6f8f071"
+      },
+      {
+        "incident_id": "case-08fedfc6de945bf09a149c31",
+        "observations": 4,
+        "retained_observations": 4,
+        "gold_evidence": 3,
+        "retained_gold_excerpts": 3,
+        "user_utf8_bytes": 1763,
+        "messages_sha256": "1a722fc1e58ff44c7d92aea14f15071f3b88a381a28a8bf2fb9e2eec878a16ed"
+      },
+      {
+        "incident_id": "case-0958fe3cc89d77774873ee95",
+        "observations": 7,
+        "retained_observations": 7,
+        "gold_evidence": 3,
+        "retained_gold_excerpts": 3,
+        "user_utf8_bytes": 4050,
+        "messages_sha256": "8b8a31e47039e085aa3870a1cb6d4c794af49c1f1059bff569e4a23af3a24a12"
+      },
+      {
+        "incident_id": "case-0dbb0d05db8edbb72bcfecf0",
+        "observations": 38,
+        "retained_observations": 38,
+        "gold_evidence": 6,
+        "retained_gold_excerpts": 6,
+        "user_utf8_bytes": 11909,
+        "messages_sha256": "4e42bc8e41bd3efab68bb051db1fcda8ddefecf574c718847db27e5bfefce6a3"
+      },
+      {
+        "incident_id": "case-1004f104cd1ed6369d1cacac",
+        "observations": 6,
+        "retained_observations": 6,
+        "gold_evidence": 2,
+        "retained_gold_excerpts": 2,
+        "user_utf8_bytes": 2428,
+        "messages_sha256": "613be26fe8482a972a0488fb9102e6ebba5de14874c8b6df5cb73a2aa0be4c11"
+      },
+      {
+        "incident_id": "case-12ab5ea1b31981df30470329",
+        "observations": 36,
+        "retained_observations": 36,
+        "gold_evidence": 3,
+        "retained_gold_excerpts": 3,
+        "user_utf8_bytes": 11024,
+        "messages_sha256": "f2f0d757daed2923cdb06a3c08b63f8fc606571dacc22f6da527e0cf67b8f0b0"
+      },
+      {
+        "incident_id": "case-13239612d74de2140bff1738",
+        "observations": 8,
+        "retained_observations": 8,
+        "gold_evidence": 6,
+        "retained_gold_excerpts": 6,
+        "user_utf8_bytes": 3119,
+        "messages_sha256": "a22ebd69bf99b9fcc05ddc676b159d2b36a0712402c2467be83fa1d313925fc3"
+      },
+      {
+        "incident_id": "case-15c3897e9873636c5480c8eb",
+        "observations": 4,
+        "retained_observations": 4,
+        "gold_evidence": 3,
+        "retained_gold_excerpts": 3,
+        "user_utf8_bytes": 2984,
+        "messages_sha256": "95a69a1ffe60716818dbb4a8607aa3925eaf6946806c22b3c05790c18b7c3552"
+      },
+      {
+        "incident_id": "case-1710bcf16c21797d8c0ab4e0",
+        "observations": 4,
+        "retained_observations": 4,
+        "gold_evidence": 3,
+        "retained_gold_excerpts": 3,
+        "user_utf8_bytes": 2964,
+        "messages_sha256": "e4065140fff0e7008b4ea58048ceadfc1ff06f758356b4f50f428a4b62b4928d"
+      },
+      {
+        "incident_id": "case-24bfff9df5d6096e3f4a4999",
+        "observations": 5,
+        "retained_observations": 5,
+        "gold_evidence": 2,
+        "retained_gold_excerpts": 2,
+        "user_utf8_bytes": 2750,
+        "messages_sha256": "235910b62e48a6a42d439c95fd7cb547050dd20cc154ef214fb9a4b6ffc19d70"
+      },
+      {
+        "incident_id": "case-2ac537b05a59297b8b0fbfe4",
+        "observations": 6,
+        "retained_observations": 6,
+        "gold_evidence": 3,
+        "retained_gold_excerpts": 3,
+        "user_utf8_bytes": 3560,
+        "messages_sha256": "558de18aaf4aec1790c3a7674e06c07f6a73b49bbff845c40b10637d6722b43b"
+      },
+      {
+        "incident_id": "case-4603d2ed2e64629e73a94e89",
+        "observations": 11,
+        "retained_observations": 11,
+        "gold_evidence": 7,
+        "retained_gold_excerpts": 7,
+        "user_utf8_bytes": 4187,
+        "messages_sha256": "9676272dc995352b4f3992a4bf4e5897b7e361b1435c541e5af7a38cb74f4f88"
+      },
+      {
+        "incident_id": "case-4bc1c13151804b8c193396ec",
+        "observations": 8,
+        "retained_observations": 8,
+        "gold_evidence": 7,
+        "retained_gold_excerpts": 7,
+        "user_utf8_bytes": 3315,
+        "messages_sha256": "679f2879b4dcf2f3595e1b90a28a431baf9bce085eaf3efad183fc4c6839299a"
+      },
+      {
+        "incident_id": "case-4bd14ac8f62e924f6944d134",
+        "observations": 3,
+        "retained_observations": 3,
+        "gold_evidence": 2,
+        "retained_gold_excerpts": 2,
+        "user_utf8_bytes": 1552,
+        "messages_sha256": "1ef3402e8e484d1a2d5c5a753b186626cc5939592c1e9dc4cc3a979a9bb4f483"
+      },
+      {
+        "incident_id": "case-4dc9103fceec1fcc001e4d9c",
+        "observations": 4,
+        "retained_observations": 4,
+        "gold_evidence": 3,
+        "retained_gold_excerpts": 3,
+        "user_utf8_bytes": 1692,
+        "messages_sha256": "37b904f8433d334a8fb6af0a590262f243012fae1466bdf213d224be13b9ebba"
+      },
+      {
+        "incident_id": "case-4de37c30b016b299762d132b",
+        "observations": 37,
+        "retained_observations": 37,
+        "gold_evidence": 2,
+        "retained_gold_excerpts": 2,
+        "user_utf8_bytes": 12134,
+        "messages_sha256": "e4047271e53c91e5e3ffcf79b09e9dd7a25d81858394b086e184f232139fbae8"
+      },
+      {
+        "incident_id": "case-5785083e45a73b82b371cb32",
+        "observations": 40,
+        "retained_observations": 40,
+        "gold_evidence": 7,
+        "retained_gold_excerpts": 7,
+        "user_utf8_bytes": 12563,
+        "messages_sha256": "26241fb1e291d98ccfa2549624fc7e58c258603a3ea7cf2d91e4f5e7d972c28b"
+      },
+      {
+        "incident_id": "case-5f754aacc620f9581ad54b39",
+        "observations": 5,
+        "retained_observations": 5,
+        "gold_evidence": 3,
+        "retained_gold_excerpts": 3,
+        "user_utf8_bytes": 2333,
+        "messages_sha256": "568c9366541ec2395445c7cce6ebd40992728ad8975abd653dde07e0608b4e25"
+      },
+      {
+        "incident_id": "case-5fd3176afd821ce8313ccaca",
+        "observations": 3,
+        "retained_observations": 3,
+        "gold_evidence": 2,
+        "retained_gold_excerpts": 2,
+        "user_utf8_bytes": 1572,
+        "messages_sha256": "b86fdf9c7b34e94e4a35c70a28a14adeb73e35139a7316eb083eb99c53c19217"
+      },
+      {
+        "incident_id": "case-66539f38211d7f9f2786bdda",
+        "observations": 35,
+        "retained_observations": 35,
+        "gold_evidence": 2,
+        "retained_gold_excerpts": 2,
+        "user_utf8_bytes": 10912,
+        "messages_sha256": "c756cf583b92ec56ebe58a58645f3a1e1b4f118b27596ed0c8673c0860757901"
+      },
+      {
+        "incident_id": "case-66812a77c06efb1193524933",
+        "observations": 36,
+        "retained_observations": 36,
+        "gold_evidence": 3,
+        "retained_gold_excerpts": 3,
+        "user_utf8_bytes": 11169,
+        "messages_sha256": "b527eda2b4c80874a9edbad588b1e42cf32e02f362d5026fcdf4f25745f2433e"
+      },
+      {
+        "incident_id": "case-6705000132198dadfe0c88f6",
+        "observations": 8,
+        "retained_observations": 8,
+        "gold_evidence": 3,
+        "retained_gold_excerpts": 3,
+        "user_utf8_bytes": 3197,
+        "messages_sha256": "0ffe19bf5629ea512685b6dacb5dbb8c76763219f0b7e334f19d819883a6525b"
+      },
+      {
+        "incident_id": "case-75ce4ff25a7e483cd0ebb9b9",
+        "observations": 10,
+        "retained_observations": 10,
+        "gold_evidence": 5,
+        "retained_gold_excerpts": 5,
+        "user_utf8_bytes": 4517,
+        "messages_sha256": "18881ff289cf0dca61518e98c25657b1b845eb88679f6d8687a26839b76cca17"
+      },
+      {
+        "incident_id": "case-818befce3f972f97cfc73974",
+        "observations": 36,
+        "retained_observations": 36,
+        "gold_evidence": 3,
+        "retained_gold_excerpts": 3,
+        "user_utf8_bytes": 12594,
+        "messages_sha256": "aa03687da0d49d4255cb14ce9a88713b5cd0255434f26f8a529861084f4e7374"
+      },
+      {
+        "incident_id": "case-877b92d948bd07be84e38d6e",
+        "observations": 8,
+        "retained_observations": 8,
+        "gold_evidence": 2,
+        "retained_gold_excerpts": 2,
+        "user_utf8_bytes": 3646,
+        "messages_sha256": "05af8f6e5ba7efcbefba0c5f56fa4b8e5573f23fcbde393ec4e75da74cc672d1"
+      },
+      {
+        "incident_id": "case-882aabd2e7e873b4d268a039",
+        "observations": 5,
+        "retained_observations": 5,
+        "gold_evidence": 2,
+        "retained_gold_excerpts": 2,
+        "user_utf8_bytes": 2774,
+        "messages_sha256": "8bcbea9a0b64de39097e78591268497719a45240711a54c474b7ea96155c5de5"
+      },
+      {
+        "incident_id": "case-8d34f785254417e5bef152e6",
+        "observations": 39,
+        "retained_observations": 39,
+        "gold_evidence": 5,
+        "retained_gold_excerpts": 5,
+        "user_utf8_bytes": 12985,
+        "messages_sha256": "b1d200126935113809948fcf730aae8691d3cd8dbd1aa4ade6f7112b69cce3f6"
+      },
+      {
+        "incident_id": "case-97aab735d44d5f129a77d9d3",
+        "observations": 4,
+        "retained_observations": 4,
+        "gold_evidence": 3,
+        "retained_gold_excerpts": 3,
+        "user_utf8_bytes": 1743,
+        "messages_sha256": "4f8941371dbd10f0934b8fcebd987bb9efe757ee1c2c5b8704c5e01e370701a2"
+      },
+      {
+        "incident_id": "case-97d367c9e42f77c6e8dc9c17",
+        "observations": 37,
+        "retained_observations": 37,
+        "gold_evidence": 3,
+        "retained_gold_excerpts": 3,
+        "user_utf8_bytes": 11629,
+        "messages_sha256": "ee908863a11a7b8bdf71d868369dece2e8ad7c0c263b2f19a1cf6227dc4f8bdf"
+      },
+      {
+        "incident_id": "case-9990f82a4fdce4565743fb6e",
+        "observations": 8,
+        "retained_observations": 8,
+        "gold_evidence": 7,
+        "retained_gold_excerpts": 7,
+        "user_utf8_bytes": 3343,
+        "messages_sha256": "3312bccdfdb05f66684c67e427ded3e9d002126c04f70e1024b8a2bcf0984960"
+      },
+      {
+        "incident_id": "case-9d0392e8070598be0667744f",
+        "observations": 37,
+        "retained_observations": 37,
+        "gold_evidence": 2,
+        "retained_gold_excerpts": 2,
+        "user_utf8_bytes": 11424,
+        "messages_sha256": "b82a11266c83eff42d927f8040e95f6df2f406895920d9775fc27299f5c1604d"
+      },
+      {
+        "incident_id": "case-a05e10428a909747fc1dafa7",
+        "observations": 1,
+        "retained_observations": 1,
+        "gold_evidence": 1,
+        "retained_gold_excerpts": 1,
+        "user_utf8_bytes": 469,
+        "messages_sha256": "27d1d3c3818778446eba6eb956342aadda68701d542519faf0ded79a6d88f629"
+      },
+      {
+        "incident_id": "case-a12f333972fef14445418e75",
+        "observations": 4,
+        "retained_observations": 4,
+        "gold_evidence": 3,
+        "retained_gold_excerpts": 3,
+        "user_utf8_bytes": 3194,
+        "messages_sha256": "b673429ca541e0c753b7cd3318649779f9bf2cdcf40c52ac451d216d8d7088b2"
+      },
+      {
+        "incident_id": "case-a59d3a35530e59cd8baba46f",
+        "observations": 5,
+        "retained_observations": 5,
+        "gold_evidence": 3,
+        "retained_gold_excerpts": 3,
+        "user_utf8_bytes": 2305,
+        "messages_sha256": "7711be33071308ea9d36a3bd0e3eae472b5fd9d82934ffa08a0d98a9fa803f3a"
+      },
+      {
+        "incident_id": "case-af07e206bd458dd0236f17fc",
+        "observations": 5,
+        "retained_observations": 5,
+        "gold_evidence": 2,
+        "retained_gold_excerpts": 2,
+        "user_utf8_bytes": 2769,
+        "messages_sha256": "e58b7bcaad66c14b8fb9fd8bf3ed831f7588b6c3c29642e46fabc4e6d8ac892a"
+      },
+      {
+        "incident_id": "case-af6de43bc84453dfeb7254aa",
+        "observations": 36,
+        "retained_observations": 36,
+        "gold_evidence": 3,
+        "retained_gold_excerpts": 3,
+        "user_utf8_bytes": 12294,
+        "messages_sha256": "96cd99a23ac37573b944dea10b6146500888c42e51c47385afd7c93468f7e583"
+      },
+      {
+        "incident_id": "case-b1f62e6d7ec8a9dea754b36e",
+        "observations": 5,
+        "retained_observations": 5,
+        "gold_evidence": 2,
+        "retained_gold_excerpts": 2,
+        "user_utf8_bytes": 2126,
+        "messages_sha256": "566cc5df352e8dbfd94743f3bf6d2e857a1494e3d3022ff632959e9758875911"
+      },
+      {
+        "incident_id": "case-b82c24de30740ef5967e5615",
+        "observations": 7,
+        "retained_observations": 7,
+        "gold_evidence": 3,
+        "retained_gold_excerpts": 3,
+        "user_utf8_bytes": 2570,
+        "messages_sha256": "29bd0465a9571dcf1921ac852b2f619b1142f21589c47a1aa218d348e38df71a"
+      },
+      {
+        "incident_id": "case-b8c3d74058f25cfb8539e944",
+        "observations": 4,
+        "retained_observations": 4,
+        "gold_evidence": 3,
+        "retained_gold_excerpts": 3,
+        "user_utf8_bytes": 1712,
+        "messages_sha256": "8b073019f67f79a484f27abcc01f076ec6c4d4a6ec3d934a003004841916cbcf"
+      },
+      {
+        "incident_id": "case-c1ed947220acc40545b52aec",
+        "observations": 7,
+        "retained_observations": 7,
+        "gold_evidence": 2,
+        "retained_gold_excerpts": 2,
+        "user_utf8_bytes": 3326,
+        "messages_sha256": "f2753d1df68ea0350ffbe8ed9a658a233f05f856c6653d221b7542665a9544fd"
+      },
+      {
+        "incident_id": "case-c6f4c781a26d1f0487c1b90b",
+        "observations": 7,
+        "retained_observations": 7,
+        "gold_evidence": 2,
+        "retained_gold_excerpts": 2,
+        "user_utf8_bytes": 2710,
+        "messages_sha256": "e2277adc7fe13e2408dfe1b0580c734af27fdee3617fc4e73c60b1aad80c3344"
+      },
+      {
+        "incident_id": "case-cdeff90b3239c784584865a6",
+        "observations": 1,
+        "retained_observations": 1,
+        "gold_evidence": 1,
+        "retained_gold_excerpts": 1,
+        "user_utf8_bytes": 511,
+        "messages_sha256": "43e720818fc1577b3dc0a28a134b94fddc39d0e06ad77d342e2a94f2f060b61c"
+      },
+      {
+        "incident_id": "case-d3d74b816d10e5a0bb5ddb5a",
+        "observations": 37,
+        "retained_observations": 37,
+        "gold_evidence": 2,
+        "retained_gold_excerpts": 2,
+        "user_utf8_bytes": 12144,
+        "messages_sha256": "2e6e3e5802c6d2cb6c3b233ef48c10f4d0f4e37f5ae6622f79d96f7d2365cb1c"
+      },
+      {
+        "incident_id": "case-dc77badccbc5f94d22d277a4",
+        "observations": 4,
+        "retained_observations": 4,
+        "gold_evidence": 3,
+        "retained_gold_excerpts": 3,
+        "user_utf8_bytes": 3205,
+        "messages_sha256": "1105f376ec5b78fa11d0319e31097f93ab61d1f126ba79143e44748012d951ad"
+      },
+      {
+        "incident_id": "case-dc9c9babdc96a68caa843a04",
+        "observations": 6,
+        "retained_observations": 6,
+        "gold_evidence": 6,
+        "retained_gold_excerpts": 6,
+        "user_utf8_bytes": 2560,
+        "messages_sha256": "358b52b69001f5970c23999be84bee78dc05c5a3c5b8341e4cc4ea86ab3f412e"
+      },
+      {
+        "incident_id": "case-e0048240a8b82886a073f726",
+        "observations": 7,
+        "retained_observations": 7,
+        "gold_evidence": 5,
+        "retained_gold_excerpts": 5,
+        "user_utf8_bytes": 3643,
+        "messages_sha256": "98170695fffdfcbf9fa1253f0690d97852e7ed93594c5d62450c9cab220fd160"
+      },
+      {
+        "incident_id": "case-e8e2c90e662e12e1ba2dc224",
+        "observations": 7,
+        "retained_observations": 7,
+        "gold_evidence": 5,
+        "retained_gold_excerpts": 5,
+        "user_utf8_bytes": 3663,
+        "messages_sha256": "774e9a367a60a7998d9fbbfb53ee9fbb852e6e184abad91f2adaa357ca5f9e64"
+      },
+      {
+        "incident_id": "case-efa453f718daae1213a01309",
+        "observations": 6,
+        "retained_observations": 6,
+        "gold_evidence": 6,
+        "retained_gold_excerpts": 6,
+        "user_utf8_bytes": 2541,
+        "messages_sha256": "dd2dd14e90d5579678eea8093c754bfb2d434a678be6b71e19c56e8dd4ac74a4"
+      },
+      {
+        "incident_id": "case-f4e9d1f8aa8a100cd35e91e2",
+        "observations": 8,
+        "retained_observations": 8,
+        "gold_evidence": 3,
+        "retained_gold_excerpts": 3,
+        "user_utf8_bytes": 2897,
+        "messages_sha256": "b2c0aea4fd7f232d3331f7e53aa93f2e56358d8cedf9fb53c1899f8ab836b02d"
+      },
+      {
+        "incident_id": "case-f7f2dd2a1b87295db70d47fe",
+        "observations": 5,
+        "retained_observations": 5,
+        "gold_evidence": 2,
+        "retained_gold_excerpts": 2,
+        "user_utf8_bytes": 2146,
+        "messages_sha256": "df0a53a94a163728d6a9b35e59761456a1dffbef9ef8e73eface053a621606a2"
+      }
+    ]
+  },
+  "reviewed_hallucination_rate": null,
+  "policy": "All facts retained; no filtering, truncation, prompt repair, or final test selection. Gold is used for offline audit/evaluation only. One paired warm pass is not a repeated cold/warm benchmark."
+}

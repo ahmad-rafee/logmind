@@ -79,6 +79,24 @@ a success/failure report go into ignored acceptance-run directories. The optiona
 [Handoff](docs/WEB_UI_HANDOFF.md) and [recorded evidence](docs/WEB_UI_ACCEPTANCE.json)
 capture the completed Phase pre-1 verification.
 
+Phase 1 development starts at `phase1-audit` / `phase1-run`. `phase1.py` verifies
+the fixed experiment/model/dataset pins, rejects test inference, captures original
+inputs/messages/source hashes before inference, and evaluates both arms using the
+existing full-denominator evaluator. `phase1_prompts.py` either returns the exact
+legacy message list or groups the same IDs/text/details by kind. An audit reconstructs
+all supplied facts and measures gold-excerpt retention outside the prompt.
+`phase1_runtime.py` temporarily installs an instance-local tokenizer message adapter
+around `LocalModel.predict`, then restores it in `finally`; the original legacy
+prompt/runtime files and generation settings remain unchanged. One shared model,
+discarded train warmups, and alternating arm order provide a matched development
+comparison. Raw records/errors/telemetry and review worksheets are saved per arm;
+unreviewed factual-support rates remain null. Context filtering is a later step.
+
+The record envelope retains a parsed response with the wrong incident ID when
+reference errors are present. Evaluation reparses its raw response, detects that
+mismatch again, and counts it as invalid in the full denominator. This lets an
+experiment continue without correcting or dropping the model's answer.
+
 LogMind takes a supplied Kubernetes incident snapshot and returns a diagnosis with supporting observation IDs and read-only checks. It does not collect live cluster data or execute repairs. Phase 0 compares two independent baselines on the same frozen incidents: deterministic Python rules and an unmodified local Qwen3-1.7B instruction model.
 
 ```mermaid

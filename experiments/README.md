@@ -1,5 +1,15 @@
 # Baseline experiments
 
+Phase 1 starts with the fixed full-information presentation comparison in
+[PHASE1_PROTOCOL.md](PHASE1_PROTOCOL.md). `make phase1-audit` checks both views on
+CPU; `make phase1-run` measures the matched full-validation comparison. Existing
+system instructions and all observations are retained. Context filtering follows
+in the next step; this development run does not replace the Phase 0 archive.
+The completed [format comparison](PHASE1_FORMAT_REPORT.md) and its
+[raw archive](reports/phase1-format-v1/) retain both full-validation arms and the
+initial failed attempt separately. Grouping added one correct case while reducing
+validity; no final configuration has been selected.
+
 The deterministic rules baseline uses CPU only and requires no cluster or model. It consumes `PromptInput` (incident ID and observations), not labels, scenario IDs, gold evidence, or expected actions. It uses explicit termination/events and matched application-error/exit evidence, honors supplied container/attempt selection, and abstains for missing, conflicting, or multi-container evidence. It does not execute recommended checks.
 
 Development used frozen v1 train/validation. Phase 0 is now complete: source/configuration hashes were fixed before both baselines ran on the same held-out test set. See [the report](PHASE0_REPORT.md), [reproduction commands](PHASE0_REPRODUCE.md), and [raw evidence](reports/phase0/). Do not tune against held-out outputs or overwrite this baseline archive.

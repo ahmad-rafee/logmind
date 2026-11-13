@@ -25,6 +25,57 @@ app = typer.Typer(no_args_is_help=True)
 
 
 @app.command()
+def phase1_audit(
+    output: Annotated[Path, typer.Option(help="New audited experiment directory")],
+    dataset: Annotated[Path, typer.Option()] = Path("data/frozen/v1"),
+    experiment: Annotated[Path, typer.Option()] = Path("experiments/configs/phase1-format-v1.json"),
+    model_config: Annotated[Path, typer.Option()] = Path(
+        "experiments/configs/qwen3-1.7b-zero-shot-v1.json"
+    ),
+    split: Annotated[
+        str, typer.Option(help="train or validation; test is excluded")
+    ] = "validation",
+) -> None:
+    """Audit full-information presentations on CPU, before any model inference."""
+    from logmind.phase1 import prepare
+
+    try:
+        plan, _ = prepare(dataset, output, experiment, model_config, split)
+    except (OSError, ValueError) as error:
+        typer.echo(str(error), err=True)
+        raise typer.Exit(1) from error
+    typer.echo(
+        f"Audited {plan['n']} {split} inputs, two full-information presentations. No inference."
+    )
+
+
+@app.command()
+def phase1_run(
+    output: Annotated[Path, typer.Option(help="New paired run directory")],
+    dataset: Annotated[Path, typer.Option()] = Path("data/frozen/v1"),
+    experiment: Annotated[Path, typer.Option()] = Path("experiments/configs/phase1-format-v1.json"),
+    model_config: Annotated[Path, typer.Option()] = Path(
+        "experiments/configs/qwen3-1.7b-zero-shot-v1.json"
+    ),
+    split: Annotated[
+        str, typer.Option(help="train or validation; test is excluded")
+    ] = "validation",
+    smoke: Annotated[
+        bool, typer.Option(help="Train-only seven-case stratified integration smoke")
+    ] = False,
+) -> None:
+    """Compare the unchanged JSON prompt and grouped evidence on matched development inputs."""
+    from logmind.phase1 import run_experiment
+
+    try:
+        result = run_experiment(dataset, output, experiment, model_config, split, smoke)
+    except (OSError, ValueError, RuntimeError, ImportError) as error:
+        typer.echo(str(error), err=True)
+        raise typer.Exit(1) from error
+    typer.echo(f"Phase 1 paired run complete: {result['n_per_arm']} {split} inputs per arm.")
+
+
+@app.command()
 def review_summary(
     sample: Path,
     completed: Path,

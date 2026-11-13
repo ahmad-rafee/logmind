@@ -38,6 +38,18 @@ Automatically flag nonexistent evidence IDs, invented resource names, and claims
 
 Keep the test set untouched when tuning prompts and thresholds. Use validation for selection. Include sample counts and uncertainty intervals when feasible; avoid broad claims from a small synthetic sample.
 
+Phase 1 development is specified in experiments/PHASE1_PROTOCOL.md. The first
+two-arm experiment retains the original system instruction and all observations:
+the original full JSON input is compared with grouping by observation kind.
+Formatters receive only PromptInput; gold excerpts are inspected separately for
+retention audits and never enter the prompt. Full validation uses all 50 records;
+only train supports the optional seven-case smoke. Test inference is rejected by
+development commands. Prior Phase 0 evaluation/review/UI has already exposed the
+existing test set, so later confirmation must disclose that visibility and keep
+configuration selection on train/validation. Phase 1 single-pass warm latency
+is reported separately from the repeated Phase 0 benchmark; reviewed factual-support
+rates stay null until an explicit complete worksheet is validated.
+
 Implemented metric policy: evaluate authoritative PredictionRecord envelopes from records.jsonl, reparse raw_response, and require matching incident IDs and evidence references for classification validity. Missing outputs stay in N; duplicate/unknown IDs, mixed run metadata, or a mismatched input checksum are artifact errors. Schema/JSON success rates are reported separately from full validity. Macro-F1 always averages six answerable classes, setting undefined per-class values to zero; abstentions on answerable cases count as false negatives, class predictions on abstention cases as false positives, and invalid/missing outputs occupy an invalid confusion column. Report supports alongside the score. Standard-library formulas are covered by hand-calculated tests.
 
 Automatic flags are deliberately narrow: nonexistent evidence IDs, explicitly quoted resource names absent from observations, and explicit exitCode/restartCount claims inconsistent with selected-attempt numeric fields. They do not exhaust unsupported claims and are not a reviewed hallucination rate. experiments/REVIEW_PROTOCOL.md defines the preregistered sample and rubric; original run metrics keep reviewed_hallucination_rate null. Completed Phase 0 reviews and joined metrics are separate artifacts, validated against unchanged worksheets: one Codex agent reviewer found unsupported factual claims in 0/14 rules and 9/14 model predictions. This is not independent human review or a population estimate. The held-out report, raw outputs, and benchmark records are in experiments/reports/phase0; source/config hashes were fixed before test predictions.

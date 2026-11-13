@@ -1,0 +1,432 @@
+{
+  "status": "complete",
+  "split": "validation",
+  "scope": "full-validation",
+  "n_per_arm": 50,
+  "model_load_seconds": 5.476572554995073,
+  "discarded_warmup_incident_id": "case-376250c49bb6718b1dc90206",
+  "variants": {
+    "zero-shot-v1": {
+      "metrics": {
+        "n": 50,
+        "scenarios": 14,
+        "responses": 50,
+        "missing_outputs": 0,
+        "correct": 17,
+        "accuracy": 0.34,
+        "answerable_support": 48,
+        "answerable_accuracy": 0.3541666666666667,
+        "macro_f1_six_classes": 0.3655677655677656,
+        "per_class": {
+          "container_crash": {
+            "support": 8,
+            "precision": 0.2,
+            "recall": 0.5,
+            "f1": 0.2857142857142857
+          },
+          "oom_killed": {
+            "support": 8,
+            "precision": 0.4,
+            "recall": 0.25,
+            "f1": 0.3076923076923077
+          },
+          "image_pull_failure": {
+            "support": 8,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666
+          },
+          "probe_failure": {
+            "support": 8,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "missing_config": {
+            "support": 8,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "scheduling_failure": {
+            "support": 8,
+            "precision": 1.0,
+            "recall": 0.875,
+            "f1": 0.9333333333333333
+          }
+        },
+        "confusion_matrix": {
+          "container_crash": {
+            "container_crash": 4,
+            "oom_killed": 0,
+            "image_pull_failure": 0,
+            "probe_failure": 0,
+            "missing_config": 0,
+            "scheduling_failure": 0,
+            "insufficient_evidence": 0,
+            "invalid": 4
+          },
+          "oom_killed": {
+            "container_crash": 3,
+            "oom_killed": 2,
+            "image_pull_failure": 0,
+            "probe_failure": 0,
+            "missing_config": 0,
+            "scheduling_failure": 0,
+            "insufficient_evidence": 0,
+            "invalid": 3
+          },
+          "image_pull_failure": {
+            "container_crash": 1,
+            "oom_killed": 2,
+            "image_pull_failure": 4,
+            "probe_failure": 0,
+            "missing_config": 0,
+            "scheduling_failure": 0,
+            "insufficient_evidence": 0,
+            "invalid": 1
+          },
+          "probe_failure": {
+            "container_crash": 7,
+            "oom_killed": 0,
+            "image_pull_failure": 0,
+            "probe_failure": 0,
+            "missing_config": 0,
+            "scheduling_failure": 0,
+            "insufficient_evidence": 0,
+            "invalid": 1
+          },
+          "missing_config": {
+            "container_crash": 3,
+            "oom_killed": 1,
+            "image_pull_failure": 0,
+            "probe_failure": 0,
+            "missing_config": 0,
+            "scheduling_failure": 0,
+            "insufficient_evidence": 0,
+            "invalid": 4
+          },
+          "scheduling_failure": {
+            "container_crash": 0,
+            "oom_killed": 0,
+            "image_pull_failure": 0,
+            "probe_failure": 0,
+            "missing_config": 0,
+            "scheduling_failure": 7,
+            "insufficient_evidence": 0,
+            "invalid": 1
+          },
+          "insufficient_evidence": {
+            "container_crash": 2,
+            "oom_killed": 0,
+            "image_pull_failure": 0,
+            "probe_failure": 0,
+            "missing_config": 0,
+            "scheduling_failure": 0,
+            "insufficient_evidence": 0,
+            "invalid": 0
+          }
+        },
+        "json_parse_success_rate": 0.74,
+        "strict_schema_success_rate": 0.74,
+        "valid_outputs": 36,
+        "valid_output_rate": 0.72,
+        "reference_success_rate": 0.72,
+        "abstentions": 0,
+        "abstention_rate": 0.0,
+        "answerable_abstentions": 0,
+        "ambiguous_support": 2,
+        "correct_abstention_rate": 0.0,
+        "abstention_groups": {
+          "missing_diagnostics": {
+            "support": 2,
+            "correct_abstentions": 0,
+            "correct_abstention_rate": 0.0
+          },
+          "target_ambiguity": {
+            "support": 0,
+            "correct_abstentions": 0,
+            "correct_abstention_rate": null
+          }
+        },
+        "automatic_flagged_predictions": 0,
+        "automatic_flags_by_code": {},
+        "reviewed_hallucination_rate": null,
+        "metric_policy": "Invalid or missing outputs are incorrect. Reference failures invalidate classification even if JSON/schema pass. Macro-F1 averages six classes, including zero-support classes as zero; abstentions on answerable cases are false negatives and class predictions on abstention cases are false positives. Automatic flags are incomplete review aids, not reviewed hallucination measurements. Variants are not independent scenarios.",
+        "dataset_sha256": "05ec83ee5e99ea8edc1efb9fd3671ffc66f6dbc02ef9e38306b7574a4095e34c",
+        "records_sha256": "ff43836a126aa0c192dac8f53da59ca9f8f7f818b5a4144b69b5978fbde63859",
+        "evaluator_sha256": "7fc01d86e728497676d6f6341a8d82736361307d24431abbbddbccfd51a9bcd2",
+        "selector_sha256": "455e661f8bb034a21f4e9f634faa8061230e159cd1bd8925a9af3314c2d52a0a",
+        "run": {
+          "run_id": "phase1-e030f8c45dc1491d8c07bca391b88c43-zero-shot-v1",
+          "backend_id": "transformers/Qwen/Qwen3-1.7B",
+          "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "prompt_version": "zero-shot-v1",
+          "decoding_settings": {
+            "model_id": "Qwen/Qwen3-1.7B",
+            "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "dtype": "bfloat16",
+            "device": "cuda",
+            "attention": "sdpa",
+            "threads": 4,
+            "seed": 42,
+            "max_input_tokens": 16384,
+            "max_new_tokens": 512,
+            "do_sample": false,
+            "enable_thinking": false,
+            "prompt_version": "zero-shot-v1"
+          },
+          "seed": 42,
+          "dataset_sha256": "05ec83ee5e99ea8edc1efb9fd3671ffc66f6dbc02ef9e38306b7574a4095e34c",
+          "environment": {
+            "python": "3.12.13",
+            "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+            "cpu": "x86_64",
+            "torch": "2.7.1+cu128",
+            "transformers": "4.57.6",
+            "cuda_runtime": "12.8",
+            "threads": "4",
+            "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+            "precision": "bfloat16",
+            "attention": "sdpa",
+            "split": "validation",
+            "prompt_sha256": "4e7350234cdff042a02020c4e55779a3f1b5224d8f4b0b51ec5fe81ed60872cb",
+            "inference_source_sha256": "7e29c1539a570c89c642044b6bf1fb8bcfa7cae82ef3e06ba57668ae5df86ad7",
+            "experiment_id": "phase1-format-v1",
+            "presentation": "zero-shot-v1",
+            "presentation_source_sha256": "c2393df6495350b124463658f36c450953aeef37cbdff9093207793eafd47659",
+            "adapter_source_sha256": "4366b0ead659caff6b494cd946cc9689af034688f3f12b9ba515ce67c88a865e",
+            "runner_source_sha256": "e8eaa4be999f044c1c2d88e60ddb3f43526eaf03acc55eec437457e19b346574",
+            "base_inference_source_sha256": "7e29c1539a570c89c642044b6bf1fb8bcfa7cae82ef3e06ba57668ae5df86ad7"
+          }
+        }
+      },
+      "input_tokens": {
+        "min": 363,
+        "median": 1307.5,
+        "max": 4179
+      },
+      "warm_single_pass_seconds": {
+        "median": 9.818912956994609,
+        "p95": 13.157584761243925
+      },
+      "inference_errors": 0,
+      "retained_observations": 659,
+      "retained_gold_excerpts": 166
+    },
+    "grouped-evidence-v1": {
+      "metrics": {
+        "n": 50,
+        "scenarios": 14,
+        "responses": 50,
+        "missing_outputs": 0,
+        "correct": 18,
+        "accuracy": 0.36,
+        "answerable_support": 48,
+        "answerable_accuracy": 0.375,
+        "macro_f1_six_classes": 0.43333333333333335,
+        "per_class": {
+          "container_crash": {
+            "support": 8,
+            "precision": 0.08333333333333333,
+            "recall": 0.125,
+            "f1": 0.1
+          },
+          "oom_killed": {
+            "support": 8,
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5
+          },
+          "image_pull_failure": {
+            "support": 8,
+            "precision": 1.0,
+            "recall": 0.25,
+            "f1": 0.4
+          },
+          "probe_failure": {
+            "support": 8,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666
+          },
+          "missing_config": {
+            "support": 8,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "scheduling_failure": {
+            "support": 8,
+            "precision": 1.0,
+            "recall": 0.875,
+            "f1": 0.9333333333333333
+          }
+        },
+        "confusion_matrix": {
+          "container_crash": {
+            "container_crash": 1,
+            "oom_killed": 0,
+            "image_pull_failure": 0,
+            "probe_failure": 0,
+            "missing_config": 0,
+            "scheduling_failure": 0,
+            "insufficient_evidence": 0,
+            "invalid": 7
+          },
+          "oom_killed": {
+            "container_crash": 2,
+            "oom_killed": 4,
+            "image_pull_failure": 0,
+            "probe_failure": 0,
+            "missing_config": 0,
+            "scheduling_failure": 0,
+            "insufficient_evidence": 0,
+            "invalid": 2
+          },
+          "image_pull_failure": {
+            "container_crash": 0,
+            "oom_killed": 3,
+            "image_pull_failure": 2,
+            "probe_failure": 0,
+            "missing_config": 0,
+            "scheduling_failure": 0,
+            "insufficient_evidence": 0,
+            "invalid": 3
+          },
+          "probe_failure": {
+            "container_crash": 3,
+            "oom_killed": 0,
+            "image_pull_failure": 0,
+            "probe_failure": 4,
+            "missing_config": 0,
+            "scheduling_failure": 0,
+            "insufficient_evidence": 0,
+            "invalid": 1
+          },
+          "missing_config": {
+            "container_crash": 4,
+            "oom_killed": 1,
+            "image_pull_failure": 0,
+            "probe_failure": 0,
+            "missing_config": 0,
+            "scheduling_failure": 0,
+            "insufficient_evidence": 0,
+            "invalid": 3
+          },
+          "scheduling_failure": {
+            "container_crash": 0,
+            "oom_killed": 0,
+            "image_pull_failure": 0,
+            "probe_failure": 0,
+            "missing_config": 0,
+            "scheduling_failure": 7,
+            "insufficient_evidence": 0,
+            "invalid": 1
+          },
+          "insufficient_evidence": {
+            "container_crash": 2,
+            "oom_killed": 0,
+            "image_pull_failure": 0,
+            "probe_failure": 0,
+            "missing_config": 0,
+            "scheduling_failure": 0,
+            "insufficient_evidence": 0,
+            "invalid": 0
+          }
+        },
+        "json_parse_success_rate": 0.68,
+        "strict_schema_success_rate": 0.68,
+        "valid_outputs": 33,
+        "valid_output_rate": 0.66,
+        "reference_success_rate": 0.66,
+        "abstentions": 0,
+        "abstention_rate": 0.0,
+        "answerable_abstentions": 0,
+        "ambiguous_support": 2,
+        "correct_abstention_rate": 0.0,
+        "abstention_groups": {
+          "missing_diagnostics": {
+            "support": 2,
+            "correct_abstentions": 0,
+            "correct_abstention_rate": 0.0
+          },
+          "target_ambiguity": {
+            "support": 0,
+            "correct_abstentions": 0,
+            "correct_abstention_rate": null
+          }
+        },
+        "automatic_flagged_predictions": 0,
+        "automatic_flags_by_code": {},
+        "reviewed_hallucination_rate": null,
+        "metric_policy": "Invalid or missing outputs are incorrect. Reference failures invalidate classification even if JSON/schema pass. Macro-F1 averages six classes, including zero-support classes as zero; abstentions on answerable cases are false negatives and class predictions on abstention cases are false positives. Automatic flags are incomplete review aids, not reviewed hallucination measurements. Variants are not independent scenarios.",
+        "dataset_sha256": "05ec83ee5e99ea8edc1efb9fd3671ffc66f6dbc02ef9e38306b7574a4095e34c",
+        "records_sha256": "4947613bf2bcbd7796e855c990f28d7aff3bd365a9f2608a147346b354b73d37",
+        "evaluator_sha256": "7fc01d86e728497676d6f6341a8d82736361307d24431abbbddbccfd51a9bcd2",
+        "selector_sha256": "455e661f8bb034a21f4e9f634faa8061230e159cd1bd8925a9af3314c2d52a0a",
+        "run": {
+          "run_id": "phase1-e030f8c45dc1491d8c07bca391b88c43-grouped-evidence-v1",
+          "backend_id": "transformers/Qwen/Qwen3-1.7B",
+          "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "prompt_version": "grouped-evidence-v1",
+          "decoding_settings": {
+            "model_id": "Qwen/Qwen3-1.7B",
+            "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "dtype": "bfloat16",
+            "device": "cuda",
+            "attention": "sdpa",
+            "threads": 4,
+            "seed": 42,
+            "max_input_tokens": 16384,
+            "max_new_tokens": 512,
+            "do_sample": false,
+            "enable_thinking": false,
+            "prompt_version": "grouped-evidence-v1"
+          },
+          "seed": 42,
+          "dataset_sha256": "05ec83ee5e99ea8edc1efb9fd3671ffc66f6dbc02ef9e38306b7574a4095e34c",
+          "environment": {
+            "python": "3.12.13",
+            "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+            "cpu": "x86_64",
+            "torch": "2.7.1+cu128",
+            "transformers": "4.57.6",
+            "cuda_runtime": "12.8",
+            "threads": "4",
+            "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+            "precision": "bfloat16",
+            "attention": "sdpa",
+            "split": "validation",
+            "prompt_sha256": "4e7350234cdff042a02020c4e55779a3f1b5224d8f4b0b51ec5fe81ed60872cb",
+            "inference_source_sha256": "7e29c1539a570c89c642044b6bf1fb8bcfa7cae82ef3e06ba57668ae5df86ad7",
+            "experiment_id": "phase1-format-v1",
+            "presentation": "grouped-evidence-v1",
+            "presentation_source_sha256": "c2393df6495350b124463658f36c450953aeef37cbdff9093207793eafd47659",
+            "adapter_source_sha256": "4366b0ead659caff6b494cd946cc9689af034688f3f12b9ba515ce67c88a865e",
+            "runner_source_sha256": "e8eaa4be999f044c1c2d88e60ddb3f43526eaf03acc55eec437457e19b346574",
+            "base_inference_source_sha256": "7e29c1539a570c89c642044b6bf1fb8bcfa7cae82ef3e06ba57668ae5df86ad7"
+          }
+        }
+      },
+      "input_tokens": {
+        "min": 379,
+        "median": 1301.5,
+        "max": 3966
+      },
+      "warm_single_pass_seconds": {
+        "median": 10.303253018995747,
+        "p95": 15.682064305648227
+      },
+      "inference_errors": 0,
+      "retained_observations": 659,
+      "retained_gold_excerpts": 166
+    }
+  },
+  "decision": "No final configuration selected; context selection, factual review, and the final experiment lock remain pending.",
+  "latency_policy": "One shared loaded model; one train warmup per arm; alternating order per incident. Single-pass warm timings, not repeated benchmark results or Phase 0 cold comparisons."
+}

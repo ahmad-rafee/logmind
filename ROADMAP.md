@@ -174,7 +174,14 @@ Done means a user can start the local UI, inspect a supplied incident, run an av
 
 ## Phase 1: prompts and context reduction
 
-- [ ] Compare raw zero-shot input with structured status/events/logs.
+In progress. Start with full-information presentation controls on train/validation
+using the fixed model revision and identical system instructions. Follow
+experiments/PHASE1_PROTOCOL.md; context selection is a separate experiment.
+Keep the published Phase 0 archive fixed and lock final configurations before
+any new test inference, disclosing the existing test visibility.
+
+- [x] Compare raw zero-shot input with structured status/events/logs.
+  <!-- Completed 2026-11-13: phase1-format-v1 compared the exact full JSON reference with grouped evidence on all 50 validation incidents / 14 scenarios, using identical system instructions and the pinned model/runtime. Accuracy was 17/50 vs 18/50; validity was 36/50 vs 33/50. Both retained 659 observations and 166 gold excerpts. PHASE1_FORMAT_REPORT.md and the checksummed reports/phase1-format-v1 archive retain raw outputs, telemetry, source/configuration snapshots, and failed-attempt provenance. No final format selected; factual review, context selection, and final test confirmation remain pending. -->
 - [ ] Implement a context selector retaining termination reasons, warnings, errors, and nearby context.
 - [ ] Measure evidence retention, input tokens, accuracy, hallucinations, and latency on the same model revision and test set.
 

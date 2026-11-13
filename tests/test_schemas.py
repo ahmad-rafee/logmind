@@ -114,3 +114,30 @@ def test_inconsistent_envelope_rejected(incident, prediction):
     }
     with pytest.raises(ValidationError, match="IDs differ"):
         PredictionRecord.model_validate(data)
+
+
+def test_wrong_incident_response_is_retained_and_scored_invalid(incident, prediction):
+    from logmind.evaluation import evaluate, parse_response
+    from logmind.schemas import RunManifest
+
+    run = RunManifest(
+        run_id="wrong-id",
+        backend_id="model",
+        revision="test",
+        tokenizer_revision=None,
+        prompt_version="test",
+        decoding_settings={},
+        seed=42,
+        dataset_sha256="a" * 64,
+        environment={},
+    )
+    raw = prediction.model_copy(update={"incident_id": "wrong-incident"}).model_dump_json()
+    record = parse_response(raw, incident.to_prompt_input(), run, 0.1)
+    assert record.incident_id == incident.id
+    assert record.prediction.incident_id == "wrong-incident"
+    assert record.raw_response == raw
+    assert record.reference_errors
+    assert PredictionRecord.model_validate_json(record.model_dump_json()) == record
+    metrics = evaluate([incident], [record])
+    assert metrics["n"] == metrics["responses"] == 1
+    assert metrics["valid_outputs"] == metrics["correct"] == 0

@@ -1,0 +1,83 @@
+{
+  "record": {
+    "incident_id": "case-376250c49bb6718b1dc90206",
+    "run": {
+      "run_id": "phase1-e030f8c45dc1491d8c07bca391b88c43-grouped-evidence-v1-discarded-warmup",
+      "backend_id": "transformers/Qwen/Qwen3-1.7B",
+      "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "prompt_version": "grouped-evidence-v1",
+      "decoding_settings": {
+        "model_id": "Qwen/Qwen3-1.7B",
+        "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "dtype": "bfloat16",
+        "device": "cuda",
+        "attention": "sdpa",
+        "threads": 4,
+        "seed": 42,
+        "max_input_tokens": 16384,
+        "max_new_tokens": 512,
+        "do_sample": false,
+        "enable_thinking": false,
+        "prompt_version": "grouped-evidence-v1"
+      },
+      "seed": 42,
+      "dataset_sha256": "d1e0353bbbad5369d97c7c3d4950cc7662cc7c3a9e4490d1f67f1ac2c6ce587c",
+      "environment": {
+        "python": "3.12.13",
+        "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+        "cpu": "x86_64",
+        "torch": "2.7.1+cu128",
+        "transformers": "4.57.6",
+        "cuda_runtime": "12.8",
+        "threads": "4",
+        "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+        "precision": "bfloat16",
+        "attention": "sdpa",
+        "split": "train",
+        "prompt_sha256": "4e7350234cdff042a02020c4e55779a3f1b5224d8f4b0b51ec5fe81ed60872cb",
+        "inference_source_sha256": "7e29c1539a570c89c642044b6bf1fb8bcfa7cae82ef3e06ba57668ae5df86ad7",
+        "experiment_id": "phase1-format-v1",
+        "presentation": "grouped-evidence-v1",
+        "presentation_source_sha256": "c2393df6495350b124463658f36c450953aeef37cbdff9093207793eafd47659",
+        "adapter_source_sha256": "4366b0ead659caff6b494cd946cc9689af034688f3f12b9ba515ce67c88a865e",
+        "runner_source_sha256": "e8eaa4be999f044c1c2d88e60ddb3f43526eaf03acc55eec437457e19b346574",
+        "base_inference_source_sha256": "7e29c1539a570c89c642044b6bf1fb8bcfa7cae82ef3e06ba57668ae5df86ad7",
+        "scope": "discarded-warmup"
+      }
+    },
+    "raw_response": "{\n  \"incident_id\": \"case-376250c49bb6718b1dc90206\",\n  \"category\": \"oom_killed\",\n  \"root_cause\": \"The pod inventory-api-m9t2v is in a Pending state with a container api that has not started, and the event shows a 'BackOff' reason for image pull, indicating the container failed to pull the image due to an unauthorized access error.\",\n  \"evidence_ids\": [\"status-1\", \"event-2\"],\n  \"explanation\": \"The event shows a 'Failed' reason for image pull with an 'UNAUTHORIZED' error, indicating the container failed to pull the image due to an unauthorized access. The 'BackOff' reason suggests the container is trying to pull the image again, but the unauthorized access error prevents the pull from succeeding.\",\n  \"recommended_checks\": [\n    \"Verify the credential object for the demo-registry-access is correctly configured and accessible.\",\n    \"Check the repository access permissions for the private repository 'inventory-api' in the registry.\"\n  ],\n  \"uncertain\": true\n}",
+    "prediction": {
+      "incident_id": "case-376250c49bb6718b1dc90206",
+      "category": "oom_killed",
+      "root_cause": "The pod inventory-api-m9t2v is in a Pending state with a container api that has not started, and the event shows a 'BackOff' reason for image pull, indicating the container failed to pull the image due to an unauthorized access error.",
+      "evidence_ids": [
+        "status-1",
+        "event-2"
+      ],
+      "explanation": "The event shows a 'Failed' reason for image pull with an 'UNAUTHORIZED' error, indicating the container failed to pull the image due to an unauthorized access. The 'BackOff' reason suggests the container is trying to pull the image again, but the unauthorized access error prevents the pull from succeeding.",
+      "recommended_checks": [
+        "Verify the credential object for the demo-registry-access is correctly configured and accessible.",
+        "Check the repository access permissions for the private repository 'inventory-api' in the registry."
+      ],
+      "uncertain": true
+    },
+    "parse_errors": [],
+    "schema_errors": [],
+    "reference_errors": [],
+    "elapsed_seconds": 12.24018313299166
+  },
+  "measurement": {
+    "incident_id": "case-376250c49bb6718b1dc90206",
+    "input_tokens": 3540,
+    "output_tokens": 237,
+    "elapsed_seconds": 12.24018313299166,
+    "generated_tokens_per_second": 19.362455399968685,
+    "peak_rss_bytes": 1785446400,
+    "process_lifetime_peak_rss_bytes": 4332007424,
+    "gpu_peak_allocated_bytes": 4046660096,
+    "gpu_peak_reserved_bytes": 4217372672,
+    "inference_error": null
+  }
+}

@@ -124,7 +124,7 @@ class PredictionRecord(StrictModel):
         else:
             if self.parse_errors or self.schema_errors:
                 raise ValueError("Parsed prediction cannot have parse or schema errors")
-            if self.prediction.incident_id != self.incident_id:
+            if self.prediction.incident_id != self.incident_id and not self.reference_errors:
                 raise ValueError("Envelope and prediction incident IDs differ")
         return self
 
