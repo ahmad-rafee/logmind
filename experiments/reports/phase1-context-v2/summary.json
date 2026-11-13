@@ -1,0 +1,90 @@
+{
+  "status": "input_audit_complete",
+  "inference": false,
+  "quality_metrics": null,
+  "reviewed_hallucination_rate": null,
+  "splits": {
+    "train": {
+      "incidents": 50,
+      "scenarios": 14,
+      "observations": 668,
+      "retained_observations": 246,
+      "gold_excerpts": 166,
+      "retained_gold_excerpts": 166,
+      "changed_cases": 24,
+      "token_reduction": {
+        "zero-shot-v1": {
+          "full_total": 88330,
+          "selected_total": 56433,
+          "fraction": 0.3611117400656628,
+          "full_min_median_max": [
+            362,
+            1299.0,
+            3984
+          ],
+          "selected_min_median_max": [
+            362,
+            1167.0,
+            1545
+          ]
+        },
+        "grouped-evidence-v1": {
+          "full_total": 85363,
+          "selected_total": 55994,
+          "fraction": 0.34404835818797375,
+          "full_min_median_max": [
+            378,
+            1277.0,
+            3777
+          ],
+          "selected_min_median_max": [
+            378,
+            1151.0,
+            1527
+          ]
+        }
+      }
+    },
+    "validation": {
+      "incidents": 50,
+      "scenarios": 14,
+      "observations": 659,
+      "retained_observations": 242,
+      "gold_excerpts": 166,
+      "retained_gold_excerpts": 166,
+      "changed_cases": 24,
+      "token_reduction": {
+        "zero-shot-v1": {
+          "full_total": 88646,
+          "selected_total": 57052,
+          "fraction": 0.35640638043453743,
+          "full_min_median_max": [
+            363,
+            1307.5,
+            4179
+          ],
+          "selected_min_median_max": [
+            363,
+            1152.5,
+            1744
+          ]
+        },
+        "grouped-evidence-v1": {
+          "full_total": 85731,
+          "selected_total": 56636,
+          "fraction": 0.3393754884464196,
+          "full_min_median_max": [
+            379,
+            1301.5,
+            3966
+          ],
+          "selected_min_median_max": [
+            379,
+            1138.0,
+            1724
+          ]
+        }
+      }
+    }
+  }
+}

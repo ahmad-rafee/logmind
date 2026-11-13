@@ -27,12 +27,15 @@ CONTEXT_CONFIG ?= experiments/configs/phase1-context-v1.json
 CONTEXT_AUDIT_DIR ?= experiments/runs/phase1-context-v1-validation-audit
 CONTEXT_RUN_DIR ?= experiments/runs/phase1-context-v1-validation
 CONTEXT_PROBE_DIR ?= experiments/runs/phase1-context-v1-probe
+CONTEXT_V2_CONFIG ?= experiments/configs/phase1-context-v2.json
+CONTEXT_V2_AUDIT_DIR ?= experiments/runs/phase1-context-v2-validation-audit
+CONTEXT_V2_RUN_DIR ?= experiments/runs/phase1-context-v2-validation
 
 .DEFAULT_GOAL := help
-.PHONY: help setup test lint format format-check check build schemas validate validate-predictions cli generate freeze verify-dataset rules evaluate model-setup download-model model phase0-benchmark web-setup web web-model web-check web-browser-setup web-browser-check phase1-audit phase1-run context-audit context-run context-smoke
+.PHONY: help setup test lint format format-check check build schemas validate validate-predictions cli generate freeze verify-dataset rules evaluate model-setup download-model model phase0-benchmark web-setup web web-model web-check web-browser-setup web-browser-check phase1-audit phase1-run context-audit context-run context-smoke context-v2-audit context-v2-tokens context-v2-run
 
 help: ## List available commands
-	@awk 'BEGIN {FS = ":.*## "; print "Usage: make <target> [VARIABLE=value]\n"} /^[a-z-]+:.*## / {printf "  %-23s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
+	@awk 'BEGIN {FS = ":.*## "; print "Usage: make <target> [VARIABLE=value]\n"} /^[a-zA-Z0-9_-]+:.*## / {printf "  %-23s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
 
 setup: ## Install locked dependencies, including development tools
 	$(UV) sync --locked
@@ -133,3 +136,12 @@ context-run: ## Run four full/selected validation arms; requires cached GPU mode
 
 context-smoke: ## Verify actual selection/token reduction on an augmented train probe; no quality metrics
 	$(UV) run --locked --extra model python scripts/check_context_selection.py --output "$(CONTEXT_PROBE_DIR)"
+
+context-v2-audit: ## Audit narrow workload-note filtering and gold retention on validation; CPU-only
+	$(UV) run --locked logmind phase1-audit --dataset "$(FROZEN_DIR)" --experiment "$(CONTEXT_V2_CONFIG)" --model-config "$(MODEL_CONFIG)" --output "$(CONTEXT_V2_AUDIT_DIR)"
+
+context-v2-tokens: ## Count cached-tokenizer inputs in a prepared v2 audit; CPU, no weights/inference
+	$(UV) run --locked --extra model logmind phase1-tokens --run "$(CONTEXT_V2_AUDIT_DIR)"
+
+context-v2-run: ## Run four full/selected-v2 validation arms using the pinned GPU model
+	$(UV) run --locked --extra model logmind phase1-run --dataset "$(FROZEN_DIR)" --experiment "$(CONTEXT_V2_CONFIG)" --model-config "$(MODEL_CONFIG)" --output "$(CONTEXT_V2_RUN_DIR)"

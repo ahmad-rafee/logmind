@@ -16,11 +16,13 @@ from logmind.jsonl import read_incidents, write_jsonl
 from logmind.local_model import read_config
 from logmind.model_pipeline import model_run_manifest
 from logmind.phase1_prompts import (
+    CONTEXT_V2_VARIANTS,
     CONTEXT_VARIANTS,
     VARIANTS,
     experiment_messages,
     presentation_input,
     restore_input,
+    selector_config,
 )
 from logmind.pipeline import evaluate_files
 
@@ -56,6 +58,13 @@ def settings(path):
             variants=list(CONTEXT_VARIANTS),
             order="rotate_per_incident",
             context_selection=SelectorConfig().model_dump(),
+        )
+    elif supplied.get("experiment_id") == "phase1-context-v2":
+        expected.update(
+            experiment_id="phase1-context-v2",
+            variants=list(CONTEXT_V2_VARIANTS),
+            order="rotate_per_incident",
+            context_selection=SelectorConfig(version="context-v2").model_dump(),
         )
     if supplied != expected:
         raise ValueError(
@@ -131,6 +140,7 @@ def prepare(dataset, output, experiment, model_config, split="validation", smoke
         "phase1.py",
         "phase1_prompts.py",
         "phase1_runtime.py",
+        "phase1_tokens.py",
         "context_selection.py",
         "prompts.py",
         "local_model.py",
@@ -179,7 +189,10 @@ def prepare(dataset, output, experiment, model_config, split="validation", smoke
         if variant.startswith("selected-"):
             write_jsonl(
                 path / "selection.jsonl",
-                [select_context(item.to_prompt_input()) for item in incidents],
+                [
+                    select_context(item.to_prompt_input(), selector_config(variant))
+                    for item in incidents
+                ],
             )
         (path / "messages.jsonl").write_text(
             "".join(

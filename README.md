@@ -40,10 +40,15 @@ See the [results and limitations](experiments/PHASE1_FORMAT_REPORT.md) and
 [fixed experiment protocol](experiments/PHASE1_PROTOCOL.md).
 
 The deterministic context selector is implemented with per-observation decision
-traces and full/selected comparison arms. Its conservative policy retains every
+traces and full/selected comparison arms. Its original `context-v1` policy retains every
 observation in frozen v1 train/validation, so it currently gives no corpus
 compression benefit. A separate train-derived GPU probe verifies real filtering
-and token reduction. See the [selector report](experiments/PHASE1_CONTEXT_REPORT.md).
+and token reduction. See the [v1 selector report](experiments/PHASE1_CONTEXT_REPORT.md).
+`context-v2` adds a narrow allowlist for non-diagnostic documentation/display
+notes. Validation retains all 166 gold excerpts while reducing total input tokens
+by 35.6% in original JSON and 33.9% in grouped format. See the
+[v2 input audit](experiments/PHASE1_CONTEXT_V2_REPORT.md); model-quality comparison
+is the next step.
 
 ```bash
 make phase1-audit   # CPU-only representation/evidence audit; no inference
@@ -104,6 +109,9 @@ Run `make` or `make help` for the command list. Checks return a nonzero exit cod
 | `make context-audit` | Audit full/selected inputs, original-gold retention and selection decisions on validation. |
 | `make context-smoke` | Run the augmented train GPU integration probe; no quality metrics. |
 | `make context-run` | Run four full/selected validation arms with the fixed context policy. |
+| `make context-v2-audit` | Audit v2 note filtering and original-gold retention on validation. |
+| `make context-v2-tokens` | Count real cached-tokenizer inputs in a prepared v2 audit on CPU. |
+| `make context-v2-run` | Run the four-arm v2 validation comparison on the pinned model. |
 
 Override `INCIDENTS`, `PREDICTIONS`, and `SCHEMA_DIR` with paths appropriate to your run; `UV` overrides the uv executable. `PREDICTIONS` has no default, so its validation target requires a path. These commands operate on paths relative to the project root. For example:
 

@@ -1,5 +1,13 @@
 # Baseline experiments
 
+The versioned [context-v2 input audit](PHASE1_CONTEXT_V2_REPORT.md) removes only
+allowlisted documentation/display notes and retains all original gold excerpts.
+Validation token reduction is 35.6% for original JSON and 33.9% for grouped input.
+Use `make context-v2-audit`, then `make context-v2-tokens`; both operate on inputs
+only. The [protocol](PHASE1_CONTEXT_V2_PROTOCOL.md) defines the frozen policy.
+`make context-v2-run` is the next matched model-quality comparison; no new
+inference-quality or latency results are claimed by the input audit.
+
 The context selector is implemented and audited; see
 [PHASE1_CONTEXT_REPORT.md](PHASE1_CONTEXT_REPORT.md) and its
 [fixed protocol](PHASE1_CONTEXT_PROTOCOL.md). `make context-audit` is CPU-only;

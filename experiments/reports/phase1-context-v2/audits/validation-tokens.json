@@ -1,0 +1,845 @@
+{
+  "scope": "input_token_audit_only",
+  "split": "validation",
+  "n": 50,
+  "model_weights_loaded": false,
+  "inference": false,
+  "tokenizer_model_id": "Qwen/Qwen3-1.7B",
+  "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "transformers": "4.57.6",
+  "experiment_sha256": "7425101ebf2cfa241618b165c01860d75dadd5c447bc1c9763a6674b6a0488d2",
+  "variants": {
+    "zero-shot-v1": {
+      "counts": [
+        {
+          "incident_id": "case-03540e25692344809d0ea340",
+          "input_tokens": 1166
+        },
+        {
+          "incident_id": "case-08fedfc6de945bf09a149c31",
+          "input_tokens": 802
+        },
+        {
+          "incident_id": "case-0958fe3cc89d77774873ee95",
+          "input_tokens": 1589
+        },
+        {
+          "incident_id": "case-0dbb0d05db8edbb72bcfecf0",
+          "input_tokens": 3577
+        },
+        {
+          "incident_id": "case-1004f104cd1ed6369d1cacac",
+          "input_tokens": 1059
+        },
+        {
+          "incident_id": "case-12ab5ea1b31981df30470329",
+          "input_tokens": 3211
+        },
+        {
+          "incident_id": "case-13239612d74de2140bff1738",
+          "input_tokens": 1306
+        },
+        {
+          "incident_id": "case-15c3897e9873636c5480c8eb",
+          "input_tokens": 1307
+        },
+        {
+          "incident_id": "case-1710bcf16c21797d8c0ab4e0",
+          "input_tokens": 1302
+        },
+        {
+          "incident_id": "case-24bfff9df5d6096e3f4a4999",
+          "input_tokens": 1170
+        },
+        {
+          "incident_id": "case-2ac537b05a59297b8b0fbfe4",
+          "input_tokens": 1453
+        },
+        {
+          "incident_id": "case-4603d2ed2e64629e73a94e89",
+          "input_tokens": 1771
+        },
+        {
+          "incident_id": "case-4bc1c13151804b8c193396ec",
+          "input_tokens": 1547
+        },
+        {
+          "incident_id": "case-4bd14ac8f62e924f6944d134",
+          "input_tokens": 842
+        },
+        {
+          "incident_id": "case-4dc9103fceec1fcc001e4d9c",
+          "input_tokens": 792
+        },
+        {
+          "incident_id": "case-4de37c30b016b299762d132b",
+          "input_tokens": 3589
+        },
+        {
+          "incident_id": "case-5785083e45a73b82b371cb32",
+          "input_tokens": 3942
+        },
+        {
+          "incident_id": "case-5f754aacc620f9581ad54b39",
+          "input_tokens": 1117
+        },
+        {
+          "incident_id": "case-5fd3176afd821ce8313ccaca",
+          "input_tokens": 840
+        },
+        {
+          "incident_id": "case-66539f38211d7f9f2786bdda",
+          "input_tokens": 3267
+        },
+        {
+          "incident_id": "case-66812a77c06efb1193524933",
+          "input_tokens": 3273
+        },
+        {
+          "incident_id": "case-6705000132198dadfe0c88f6",
+          "input_tokens": 1338
+        },
+        {
+          "incident_id": "case-75ce4ff25a7e483cd0ebb9b9",
+          "input_tokens": 1970
+        },
+        {
+          "incident_id": "case-818befce3f972f97cfc73974",
+          "input_tokens": 3824
+        },
+        {
+          "incident_id": "case-877b92d948bd07be84e38d6e",
+          "input_tokens": 1384
+        },
+        {
+          "incident_id": "case-882aabd2e7e873b4d268a039",
+          "input_tokens": 1162
+        },
+        {
+          "incident_id": "case-8d34f785254417e5bef152e6",
+          "input_tokens": 4179
+        },
+        {
+          "incident_id": "case-97aab735d44d5f129a77d9d3",
+          "input_tokens": 802
+        },
+        {
+          "incident_id": "case-97d367c9e42f77c6e8dc9c17",
+          "input_tokens": 3541
+        },
+        {
+          "incident_id": "case-9990f82a4fdce4565743fb6e",
+          "input_tokens": 1551
+        },
+        {
+          "incident_id": "case-9d0392e8070598be0667744f",
+          "input_tokens": 3469
+        },
+        {
+          "incident_id": "case-a05e10428a909747fc1dafa7",
+          "input_tokens": 363
+        },
+        {
+          "incident_id": "case-a12f333972fef14445418e75",
+          "input_tokens": 1371
+        },
+        {
+          "incident_id": "case-a59d3a35530e59cd8baba46f",
+          "input_tokens": 1111
+        },
+        {
+          "incident_id": "case-af07e206bd458dd0236f17fc",
+          "input_tokens": 1172
+        },
+        {
+          "incident_id": "case-af6de43bc84453dfeb7254aa",
+          "input_tokens": 3730
+        },
+        {
+          "incident_id": "case-b1f62e6d7ec8a9dea754b36e",
+          "input_tokens": 1077
+        },
+        {
+          "incident_id": "case-b82c24de30740ef5967e5615",
+          "input_tokens": 1013
+        },
+        {
+          "incident_id": "case-b8c3d74058f25cfb8539e944",
+          "input_tokens": 799
+        },
+        {
+          "incident_id": "case-c1ed947220acc40545b52aec",
+          "input_tokens": 1308
+        },
+        {
+          "incident_id": "case-c6f4c781a26d1f0487c1b90b",
+          "input_tokens": 1231
+        },
+        {
+          "incident_id": "case-cdeff90b3239c784584865a6",
+          "input_tokens": 380
+        },
+        {
+          "incident_id": "case-d3d74b816d10e5a0bb5ddb5a",
+          "input_tokens": 3611
+        },
+        {
+          "incident_id": "case-dc77badccbc5f94d22d277a4",
+          "input_tokens": 1371
+        },
+        {
+          "incident_id": "case-dc9c9babdc96a68caa843a04",
+          "input_tokens": 1153
+        },
+        {
+          "incident_id": "case-e0048240a8b82886a073f726",
+          "input_tokens": 1743
+        },
+        {
+          "incident_id": "case-e8e2c90e662e12e1ba2dc224",
+          "input_tokens": 1744
+        },
+        {
+          "incident_id": "case-efa453f718daae1213a01309",
+          "input_tokens": 1152
+        },
+        {
+          "incident_id": "case-f4e9d1f8aa8a100cd35e91e2",
+          "input_tokens": 1095
+        },
+        {
+          "incident_id": "case-f7f2dd2a1b87295db70d47fe",
+          "input_tokens": 1080
+        }
+      ],
+      "min": 363,
+      "median": 1307.5,
+      "max": 4179,
+      "total": 88646
+    },
+    "grouped-evidence-v1": {
+      "counts": [
+        {
+          "incident_id": "case-03540e25692344809d0ea340",
+          "input_tokens": 1156
+        },
+        {
+          "incident_id": "case-08fedfc6de945bf09a149c31",
+          "input_tokens": 799
+        },
+        {
+          "incident_id": "case-0958fe3cc89d77774873ee95",
+          "input_tokens": 1568
+        },
+        {
+          "incident_id": "case-0dbb0d05db8edbb72bcfecf0",
+          "input_tokens": 3370
+        },
+        {
+          "incident_id": "case-1004f104cd1ed6369d1cacac",
+          "input_tokens": 1044
+        },
+        {
+          "incident_id": "case-12ab5ea1b31981df30470329",
+          "input_tokens": 3016
+        },
+        {
+          "incident_id": "case-13239612d74de2140bff1738",
+          "input_tokens": 1280
+        },
+        {
+          "incident_id": "case-15c3897e9873636c5480c8eb",
+          "input_tokens": 1304
+        },
+        {
+          "incident_id": "case-1710bcf16c21797d8c0ab4e0",
+          "input_tokens": 1299
+        },
+        {
+          "incident_id": "case-24bfff9df5d6096e3f4a4999",
+          "input_tokens": 1160
+        },
+        {
+          "incident_id": "case-2ac537b05a59297b8b0fbfe4",
+          "input_tokens": 1438
+        },
+        {
+          "incident_id": "case-4603d2ed2e64629e73a94e89",
+          "input_tokens": 1726
+        },
+        {
+          "incident_id": "case-4bc1c13151804b8c193396ec",
+          "input_tokens": 1518
+        },
+        {
+          "incident_id": "case-4bd14ac8f62e924f6944d134",
+          "input_tokens": 845
+        },
+        {
+          "incident_id": "case-4dc9103fceec1fcc001e4d9c",
+          "input_tokens": 789
+        },
+        {
+          "incident_id": "case-4de37c30b016b299762d132b",
+          "input_tokens": 3388
+        },
+        {
+          "incident_id": "case-5785083e45a73b82b371cb32",
+          "input_tokens": 3722
+        },
+        {
+          "incident_id": "case-5f754aacc620f9581ad54b39",
+          "input_tokens": 1108
+        },
+        {
+          "incident_id": "case-5fd3176afd821ce8313ccaca",
+          "input_tokens": 843
+        },
+        {
+          "incident_id": "case-66539f38211d7f9f2786bdda",
+          "input_tokens": 3077
+        },
+        {
+          "incident_id": "case-66812a77c06efb1193524933",
+          "input_tokens": 3078
+        },
+        {
+          "incident_id": "case-6705000132198dadfe0c88f6",
+          "input_tokens": 1310
+        },
+        {
+          "incident_id": "case-75ce4ff25a7e483cd0ebb9b9",
+          "input_tokens": 1931
+        },
+        {
+          "incident_id": "case-818befce3f972f97cfc73974",
+          "input_tokens": 3629
+        },
+        {
+          "incident_id": "case-877b92d948bd07be84e38d6e",
+          "input_tokens": 1357
+        },
+        {
+          "incident_id": "case-882aabd2e7e873b4d268a039",
+          "input_tokens": 1152
+        },
+        {
+          "incident_id": "case-8d34f785254417e5bef152e6",
+          "input_tokens": 3966
+        },
+        {
+          "incident_id": "case-97aab735d44d5f129a77d9d3",
+          "input_tokens": 799
+        },
+        {
+          "incident_id": "case-97d367c9e42f77c6e8dc9c17",
+          "input_tokens": 3339
+        },
+        {
+          "incident_id": "case-9990f82a4fdce4565743fb6e",
+          "input_tokens": 1522
+        },
+        {
+          "incident_id": "case-9d0392e8070598be0667744f",
+          "input_tokens": 3267
+        },
+        {
+          "incident_id": "case-a05e10428a909747fc1dafa7",
+          "input_tokens": 379
+        },
+        {
+          "incident_id": "case-a12f333972fef14445418e75",
+          "input_tokens": 1368
+        },
+        {
+          "incident_id": "case-a59d3a35530e59cd8baba46f",
+          "input_tokens": 1102
+        },
+        {
+          "incident_id": "case-af07e206bd458dd0236f17fc",
+          "input_tokens": 1162
+        },
+        {
+          "incident_id": "case-af6de43bc84453dfeb7254aa",
+          "input_tokens": 3535
+        },
+        {
+          "incident_id": "case-b1f62e6d7ec8a9dea754b36e",
+          "input_tokens": 1067
+        },
+        {
+          "incident_id": "case-b82c24de30740ef5967e5615",
+          "input_tokens": 992
+        },
+        {
+          "incident_id": "case-b8c3d74058f25cfb8539e944",
+          "input_tokens": 796
+        },
+        {
+          "incident_id": "case-c1ed947220acc40545b52aec",
+          "input_tokens": 1287
+        },
+        {
+          "incident_id": "case-c6f4c781a26d1f0487c1b90b",
+          "input_tokens": 1209
+        },
+        {
+          "incident_id": "case-cdeff90b3239c784584865a6",
+          "input_tokens": 396
+        },
+        {
+          "incident_id": "case-d3d74b816d10e5a0bb5ddb5a",
+          "input_tokens": 3410
+        },
+        {
+          "incident_id": "case-dc77badccbc5f94d22d277a4",
+          "input_tokens": 1368
+        },
+        {
+          "incident_id": "case-dc9c9babdc96a68caa843a04",
+          "input_tokens": 1138
+        },
+        {
+          "incident_id": "case-e0048240a8b82886a073f726",
+          "input_tokens": 1723
+        },
+        {
+          "incident_id": "case-e8e2c90e662e12e1ba2dc224",
+          "input_tokens": 1724
+        },
+        {
+          "incident_id": "case-efa453f718daae1213a01309",
+          "input_tokens": 1137
+        },
+        {
+          "incident_id": "case-f4e9d1f8aa8a100cd35e91e2",
+          "input_tokens": 1068
+        },
+        {
+          "incident_id": "case-f7f2dd2a1b87295db70d47fe",
+          "input_tokens": 1070
+        }
+      ],
+      "min": 379,
+      "median": 1301.5,
+      "max": 3966,
+      "total": 85731
+    },
+    "selected-v2-zero-shot-v1": {
+      "counts": [
+        {
+          "incident_id": "case-03540e25692344809d0ea340",
+          "input_tokens": 1166
+        },
+        {
+          "incident_id": "case-08fedfc6de945bf09a149c31",
+          "input_tokens": 802
+        },
+        {
+          "incident_id": "case-0958fe3cc89d77774873ee95",
+          "input_tokens": 1371
+        },
+        {
+          "incident_id": "case-0dbb0d05db8edbb72bcfecf0",
+          "input_tokens": 1148
+        },
+        {
+          "incident_id": "case-1004f104cd1ed6369d1cacac",
+          "input_tokens": 839
+        },
+        {
+          "incident_id": "case-12ab5ea1b31981df30470329",
+          "input_tokens": 795
+        },
+        {
+          "incident_id": "case-13239612d74de2140bff1738",
+          "input_tokens": 1152
+        },
+        {
+          "incident_id": "case-15c3897e9873636c5480c8eb",
+          "input_tokens": 1307
+        },
+        {
+          "incident_id": "case-1710bcf16c21797d8c0ab4e0",
+          "input_tokens": 1302
+        },
+        {
+          "incident_id": "case-24bfff9df5d6096e3f4a4999",
+          "input_tokens": 1170
+        },
+        {
+          "incident_id": "case-2ac537b05a59297b8b0fbfe4",
+          "input_tokens": 1301
+        },
+        {
+          "incident_id": "case-4603d2ed2e64629e73a94e89",
+          "input_tokens": 1547
+        },
+        {
+          "incident_id": "case-4bc1c13151804b8c193396ec",
+          "input_tokens": 1547
+        },
+        {
+          "incident_id": "case-4bd14ac8f62e924f6944d134",
+          "input_tokens": 842
+        },
+        {
+          "incident_id": "case-4dc9103fceec1fcc001e4d9c",
+          "input_tokens": 792
+        },
+        {
+          "incident_id": "case-4de37c30b016b299762d132b",
+          "input_tokens": 1162
+        },
+        {
+          "incident_id": "case-5785083e45a73b82b371cb32",
+          "input_tokens": 1547
+        },
+        {
+          "incident_id": "case-5f754aacc620f9581ad54b39",
+          "input_tokens": 1117
+        },
+        {
+          "incident_id": "case-5fd3176afd821ce8313ccaca",
+          "input_tokens": 840
+        },
+        {
+          "incident_id": "case-66539f38211d7f9f2786bdda",
+          "input_tokens": 842
+        },
+        {
+          "incident_id": "case-66812a77c06efb1193524933",
+          "input_tokens": 802
+        },
+        {
+          "incident_id": "case-6705000132198dadfe0c88f6",
+          "input_tokens": 1112
+        },
+        {
+          "incident_id": "case-75ce4ff25a7e483cd0ebb9b9",
+          "input_tokens": 1740
+        },
+        {
+          "incident_id": "case-818befce3f972f97cfc73974",
+          "input_tokens": 1370
+        },
+        {
+          "incident_id": "case-877b92d948bd07be84e38d6e",
+          "input_tokens": 1162
+        },
+        {
+          "incident_id": "case-882aabd2e7e873b4d268a039",
+          "input_tokens": 1162
+        },
+        {
+          "incident_id": "case-8d34f785254417e5bef152e6",
+          "input_tokens": 1743
+        },
+        {
+          "incident_id": "case-97aab735d44d5f129a77d9d3",
+          "input_tokens": 802
+        },
+        {
+          "incident_id": "case-97d367c9e42f77c6e8dc9c17",
+          "input_tokens": 1114
+        },
+        {
+          "incident_id": "case-9990f82a4fdce4565743fb6e",
+          "input_tokens": 1551
+        },
+        {
+          "incident_id": "case-9d0392e8070598be0667744f",
+          "input_tokens": 1080
+        },
+        {
+          "incident_id": "case-a05e10428a909747fc1dafa7",
+          "input_tokens": 363
+        },
+        {
+          "incident_id": "case-a12f333972fef14445418e75",
+          "input_tokens": 1371
+        },
+        {
+          "incident_id": "case-a59d3a35530e59cd8baba46f",
+          "input_tokens": 1111
+        },
+        {
+          "incident_id": "case-af07e206bd458dd0236f17fc",
+          "input_tokens": 1172
+        },
+        {
+          "incident_id": "case-af6de43bc84453dfeb7254aa",
+          "input_tokens": 1298
+        },
+        {
+          "incident_id": "case-b1f62e6d7ec8a9dea754b36e",
+          "input_tokens": 1077
+        },
+        {
+          "incident_id": "case-b82c24de30740ef5967e5615",
+          "input_tokens": 795
+        },
+        {
+          "incident_id": "case-b8c3d74058f25cfb8539e944",
+          "input_tokens": 799
+        },
+        {
+          "incident_id": "case-c1ed947220acc40545b52aec",
+          "input_tokens": 1166
+        },
+        {
+          "incident_id": "case-c6f4c781a26d1f0487c1b90b",
+          "input_tokens": 1081
+        },
+        {
+          "incident_id": "case-cdeff90b3239c784584865a6",
+          "input_tokens": 380
+        },
+        {
+          "incident_id": "case-d3d74b816d10e5a0bb5ddb5a",
+          "input_tokens": 1168
+        },
+        {
+          "incident_id": "case-dc77badccbc5f94d22d277a4",
+          "input_tokens": 1371
+        },
+        {
+          "incident_id": "case-dc9c9babdc96a68caa843a04",
+          "input_tokens": 1153
+        },
+        {
+          "incident_id": "case-e0048240a8b82886a073f726",
+          "input_tokens": 1743
+        },
+        {
+          "incident_id": "case-e8e2c90e662e12e1ba2dc224",
+          "input_tokens": 1744
+        },
+        {
+          "incident_id": "case-efa453f718daae1213a01309",
+          "input_tokens": 1152
+        },
+        {
+          "incident_id": "case-f4e9d1f8aa8a100cd35e91e2",
+          "input_tokens": 801
+        },
+        {
+          "incident_id": "case-f7f2dd2a1b87295db70d47fe",
+          "input_tokens": 1080
+        }
+      ],
+      "min": 363,
+      "median": 1152.5,
+      "max": 1744,
+      "total": 57052
+    },
+    "selected-v2-grouped-evidence-v1": {
+      "counts": [
+        {
+          "incident_id": "case-03540e25692344809d0ea340",
+          "input_tokens": 1156
+        },
+        {
+          "incident_id": "case-08fedfc6de945bf09a149c31",
+          "input_tokens": 799
+        },
+        {
+          "incident_id": "case-0958fe3cc89d77774873ee95",
+          "input_tokens": 1368
+        },
+        {
+          "incident_id": "case-0dbb0d05db8edbb72bcfecf0",
+          "input_tokens": 1133
+        },
+        {
+          "incident_id": "case-1004f104cd1ed6369d1cacac",
+          "input_tokens": 842
+        },
+        {
+          "incident_id": "case-12ab5ea1b31981df30470329",
+          "input_tokens": 792
+        },
+        {
+          "incident_id": "case-13239612d74de2140bff1738",
+          "input_tokens": 1138
+        },
+        {
+          "incident_id": "case-15c3897e9873636c5480c8eb",
+          "input_tokens": 1304
+        },
+        {
+          "incident_id": "case-1710bcf16c21797d8c0ab4e0",
+          "input_tokens": 1299
+        },
+        {
+          "incident_id": "case-24bfff9df5d6096e3f4a4999",
+          "input_tokens": 1160
+        },
+        {
+          "incident_id": "case-2ac537b05a59297b8b0fbfe4",
+          "input_tokens": 1297
+        },
+        {
+          "incident_id": "case-4603d2ed2e64629e73a94e89",
+          "input_tokens": 1519
+        },
+        {
+          "incident_id": "case-4bc1c13151804b8c193396ec",
+          "input_tokens": 1518
+        },
+        {
+          "incident_id": "case-4bd14ac8f62e924f6944d134",
+          "input_tokens": 845
+        },
+        {
+          "incident_id": "case-4dc9103fceec1fcc001e4d9c",
+          "input_tokens": 789
+        },
+        {
+          "incident_id": "case-4de37c30b016b299762d132b",
+          "input_tokens": 1153
+        },
+        {
+          "incident_id": "case-5785083e45a73b82b371cb32",
+          "input_tokens": 1519
+        },
+        {
+          "incident_id": "case-5f754aacc620f9581ad54b39",
+          "input_tokens": 1108
+        },
+        {
+          "incident_id": "case-5fd3176afd821ce8313ccaca",
+          "input_tokens": 843
+        },
+        {
+          "incident_id": "case-66539f38211d7f9f2786bdda",
+          "input_tokens": 845
+        },
+        {
+          "incident_id": "case-66812a77c06efb1193524933",
+          "input_tokens": 799
+        },
+        {
+          "incident_id": "case-6705000132198dadfe0c88f6",
+          "input_tokens": 1102
+        },
+        {
+          "incident_id": "case-75ce4ff25a7e483cd0ebb9b9",
+          "input_tokens": 1719
+        },
+        {
+          "incident_id": "case-818befce3f972f97cfc73974",
+          "input_tokens": 1367
+        },
+        {
+          "incident_id": "case-877b92d948bd07be84e38d6e",
+          "input_tokens": 1152
+        },
+        {
+          "incident_id": "case-882aabd2e7e873b4d268a039",
+          "input_tokens": 1152
+        },
+        {
+          "incident_id": "case-8d34f785254417e5bef152e6",
+          "input_tokens": 1722
+        },
+        {
+          "incident_id": "case-97aab735d44d5f129a77d9d3",
+          "input_tokens": 799
+        },
+        {
+          "incident_id": "case-97d367c9e42f77c6e8dc9c17",
+          "input_tokens": 1104
+        },
+        {
+          "incident_id": "case-9990f82a4fdce4565743fb6e",
+          "input_tokens": 1522
+        },
+        {
+          "incident_id": "case-9d0392e8070598be0667744f",
+          "input_tokens": 1070
+        },
+        {
+          "incident_id": "case-a05e10428a909747fc1dafa7",
+          "input_tokens": 379
+        },
+        {
+          "incident_id": "case-a12f333972fef14445418e75",
+          "input_tokens": 1368
+        },
+        {
+          "incident_id": "case-a59d3a35530e59cd8baba46f",
+          "input_tokens": 1102
+        },
+        {
+          "incident_id": "case-af07e206bd458dd0236f17fc",
+          "input_tokens": 1162
+        },
+        {
+          "incident_id": "case-af6de43bc84453dfeb7254aa",
+          "input_tokens": 1295
+        },
+        {
+          "incident_id": "case-b1f62e6d7ec8a9dea754b36e",
+          "input_tokens": 1067
+        },
+        {
+          "incident_id": "case-b82c24de30740ef5967e5615",
+          "input_tokens": 792
+        },
+        {
+          "incident_id": "case-b8c3d74058f25cfb8539e944",
+          "input_tokens": 796
+        },
+        {
+          "incident_id": "case-c1ed947220acc40545b52aec",
+          "input_tokens": 1157
+        },
+        {
+          "incident_id": "case-c6f4c781a26d1f0487c1b90b",
+          "input_tokens": 1070
+        },
+        {
+          "incident_id": "case-cdeff90b3239c784584865a6",
+          "input_tokens": 396
+        },
+        {
+          "incident_id": "case-d3d74b816d10e5a0bb5ddb5a",
+          "input_tokens": 1159
+        },
+        {
+          "incident_id": "case-dc77badccbc5f94d22d277a4",
+          "input_tokens": 1368
+        },
+        {
+          "incident_id": "case-dc9c9babdc96a68caa843a04",
+          "input_tokens": 1138
+        },
+        {
+          "incident_id": "case-e0048240a8b82886a073f726",
+          "input_tokens": 1723
+        },
+        {
+          "incident_id": "case-e8e2c90e662e12e1ba2dc224",
+          "input_tokens": 1724
+        },
+        {
+          "incident_id": "case-efa453f718daae1213a01309",
+          "input_tokens": 1137
+        },
+        {
+          "incident_id": "case-f4e9d1f8aa8a100cd35e91e2",
+          "input_tokens": 798
+        },
+        {
+          "incident_id": "case-f7f2dd2a1b87295db70d47fe",
+          "input_tokens": 1070
+        }
+      ],
+      "min": 379,
+      "median": 1138.0,
+      "max": 1724,
+      "total": 56636
+    }
+  }
+}

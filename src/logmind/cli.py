@@ -25,6 +25,21 @@ app = typer.Typer(no_args_is_help=True)
 
 
 @app.command()
+def phase1_tokens(
+    run: Annotated[Path, typer.Option(help="Existing prepared train/validation audit directory")],
+) -> None:
+    """Count exact cached-tokenizer input tokens on CPU without model inference."""
+    from logmind.phase1_tokens import measure_tokens
+
+    try:
+        result = measure_tokens(run)
+    except (OSError, ValueError, ImportError) as error:
+        typer.echo(str(error), err=True)
+        raise typer.Exit(1) from error
+    typer.echo(f"Counted tokens for {result['n']} {result['split']} inputs. No inference.")
+
+
+@app.command()
 def phase1_audit(
     output: Annotated[Path, typer.Option(help="New audited experiment directory")],
     dataset: Annotated[Path, typer.Option()] = Path("data/frozen/v1"),

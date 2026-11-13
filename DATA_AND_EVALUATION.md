@@ -47,6 +47,14 @@ that arm's gold-evidence field; this is never the retention denominator. The fir
 conservative policy retains all frozen train/validation observations. Its separate
 augmented train probe demonstrates filtering without estimating quality or latency.
 
+`context-v2` uses an explicit whole-note allowlist for documentation/display prose;
+unknown metadata, diagnostic signals or extra structured fields remain protected.
+The v2 report audits all 50 train and all 50 validation inputs against original
+gold. Actual input-token counts use the pinned cached tokenizer and runtime chat
+flags, including system instructions and generation markers. Token/observation
+reduction is not evidence of improved diagnosis, factual support or latency; those
+require the subsequent matched inference/review comparison.
+
 Phase 1 development is specified in experiments/PHASE1_PROTOCOL.md. The first
 two-arm experiment retains the original system instruction and all observations:
 the original full JSON input is compared with grouping by observation kind.

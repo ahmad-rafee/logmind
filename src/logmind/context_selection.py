@@ -29,10 +29,39 @@ LOG_CONTEXT_FIELDS = {
     "message",
     "reason",
 }
+# Whole-note allowlist for supplied documentation/display prose. Unknown metadata
+# remains protected. Keep these patterns versioned here, independent of the generator.
+BENIGN_NOTES = re.compile(
+    r"(?:The workload documentation lists the owning team as [a-z][a-z0-9_-]* "
+    r"and the handbook edition as [1-9][0-9]*\."
+    r"|The display preferences specify the [a-z][a-z0-9_-]* theme "
+    r"and a [A-Za-z]+ translation catalogue\."
+    r"|The documentation index groups this component under section [1-9][0-9]* "
+    r"of the service handbook\."
+    r"|The release notes include a formatting update for the [A-Za-z]+ help pages "
+    r"maintained by [a-z][a-z0-9_-]*\."
+    r"|The supplied workload notes use the [a-z][a-z0-9_-]* diagram palette "
+    r"and reference handbook edition [1-9][0-9]*\.)"
+)
+
+
+def non_diagnostic_note(observation) -> bool:
+    details = observation.details
+    note = details.get("note")
+    return (
+        observation.kind == "metadata"
+        and set(details) == {"source", "note"}
+        and details.get("source") == "supplied_workload_notes"
+        and isinstance(note, str)
+        and BENIGN_NOTES.fullmatch(note) is not None
+        and re.fullmatch(r"Workload note [1-9][0-9]*: " + re.escape(note), observation.text)
+        is not None
+        and not SIGNAL.search(observation.text)
+    )
 
 
 class SelectorConfig(StrictModel):
-    version: Literal["context-v1"] = "context-v1"
+    version: Literal["context-v1", "context-v2"] = "context-v1"
     neighbors: Annotated[int, Field(ge=0, le=5)] = 2
 
 
@@ -62,8 +91,11 @@ def select_context(visible: PromptInput, config: SelectorConfig | None = None) -
     reasons = [[] for _ in visible.observations]
     streams = defaultdict(list)
     signal_indices = set()
+    benign_notes = set()
     for index, observation in enumerate(visible.observations):
-        if observation.kind in {"metadata", "status", "termination"}:
+        if config.version == "context-v2" and non_diagnostic_note(observation):
+            benign_notes.add(index)
+        elif observation.kind in {"metadata", "status", "termination"}:
             reasons[index].append(observation.kind)
         details = observation.details
         if any(
@@ -112,9 +144,14 @@ def select_context(visible: PromptInput, config: SelectorConfig | None = None) -
             SelectionDecision(
                 observation_id=o.id,
                 action="keep" if why else "drop",
-                reasons=why or ["no_anchor_signal_or_neighbor"],
+                reasons=why
+                or [
+                    "non_diagnostic_workload_note"
+                    if index in benign_notes
+                    else "no_anchor_signal_or_neighbor"
+                ],
             )
-            for o, why in zip(visible.observations, reasons, strict=True)
+            for index, (o, why) in enumerate(zip(visible.observations, reasons, strict=True))
         ],
         fallback=fallback,
     )

@@ -108,6 +108,16 @@ The initial policy retains every observation in frozen v1 train/validation; its
 ability to remove routine interior logs is checked by a separate augmented-train
 probe in `scripts/check_context_selection.py`, without quality or benchmark claims.
 
+`context-v2` removes only allowlisted documentation/display workload notes whose
+source, exact detail fields, complete note prose and displayed text agree, with no
+diagnostic signal. Other metadata stays protected. `selector_config` maps the new
+`selected-v2-*` arm names to v2; existing selected arm names still use v1.
+`phase1_tokens.measure_tokens` verifies a prepared audit's source/config/input and
+message hashes, loads only the pinned cached tokenizer, then counts complete chat
+input tokens on CPU using the same template/special-token settings as inference.
+It saves per-case counts in `token-audit.json`, without loading model weights or
+generating predictions. The original gold remains the retention denominator.
+
 The record envelope retains a parsed response with the wrong incident ID when
 reference errors are present. Evaluation reparses its raw response, detects that
 mismatch again, and counts it as invalid in the full denominator. This lets an
