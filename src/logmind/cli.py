@@ -26,6 +26,38 @@ app = typer.Typer(no_args_is_help=True)
 
 
 @app.command()
+def training_plan_lock(
+    output: Annotated[Path, typer.Option(help="New immutable scientific-plan JSON")],
+) -> None:
+    """Fix training/validation/final-confirmation decisions; does not start training."""
+    from logmind.training_plan import create_plan
+
+    try:
+        result = create_plan(Path.cwd(), output)
+    except (OSError, ValueError) as error:
+        typer.echo(str(error), err=True)
+        raise typer.Exit(1) from error
+    typer.echo(
+        f"Locked {result['settings']['experiment_id']}; execution-source lock still required."
+    )
+
+
+@app.command()
+def training_plan_verify(
+    plan: Path = Path("experiments/configs/phase2-lora-v1.json"),
+) -> None:
+    """Verify fixed scientific settings, reviewed supervision and preparation pins."""
+    from logmind.training_plan import verify_plan
+
+    try:
+        verify_plan(Path.cwd(), plan)
+    except (OSError, ValueError) as error:
+        typer.echo(str(error), err=True)
+        raise typer.Exit(1) from error
+    typer.echo("Training plan and all preparation/data/review pins verified. No training.")
+
+
+@app.command()
 def training_target_audit(
     output: Annotated[Path, typer.Option(help="New train-target audit directory")],
 ) -> None:

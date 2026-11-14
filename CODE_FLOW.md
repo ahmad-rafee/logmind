@@ -282,3 +282,26 @@ headroom threshold selects measured BF16 LoRA feasibility, and no adapter is sav
 See [protocol](experiments/PHASE2_MEMORY_PROTOCOL.md) and
 [results](experiments/PHASE2_MEMORY_REPORT.md). Full training and validation/test
 evaluation are separate later steps.
+
+
+## 9. Train supervision audit and scientific plan
+
+`training_targets.target_v2` preserves every original supervised field except the
+explanation's duplicated root-cause sentence. All literal evidence excerpts remain.
+`encode_train` uses the same full input prefix and rejects answers above 512 tokens
+including EOS or sequences above 8192; it never truncates. `audit_targets` reads
+only train for target construction/tokenization and emits exact targets plus an
+unfilled review worksheet. `summarize_target_reviews` requires all 50 unchanged
+targets/contexts and explicit factual/read-only approvals with reviewer notes.
+
+`training_plan.create_plan` verifies the externally pinned completed review/archive
+and frozen dataset, then writes an exclusive scientific-plan JSON with preparation
+source/dependency/protocol hashes and fixed training/selection/evaluation settings.
+`verify_plan` rejects changed pins, settings or benchmark IDs. `select_checkpoint`
+requires full-denominator results for epochs 1, 2 and 3, then selects greatest
+validation correct count, greatest valid output count and earliest epoch.
+
+The plan does not run gradients or inference. Its next implementation step must
+lock the complete training runner's execution sources before gradients and the
+selected adapter's checksum before final test. See the
+[training protocol](experiments/PHASE2_TRAINING_PROTOCOL.md).

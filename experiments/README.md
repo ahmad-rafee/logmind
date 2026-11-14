@@ -9,7 +9,10 @@ checkpoint is produced. Use `TRAINING_PILOT_DIR` to choose a fresh output direct
 The [raw archive](reports/phase2-lora-memory-v1/) includes a CPU-verified captured
 reproduction bundle. The [complete train-target audit](PHASE2_TARGET_REPORT.md) now resolves the
 output budget: maximum 484 tokens including EOS, all 50 targets reviewed.
-Next: lock full-training settings.
+The [fixed training protocol](PHASE2_TRAINING_PROTOCOL.md) and
+[scientific plan](configs/phase2-lora-v1.json) now lock epochs, validation selection
+and final evaluation. `make training-plan-verify` checks the preparation/data/review
+pins. The full-training runner and its execution-source lock are the next step.
 
 Phase 1 is complete: see [PHASE1_REPORT.md](PHASE1_REPORT.md), the
 [locked final protocol](PHASE1_FINAL_PROTOCOL.md), and

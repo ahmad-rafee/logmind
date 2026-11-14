@@ -34,10 +34,20 @@ PHASE1_FINAL_LOCK ?= experiments/configs/phase1-final-v1.json
 PHASE1_FINAL_RUN_DIR ?= experiments/runs/phase1-final-v1
 TRAINING_PILOT_DIR ?= experiments/runs/phase2-lora-memory-v1
 TRAINING_TARGET_AUDIT_DIR ?= experiments/runs/phase2-targets-v2
+TRAINING_PLAN ?= experiments/configs/phase2-lora-v1.json
 
 .DEFAULT_GOAL := help
 .PHONY: training-setup training-memory-pilot
 .PHONY: training-target-audit
+.PHONY: training-plan-lock training-plan-verify
+
+# A scientific plan fixes choices before the full-training runner is implemented.
+# Its execution-source snapshot is a separate required gate before gradients.
+training-plan-lock: ## Create a new fixed training/selection/evaluation plan; refuses replacement
+	$(UV) run --locked logmind training-plan-lock --output "$(TRAINING_PLAN)"
+
+training-plan-verify: ## Verify the fixed plan, preparation code and approved target/data pins
+	$(UV) run --locked logmind training-plan-verify --plan "$(TRAINING_PLAN)"
 
 training-target-audit: ## Audit full train JSON targets without truncation or generation changes
 	$(UV) run --locked --extra model logmind training-target-audit --output "$(TRAINING_TARGET_AUDIT_DIR)"

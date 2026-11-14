@@ -73,7 +73,11 @@ optional; the pilot needs both `model` and `training` extras. The CUDA memory
 measurement includes forward, backward and AdamW updates with optimizer state
 retained. The [train-target audit](experiments/PHASE2_TARGET_REPORT.md) is complete: all
 50 answers were reviewed and the longest now uses 484 tokens including EOS,
-within the unchanged 512-token cap. Next: lock the full training/validation protocol.
+within the unchanged 512-token cap. The [training protocol](experiments/PHASE2_TRAINING_PROTOCOL.md)
+and [scientific plan](experiments/configs/phase2-lora-v1.json) fix three epochs
+(39 optimizer steps), validation-only checkpoint selection and matched final
+confirmation/review/benchmarks. Run `make training-plan-verify` to check its pins.
+Next: implement/test the runner and pin its executable sources before training.
 No adapter checkpoint or full training run exists yet.
 
 ## Setup and commands
@@ -109,6 +113,8 @@ Run `make` or `make help` for the command list. Checks return a nonzero exit cod
 | `make rules` | Run rules on frozen validation data and save predictions, raw records, metrics, and review sample. |
 | `make evaluate` | Recompute metrics from the run's authoritative records.jsonl. |
 | `make training-setup` | Install locked CUDA model and PEFT training dependencies. |
+| `make training-plan-lock` | Create a scientific plan at TRAINING_PLAN; refuses replacement. |
+| `make training-plan-verify` | Verify scientific settings, preparation sources and data/review pins. |
 | `make training-target-audit` | Audit v2 train targets on CPU; override TRAINING_TARGET_AUDIT_DIR for a fresh run. |
 | `make training-memory-pilot` | Run disposable train-only LoRA steps; override TRAINING_PILOT_DIR for a new run. |
 | `make model-setup` | Install the pinned optional CUDA model runtime. |
