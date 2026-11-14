@@ -1,0 +1,11 @@
+{
+  "workspace_tests_passed": 305,
+  "captured_training_tests_passed": 14,
+  "ruff_lint": "passed",
+  "ruff_format": "passed",
+  "wheel_and_sdist_build": "passed",
+  "execution_lock_sha256": "6ec7c03a74f334bff99310b6da9fe10a48a901c487b97a53bd81606e187b72e3",
+  "full_training_started": false,
+  "real_dataset_inference_performed": false,
+  "model_tests": "Actual tiny random Qwen3/PEFT CPU updates, AdamW state, frozen base, safetensors reload and cached generation; fake full orchestration; not a full CUDA experiment"
+}

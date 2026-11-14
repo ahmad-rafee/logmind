@@ -77,8 +77,22 @@ within the unchanged 512-token cap. The [training protocol](experiments/PHASE2_T
 and [scientific plan](experiments/configs/phase2-lora-v1.json) fix three epochs
 (39 optimizer steps), validation-only checkpoint selection and matched final
 confirmation/review/benchmarks. Run `make training-plan-verify` to check its pins.
-Next: implement/test the runner and pin its executable sources before training.
-No adapter checkpoint or full training run exists yet.
+The runner is implemented and tested; its
+[execution-source lock](experiments/configs/phase2-lora-execution-v1.json) fixes
+the code and installed runtime. See [runner verification](experiments/PHASE2_RUNNER_REPORT.md).
+No experiment adapter checkpoint or full training run exists yet.
+
+```bash
+make training-execution-verify
+# The next command launches the full experiment when you are ready to run it:
+make training-run TRAINING_RUN_DIR=experiments/runs/my-phase2-lora-v1
+```
+
+The runner performs 39 train updates and 200 validation predictions, selects an
+epoch by the locked validation rules and saves all three adapter checkpoints.
+It has no test-inference mode. Failed/partial runs remain on disk; use a new
+output path rather than resuming or replacing one. Final test confirmation needs
+a separate selected-adapter/execution lock after validation.
 
 ## Setup and commands
 
@@ -113,6 +127,9 @@ Run `make` or `make help` for the command list. Checks return a nonzero exit cod
 | `make rules` | Run rules on frozen validation data and save predictions, raw records, metrics, and review sample. |
 | `make evaluate` | Recompute metrics from the run's authoritative records.jsonl. |
 | `make training-setup` | Install locked CUDA model and PEFT training dependencies. |
+| `make training-execution-lock` | Create a new source/runtime lock at TRAINING_EXECUTION_LOCK; refuses replacement. |
+| `make training-execution-verify` | Check execution sources, scientific plan and installed runtime without loading weights. |
+| `make training-run` | Run the locked train/validation experiment in a fresh TRAINING_RUN_DIR; no test inference. |
 | `make training-plan-lock` | Create a scientific plan at TRAINING_PLAN; refuses replacement. |
 | `make training-plan-verify` | Verify scientific settings, preparation sources and data/review pins. |
 | `make training-target-audit` | Audit v2 train targets on CPU; override TRAINING_TARGET_AUDIT_DIR for a fresh run. |

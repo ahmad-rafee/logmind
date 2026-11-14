@@ -12,7 +12,11 @@ output budget: maximum 484 tokens including EOS, all 50 targets reviewed.
 The [fixed training protocol](PHASE2_TRAINING_PROTOCOL.md) and
 [scientific plan](configs/phase2-lora-v1.json) now lock epochs, validation selection
 and final evaluation. `make training-plan-verify` checks the preparation/data/review
-pins. The full-training runner and its execution-source lock are the next step.
+pins. The [training runner](PHASE2_RUNNER_REPORT.md) is implemented and tested, with
+a separate [execution lock](configs/phase2-lora-execution-v1.json).
+`make training-execution-verify` checks its code/runtime pins without loading
+weights; `make training-run` launches the fixed 39-update / 200-validation-prediction
+experiment in a new directory. No full run or final test inference has started.
 
 Phase 1 is complete: see [PHASE1_REPORT.md](PHASE1_REPORT.md), the
 [locked final protocol](PHASE1_FINAL_PROTOCOL.md), and

@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "scope": "CPU preparation only; no model loaded, no training or validation inference",
+  "execution_lock_sha256": "6ec7c03a74f334bff99310b6da9fe10a48a901c487b97a53bd81606e187b72e3",
+  "execution_files": 52,
+  "source_and_runtime_verified": true,
+  "approved_inputs_and_warmup_verified": true,
+  "reproduction_copy": "/tmp/logmind-training-runner-repro-cfrvw0nm",
+  "full_training_started": false
+}

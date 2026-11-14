@@ -305,3 +305,34 @@ The plan does not run gradients or inference. Its next implementation step must
 lock the complete training runner's execution sources before gradients and the
 selected adapter's checksum before final test. See the
 [training protocol](experiments/PHASE2_TRAINING_PROTOCOL.md).
+
+
+## 10. Locked train/validation execution
+
+`training_runner.create_execution_lock` verifies the published scientific plan and
+approved target archive, then pins every package Python source, the Makefile,
+training tests/fixture, preparation dependencies and actual installed runtime
+versions. `prepare_training` checks these pins before copying train/validation,
+the approved target token IDs, fixed train warmup and a writable reproduction
+snapshot. Workers verify the same inputs and loaded source path before weights
+are loaded, and exclusive stage markers prevent accidental reentry.
+
+The orchestrator runs a fresh base validation process first, then one training
+process whose optimizer remains alive across all three epochs. The training
+worker regenerates every approved train target/token ID before adding adapters.
+`epoch_groups` shuffles each epoch deterministically; `train_group` averages by
+actual group size, verifies adapter-only optimization and finite gradients/updates,
+and records each loss before backward so failed partial groups remain inspectable.
+
+After each epoch, `save_checkpoint` writes only adapter safetensors, checks saved
+tensors against RAM and seals the adapter/config/manifest with an external index
+pin. Validation uses the current adapter, verified equal to the saved checkpoint,
+with eval mode and preserved Python/NumPy/Torch RNG. Cache is enabled for
+generation; optimizer state remains retained and its presence is disclosed in
+validation telemetry. These timings are not the final isolated inference benchmark.
+
+After all epochs, the parent verifies checkpoints, recomputes validation metrics
+from raw outputs and calls the locked selector. `selection.json` binds the chosen
+checkpoint inventory and validation decision to the execution/scientific locks.
+It is explicitly pending a separate final-test execution lock. The runner has no
+test mode, does not overwrite outputs and preserves failures without resuming.

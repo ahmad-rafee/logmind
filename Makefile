@@ -35,11 +35,25 @@ PHASE1_FINAL_RUN_DIR ?= experiments/runs/phase1-final-v1
 TRAINING_PILOT_DIR ?= experiments/runs/phase2-lora-memory-v1
 TRAINING_TARGET_AUDIT_DIR ?= experiments/runs/phase2-targets-v2
 TRAINING_PLAN ?= experiments/configs/phase2-lora-v1.json
+TRAINING_EXECUTION_LOCK ?= experiments/configs/phase2-lora-execution-v1.json
+TRAINING_RUN_DIR ?= experiments/runs/phase2-lora-v1
 
 .DEFAULT_GOAL := help
 .PHONY: training-setup training-memory-pilot
 .PHONY: training-target-audit
 .PHONY: training-plan-lock training-plan-verify
+.PHONY: training-execution-lock training-execution-verify training-run
+
+training-execution-lock: ## Pin all execution sources and installed runtime; refuses replacement
+	$(UV) run --locked --extra model --extra training logmind training-execution-lock --output "$(TRAINING_EXECUTION_LOCK)"
+
+training-execution-verify: ## Verify executable, scientific-plan and runtime pins without training
+	$(UV) run --locked --extra model --extra training logmind training-execution-verify --lock "$(TRAINING_EXECUTION_LOCK)"
+
+# This launches the full 39-update / 200-validation-prediction experiment.
+# It has no test-inference mode and never resumes or replaces a prior run.
+training-run: ## Run the locked 3-epoch experiment in a fresh TRAINING_RUN_DIR
+	$(UV) run --locked --extra model --extra training logmind training-run --lock "$(TRAINING_EXECUTION_LOCK)" --output "$(TRAINING_RUN_DIR)"
 
 # A scientific plan fixes choices before the full-training runner is implemented.
 # Its execution-source snapshot is a separate required gate before gradients.

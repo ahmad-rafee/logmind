@@ -26,6 +26,57 @@ app = typer.Typer(no_args_is_help=True)
 
 
 @app.command()
+def training_execution_lock(
+    output: Annotated[Path, typer.Option(help="New execution-source lock JSON")],
+) -> None:
+    """Pin the tested runner and installed runtime before full-training gradients."""
+    from logmind.training_runner import create_execution_lock
+
+    try:
+        result = create_execution_lock(Path.cwd(), output)
+    except (OSError, ValueError, ImportError) as error:
+        typer.echo(str(error), err=True)
+        raise typer.Exit(1) from error
+    typer.echo(f"Locked {len(result['files'])} execution files. No training.")
+
+
+@app.command()
+def training_execution_verify(
+    lock: Path = Path("experiments/configs/phase2-lora-execution-v1.json"),
+) -> None:
+    """Verify all runner, scientific-plan and runtime pins without loading weights."""
+    from logmind.training_runner import verify_execution_lock
+
+    try:
+        verify_execution_lock(Path.cwd(), lock)
+    except (OSError, ValueError, ImportError) as error:
+        typer.echo(str(error), err=True)
+        raise typer.Exit(1) from error
+    typer.echo("Execution sources, scientific plan and installed runtime verified. No training.")
+
+
+@app.command()
+def training_run(
+    output: Annotated[Path, typer.Option(help="New full-training/validation run directory")],
+    lock: Annotated[Path, typer.Option()] = Path(
+        "experiments/configs/phase2-lora-execution-v1.json"
+    ),
+) -> None:
+    """Run the locked 3-epoch LoRA experiment and validation-only checkpoint selection."""
+    from logmind.training_runner import run_training
+
+    try:
+        result = run_training(Path.cwd(), output, lock)
+    except (OSError, ValueError, RuntimeError, ImportError, CalledProcessError) as error:
+        typer.echo(str(error), err=True)
+        raise typer.Exit(1) from error
+    typer.echo(
+        f"Training/validation complete; selected epoch {result['selected_epoch']}. "
+        "No test inference."
+    )
+
+
+@app.command()
 def training_plan_lock(
     output: Annotated[Path, typer.Option(help="New immutable scientific-plan JSON")],
 ) -> None:

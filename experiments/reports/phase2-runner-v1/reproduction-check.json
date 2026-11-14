@@ -1,0 +1,7 @@
+{
+  "status": "passed",
+  "scope": "Writable captured-source CPU reproduction; no full model loaded, no CUDA training or dataset inference",
+  "import_path": "/tmp/logmind-training-runner-repro-cfrvw0nm/src/logmind/training_runner.py",
+  "execution_plan_data_review_and_runtime_pins_verified": true,
+  "all_50_target_texts_and_token_ids_reproduced": true
+}
