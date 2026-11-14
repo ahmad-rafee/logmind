@@ -1,0 +1,81 @@
+{
+  "record": {
+    "incident_id": "case-376250c49bb6718b1dc90206",
+    "run": {
+      "run_id": "phase1-final-warm-selected-v2-zero-shot-v1-15f7bd4e7874-discarded-train-warmup",
+      "backend_id": "transformers/Qwen/Qwen3-1.7B",
+      "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "prompt_version": "selected-v2-zero-shot-v1",
+      "decoding_settings": {
+        "model_id": "Qwen/Qwen3-1.7B",
+        "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "dtype": "bfloat16",
+        "device": "cuda",
+        "attention": "sdpa",
+        "threads": 4,
+        "seed": 42,
+        "max_input_tokens": 16384,
+        "max_new_tokens": 512,
+        "do_sample": false,
+        "enable_thinking": false,
+        "prompt_version": "selected-v2-zero-shot-v1"
+      },
+      "seed": 42,
+      "dataset_sha256": "753b186d77fc475d994001fd01299415bdc3bff8da2ff79a48cc3bcc2085b5ce",
+      "environment": {
+        "python": "3.12.13",
+        "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+        "cpu": "x86_64",
+        "torch": "2.7.1+cu128",
+        "transformers": "4.57.6",
+        "cuda_runtime": "12.8",
+        "threads": "4",
+        "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+        "precision": "bfloat16",
+        "attention": "sdpa",
+        "split": "train",
+        "prompt_sha256": "4e7350234cdff042a02020c4e55779a3f1b5224d8f4b0b51ec5fe81ed60872cb",
+        "inference_source_sha256": "7e29c1539a570c89c642044b6bf1fb8bcfa7cae82ef3e06ba57668ae5df86ad7",
+        "final_lock_sha256": "15f7bd4e78748901b96b6f5f2047548dfdfaaaede95cda8e8526d89945bd26d6",
+        "scope": "discarded-train-warmup",
+        "context_selector_source_sha256": "fe1052dd4569a6413afa8959600940dda6590d55b54cdec5046e821766aa0f19",
+        "prior_test_visibility": "Phase 0 reports/reviews and UI already exposed this test split. Confirmation is not a new blind holdout. No tuning or policy changes after this lock."
+      }
+    },
+    "raw_response": "{\n  \"incident_id\": \"case-376250c49bb6718b1dc90206\",\n  \"category\": \"image_pull_failure\",\n  \"root_cause\": \"The pod is attempting to pull an unauthorized private image, resulting in a 401 Unauthorized error. The image pull secret is present but the credential object is not included in the event details.\",\n  \"evidence_ids\": [\"event-2\", \"metadata-2\"],\n  \"explanation\": \"The event 'event-2' indicates a 'Failed' warning with a 401 Unauthorized error, which confirms the image pull failure. The metadata 'metadata-2' confirms the presence of the image pull secret but lacks the credential values, which are necessary for successful image pulling.\",\n  \"recommended_checks\": [\n    \"Verify that the credential object with type 'kubernetes.io/dockerconfigjson' is correctly configured and includes the necessary credentials for the private repository.\",\n    \"Check the image pull policy and ensure it is set to 'Always' to force the pod to pull the image even if it is not scheduled.\"\n  ],\n  \"uncertain\": true\n}",
+    "prediction": {
+      "incident_id": "case-376250c49bb6718b1dc90206",
+      "category": "image_pull_failure",
+      "root_cause": "The pod is attempting to pull an unauthorized private image, resulting in a 401 Unauthorized error. The image pull secret is present but the credential object is not included in the event details.",
+      "evidence_ids": [
+        "event-2",
+        "metadata-2"
+      ],
+      "explanation": "The event 'event-2' indicates a 'Failed' warning with a 401 Unauthorized error, which confirms the image pull failure. The metadata 'metadata-2' confirms the presence of the image pull secret but lacks the credential values, which are necessary for successful image pulling.",
+      "recommended_checks": [
+        "Verify that the credential object with type 'kubernetes.io/dockerconfigjson' is correctly configured and includes the necessary credentials for the private repository.",
+        "Check the image pull policy and ensure it is set to 'Always' to force the pod to pull the image even if it is not scheduled."
+      ],
+      "uncertain": true
+    },
+    "parse_errors": [],
+    "schema_errors": [],
+    "reference_errors": [],
+    "elapsed_seconds": 12.215482502002487
+  },
+  "measurement": {
+    "incident_id": "case-376250c49bb6718b1dc90206",
+    "input_tokens": 1353,
+    "output_tokens": 245,
+    "elapsed_seconds": 12.215482502002487,
+    "generated_tokens_per_second": 20.056514342338673,
+    "peak_rss_bytes": 1821925376,
+    "process_lifetime_peak_rss_bytes": 4324397056,
+    "gpu_peak_allocated_bytes": 3682312704,
+    "gpu_peak_reserved_bytes": 4217372672,
+    "inference_error": null,
+    "selection_seconds": 0.0011933640016650315
+  }
+}

@@ -31,43 +31,31 @@ Choose a case and run a baseline in **Diagnosis workspace**. Runs are saved unde
 Comparison/review works on CPU without model weights. The published archive is
 read-only; new worksheets and exports are saved under `experiments/runs/reviews/`.
 
-**Phase 1 is underway:** the first completed experiment compares the exact full-input
-zero-shot JSON prompt with grouped evidence, using identical system instructions
-and the pinned model runtime. It retains every supplied fact; filtering follows
-as a separate experiment. On 50 validation cases, accuracy was 34% for the original
-JSON prompt and 36% for grouped evidence, with validity falling from 72% to 66%.
-See the [results and limitations](experiments/PHASE1_FORMAT_REPORT.md) and
-[fixed experiment protocol](experiments/PHASE1_PROTOCOL.md).
+**Phase 1 is complete.** The [final report](experiments/PHASE1_REPORT.md) covers
+prompt formatting, context selection, locked test confirmation and repeated
+cold/warm benchmarks. The selected original-JSON candidate saved **34.75% of test
+input tokens** and retained all **174 gold excerpts**, but accuracy was **46% versus
+50%** for full input. Median latency was similar and candidate p95 was worse;
+no overall improvement is established. Both fresh single-agent reviews flagged
+8/14 sampled outputs, with interpretation limits and prior test visibility disclosed.
 
-The deterministic context selector is implemented with per-observation decision
-traces and full/selected comparison arms. Its original `context-v1` policy retains every
-observation in frozen v1 train/validation, so it currently gives no corpus
-compression benefit. A separate train-derived GPU probe verifies real filtering
-and token reduction. See the [v1 selector report](experiments/PHASE1_CONTEXT_REPORT.md).
-`context-v2` adds a narrow allowlist for non-diagnostic documentation/display
-notes. Validation retains all 166 gold excerpts while reducing total input tokens
-by 35.6% in original JSON and 33.9% in grouped format. See the
-[v2 input audit](experiments/PHASE1_CONTEXT_V2_REPORT.md). The completed
-[validation comparison and agent review](experiments/PHASE1_CONTEXT_V2_VALIDATION_REPORT.md)
-found 34% → 38% accuracy for original JSON and 36% → 36% for grouped input.
-Sampled unsupported-claim counts stayed 3/13 and 5/13 respectively; timing showed
-no consistent benefit. Final configuration lock, repeated benchmarks and test
-confirmation remain pending.
-
-The [final protocol](experiments/PHASE1_FINAL_PROTOCOL.md) fixes selected original
-JSON against full original JSON, with source/configuration pins and an eight-case
-category-plus-long-context benchmark. `make phase1-final-run` performs the locked
-test confirmation and three cold/warm repetitions. Prior Phase 0/UI test visibility
-is disclosed; this is not a newly blinded test split.
+The progression and raw evidence remain available: [format comparison](experiments/PHASE1_FORMAT_REPORT.md),
+[conservative v1 selector](experiments/PHASE1_CONTEXT_REPORT.md),
+[v2 input audit](experiments/PHASE1_CONTEXT_V2_REPORT.md), and
+[matched validation/review](experiments/PHASE1_CONTEXT_V2_VALIDATION_REPORT.md).
+The [final protocol](experiments/PHASE1_FINAL_PROTOCOL.md) and committed lock fix
+the reference/candidate and eight-case category-plus-long-context benchmark.
+Development commands still reject test inference; final confirmation requires
+the explicit locked command. The existing UI retains its Phase 0 configuration.
 
 ```bash
-make phase1-audit   # CPU-only representation/evidence audit; no inference
-make phase1-run     # Paired comparison over all 50 validation inputs
+make phase1-final-run PHASE1_FINAL_RUN_DIR=experiments/runs/my-phase1-final
 ```
 
-Both commands require a new output path; override `PHASE1_AUDIT_DIR` or
-`PHASE1_RUN_DIR` when rerunning. Development commands reject the test split.
-The existing UI and published Phase 0 comparison keep their fixed configuration.
+Use a fresh output path. After source/dependency changes, use a writable copy of
+the final archive's captured reproduction bundle, which matches the lock. The
+next planned phase is train-only adaptation/memory feasibility; no training or
+quantization has started.
 
 ## Setup and commands
 

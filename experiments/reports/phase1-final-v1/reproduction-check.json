@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "scope": "Captured writable-bundle CPU reproduction; no GPU inference or training",
+  "source_data_dependency_protocol_lock_verified": true,
+  "import_path": "/tmp/logmind-phase1-final-repro-pu_5k2f2/src/logmind/phase1_final.py",
+  "torch_installed": false,
+  "arms": {
+    "zero-shot-v1": {
+      "quality_metrics_match": true,
+      "review_summary_match": true,
+      "cold_summary_match": true,
+      "warm_summary_match": true
+    },
+    "selected-v2-zero-shot-v1": {
+      "quality_metrics_match": true,
+      "review_summary_match": true,
+      "cold_summary_match": true,
+      "warm_summary_match": true
+    }
+  }
+}

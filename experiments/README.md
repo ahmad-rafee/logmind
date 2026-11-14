@@ -1,5 +1,14 @@
 # Baseline experiments
 
+Phase 1 is complete: see [PHASE1_REPORT.md](PHASE1_REPORT.md), the
+[locked final protocol](PHASE1_FINAL_PROTOCOL.md), and
+[confirmation/benchmark/review archive](reports/phase1-final-v1/). The candidate
+saved 34.75% test input tokens but scored 46% accuracy versus 50% reference,
+with similar median latency and worse p95. No overall improvement is established.
+The final archive includes a CPU-verified captured reproduction bundle. Prior
+test visibility, single-agent review and all earlier results remain disclosed.
+
+
 The versioned [context-v2 input audit](PHASE1_CONTEXT_V2_REPORT.md) removes only
 allowlisted documentation/display notes and retains all original gold excerpts.
 Validation token reduction is 35.6% for original JSON and 33.9% for grouped input.
@@ -10,7 +19,7 @@ is now complete: 200 predictions and 52 validated single-agent reviews.
 Selected original JSON scored 38% versus 34% full; grouped remained 36%.
 Sampled unsupported-claim counts were unchanged within format and timing showed
 no consistent benefit. `make context-v2-run` reproduces the experiment in a new
-directory. Final configuration lock, repeated benchmarks and confirmation remain.
+directory. Final locking, benchmarks and confirmation are recorded in the final report.
 
 The context selector is implemented and audited; see
 [PHASE1_CONTEXT_REPORT.md](PHASE1_CONTEXT_REPORT.md) and its
@@ -20,11 +29,11 @@ The four-arm `make context-run` command is available, but this policy retains
 all current train/validation observations, yielding identical within-format inputs.
 No new corpus-quality or latency benchmark claim follows from the integration probe.
 
-Phase 1 starts with the fixed full-information presentation comparison in
+Phase 1 began with the fixed full-information presentation comparison in
 [PHASE1_PROTOCOL.md](PHASE1_PROTOCOL.md). `make phase1-audit` checks both views on
 CPU; `make phase1-run` measures the matched full-validation comparison. Existing
-system instructions and all observations are retained. Context filtering follows
-in the next step; this development run does not replace the Phase 0 archive.
+system instructions and all observations are retained. Context filtering was measured separately; this development run does not replace
+the Phase 0 archive.
 The completed [format comparison](PHASE1_FORMAT_REPORT.md) and its
 [raw archive](reports/phase1-format-v1/) retain both full-validation arms and the
 initial failed attempt separately. Grouping added one correct case while reducing

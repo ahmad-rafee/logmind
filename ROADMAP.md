@@ -174,11 +174,13 @@ Done means a user can start the local UI, inspect a supplied incident, run an av
 
 ## Phase 1: prompts and context reduction
 
-In progress. Start with full-information presentation controls on train/validation
-using the fixed model revision and identical system instructions. Follow
-experiments/PHASE1_PROTOCOL.md; context selection is a separate experiment.
-Keep the published Phase 0 archive fixed and lock final configurations before
-any new test inference, disclosing the existing test visibility.
+Complete. experiments/PHASE1_REPORT.md records the validation-selected candidate,
+locked confirmation, repeated cold/warm benchmarks and factual review. Selection
+saved 34.75% test input tokens and retained all 174 original gold excerpts, but
+confirmation accuracy fell from 50% to 46%; no overall improvement is established.
+Prior test visibility and single-agent review limitations remain explicit. Earlier
+completion comments below describe the state at each step; existing archives are
+unchanged and the captured bundle reproduces the final locked experiment.
 
 - [x] Compare raw zero-shot input with structured status/events/logs.
   <!-- Completed 2026-11-13: phase1-format-v1 compared the exact full JSON reference with grouped evidence on all 50 validation incidents / 14 scenarios, using identical system instructions and the pinned model/runtime. Accuracy was 17/50 vs 18/50; validity was 36/50 vs 33/50. Both retained 659 observations and 166 gold excerpts. PHASE1_FORMAT_REPORT.md and the checksummed reports/phase1-format-v1 archive retain raw outputs, telemetry, source/configuration snapshots, and failed-attempt provenance. No final format selected; factual review, context selection, and final test confirmation remain pending. -->
@@ -190,10 +192,12 @@ any new test inference, disclosing the existing test visibility.
   <!-- Completed 2026-11-13: all four fixed arms ran on 50 validation incidents / 14 scenarios (200 predictions, no inference errors). Full/selected JSON accuracy was 17/50 vs 19/50 with validity 36/50 vs 37/50; grouped accuracy was 18/50 vs 18/50 with validity 33/50 vs 37/50. Selected arms retain all 166 original gold excerpts and save 35.64% / 33.94% input tokens. All 52 outcome-stratified reviews passed validation: sampled unsupported claims 3/13 vs 3/13 for JSON and 5/13 vs 5/13 for grouped; one Codex agent, not independent human review. Single-pass warm latency did not show a consistent benefit. PHASE1_CONTEXT_V2_VALIDATION_REPORT.md and the checksummed raw/review archive retain the complete evidence. Final configuration, repeated benchmarks and test confirmation remain open. -->
 - [x] Lock the validation-selected candidate and final confirmation/benchmark protocol.
   <!-- Completed 2026-11-14: selected-v2-zero-shot-v1 is the provisional candidate by the preregistered validation-accuracy metric (19/50 vs 17/50 reference), with the same sampled unsupported-claim count. PHASE1_FINAL_PROTOCOL.md and phase1-final-v1.json fix reference/candidate, runtime/source/dependency/data pins, prior test visibility, exact eight-case category/hash-plus-long-context benchmark subset, three cold/warm repetitions and unchanged factual-review policy before new test inference. The separate final runner rejects post-lock source/input/config changes; cold memory includes model load. -->
-- [ ] Measure evidence retention, input tokens, accuracy, hallucinations, and latency on the same model revision and test set.
+- [x] Measure evidence retention, input tokens, accuracy, hallucinations, and latency on the same model revision and test set.
+  <!-- Completed 2026-11-14: locked full/selected original-JSON confirmation covered all 50 test cases / 14 scenarios (100 predictions). Reference accuracy/validity: 25/50 and 45/50; candidate: 23/50 and 43/50. Selection retained 174/174 original gold excerpts and saved 34.75% total input tokens; both arms made no valid abstentions. All 28 sampled single-agent reviews validated, with 8/14 unsupported-claim flags per arm; one reference judgment differs from its unchanged Phase 0 review and is documented. Three repetitions over eight matched cases produced 24 cold and 24 warm measurements per arm (96 total), with similar median latency, worse candidate p95 and lower candidate peak allocated VRAM. All measured inference-error counts are zero. PHASE1_REPORT.md and reports/phase1-final-v1 retain raw outputs, decisions, metrics/reviews, per-case benchmark strata and a verified captured reproduction bundle. All 237 final archive checksums verify; 291 tests/lint/builds passed; prior archives/data/source pins remain intact. No test-based retuning or training was performed. -->
 
-Next: execute the locked repeated measurements and test confirmation, review both
-final outputs and report tradeoffs with prior test visibility disclosed.
+Next: Phase 2 begins with a train-only training-memory feasibility pilot and a
+fixed LoRA/QLoRA evaluation protocol; inference VRAM alone does not establish
+training fit. No adaptation or quantization has started.
 
 ## Phase 2: LoRA or QLoRA
 

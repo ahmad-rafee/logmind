@@ -1,0 +1,93 @@
+{
+  "arm": "selected-v2-zero-shot-v1",
+  "mode": "cold",
+  "results": [
+    {
+      "record": {
+        "incident_id": "case-8377ef5ecc2eead6dc52cfdd",
+        "run": {
+          "run_id": "phase1-final-cold-selected-v2-zero-shot-v1-15f7bd4e7874",
+          "backend_id": "transformers/Qwen/Qwen3-1.7B",
+          "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "prompt_version": "selected-v2-zero-shot-v1",
+          "decoding_settings": {
+            "model_id": "Qwen/Qwen3-1.7B",
+            "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "dtype": "bfloat16",
+            "device": "cuda",
+            "attention": "sdpa",
+            "threads": 4,
+            "seed": 42,
+            "max_input_tokens": 16384,
+            "max_new_tokens": 512,
+            "do_sample": false,
+            "enable_thinking": false,
+            "prompt_version": "selected-v2-zero-shot-v1"
+          },
+          "seed": 42,
+          "dataset_sha256": "a7a999bea4be0f82ded54b1dde2b8c6cce4dd1bbe38cb38eb799c675c8a66cdf",
+          "environment": {
+            "python": "3.12.13",
+            "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+            "cpu": "x86_64",
+            "torch": "2.7.1+cu128",
+            "transformers": "4.57.6",
+            "cuda_runtime": "12.8",
+            "threads": "4",
+            "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+            "precision": "bfloat16",
+            "attention": "sdpa",
+            "split": "test-benchmark",
+            "prompt_sha256": "4e7350234cdff042a02020c4e55779a3f1b5224d8f4b0b51ec5fe81ed60872cb",
+            "inference_source_sha256": "7e29c1539a570c89c642044b6bf1fb8bcfa7cae82ef3e06ba57668ae5df86ad7",
+            "final_lock_sha256": "15f7bd4e78748901b96b6f5f2047548dfdfaaaede95cda8e8526d89945bd26d6",
+            "scope": "cold",
+            "context_selector_source_sha256": "fe1052dd4569a6413afa8959600940dda6590d55b54cdec5046e821766aa0f19",
+            "prior_test_visibility": "Phase 0 reports/reviews and UI already exposed this test split. Confirmation is not a new blind holdout. No tuning or policy changes after this lock."
+          }
+        },
+        "raw_response": "{\n  \"incident_id\": \"case-8377ef5ecc2eead6dc52cfdd\",\n  \"category\": \"oom_killed\",\n  \"root_cause\": \"The container jvm attempt 1 was terminated by OOMKilled due to exceeding the container's memory limit.\",\n  \"evidence_ids\": [\"termination-1\", \"status-1\", \"metadata-2\", \"log-2\", \"log-3\"],\n  \"explanation\": \"The logs show that the container's memory usage exceeded the container's memory limit (268435456 bytes), leading to an OOMKilled event. The JVM was killed by the OS, and the pod is in a CrashLoopBackOff state with restart count 0.\",\n  \"recommended_checks\": [\n    \"Verify the container's memory limit and actual memory usage.\",\n    \"Check the JVM memory settings (e.g., -Xmx) against the container's memory limit.\",\n    \"Confirm the pod's resource allocation and limits in the deployment spec.\"\n  ],\n  \"uncertain\": true\n}",
+        "prediction": {
+          "incident_id": "case-8377ef5ecc2eead6dc52cfdd",
+          "category": "oom_killed",
+          "root_cause": "The container jvm attempt 1 was terminated by OOMKilled due to exceeding the container's memory limit.",
+          "evidence_ids": [
+            "termination-1",
+            "status-1",
+            "metadata-2",
+            "log-2",
+            "log-3"
+          ],
+          "explanation": "The logs show that the container's memory usage exceeded the container's memory limit (268435456 bytes), leading to an OOMKilled event. The JVM was killed by the OS, and the pod is in a CrashLoopBackOff state with restart count 0.",
+          "recommended_checks": [
+            "Verify the container's memory limit and actual memory usage.",
+            "Check the JVM memory settings (e.g., -Xmx) against the container's memory limit.",
+            "Confirm the pod's resource allocation and limits in the deployment spec."
+          ],
+          "uncertain": true
+        },
+        "parse_errors": [],
+        "schema_errors": [],
+        "reference_errors": [],
+        "elapsed_seconds": 11.037904998998783
+      },
+      "measurement": {
+        "incident_id": "case-8377ef5ecc2eead6dc52cfdd",
+        "input_tokens": 1712,
+        "output_tokens": 230,
+        "elapsed_seconds": 15.564183095000772,
+        "generated_tokens_per_second": 14.777518267173058,
+        "peak_rss_bytes": 4323766272,
+        "process_lifetime_peak_rss_bytes": 4323766272,
+        "gpu_peak_allocated_bytes": 3741939712,
+        "gpu_peak_reserved_bytes": 3804233728,
+        "inference_error": null,
+        "selection_seconds": 0.00040621500011184253,
+        "prediction_elapsed_seconds": 11.037904998998783
+      },
+      "repetition": 1
+    }
+  ]
+}

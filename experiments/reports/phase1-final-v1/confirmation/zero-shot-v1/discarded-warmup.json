@@ -1,0 +1,81 @@
+{
+  "record": {
+    "incident_id": "case-376250c49bb6718b1dc90206",
+    "run": {
+      "run_id": "phase1-final-confirmation-zero-shot-v1-15f7bd4e7874-discarded-train-warmup",
+      "backend_id": "transformers/Qwen/Qwen3-1.7B",
+      "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "prompt_version": "zero-shot-v1",
+      "decoding_settings": {
+        "model_id": "Qwen/Qwen3-1.7B",
+        "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "dtype": "bfloat16",
+        "device": "cuda",
+        "attention": "sdpa",
+        "threads": 4,
+        "seed": 42,
+        "max_input_tokens": 16384,
+        "max_new_tokens": 512,
+        "do_sample": false,
+        "enable_thinking": false,
+        "prompt_version": "zero-shot-v1"
+      },
+      "seed": 42,
+      "dataset_sha256": "d1e0353bbbad5369d97c7c3d4950cc7662cc7c3a9e4490d1f67f1ac2c6ce587c",
+      "environment": {
+        "python": "3.12.13",
+        "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+        "cpu": "x86_64",
+        "torch": "2.7.1+cu128",
+        "transformers": "4.57.6",
+        "cuda_runtime": "12.8",
+        "threads": "4",
+        "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+        "precision": "bfloat16",
+        "attention": "sdpa",
+        "split": "train",
+        "prompt_sha256": "4e7350234cdff042a02020c4e55779a3f1b5224d8f4b0b51ec5fe81ed60872cb",
+        "inference_source_sha256": "7e29c1539a570c89c642044b6bf1fb8bcfa7cae82ef3e06ba57668ae5df86ad7",
+        "final_lock_sha256": "15f7bd4e78748901b96b6f5f2047548dfdfaaaede95cda8e8526d89945bd26d6",
+        "scope": "discarded-train-warmup",
+        "context_selector_source_sha256": "fe1052dd4569a6413afa8959600940dda6590d55b54cdec5046e821766aa0f19",
+        "prior_test_visibility": "Phase 0 reports/reviews and UI already exposed this test split. Confirmation is not a new blind holdout. No tuning or policy changes after this lock."
+      }
+    },
+    "raw_response": "{\n  \"incident_id\": \"case-376250c49bb6718b1dc90206\",\n  \"category\": \"oom_killed\",\n  \"root_cause\": \"The container 'api' in pod 'inventory-api-m9t2v' was terminated by OOM killer due to insufficient memory available for the container's processes.\",\n  \"evidence_ids\": [\"event-2\", \"status-1\"],\n  \"explanation\": \"The event 'Warning Failed: Failed to pull image ...' indicates a failed image pull attempt, and the status shows the container 'api' is in a 'Pending' state with 'ImagePullBackOff' reason, which is typically caused by insufficient resources, including memory, leading to OOM killer termination.\",\n  \"recommended_checks\": [\n    \"Verify the memory usage of the container 'api' in pod 'inventory-api-m9t2v' using `kubectl top pod` or `kubectl top container`.\",\n    \"Check the memory limits and resource requests for the container 'api' in the pod specification.\"\n  ],\n  \"uncertain\": true\n}",
+    "prediction": {
+      "incident_id": "case-376250c49bb6718b1dc90206",
+      "category": "oom_killed",
+      "root_cause": "The container 'api' in pod 'inventory-api-m9t2v' was terminated by OOM killer due to insufficient memory available for the container's processes.",
+      "evidence_ids": [
+        "event-2",
+        "status-1"
+      ],
+      "explanation": "The event 'Warning Failed: Failed to pull image ...' indicates a failed image pull attempt, and the status shows the container 'api' is in a 'Pending' state with 'ImagePullBackOff' reason, which is typically caused by insufficient resources, including memory, leading to OOM killer termination.",
+      "recommended_checks": [
+        "Verify the memory usage of the container 'api' in pod 'inventory-api-m9t2v' using `kubectl top pod` or `kubectl top container`.",
+        "Check the memory limits and resource requests for the container 'api' in the pod specification."
+      ],
+      "uncertain": true
+    },
+    "parse_errors": [],
+    "schema_errors": [],
+    "reference_errors": [],
+    "elapsed_seconds": 12.198600450999947
+  },
+  "measurement": {
+    "incident_id": "case-376250c49bb6718b1dc90206",
+    "input_tokens": 3747,
+    "output_tokens": 238,
+    "elapsed_seconds": 12.198600450999947,
+    "generated_tokens_per_second": 19.510434902431008,
+    "peak_rss_bytes": 1788268544,
+    "process_lifetime_peak_rss_bytes": 4322914304,
+    "gpu_peak_allocated_bytes": 4086241280,
+    "gpu_peak_reserved_bytes": 4217372672,
+    "inference_error": null,
+    "selection_seconds": 0.0
+  }
+}
