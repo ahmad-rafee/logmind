@@ -7,7 +7,9 @@ allocated/reserved VRAM on the longest complete training sequence.
 on the longest complete training sequence; no validation/test inference or adapter
 checkpoint is produced. Use `TRAINING_PILOT_DIR` to choose a fresh output directory.
 The [raw archive](reports/phase2-lora-memory-v1/) includes a CPU-verified captured
-reproduction bundle. Next: audit train supervision and lock full-training settings.
+reproduction bundle. The [complete train-target audit](PHASE2_TARGET_REPORT.md) now resolves the
+output budget: maximum 484 tokens including EOS, all 50 targets reviewed.
+Next: lock full-training settings.
 
 Phase 1 is complete: see [PHASE1_REPORT.md](PHASE1_REPORT.md), the
 [locked final protocol](PHASE1_FINAL_PROTOCOL.md), and

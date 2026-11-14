@@ -33,9 +33,14 @@ CONTEXT_V2_RUN_DIR ?= experiments/runs/phase1-context-v2-validation
 PHASE1_FINAL_LOCK ?= experiments/configs/phase1-final-v1.json
 PHASE1_FINAL_RUN_DIR ?= experiments/runs/phase1-final-v1
 TRAINING_PILOT_DIR ?= experiments/runs/phase2-lora-memory-v1
+TRAINING_TARGET_AUDIT_DIR ?= experiments/runs/phase2-targets-v2
 
 .DEFAULT_GOAL := help
 .PHONY: training-setup training-memory-pilot
+.PHONY: training-target-audit
+
+training-target-audit: ## Audit full train JSON targets without truncation or generation changes
+	$(UV) run --locked --extra model logmind training-target-audit --output "$(TRAINING_TARGET_AUDIT_DIR)"
 
 # Training is optional; the base installation remains usable without Torch/PEFT.
 training-setup: ## Install the locked CUDA runtime and PEFT for adapter training

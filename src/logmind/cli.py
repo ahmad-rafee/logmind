@@ -26,6 +26,23 @@ app = typer.Typer(no_args_is_help=True)
 
 
 @app.command()
+def training_target_audit(
+    output: Annotated[Path, typer.Option(help="New train-target audit directory")],
+) -> None:
+    """Audit v2 supervision with the cached tokenizer; no model inference or training."""
+    from logmind.training_targets import audit_targets
+
+    try:
+        result = audit_targets(Path.cwd(), output)
+    except (OSError, ValueError, ImportError) as error:
+        typer.echo(str(error), err=True)
+        raise typer.Exit(1) from error
+    typer.echo(
+        f"Audited {result['n']} targets; max completion {result['max_completion_tokens']} tokens."
+    )
+
+
+@app.command()
 def training_memory_pilot(
     output: Annotated[Path, typer.Option(help="New train-only disposable pilot directory")],
 ) -> None:

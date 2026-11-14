@@ -71,8 +71,9 @@ make training-memory-pilot TRAINING_PILOT_DIR=experiments/runs/my-training-pilot
 Use a fresh output path and the cached model weights. Training dependencies are
 optional; the pilot needs both `model` and `training` extras. The CUDA memory
 measurement includes forward, backward and AdamW updates with optimizer state
-retained. Next: audit train targets, including one answer above the current
-512-token generation budget, then lock the full training/validation protocol.
+retained. The [train-target audit](experiments/PHASE2_TARGET_REPORT.md) is complete: all
+50 answers were reviewed and the longest now uses 484 tokens including EOS,
+within the unchanged 512-token cap. Next: lock the full training/validation protocol.
 No adapter checkpoint or full training run exists yet.
 
 ## Setup and commands
@@ -108,6 +109,7 @@ Run `make` or `make help` for the command list. Checks return a nonzero exit cod
 | `make rules` | Run rules on frozen validation data and save predictions, raw records, metrics, and review sample. |
 | `make evaluate` | Recompute metrics from the run's authoritative records.jsonl. |
 | `make training-setup` | Install locked CUDA model and PEFT training dependencies. |
+| `make training-target-audit` | Audit v2 train targets on CPU; override TRAINING_TARGET_AUDIT_DIR for a fresh run. |
 | `make training-memory-pilot` | Run disposable train-only LoRA steps; override TRAINING_PILOT_DIR for a new run. |
 | `make model-setup` | Install the pinned optional CUDA model runtime. |
 | `make download-model` | Download immutable model/tokenizer revisions into the local cache. |

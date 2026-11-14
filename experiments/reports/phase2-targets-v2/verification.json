@@ -1,0 +1,6 @@
+{
+  "workspace_tests_passed": 297,
+  "all_prompt_token_counts_match_pilot": true,
+  "all_completion_lengths_no_larger_than_pilot": true,
+  "all_50_reviews_validated": true
+}
