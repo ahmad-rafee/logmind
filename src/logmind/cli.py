@@ -26,6 +26,21 @@ app = typer.Typer(no_args_is_help=True)
 
 
 @app.command()
+def training_memory_pilot(
+    output: Annotated[Path, typer.Option(help="New train-only disposable pilot directory")],
+) -> None:
+    """Measure BF16 LoRA forward/backward/optimizer memory on the longest train sequence."""
+    from logmind.training_pilot import run_pilot
+
+    try:
+        result = run_pilot(Path.cwd(), output)
+    except (OSError, ValueError, RuntimeError, ImportError) as error:
+        typer.echo(str(error), err=True)
+        raise typer.Exit(1) from error
+    typer.echo(f"Pilot complete: {result['decision']}. No adapter checkpoint saved.")
+
+
+@app.command()
 def phase1_final_lock(
     output: Annotated[Path, typer.Option(help="New final-lock JSON path")],
 ) -> None:

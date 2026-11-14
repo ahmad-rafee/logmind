@@ -1,0 +1,8 @@
+{
+  "workspace_tests_passed": 294,
+  "captured_pilot_tests_passed": 3,
+  "ruff_check": "passed",
+  "ruff_format_check": "passed",
+  "wheel_and_sdist_build": "passed",
+  "no_full_training_or_quality_evaluation": true
+}

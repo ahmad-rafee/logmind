@@ -195,13 +195,19 @@ unchanged and the captured bundle reproduces the final locked experiment.
 - [x] Measure evidence retention, input tokens, accuracy, hallucinations, and latency on the same model revision and test set.
   <!-- Completed 2026-11-14: locked full/selected original-JSON confirmation covered all 50 test cases / 14 scenarios (100 predictions). Reference accuracy/validity: 25/50 and 45/50; candidate: 23/50 and 43/50. Selection retained 174/174 original gold excerpts and saved 34.75% total input tokens; both arms made no valid abstentions. All 28 sampled single-agent reviews validated, with 8/14 unsupported-claim flags per arm; one reference judgment differs from its unchanged Phase 0 review and is documented. Three repetitions over eight matched cases produced 24 cold and 24 warm measurements per arm (96 total), with similar median latency, worse candidate p95 and lower candidate peak allocated VRAM. All measured inference-error counts are zero. PHASE1_REPORT.md and reports/phase1-final-v1 retain raw outputs, decisions, metrics/reviews, per-case benchmark strata and a verified captured reproduction bundle. All 237 final archive checksums verify; 291 tests/lint/builds passed; prior archives/data/source pins remain intact. No test-based retuning or training was performed. -->
 
-Next: Phase 2 begins with a train-only training-memory feasibility pilot and a
-fixed LoRA/QLoRA evaluation protocol; inference VRAM alone does not establish
-training fit. No adaptation or quantization has started.
+Phase 2 progress is recorded below; the completed Phase 1 configuration and
+archives remain fixed.
 
 ## Phase 2: LoRA or QLoRA
 
-- [ ] Complete Phase 0 before training and choose LoRA or QLoRA based on measured VRAM.
+In progress. BF16 LoRA passed the train-only memory pilot; see
+experiments/PHASE2_MEMORY_REPORT.md. No adapter checkpoint or full training run
+exists yet. Next: audit supervision and lock the training/evaluation protocol.
+
+- [x] Complete Phase 0 before training and choose LoRA or QLoRA based on measured VRAM.
+  <!-- Completed 2026-11-14: Phase 0/1 were complete before the fixed train-only pilot. BF16 LoRA rank 8 across attention/MLP projections, batch 1 with accumulation 4 and gradient checkpointing completed three optimizer steps / 12 microbatches on the longest full train sequence (4362 tokens). Peak allocated/reserved VRAM was 4.850/5.113 GiB, with finite gradients and changed adapter parameters; estimated headroom 1.755 GiB exceeded the preregistered 512 MiB threshold. Choose BF16 LoRA for the next experiment; QLoRA was not needed or measured. No adapter saved or validation/test inference performed. PHASE2_MEMORY_REPORT.md and the checksummed 109-file archive retain settings, raw evidence and a CPU-verified captured reproduction bundle. All 294 tests, lint/format and builds passed; prior archives remain unchanged. -->
+- [ ] Audit train supervision for factual support, read-only checks and completion lengths; resolve the 514-token target against the 512-token generation budget.
+- [ ] Lock the full training, validation/checkpoint selection and final evaluation protocol before full training.
 - [ ] Train on train scenarios, select on validation, and evaluate once on held-out test using the same JSON output schema.
 - [ ] Record adapter settings, epochs, batch size, sequence length, seed, checkpoints, hardware, and peak memory.
 - [ ] Assess results with distinct held-out scenarios; account for inflation from near-duplicate synthetic variants.

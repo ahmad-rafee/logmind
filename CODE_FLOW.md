@@ -256,3 +256,29 @@ Automatic flags are narrow: unknown evidence IDs, explicitly quoted unobserved r
 [benchmark.py](src/logmind/benchmark.py) selects the same seven hash-chosen held-out inputs for both backends. [benchmark_worker.py](src/logmind/benchmark_worker.py) executes three cold repetitions per case in separate processes, then one discarded warm-up and three complete warmed repetitions. Reports preserve raw measurements and compute median/p95 latency, tokens/throughput, CPU RSS, and CUDA allocated/reserved peaks. These seven cases contain no long variant; full-test memory maxima are reported separately.
 
 See [Phase 0 results](experiments/PHASE0_REPORT.md) and [reproduction commands](experiments/PHASE0_REPRODUCE.md). The rules' 100% and model's 50% accuracy describe this small synthetic test set, not production reliability.
+
+
+## 8. Train-only adapter memory pilot
+
+`logmind training-memory-pilot --output <new-directory>` calls
+`training_pilot.run_pilot`. It verifies frozen v1, captures source/dependency/input
+bytes, then reads only train incidents to build strict JSON supervision. The
+existing `prompts.messages` builder receives only `PromptInput`; gold category,
+root cause, excerpts and expected checks appear only in the supervised answer.
+
+`encode_example` preserves the complete inference chat prefix and appends answer
+tokens plus EOS. All 50 train lengths are audited before selecting the longest
+total sequence. No truncation or context selection occurs. `assistant_loss` uses
+Qwen's position-selective output head for answer predictions and computes shifted
+cross entropy; the complete prompt still participates in attention. A small actual
+Qwen3 test verifies loss/gradient equivalence with full-logit prompt masking.
+
+PEFT freezes the base model and adds rank-8 LoRA to attention/MLP projections.
+Non-reentrant gradient checkpointing, batch 1 and accumulation 4 feed three AdamW
+steps on the same longest row. Each step saves loss, gradient norm, elapsed time
+and memory peaks; failures retain their stage/error and partial results. Finite
+gradients and a positive finite adapter delta verify that updates occurred. The
+headroom threshold selects measured BF16 LoRA feasibility, and no adapter is saved.
+See [protocol](experiments/PHASE2_MEMORY_PROTOCOL.md) and
+[results](experiments/PHASE2_MEMORY_REPORT.md). Full training and validation/test
+evaluation are separate later steps.

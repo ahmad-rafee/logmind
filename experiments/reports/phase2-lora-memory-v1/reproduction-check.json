@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "scope": "Captured writable-source CPU reproduction; no GPU training or inference",
+  "import_path": "/tmp/logmind-phase2-memory-repro-95cg8dfn/src/logmind/training_pilot.py",
+  "source_dependency_protocol_input_pins_verified": true,
+  "frozen_release_verified": true,
+  "train_targets_and_token_counts_match": true,
+  "longest_example_and_token_ids_match": true,
+  "train_n": 50
+}

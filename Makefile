@@ -32,8 +32,19 @@ CONTEXT_V2_AUDIT_DIR ?= experiments/runs/phase1-context-v2-validation-audit
 CONTEXT_V2_RUN_DIR ?= experiments/runs/phase1-context-v2-validation
 PHASE1_FINAL_LOCK ?= experiments/configs/phase1-final-v1.json
 PHASE1_FINAL_RUN_DIR ?= experiments/runs/phase1-final-v1
+TRAINING_PILOT_DIR ?= experiments/runs/phase2-lora-memory-v1
 
 .DEFAULT_GOAL := help
+.PHONY: training-setup training-memory-pilot
+
+# Training is optional; the base installation remains usable without Torch/PEFT.
+training-setup: ## Install the locked CUDA runtime and PEFT for adapter training
+	$(UV) sync --locked --extra model --extra training
+
+# Fresh subprocess; fails rather than reusing output or truncating a sequence.
+training-memory-pilot: ## Measure disposable train-only LoRA steps in TRAINING_PILOT_DIR
+	$(UV) run --locked --extra model --extra training logmind training-memory-pilot --output "$(TRAINING_PILOT_DIR)"
+
 .PHONY: help setup test lint format format-check check build schemas validate validate-predictions cli generate freeze verify-dataset rules evaluate model-setup download-model model phase0-benchmark web-setup web web-model web-check web-browser-setup web-browser-check phase1-audit phase1-run context-audit context-run context-smoke context-v2-audit context-v2-tokens context-v2-run phase1-final-lock phase1-final-run
 
 help: ## List available commands

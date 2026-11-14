@@ -54,8 +54,26 @@ make phase1-final-run PHASE1_FINAL_RUN_DIR=experiments/runs/my-phase1-final
 
 Use a fresh output path. After source/dependency changes, use a writable copy of
 the final archive's captured reproduction bundle, which matches the lock. The
-next planned phase is train-only adaptation/memory feasibility; no training or
-quantization has started.
+**Phase 2 has started:** the train-only memory pilot selected **BF16 LoRA**.
+Three optimizer steps on the longest complete training sequence passed, with peak
+allocated/reserved CUDA memory of **4.850/5.113 GiB**. See the
+[memory report](experiments/PHASE2_MEMORY_REPORT.md) and
+[fixed pilot protocol](experiments/PHASE2_MEMORY_PROTOCOL.md). The pilot uses the full
+original JSON prompt, BF16 LoRA, batch size 1 with accumulation 4, and the longest
+complete training sequence. It saves measurements and source/dependency snapshots,
+not an adapter checkpoint; validation and test evaluation are excluded.
+
+```bash
+make training-setup
+make training-memory-pilot TRAINING_PILOT_DIR=experiments/runs/my-training-pilot
+```
+
+Use a fresh output path and the cached model weights. Training dependencies are
+optional; the pilot needs both `model` and `training` extras. The CUDA memory
+measurement includes forward, backward and AdamW updates with optimizer state
+retained. Next: audit train targets, including one answer above the current
+512-token generation budget, then lock the full training/validation protocol.
+No adapter checkpoint or full training run exists yet.
 
 ## Setup and commands
 
@@ -89,6 +107,8 @@ Run `make` or `make help` for the command list. Checks return a nonzero exit cod
 | `make verify-dataset` | Verify the frozen data, split membership, provenance, and checksums. |
 | `make rules` | Run rules on frozen validation data and save predictions, raw records, metrics, and review sample. |
 | `make evaluate` | Recompute metrics from the run's authoritative records.jsonl. |
+| `make training-setup` | Install locked CUDA model and PEFT training dependencies. |
+| `make training-memory-pilot` | Run disposable train-only LoRA steps; override TRAINING_PILOT_DIR for a new run. |
 | `make model-setup` | Install the pinned optional CUDA model runtime. |
 | `make download-model` | Download immutable model/tokenizer revisions into the local cache. |
 | `make model` | Run the fixed zero-shot model on frozen test data; override MODEL_RUN_DIR for reruns. |
