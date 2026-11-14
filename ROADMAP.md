@@ -200,12 +200,12 @@ archives remain fixed.
 
 ## Phase 2: LoRA or QLoRA
 
-In progress. BF16 LoRA passed the train-only memory pilot; see
-experiments/PHASE2_MEMORY_REPORT.md. No adapter checkpoint or full training run
-exists yet. Supervision is audited and the scientific training/evaluation plan is
-locked. The runner is implemented/tested and its execution-source lock verifies.
-Next: run the fixed train/validation experiment; final test requires a later
-selected-adapter and final-execution lock.
+In progress. Fixed training/validation completed; experiments/PHASE2_TRAINING_REPORT.md
+records all 39 updates and 200 validation predictions. Epoch 2 was selected at
+41/50 correct (82%) versus 17/50 (34%) base, with 47/50 valid outputs. All three
+adapters are retained locally with archived hashes. Next: implement/lock final
+selected-adapter confirmation, factual review and repeated benchmarks before new
+test inference. Earlier completion comments record the state at each step.
 
 - [x] Complete Phase 0 before training and choose LoRA or QLoRA based on measured VRAM.
   <!-- Completed 2026-11-14: Phase 0/1 were complete before the fixed train-only pilot. BF16 LoRA rank 8 across attention/MLP projections, batch 1 with accumulation 4 and gradient checkpointing completed three optimizer steps / 12 microbatches on the longest full train sequence (4362 tokens). Peak allocated/reserved VRAM was 4.850/5.113 GiB, with finite gradients and changed adapter parameters; estimated headroom 1.755 GiB exceeded the preregistered 512 MiB threshold. Choose BF16 LoRA for the next experiment; QLoRA was not needed or measured. No adapter saved or validation/test inference performed. PHASE2_MEMORY_REPORT.md and the checksummed 109-file archive retain settings, raw evidence and a CPU-verified captured reproduction bundle. All 294 tests, lint/format and builds passed; prior archives remain unchanged. -->
@@ -215,8 +215,11 @@ selected-adapter and final-execution lock.
   <!-- Completed 2026-11-14: PHASE2_TRAINING_PROTOCOL.md and phase2-lora-v1.json fix BF16 LoRA rank 8/alpha 16/dropout 0.05, AdamW 2e-4, three epochs, batch 1/accumulation 4 with actual-size tail scaling (39 optimizer steps), seed/order, approved v2 targets and unchanged full-input/512-token decoding. Selection requires all three validation epochs: greatest correct count over 50, then valid outputs, then earliest epoch. A fresh base control, selected-adapter hash lock before one final confirmation, unchanged factual review and fixed eight-case repeated benchmarks are preregistered; prior test visibility remains disclosed. The scientific plan pins 21 preparation/dependency/protocol files and reviewed-data archives and verifies on CPU; it does not yet pin the unimplemented runner. A separate all-execution-source lock is required before gradients. Plan SHA256 f10f7806c801354998595c1b2a37d7b2b3dd78afbcc3e5ceace8fa9e8fee6b58. All 299 tests, lint/format and builds passed; no full training, adapter checkpoint or new validation/test inference. -->
 - [x] Implement/test the training runner and lock its execution sources before full-training gradients.
   <!-- Completed 2026-11-14: the train/validation-only runner verifies the unchanged scientific plan, approved targets and 52 execution files plus installed runtime before loading weights. It implements deterministic three-epoch/39-update training with actual-size tail averaging, adapter-only optimization, atomic partial progress, three sealed safetensors checkpoints and 200 full-denominator validation predictions with RNG restoration. Parent selection verifies checkpoint/source identities and recomputes metrics from raw records; there is no test mode or resume. All 305 tests, lint/format and builds passed, including actual tiny Qwen3/PEFT CPU updates, frozen base, AdamW-state retention, adapter reload/logits and cached generation, plus fake orchestration/tamper/failure tests. Actual-runtime CPU preparation and a writable captured-source reproduction passed all 14 training tests and all 50 target/token-ID checks. PHASE2_RUNNER_REPORT.md and the readiness archive record evidence. Execution-lock SHA256 6ec7c03a74f334bff99310b6da9fe10a48a901c487b97a53bd81606e187b72e3. No full CUDA experiment, experiment adapter or new dataset inference was performed. -->
-- [ ] Train on train scenarios, select on validation, and evaluate once on held-out test using the same JSON output schema.
-- [ ] Record adapter settings, epochs, batch size, sequence length, seed, checkpoints, hardware, and peak memory.
+- [x] Train on train scenarios and select a checkpoint using validation and the same JSON output schema.
+  <!-- Completed 2026-11-14: the fixed run completed three epochs, 39 updates, 150 train visits, 200 validation predictions and four discarded train warmups with zero inference errors. All 50-case validation denominators were retained: base 17 correct / 36 valid; epochs 1, 2, 3 scored 17/25, 41/47, 40/47 correct/valid. The preregistered primary metric selected epoch 2; no tie-break, retuning, repairs, truncation or test inference. All 50 base raw responses match the prior Phase 1 validation reference. The report and 431-entry archive preserve raw results, checkpoint inventories and a captured-source CPU reproduction of metrics/selection. Adapter tensors remain locally retained at published paths/hashes, outside Git. -->
+- [ ] Lock the selected adapter and final execution sources, then evaluate once on held-out test using the same JSON output schema.
+- [x] Record adapter settings, epochs, batch size, sequence length, seed, checkpoints, hardware, and peak memory.
+  <!-- Completed 2026-11-14: all fixed LoRA/AdamW settings, seed/epoch orders, 8192-token rejection ceiling with actual 4327-token maximum, batch 1 / accumulation 4 including two-example tails, all 39 step losses/times/memory and three adapter checkpoint inventories were captured. RTX 5060 Laptop GPU / driver 621.14: training peak allocated/reserved CUDA 4.836/6.295 GiB; sampled RSS 2.163 GiB and worker-lifetime RSS 4.050 GiB. Every checkpoint has 8,716,288 finite adapter parameters; tensor locations, sizes and hashes are archived, and copied-source CPU verification passed. Validation telemetry is not the deferred isolated inference benchmark. -->
 - [ ] Assess results with distinct held-out scenarios; account for inflation from near-duplicate synthetic variants.
 
 ## Phase 3: quantization and combined system

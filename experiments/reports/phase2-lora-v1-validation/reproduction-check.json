@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "scope": "Writable captured-source CPU re-evaluation; no model inference or training",
+  "import_path": "/tmp/logmind-phase2-validation-repro-qua3zs8z/run/reproduction/src/logmind/training_runner.py",
+  "all_execution_scientific_data_review_runtime_pins_verified": true,
+  "all_three_checkpoint_inventories_verified_with_retained_local_tensors": true,
+  "all_adapter_tensors_finite_and_parameter_count_8716288": true,
+  "all_validation_metrics_and_selection_match": true,
+  "selected_epoch": 2,
+  "tensor_files_bundled_in_git_archive": false
+}

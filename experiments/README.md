@@ -16,7 +16,13 @@ pins. The [training runner](PHASE2_RUNNER_REPORT.md) is implemented and tested, 
 a separate [execution lock](configs/phase2-lora-execution-v1.json).
 `make training-execution-verify` checks its code/runtime pins without loading
 weights; `make training-run` launches the fixed 39-update / 200-validation-prediction
-experiment in a new directory. No full run or final test inference has started.
+experiment in a new directory. The [completed training/validation report](PHASE2_TRAINING_REPORT.md)
+records 39 updates and 200 validation predictions: epoch 2 was selected at 41/50
+correct (82%) versus 17/50 (34%) base, with 47/50 valid outputs. The
+[raw results archive](reports/phase2-lora-v1-validation/) preserves all epochs and
+captured reproduction inputs. All three adapter tensors are retained locally at
+published paths/hashes, not bundled in Git. No final test inference or prediction
+factual review has run; final selected-adapter/source locking is the next step.
 
 Phase 1 is complete: see [PHASE1_REPORT.md](PHASE1_REPORT.md), the
 [locked final protocol](PHASE1_FINAL_PROTOCOL.md), and

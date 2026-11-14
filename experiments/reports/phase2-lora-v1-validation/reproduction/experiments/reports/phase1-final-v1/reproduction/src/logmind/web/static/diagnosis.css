@@ -1,0 +1,27 @@
+.diagnosis-workspace { margin-bottom: 24px; }
+.diagnosis-controls, .saved-run-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; }
+.diagnosis-controls label { min-width: 190px; }
+.saved-run-controls label { min-width: 200px; flex: 1; }
+.primary-button { background: #2c5e4a; color: white; border-color: #2c5e4a; }
+.primary-button:hover { background: #214a39; }
+.diagnosis-workspace .fine-print { overflow-wrap: anywhere; }
+.diagnosis-workspace details { margin-top: 18px; }
+.diagnosis-workspace pre { max-height: 320px; overflow: auto; }
+.diagnosis-workspace select { max-width: 100%; }
+.diagnosis-workspace p, #diagnosis-answer li { line-height: 1.8; overflow-wrap: anywhere; }
+#diagnosis-result { margin-top: 20px; padding-top: 8px; border-top: 1px solid var(--line); }
+.result-outcome { color: #466354; font-weight: 600; font-size: 12px; }
+.invalid-outcome { color: #8d3b28; }
+#diagnosis-answer { font-size: 12px; }
+#diagnosis-answer h3 { font-size: 15px; }
+#diagnosis-answer h4 { font-size: 12px; }
+.evidence-citations, .diagnosis-exports { display: flex; flex-wrap: wrap; gap: 10px 16px; }
+.evidence-citations a, .diagnosis-exports a { font-size: 11px; color: #315e47; overflow-wrap: anywhere; }
+.missing-citation { color: #8d3b28; }
+.diagnosis-exports { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--line); }
+.diagnosis-exports:empty { display: none; }
+.cited-observation { outline: 3px solid #bf773b; outline-offset: 4px; }
+@media (max-width: 760px) {
+  .saved-run-controls label, .diagnosis-controls label { width: 100%; min-width: 0; }
+  #diagnosis-history { width: 100%; }
+}

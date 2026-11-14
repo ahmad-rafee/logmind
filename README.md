@@ -54,45 +54,36 @@ make phase1-final-run PHASE1_FINAL_RUN_DIR=experiments/runs/my-phase1-final
 
 Use a fresh output path. After source/dependency changes, use a writable copy of
 the final archive's captured reproduction bundle, which matches the lock. The
-**Phase 2 has started:** the train-only memory pilot selected **BF16 LoRA**.
-Three optimizer steps on the longest complete training sequence passed, with peak
-allocated/reserved CUDA memory of **4.850/5.113 GiB**. See the
-[memory report](experiments/PHASE2_MEMORY_REPORT.md) and
-[fixed pilot protocol](experiments/PHASE2_MEMORY_PROTOCOL.md). The pilot uses the full
-original JSON prompt, BF16 LoRA, batch size 1 with accumulation 4, and the longest
-complete training sequence. It saves measurements and source/dependency snapshots,
-not an adapter checkpoint; validation and test evaluation are excluded.
+**Phase 2 training/validation is complete; final evaluation is pending.** The fixed
+three-epoch LoRA run completed 39 updates and selected **epoch 2**: **82% validation
+accuracy (41/50)** versus **34% (17/50)** for the fresh base control, with **47/50
+valid outputs**. See the [training report](experiments/PHASE2_TRAINING_REPORT.md)
+for all epochs, per-scenario regressions, memory measurements and limitations.
+No new test inference or prediction factual review has occurred.
 
-```bash
-make training-setup
-make training-memory-pilot TRAINING_PILOT_DIR=experiments/runs/my-training-pilot
-```
+The [scientific protocol](experiments/PHASE2_TRAINING_PROTOCOL.md),
+[training plan](experiments/configs/phase2-lora-v1.json) and
+[execution-source lock](experiments/configs/phase2-lora-execution-v1.json) stayed
+fixed throughout. Full original inputs and the 512-token output limit were kept;
+no context filtering or quantization was combined with adaptation. The earlier
+[memory pilot](experiments/PHASE2_MEMORY_REPORT.md),
+[50-target audit](experiments/PHASE2_TARGET_REPORT.md) and
+[runner verification](experiments/PHASE2_RUNNER_REPORT.md) retain their evidence.
 
-Use a fresh output path and the cached model weights. Training dependencies are
-optional; the pilot needs both `model` and `training` extras. The CUDA memory
-measurement includes forward, backward and AdamW updates with optimizer state
-retained. The [train-target audit](experiments/PHASE2_TARGET_REPORT.md) is complete: all
-50 answers were reviewed and the longest now uses 484 tokens including EOS,
-within the unchanged 512-token cap. The [training protocol](experiments/PHASE2_TRAINING_PROTOCOL.md)
-and [scientific plan](experiments/configs/phase2-lora-v1.json) fix three epochs
-(39 optimizer steps), validation-only checkpoint selection and matched final
-confirmation/review/benchmarks. Run `make training-plan-verify` to check its pins.
-The runner is implemented and tested; its
-[execution-source lock](experiments/configs/phase2-lora-execution-v1.json) fixes
-the code and installed runtime. See [runner verification](experiments/PHASE2_RUNNER_REPORT.md).
-No experiment adapter checkpoint or full training run exists yet.
+All three adapter tensors remain in `experiments/runs/phase2-lora-v1/checkpoints/`.
+The [results archive](experiments/reports/phase2-lora-v1-validation/) records their
+exact local paths and hashes; tensor files and base weights are not bundled in Git.
+The selected adapter is `epoch-2/adapter_model.safetensors`. Keep the retained
+files available for checkpoint verification and final inference.
 
 ```bash
 make training-execution-verify
-# The next command launches the full experiment when you are ready to run it:
-make training-run TRAINING_RUN_DIR=experiments/runs/my-phase2-lora-v1
 ```
 
-The runner performs 39 train updates and 200 validation predictions, selects an
-epoch by the locked validation rules and saves all three adapter checkpoints.
-It has no test-inference mode. Failed/partial runs remain on disk; use a new
-output path rather than resuming or replacing one. Final test confirmation needs
-a separate selected-adapter/execution lock after validation.
+The runner refuses existing output paths and has no test mode. Reproduction needs
+cached pinned base weights and a fresh run directory. Next: implement and lock
+final selected-adapter confirmation, factual review and repeated benchmarks before
+new test inference; validation gains do not establish final-test performance.
 
 ## Setup and commands
 

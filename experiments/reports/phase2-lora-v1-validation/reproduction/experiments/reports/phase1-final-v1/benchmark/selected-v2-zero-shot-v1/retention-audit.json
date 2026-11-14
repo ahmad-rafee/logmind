@@ -1,0 +1,74 @@
+[
+  {
+    "incident_id": "case-bf509e49b0c71bfeeea51950",
+    "observations": 6,
+    "retained_observations": 6,
+    "gold_evidence": 2,
+    "retained_gold_excerpts": 2,
+    "user_utf8_bytes": 2561,
+    "messages_sha256": "ae850efc74b0a69e022983749b41ec101391c04c2b480f47fd0e61647e05f184"
+  },
+  {
+    "incident_id": "case-f675c76d0733799914603359",
+    "observations": 7,
+    "retained_observations": 7,
+    "gold_evidence": 4,
+    "retained_gold_excerpts": 4,
+    "user_utf8_bytes": 3814,
+    "messages_sha256": "299f8afdb7dcf97ab48340212663fceacdda23e124f842cccb6d385bc9f08190"
+  },
+  {
+    "incident_id": "case-b98870b3ffb39c94c2b49ba2",
+    "observations": 3,
+    "retained_observations": 3,
+    "gold_evidence": 3,
+    "retained_gold_excerpts": 3,
+    "user_utf8_bytes": 1097,
+    "messages_sha256": "3104194dbd9629a700947d285a248c380fe20cb42ed14b79cf185f23314bd464"
+  },
+  {
+    "incident_id": "case-b9292bb1efe84e0e4cab3d61",
+    "observations": 4,
+    "retained_observations": 4,
+    "gold_evidence": 3,
+    "retained_gold_excerpts": 3,
+    "user_utf8_bytes": 1772,
+    "messages_sha256": "9b38403fe6ab010010e12ebf471de89ed65bce8ad500e71094feca0e0e562b55"
+  },
+  {
+    "incident_id": "case-8377ef5ecc2eead6dc52cfdd",
+    "observations": 9,
+    "retained_observations": 7,
+    "gold_evidence": 5,
+    "retained_gold_excerpts": 5,
+    "user_utf8_bytes": 3493,
+    "messages_sha256": "1658f079426338868519566e2111a299478cf4114ae3d4412231a9bd5a7d6746"
+  },
+  {
+    "incident_id": "case-1c92f568302ee68d87cb7945",
+    "observations": 8,
+    "retained_observations": 8,
+    "gold_evidence": 7,
+    "retained_gold_excerpts": 7,
+    "user_utf8_bytes": 3603,
+    "messages_sha256": "8d468df78339d33a080111f4446bc689c5b4b01db30a5e576deb1659168d5adb"
+  },
+  {
+    "incident_id": "case-87ae3b409657fb6d37cdbc7f",
+    "observations": 4,
+    "retained_observations": 4,
+    "gold_evidence": 3,
+    "retained_gold_excerpts": 3,
+    "user_utf8_bytes": 2905,
+    "messages_sha256": "ba63e5c7c96714f167ae7f09b07d54cae65a1a5ccf84f288b8e3d45d0bcb884c"
+  },
+  {
+    "incident_id": "case-89acecb0a1bd852655e6ed6a",
+    "observations": 39,
+    "retained_observations": 7,
+    "gold_evidence": 4,
+    "retained_gold_excerpts": 4,
+    "user_utf8_bytes": 3803,
+    "messages_sha256": "f2a5bc7d9bfc62db954b91652eeefac5e3adf64cf153a2a88b60848a6a2a4135"
+  }
+]

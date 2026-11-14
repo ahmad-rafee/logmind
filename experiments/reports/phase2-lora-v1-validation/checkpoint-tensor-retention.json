@@ -1,0 +1,33 @@
+{
+  "policy": "Tensor files retained in original local run, omitted from Git/report archive; restore exact hashed files for checkpoint verification or inference.",
+  "checkpoints": [
+    {
+      "epoch": 1,
+      "inventory_sha256": "761eaff14a7ed34dd3519be53c327bd3f71d244aaa447189fc7129a4d848952d",
+      "directory": "experiments/runs/phase2-lora-v1/checkpoints/epoch-1",
+      "tensor_path": "experiments/runs/phase2-lora-v1/checkpoints/epoch-1/adapter_model.safetensors",
+      "tensor_sha256": "c36a5e074a749e4b4759780f0a575408d0e1adbfa7b2f3a8a99fcd303757d8e0",
+      "tensor_bytes": 34916720,
+      "tensor_bundled_in_git_archive": false
+    },
+    {
+      "epoch": 2,
+      "inventory_sha256": "5117cfb6892993c45e5a48da7b253b6cd8588b0c9dd6454e67cafa51b50f0a49",
+      "directory": "experiments/runs/phase2-lora-v1/checkpoints/epoch-2",
+      "tensor_path": "experiments/runs/phase2-lora-v1/checkpoints/epoch-2/adapter_model.safetensors",
+      "tensor_sha256": "983d82627e6170508f48430508e6cce5534a8d18452aea4075c90f16195fe125",
+      "tensor_bytes": 34916720,
+      "tensor_bundled_in_git_archive": false
+    },
+    {
+      "epoch": 3,
+      "inventory_sha256": "ebd47eecf309f2b8f4ca643ebcbdb5902664247fd4c4b02bff63d245b278a159",
+      "directory": "experiments/runs/phase2-lora-v1/checkpoints/epoch-3",
+      "tensor_path": "experiments/runs/phase2-lora-v1/checkpoints/epoch-3/adapter_model.safetensors",
+      "tensor_sha256": "9067b88c4afe9b6fe513fda31ddaafb5ccae9248f2f3ea2a11973f687387f3a9",
+      "tensor_bytes": 34916720,
+      "tensor_bundled_in_git_archive": false
+    }
+  ],
+  "selected_epoch": 2
+}
