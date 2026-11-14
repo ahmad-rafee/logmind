@@ -26,6 +26,34 @@ app = typer.Typer(no_args_is_help=True)
 
 
 @app.command()
+def phase2_final_lock(output: Annotated[Path, typer.Option()]):
+    """Lock the validation-selected adapter and final sources before test inference."""
+    from logmind.phase2_final import create_lock
+
+    try:
+        result = create_lock(Path.cwd(), output)
+    except (OSError, ValueError, ImportError) as error:
+        typer.echo(str(error), err=True)
+        raise typer.Exit(1) from error
+    typer.echo(f"Locked selected epoch {result['selected_epoch']}; no inference.")
+
+
+@app.command()
+def phase2_final_run(
+    output: Annotated[Path, typer.Option()],
+    lock: Annotated[Path, typer.Option()] = Path("experiments/configs/phase2-final-v1.json"),
+):
+    """Run locked test confirmation and repeated isolated base/adapter benchmarks."""
+    from logmind.phase2_final import run
+
+    try:
+        run(Path.cwd(), output, lock)
+    except (OSError, ValueError, RuntimeError, ImportError, CalledProcessError) as error:
+        typer.echo(str(error), err=True)
+        raise typer.Exit(1) from error
+
+
+@app.command()
 def training_execution_lock(
     output: Annotated[Path, typer.Option(help="New execution-source lock JSON")],
 ) -> None:

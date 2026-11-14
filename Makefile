@@ -37,8 +37,17 @@ TRAINING_TARGET_AUDIT_DIR ?= experiments/runs/phase2-targets-v2
 TRAINING_PLAN ?= experiments/configs/phase2-lora-v1.json
 TRAINING_EXECUTION_LOCK ?= experiments/configs/phase2-lora-execution-v1.json
 TRAINING_RUN_DIR ?= experiments/runs/phase2-lora-v1
+PHASE2_FINAL_LOCK ?= experiments/configs/phase2-final-v1.json
+PHASE2_FINAL_DIR ?= experiments/runs/phase2-final-v1
 
 .DEFAULT_GOAL := help
+.PHONY: phase2-final-lock phase2-final-run
+
+phase2-final-lock: ## Lock selected adapter and final sources before new test inference
+	$(UV) run --locked --extra model --extra training logmind phase2-final-lock --output "$(PHASE2_FINAL_LOCK)"
+
+phase2-final-run: ## Run locked base/adapter final quality and repeated cold/warm benchmarks
+	$(UV) run --locked --extra model --extra training logmind phase2-final-run --lock "$(PHASE2_FINAL_LOCK)" --output "$(PHASE2_FINAL_DIR)"
 .PHONY: training-setup training-memory-pilot
 .PHONY: training-target-audit
 .PHONY: training-plan-lock training-plan-verify
