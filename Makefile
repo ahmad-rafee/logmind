@@ -224,3 +224,15 @@ abstention-verify: ## Verify candidate inventory, supervision, split boundaries,
 
 abstention-token-audit: ## Audit train-only token lengths offline; requires cached tokenizer/model extra
 	$(UV) run --locked --no-sync python scripts/audit_abstention_v2.py --dataset "$(ABSTENTION_DATA_DIR)" --output "$(ABSTENTION_AUDIT)"
+
+ABSTENTION_LOCK ?= experiments/configs/abstention-lora-v2.json
+ABSTENTION_RUN ?= experiments/runs/abstention-lora-v2
+.PHONY: abstention-lock abstention-lock-verify abstention-train
+abstention-lock: ## Lock v2 data, runtime, protocol, and sources before gradients; refuses replacement
+	$(UV) run --locked --no-sync python -m logmind.abstention_training lock --lock "$(ABSTENTION_LOCK)"
+
+abstention-lock-verify: ## Verify the v2 executable protocol without loading weights or training
+	$(UV) run --locked --no-sync python -m logmind.abstention_training verify --lock "$(ABSTENTION_LOCK)"
+
+abstention-train: ## Train/evaluate locked v2 adapter and controls in a new run directory
+	$(UV) run --locked --no-sync python -m logmind.abstention_training run --lock "$(ABSTENTION_LOCK)" --output "$(ABSTENTION_RUN)"
