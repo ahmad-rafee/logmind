@@ -460,3 +460,13 @@ verification exercised list, preview, selection, GPU inference, and rendered
 results with no JavaScript errors. Screenshots and run artifacts are local under
 `experiments/runs/web-showcase-check` and `experiments/runs/web`; no live snapshot
 was added to the frozen dataset or archived scientific results.
+
+If an interactive response is invalid, the UI retains it and explains whether
+JSON, schema, or reference validation failed. It also highlights when generation
+reached the configured output-token limit; this can leave JSON incomplete. A
+subsequent live run with startup logs reached all 512 output tokens, emitted
+unescaped timestamp quotes, and falsely claimed a scheduling failure for a
+Running, ready pod. Increasing the output budget alone would not resolve the
+syntax error or unsupported diagnosis. The measured model configuration and
+strict parser remain unchanged; invalid responses are never repaired into an
+accepted prediction automatically.

@@ -87,6 +87,13 @@
         for (const check of prediction.recommended_checks) checks.append(node("li", check));
         answer.append(checks);
       }
+      const validationNotes = [];
+      if (record.parse_errors.length) validationNotes.push("The model response is not valid JSON. No prediction was accepted; the original response is preserved below.");
+      else if (record.schema_errors.length) validationNotes.push("The model returned JSON that does not match the prediction contract. No prediction was accepted.");
+      else if (record.reference_errors.length) validationNotes.push("The prediction has invalid incident or evidence references. Verify the citations against the selected input.");
+      const outputLimit = record.run.decoding_settings.max_new_tokens;
+      if (invalid && outputLimit && telemetry?.output_tokens >= outputLimit) validationNotes.push(`Generation reached its ${outputLimit}-token output limit. The response may be cut off; inspect the raw response. A larger limit alone does not ensure valid JSON or a supported diagnosis.`);
+      show("diagnosis-errors-note", validationNotes.join(" "));
       show("diagnosis-raw", record.raw_response);
       show("diagnosis-errors-text", JSON.stringify({ parse_errors: record.parse_errors, schema_errors: record.schema_errors, reference_errors: record.reference_errors }, null, 2));
       show("diagnosis-telemetry", JSON.stringify({ job_wall_seconds: viewed.elapsed_seconds, model_load_seconds: viewed.progress.model_load_seconds ?? "Unavailable (no model loaded)", inference_seconds: record.elapsed_seconds, measurement: telemetry || "Unavailable" }, (key, value) => value === null ? (key === "inference_error" ? "None" : "Unavailable / not measured") : value, 2));
@@ -94,6 +101,7 @@
       byId("diagnosis-errors").open = Boolean(invalid);
     } else {
       show("diagnosis-raw", "Unavailable: no response was completed.");
+      show("diagnosis-errors-note", "");
       show("diagnosis-errors-text", viewed.error || "No record validation errors available yet.");
       show("diagnosis-telemetry", JSON.stringify({ job_wall_seconds: viewed.elapsed_seconds, model_load_seconds: viewed.progress.model_load_seconds ?? null, measurement: "Unavailable: no record completed" }, null, 2));
       show("diagnosis-provenance", "No record manifest yet. Saved inputs, job metadata, and any captured config/source files remain in the run directory.");
