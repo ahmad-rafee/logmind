@@ -47,7 +47,7 @@
     const exports = byId("diagnosis-exports");
     exports.replaceChildren();
     for (const name of viewed.exports) {
-      const link = node("a", name === "records.jsonl" ? "Authoritative records.jsonl" : name === "predictions-valid-only.jsonl" ? "Predictions · valid only" : name);
+      const link = node("a", name === "records.jsonl" ? "Authoritative records.jsonl" : name === "predictions-valid-only.jsonl" ? "Predictions · JSON/schema valid, unscreened" : name);
       link.href = `/api/diagnosis/jobs/${viewed.id}/export/${encodeURIComponent(name)}`;
       link.download = name;
       exports.append(link);
@@ -55,14 +55,30 @@
     if (!matchingInput(input)) return;
     const answer = byId("diagnosis-answer");
     answer.replaceChildren();
+    const assessmentPanel = byId("diagnosis-assessment");
+    assessmentPanel.replaceChildren();
+    assessmentPanel.hidden = true;
     let outcome = viewed.status === "failed" ? "Run failed before a response was completed." : "No output record available.";
     if (record) {
       const telemetry = viewed.telemetry.find(item => item.incident_id === record.incident_id);
       const invalid = record.parse_errors.length || record.schema_errors.length || record.reference_errors.length;
       outcome = telemetry?.inference_error ? "Inference failure · raw record retained" : invalid ? "Invalid output · not a valid prediction" : record.prediction.category === "insufficient_evidence" ? "Abstention · insufficient evidence" : "Valid structured prediction · factual support has not been reviewed";
+      const assessment = viewed.evidence_assessments?.find(item => item.incident_id === record.incident_id);
+      const unsupported = !invalid && assessment?.status === "unsupported";
+      if (!invalid && assessment) {
+        if (unsupported) outcome = "Diagnosis not supported · application evidence check";
+        else if (assessment.status === "minimum_evidence_present") outcome = "Minimum category evidence present · full factual support remains unreviewed";
+        assessmentPanel.hidden = false;
+        assessmentPanel.append(node("strong", unsupported ? "Application decision: abstain from accepting this diagnosis." : "Application evidence check"));
+        for (const reason of assessment.reasons) assessmentPanel.append(node("p", reason));
+        assessmentPanel.append(node("p", `Current application check · ${assessment.version}. The model output below is preserved unchanged.`));
+        const details = node("details", "");
+        details.append(node("summary", "Evidence-check provenance"), node("pre", JSON.stringify(assessment, null, 2)));
+        assessmentPanel.append(details);
+      }
       if (record.prediction) {
         const prediction = record.prediction;
-        answer.append(node("h3", prediction.category), node("p", prediction.root_cause), node("p", `Uncertain: ${prediction.uncertain ? "yes" : "no"}`), node("p", prediction.explanation));
+        answer.append(node("h3", `Model proposal: ${prediction.category}${unsupported ? " · not accepted" : ""}`), node("p", prediction.root_cause), node("p", `Model uncertainty: ${prediction.uncertain ? "yes" : "no"}`), node("p", prediction.explanation));
         answer.append(node("h4", "Evidence citations"));
         const citations = node("div", "", "evidence-citations");
         for (const id of prediction.evidence_ids) {
@@ -82,7 +98,7 @@
           }
         }
         if (!prediction.evidence_ids.length) citations.append(node("span", "No evidence IDs supplied."));
-        answer.append(citations, node("h4", "Recommended checks · read only"));
+        answer.append(citations, node("h4", "Model-suggested checks · not executed"));
         const checks = node("ul", "");
         for (const check of prediction.recommended_checks) checks.append(node("li", check));
         answer.append(checks);
@@ -108,7 +124,7 @@
     }
     if (input?.incident_id.startsWith("live-")) outcome += " · Live showcase: unscored; verify every claim against the captured status.";
     show("diagnosis-outcome", outcome);
-    byId("diagnosis-outcome").classList.toggle("invalid-outcome", outcome.startsWith("Invalid") || outcome.startsWith("Inference failure") || viewed.status === "failed");
+    byId("diagnosis-outcome").classList.toggle("invalid-outcome", outcome.startsWith("Diagnosis not supported") || outcome.startsWith("Invalid") || outcome.startsWith("Inference failure") || viewed.status === "failed");
   }
   function setViewed(job, reveal = false) {
     const oldId = byId("diagnosis-record").value;

@@ -76,6 +76,12 @@ def test_real_rules_worker_saves_provenance_inputs_and_exact_authoritative_recor
         == record.prediction.model_dump()
     )
     assert json.loads(client.get(prefix + "run.json").content) == record.run.model_dump()
+    assessment = job["evidence_assessments"][0]
+    assert job["assessment_origin"] == "current_application_check"
+    assert (
+        assessment["record_sha256"] == hashlib.sha256(record.model_dump_json().encode()).hexdigest()
+    )
+    assert json.loads(client.get(prefix + "assessments.jsonl").content) == assessment
     assert client.get(prefix + "source-sha256.json").status_code == 200
     assert client.get(prefix + "config.json").status_code == 404
     assert client.get(prefix + "secret.txt").status_code == 404
@@ -443,3 +449,58 @@ def test_structured_job_has_separate_config_and_no_fallback(
     original = json.loads(jobs.pinned_config(tmp_path))
     assert exported == {**original, "max_new_tokens": 2048}
     assert original["max_new_tokens"] == 512
+
+
+def test_saved_model_claim_gets_separate_assessment_without_record_mutation(client, tmp_path):
+    from logmind.evaluation import parse_response
+    from logmind.schemas import Prediction, PromptInput
+
+    visible = PromptInput(
+        incident_id="live-running",
+        observations=[
+            {
+                "id": "target",
+                "kind": "metadata",
+                "text": "Selected api attempt 0.",
+                "details": {"namespace": "demo", "pod": "api", "container": "api", "attempt": 0},
+            },
+            {
+                "id": "status",
+                "kind": "status",
+                "text": json.dumps({"phase": "Running", "ready": True, "state": {"running": {}}}),
+                "details": {"namespace": "demo", "pod": "api", "container": "api", "attempt": 0},
+            },
+        ],
+    )
+    job = completed(
+        client,
+        client.post(
+            "/api/diagnosis/jobs",
+            json={
+                "backend": "rules",
+                "inputs": [visible.model_dump()],
+            },
+        ).json()["id"],
+    )
+    old = PredictionRecord.model_validate(job["records"][0])
+    proposal = Prediction(
+        incident_id=visible.incident_id,
+        category="container_crash",
+        root_cause="The container exited.",
+        explanation="Invented crash.",
+        evidence_ids=["target"],
+        recommended_checks=[],
+        uncertain=False,
+    )
+    record = parse_response(proposal.model_dump_json(), visible, old.run, 0)
+    directory = tmp_path / "experiments/runs/web" / job["id"]
+    path = directory / "records.jsonl"
+    path.write_text(record.model_dump_json() + "\n")
+    (directory / "assessments.jsonl").unlink()  # Simulate a historical unscreened result.
+    before = path.read_bytes()
+    result = client.get(f"/api/diagnosis/jobs/{job['id']}").json()
+    assert result["records"][0]["prediction"]["category"] == "container_crash"
+    assert result["evidence_assessments"][0]["status"] == "unsupported"
+    assert "Running" in result["evidence_assessments"][0]["reasons"][0]
+    assert path.read_bytes() == before
+    assert not (directory / "assessments.jsonl").exists()

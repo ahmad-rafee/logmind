@@ -46,3 +46,8 @@ backend and an opt-in read-only Kubernetes collector. Follow the
 backend explicitly. The structured JSON showcase mode uses separate constrained
 decoding; the original research decoder remains available. Live snapshots are unscored
 and separate from the frozen evaluation presented in this deck.
+
+The live workbench also applies a separate minimum-category evidence check. It
+rejects the observed unsupported crash/scheduling claims on running containers
+and preserves original model outputs. This application screen is not retraining
+or a new measured accuracy result; see the web guide for limits and provenance.

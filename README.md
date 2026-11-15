@@ -307,3 +307,8 @@ A live cluster showcase is also available with explicit read-only collection:
 Open **Incidents → Live Kubernetes**, select a pod/container, preview its evidence,
 then run a diagnosis. Logs are opt-in; snapshots are unscored. See the
 [collection limits and demo instructions](docs/WEB_UI.md#live-kubernetes-showcase).
+
+Showcase diagnoses also receive a separate application evidence check. Unsupported
+claims display **Diagnosis not supported** while retaining the model's proposal.
+A passing minimum category check does not validate every factual claim. New runs
+export `assessments.jsonl`; structurally valid prediction exports remain unscreened.

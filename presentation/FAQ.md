@@ -65,3 +65,9 @@ This mode adds constrained decoding and differs from the original research decod
 The selected adapter is verified before loading. A read-only live Kubernetes
 collector can supply previewed pod evidence; see the [showcase guide](../docs/WEB_UI.md).
 Live demonstrations are unscored and do not extend the published evaluation.
+
+**Does the live application now catch the healthy-pod false alarm?**
+The separate application evidence check rejects the observed unsupported current
+crash and scheduling claims and preserves the original model proposal. A passing
+category screen still requires factual review. The adapter itself has not been
+retrained, and these application checks do not change the published model scores.

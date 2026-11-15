@@ -164,7 +164,7 @@ class Acceptance:
         page.locator("#diagnosis-backend").select_option("rules")
         page.locator("#diagnosis-run").click()
         expect(page.locator("#diagnosis-outcome")).to_contain_text(
-            "Valid structured prediction", timeout=15000
+            "Minimum category evidence present", timeout=15000
         )
         page.locator(".evidence-citations a").first.click()
         expect(page.locator(".cited-observation")).to_be_focused()
@@ -191,7 +191,7 @@ class Acceptance:
         expect(page.locator("#selected-id")).to_have_text(labeled.id)
         page.locator("#diagnosis-run").click()
         expect(page.locator("#diagnosis-outcome")).to_contain_text(
-            "Valid structured prediction", timeout=15000
+            "Minimum category evidence present", timeout=15000
         )
         page.locator(".evidence-citations a").first.click()
         expect(page.locator(".cited-observation")).to_be_focused()

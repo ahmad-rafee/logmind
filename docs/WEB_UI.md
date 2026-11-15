@@ -508,3 +508,54 @@ writable project copies with the captured preparation dependencies, retaining
 real checksum verification without editing published locks. Browser checks
 verified both the preserved failed result and the valid structured replacement.
 Ruff, formatting, and wheel/sdist builds pass.
+
+### Application evidence check
+
+The diagnosis workspace now shows a separate application assessment above the
+**Model proposal**. Valid JSON alone does not establish a supported failure.
+For the reported running API container, the application displays **Diagnosis not
+supported** and abstains from accepting the crash/scheduling claim. The original
+model category, explanation, uncertainty, citations, and raw response remain intact.
+
+The `category-evidence-v1` screen identifies the selected namespace, pod,
+container, and attempt, excludes historical or mismatched observations, and checks
+only cited observations for minimum category signals. It reuses the conservative
+CPU category rules after normalizing supplied JSON status/events. A crash requires
+matching unsuccessful termination and application-error evidence; an exit or a
+startup log alone is insufficient. OOM, image-pull, probe, configuration, and
+scheduling claims require their corresponding explicit signals. Current selected
+container `state.running` contradicts current crash/OOM/image-pull claims, and a
+Running pod contradicts a current scheduling failure. Pod phase Running alone
+does not prove that a selected container is running. Missing or ambiguous targets
+and missing matching signals produce **Diagnosis not supported**.
+
+**Minimum category evidence present** is a limited mechanical screen, not factual
+approval. It can miss valid failure signals or mistake ambiguous text for a signal;
+it does not verify every root-cause detail, event chronology, log negation, resource
+claim, or proposed check. Running and ready also do not establish overall health.
+An `insufficient_evidence` model answer remains a model abstention. Invalid JSON,
+schema, and references remain invalid, without application screening overriding them.
+
+New workers save `assessments.jsonl` separately, binding each decision to input
+and record hashes plus checker/rules source hashes. The API also computes the
+current application assessment when opening any saved run, so historical outputs
+can be screened without changing their records or adding files to old runs. The
+UI labels this current check explicitly; a future checker can differ from the
+saved assessment. `predictions-valid-only.jsonl` continues to export structurally
+valid original predictions, including unsupported ones, and its link is labeled
+**JSON/schema valid, unscreened**. Consumers must use the separate assessments;
+no factual approval is implied by that convenience export.
+
+This change adds application protection. It does not retrain LoRA, modify prompts,
+or alter frozen data, published metrics, or sealed experiment artifacts. Healthy,
+recovered, and misleading examples for a new training/evaluation dataset remain
+separate follow-up work.
+
+Evidence-check verification: all 347 tests pass, including the reported healthy
+snapshot, positive examples for all six failure categories, historical/attempt/
+container/pod/namespace mismatches, invalid outputs, and separate assessment
+exports. The complete browser acceptance flow passes, and the reported saved
+crash is rejected while the supported image-platform case retains its minimum
+category evidence. Raw record bytes remain unchanged. Lint/format and package
+builds pass; screenshots and browser evidence remain local under
+`experiments/runs/web-showcase-check` and `experiments/runs/evidence-screen-browser-v1`.

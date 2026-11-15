@@ -26,6 +26,7 @@ EXPORTS = {
     "progress.json",
     "inputs.jsonl",
     "records.jsonl",
+    "assessments.jsonl",
     "telemetry.jsonl",
     "run.json",
     "config.json",
@@ -281,7 +282,15 @@ class JobManager:
                 if (directory / "telemetry.jsonl").exists()
                 else []
             )
+            from logmind.web.evidence_check import assess
+
+            visible_inputs = list(read_jsonl(directory / "inputs.jsonl", PromptInput))
+            by_id = {item.incident_id: item for item in visible_inputs}
             job.update(
+                evidence_assessments=[
+                    assess(by_id[record.incident_id], record) for record in records
+                ],
+                assessment_origin="current_application_check",
                 completed=len(records),
                 progress=progress,
                 inputs=[

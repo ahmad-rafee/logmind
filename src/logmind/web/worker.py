@@ -13,6 +13,8 @@ from logmind import __version__, rules
 from logmind.evaluation import parse_response
 from logmind.jsonl import read_jsonl, write_jsonl
 from logmind.schemas import PromptInput, RunManifest
+from logmind.web.evidence_check import VERSION as EVIDENCE_CHECK_VERSION
+from logmind.web.evidence_check import assess
 from logmind.web.jobs import atomic_json, read_object
 
 
@@ -36,7 +38,7 @@ def run(directory: Path) -> None:
         content = (Path(rules.__file__).parent / name).read_bytes()
         (sources / name).write_bytes(content)
         hashes[name] = hashlib.sha256(content).hexdigest()
-    for name in ("jobs.py", "worker.py", "adapter.py", "structured.py"):
+    for name in ("jobs.py", "worker.py", "adapter.py", "structured.py", "evidence_check.py"):
         content = Path(__file__).with_name(name).read_bytes()
         (sources / name).write_bytes(content)
         hashes[f"web/{name}"] = hashlib.sha256(content).hexdigest()
@@ -84,11 +86,12 @@ def run(directory: Path) -> None:
     manifest.environment.update(
         mode="web_interactive",
         scope="interactive_unscored",
+        evidence_check=EVIDENCE_CHECK_VERSION,
         input_format="PromptInput JSONL",
         source_sha256=hashes,
     )
     atomic_json(directory / "run.json", manifest.model_dump())
-    records, telemetry = [], []
+    records, telemetry, assessments = [], [], []
     progress["phase"] = "running"
     atomic_json(directory / "progress.json", progress)
     for visible in inputs:
@@ -112,6 +115,7 @@ def run(directory: Path) -> None:
                 "gpu_peak_reserved_bytes": None,
                 "inference_error": None,
             }
+        assessments.append(assess(visible, record))
         records.append(record)
         telemetry.append(measurement)
         # Atomic snapshots preserve completed records when cancellation kills the process.
@@ -121,6 +125,9 @@ def run(directory: Path) -> None:
         temporary = directory / "telemetry.jsonl.tmp"
         temporary.write_text("".join(json.dumps(item) + "\n" for item in telemetry))
         temporary.replace(directory / "telemetry.jsonl")
+        temporary = directory / "assessments.jsonl.tmp"
+        temporary.write_text("".join(json.dumps(item) + "\n" for item in assessments))
+        temporary.replace(directory / "assessments.jsonl")
         progress["completed"] = len(records)
         atomic_json(directory / "progress.json", progress)
         if measurement["inference_error"]:

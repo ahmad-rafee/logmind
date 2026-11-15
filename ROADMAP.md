@@ -246,3 +246,6 @@ The CLI and JSONL artifacts remain the reproducible research baseline; the local
 - [x] Expose the selected epoch-2 LoRA in the diagnosis workspace. <!-- Completed 2026-11-15: checksum-verified worker, adapter provenance, and successful GPU diagnosis of an image-platform failure. -->
 - [x] Add an opt-in, read-only live Kubernetes snapshot collector and preview. <!-- Completed 2026-11-15: explicit pod/container selection, bounded optional logs, redaction, restart detection, and a verified app-staging capture; no cluster writes. -->
 - [x] Add separate structured JSON decoding for interactive LoRA runs. <!-- Completed 2026-11-15: token constraints, bounded fields, distinct provenance, and valid GPU output on the reported failing snapshot; factual misdiagnosis remains disclosed. -->
+- [x] Add a separate application evidence check before accepting showcase diagnoses. <!-- Completed 2026-11-15: reject unsupported current failure claims, preserve model proposals, show category-screen provenance, and save assessments separately. -->
+- [ ] Prepare a new versioned training set with healthy, recovered, misleading, and missing-evidence examples; keep frozen v1 unchanged.
+- [ ] Train and independently evaluate a new adapter for healthy-snapshot false alarms and abstention, preserving genuine failure detection.
