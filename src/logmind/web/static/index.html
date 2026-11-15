@@ -97,7 +97,7 @@
           <div class="panel-heading"><h2 id="diagnosis-heading">Diagnosis workspace</h2><span class="small-label">INDEPENDENT BASELINES</span></div>
           <p id="diagnosis-selection" class="fine-print">Select an incident below to run a diagnosis.</p>
           <div class="diagnosis-controls">
-            <label>Baseline<select id="diagnosis-backend"><option value="rules">CPU rules</option><option value="model">Qwen3-1.7B · pinned local model</option></select></label>
+            <label>Backend<select id="diagnosis-backend"><option value="rules">CPU rules</option><option value="model">Qwen3-1.7B · pinned local model</option><option value="lora">Qwen3-1.7B + trained LoRA · epoch 2</option></select></label>
             <button id="diagnosis-run" class="button primary-button" type="button" disabled>Run selected incident</button>
             <button id="diagnosis-cancel" class="button" type="button" hidden>Cancel active run</button>
           </div>

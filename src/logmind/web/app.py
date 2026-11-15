@@ -12,6 +12,7 @@ from starlette.concurrency import run_in_threadpool
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from logmind.schemas import Category
+from logmind.web.adapter import availability as adapter_availability
 from logmind.web.comparison import (
     REPORTS,
     Archive,
@@ -243,7 +244,11 @@ def create_app(project: Path | None = None) -> FastAPI:
 
     @app.get("/api/diagnosis/status")
     def diagnosis_status():
-        return {"active_id": jobs.busy(), "model": model_availability(workspace.project)}
+        return {
+            "active_id": jobs.busy(),
+            "model": model_availability(workspace.project),
+            "lora": adapter_availability(workspace.project),
+        }
 
     @app.post("/api/diagnosis/jobs", status_code=202)
     async def start_diagnosis(request: Request):

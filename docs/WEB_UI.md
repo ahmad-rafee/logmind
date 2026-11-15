@@ -383,3 +383,18 @@ and optional `make web-browser-setup` / `make web-browser-check` commands.
 GPU browser results with exact runtime source fingerprints. Browser artifacts are
 written under `experiments/runs/web-acceptance/` against disposable data copies;
 they do not add QA worksheets/runs to the user's workbench history.
+
+### Trained adapter showcase
+
+The diagnosis backend selector also offers the selected Phase 2 **epoch-2 LoRA**.
+Start with `uv run --locked --extra web --extra model --extra training logmind-web`.
+The adapter must exist at `experiments/runs/phase2-final-v1/adapter`; it is a local
+artifact, not a Git checkout dependency. Its published inventory and tensor hashes
+are checked before model construction. Missing or changed weights fail the run;
+there is no fallback. Base weights remain BF16; adapter weights remain FP32,
+unmerged. CUDA readiness is checked when the worker loads the model.
+
+Interactive records identify the adapter and retain its epoch and checksums.
+These are unscored demonstrations, separate from archived experiments. Serving
+changes may invalidate historical execution locks against the current checkout;
+reproduce published experiments using their archived source snapshots.

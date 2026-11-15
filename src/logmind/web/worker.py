@@ -36,21 +36,30 @@ def run(directory: Path) -> None:
         content = (Path(rules.__file__).parent / name).read_bytes()
         (sources / name).write_bytes(content)
         hashes[name] = hashlib.sha256(content).hexdigest()
-    for name in ("jobs.py", "worker.py"):
+    for name in ("jobs.py", "worker.py", "adapter.py"):
         content = Path(__file__).with_name(name).read_bytes()
         (sources / name).write_bytes(content)
         hashes[f"web/{name}"] = hashlib.sha256(content).hexdigest()
     atomic_json(directory / "source-sha256.json", hashes)
     model = None
-    if job["backend"] == "model":
+    if job["backend"] in {"model", "lora"}:
         from logmind.local_model import LocalModel, read_config
         from logmind.model_pipeline import model_run_manifest
 
         start = perf_counter()
-        model = LocalModel(read_config(directory / "config.json"))
+        adapter = None
+        if job["backend"] == "lora":
+            from logmind.web.adapter import load
+
+            model, adapter = load(read_config(directory / "config.json"), directory.parents[3])
+        else:
+            model = LocalModel(read_config(directory / "config.json"))
         progress["model_load_seconds"] = perf_counter() - start
         manifest = model_run_manifest(model.config, model, checksum, "interactive")
         manifest.run_id = job["id"]
+        if adapter:
+            manifest.backend_id += "+lora-epoch-2"
+            manifest.environment["selected_adapter"] = adapter
     else:
         manifest = RunManifest(
             run_id=job["id"],
@@ -65,6 +74,7 @@ def run(directory: Path) -> None:
         )
     manifest.environment.update(
         mode="web_interactive",
+        scope="interactive_unscored",
         input_format="PromptInput JSONL",
         source_sha256=hashes,
     )

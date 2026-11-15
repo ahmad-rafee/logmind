@@ -35,7 +35,7 @@ EXPORTS = {
 
 
 class DiagnosisRequest(StrictModel):
-    backend: Literal["rules", "model"]
+    backend: Literal["rules", "model", "lora"]
     inputs: Annotated[list[PromptInput], Field(min_length=1, max_length=200)]
 
     @model_validator(mode="after")
@@ -210,7 +210,7 @@ class JobManager:
                 write_jsonl(directory / "inputs.jsonl", request.inputs)
                 # Snapshot config failure as a failed run, rather than falling back to rules.
                 try:
-                    if request.backend == "model":
+                    if request.backend in {"model", "lora"}:
                         (directory / "config.json").write_bytes(pinned_config(self.project))
                     lock.seek(0)
                     lock.truncate()

@@ -129,7 +129,7 @@
     try {
       const status = await api("status");
       active = status.active_id;
-      show("model-availability", `Model: ${status.model.state} · ${status.model.message}`);
+      show("model-availability", `Model: ${status.model.state} · ${status.model.message} | Trained LoRA: ${status.lora.state} · ${status.lora.message}`);
       controls();
       if (!viewed && active && active !== "another-server") setViewed(await api(`jobs/${active}`));
       if (viewed && !terminal.has(viewed.status)) setViewed(await api(`jobs/${viewed.id}`));

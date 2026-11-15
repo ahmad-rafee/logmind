@@ -290,3 +290,8 @@ The [scenario catalogue](data/scenarios/README.md) and [template reviews](data/s
 ## Boundaries
 
 The tool should never change a cluster or execute repairs. Use fictional names and credentials in synthetic records. Real workplace logs require approval and redaction before use. Synthetic-data scores will not establish production reliability.
+
+For the trained epoch-2 adapter in the workbench, start
+`uv run --locked --extra web --extra model --extra training logmind-web`, then
+select **Qwen3-1.7B + trained LoRA** in the diagnosis workspace. The selected local
+adapter artifacts must be present. See [the web guide](docs/WEB_UI.md).
