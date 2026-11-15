@@ -470,3 +470,41 @@ Running, ready pod. Increasing the output budget alone would not resolve the
 syntax error or unsupported diagnosis. The measured model configuration and
 strict parser remain unchanged; invalid responses are never repaired into an
 accepted prediction automatically.
+
+### Structured JSON showcase mode
+
+For new live demonstrations, choose **Trained LoRA · structured JSON (showcase)**
+and click **Run selected incident**. Opening a historical unconstrained LoRA run
+preselects this mode for the next run, while preserving the saved result exactly.
+The original decoder remains available as **Trained LoRA · original research decoding**.
+The CPU rules and original base model remain available too.
+
+This is a separate interactive backend (`lora-json`), not the measured Phase 2 arm.
+It uses [LM Format Enforcer](https://github.com/noamgat/lm-format-enforcer) 0.11.3
+with Transformers token filtering to constrain JSON syntax, required fields,
+category values, the incident ID, and evidence IDs from the supplied snapshot.
+Generation is limited to 2048 tokens, root cause/explanation to 240/480 characters,
+and checks to three strings of at most 180 characters. Evidence citations are
+limited to six. Field order and whitespace are bounded. Final strict validation
+still runs; generation failures or incomplete responses remain failed records.
+No response is repaired after generation. String bounds can force an explanation
+to end before it is semantically complete; valid JSON is not proof of factual support.
+
+The worker retains the exact config, decoder version, bounds, source code, adapter
+provenance, and per-incident schema hash. The original pinned 512-token config,
+original model runtime, training, and archived evaluation outputs are unchanged.
+The web extra installs the pinned decoder; retain the model/training extras with
+`make web-showcase` or the documented startup command.
+
+On the exact saved snapshot from failed run `1da02fd9-3002-483f-8c91-7846855390c0`,
+the structured run `4f18292c-88ff-47b4-8422-179393eaef7b` completed in 269 output
+tokens with no parse, schema, or reference errors. It still claimed a scheduling
+failure for a Running, ready pod; that claim is unsupported. This verifies the
+format fix on the reported input, not diagnosis accuracy or universal validity.
+
+Structured-mode verification: all 324 tests pass, including the decoder grammar,
+job config, and historical lock checks. Historical orchestration tests now use
+writable project copies with the captured preparation dependencies, retaining
+real checksum verification without editing published locks. Browser checks
+verified both the preserved failed result and the valid structured replacement.
+Ruff, formatting, and wheel/sdist builds pass.

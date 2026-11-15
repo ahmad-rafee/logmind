@@ -60,7 +60,8 @@ metrics, reviews and aggregates. Adapter/base tensors are not in Git; exact loca
 retained adapter paths and hashes are published and needed for inference.
 
 **Can we demo the new model in the UI?**
-Yes. Select **Qwen3-1.7B + trained LoRA · epoch 2** in the diagnosis workspace.
+Yes. Select **Trained LoRA · structured JSON (showcase)** in the diagnosis workspace.
+This mode adds constrained decoding and differs from the original research decoder.
 The selected adapter is verified before loading. A read-only live Kubernetes
 collector can supply previewed pod evidence; see the [showcase guide](../docs/WEB_UI.md).
 Live demonstrations are unscored and do not extend the published evaluation.

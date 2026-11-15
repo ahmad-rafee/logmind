@@ -19,6 +19,7 @@ from logmind.jsonl import read_jsonl, write_jsonl
 from logmind.schemas import PredictionRecord, PromptInput, StrictModel
 
 CONFIG_SHA256 = "63f3140f1dfdff742c21abd2baa2b304d3dc9259140953372284a9c63dd50040"
+STRUCTURED_OUTPUT_TOKENS = 2048
 TERMINAL = {"completed", "failed", "cancelled", "interrupted"}
 EXPORTS = {
     "job.json",
@@ -35,7 +36,7 @@ EXPORTS = {
 
 
 class DiagnosisRequest(StrictModel):
-    backend: Literal["rules", "model", "lora"]
+    backend: Literal["rules", "model", "lora", "lora-json"]
     inputs: Annotated[list[PromptInput], Field(min_length=1, max_length=200)]
 
     @model_validator(mode="after")
@@ -210,8 +211,13 @@ class JobManager:
                 write_jsonl(directory / "inputs.jsonl", request.inputs)
                 # Snapshot config failure as a failed run, rather than falling back to rules.
                 try:
-                    if request.backend in {"model", "lora"}:
-                        (directory / "config.json").write_bytes(pinned_config(self.project))
+                    if request.backend in {"model", "lora", "lora-json"}:
+                        config = pinned_config(self.project)
+                        if request.backend == "lora-json":
+                            settings = json.loads(config)
+                            settings["max_new_tokens"] = STRUCTURED_OUTPUT_TOKENS
+                            config = json.dumps(settings, indent=2).encode()
+                        (directory / "config.json").write_bytes(config)
                     lock.seek(0)
                     lock.truncate()
                     lock.write(identifier)

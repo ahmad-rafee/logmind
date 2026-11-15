@@ -425,3 +425,21 @@ def test_restart_marks_orphaned_job_interrupted_and_preserves_records(client, in
         assert recovered["status"] == "interrupted"
         assert recovered["finished_at"]
         assert recovered["records"] == original["records"]
+
+
+def test_structured_job_has_separate_config_and_no_fallback(
+    client, incident, tmp_path, monkeypatch
+):
+    add_model_config(tmp_path)
+    replace_worker(monkeypatch, "raise SystemExit(1)")
+    job = completed(
+        client,
+        client.post("/api/diagnosis/jobs", json=payload(incident, "lora-json")).json()["id"],
+    )
+    assert job["backend"] == "lora-json"
+    assert job["status"] == "failed"
+    assert job["records"] == []
+    exported = client.get(f"/api/diagnosis/jobs/{job['id']}/export/config.json").json()
+    original = json.loads(jobs.pinned_config(tmp_path))
+    assert exported == {**original, "max_new_tokens": 2048}
+    assert original["max_new_tokens"] == 512

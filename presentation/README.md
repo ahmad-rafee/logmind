@@ -43,5 +43,6 @@ and sources; rebuilds can have different PDF/ZIP metadata timestamps.
 For a live demonstration, the workbench now offers the selected epoch-2 LoRA
 backend and an opt-in read-only Kubernetes collector. Follow the
 [showcase guide](../docs/WEB_UI.md#live-kubernetes-showcase). Select the trained
-backend explicitly; CPU rules remain the default. Live snapshots are unscored
+backend explicitly. The structured JSON showcase mode uses separate constrained
+decoding; the original research decoder remains available. Live snapshots are unscored
 and separate from the frozen evaluation presented in this deck.

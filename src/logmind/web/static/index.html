@@ -114,10 +114,11 @@
           <div class="panel-heading"><h2 id="diagnosis-heading">Diagnosis workspace</h2><span class="small-label">INDEPENDENT BASELINES</span></div>
           <p id="diagnosis-selection" class="fine-print">Select an incident below to run a diagnosis.</p>
           <div class="diagnosis-controls">
-            <label>Backend<select id="diagnosis-backend"><option value="rules">CPU rules</option><option value="model">Qwen3-1.7B · pinned local model</option><option value="lora">Qwen3-1.7B + trained LoRA · epoch 2</option></select></label>
+            <label>Backend<select id="diagnosis-backend"><option value="rules">CPU rules</option><option value="model">Qwen3-1.7B · pinned local model</option><option value="lora-json" selected>Trained LoRA · structured JSON (showcase)</option><option value="lora">Trained LoRA · original research decoding</option></select></label>
             <button id="diagnosis-run" class="button primary-button" type="button" disabled>Run selected incident</button>
             <button id="diagnosis-cancel" class="button" type="button" hidden>Cancel active run</button>
           </div>
+          <p class="info-note">For a new showcase run, choose structured JSON. This mode constrains syntax and evidence IDs, with a 2048-token budget. Factual support still requires review. Saved outputs retain their original decoding.</p>
           <p id="model-availability" class="fine-print">Checking model runtime and pinned cache…</p>
           <p class="info-note">Checks are informational. Single interactive runs are not cold/warm benchmarks. Model runs load a fresh worker and never fall back to rules.</p>
           <p id="diagnosis-status" class="notice" role="status" aria-live="polite">Ready to inspect saved runs or diagnose a selected incident.</p>

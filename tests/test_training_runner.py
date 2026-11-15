@@ -16,7 +16,9 @@ PROJECT = Path(__file__).resolve().parents[1]
 
 
 @pytest.fixture
-def execution(tmp_path, monkeypatch):
+def execution(tmp_path, monkeypatch, request, historical_training_project):
+    monkeypatch.setattr(request.module, "PROJECT", historical_training_project)
+    monkeypatch.setattr(runner, "__file__", str(PROJECT / "src/logmind/training_runner.py"))
     monkeypatch.setattr(runner, "runtime_versions", lambda: {"scope": "fake_orchestration_test"})
     lock = tmp_path / "execution.json"
     runner.create_execution_lock(PROJECT, lock)

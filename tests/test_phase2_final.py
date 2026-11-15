@@ -11,8 +11,10 @@ PROJECT = Path(__file__).resolve().parents[1]
 
 
 @pytest.fixture
-def locked(tmp_path):
+def locked(tmp_path, monkeypatch, request, historical_training_project):
     pytest.importorskip("peft")
+    monkeypatch.setattr(request.module, "PROJECT", historical_training_project)
+    monkeypatch.setattr(worker, "__file__", str(PROJECT / "src/logmind/phase2_final_worker.py"))
     path = tmp_path / "lock.json"
     final.create_lock(PROJECT, path)
     return path

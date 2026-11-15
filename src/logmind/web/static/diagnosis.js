@@ -112,7 +112,7 @@
   }
   function setViewed(job, reveal = false) {
     const oldId = byId("diagnosis-record").value;
-    if (viewed?.id !== job.id) byId("diagnosis-backend").value = job.backend;
+    if (viewed?.id !== job.id) byId("diagnosis-backend").value = job.backend === "lora" ? "lora-json" : job.backend;
     viewed = job;
     const select = byId("diagnosis-record");
     select.replaceChildren(...job.inputs.map(input => new Option(input.incident_id, input.incident_id)));
