@@ -244,4 +244,4 @@ The CLI and JSONL artifacts remain the reproducible research baseline; the local
 ## Post-Phase 2 presentation showcase
 
 - [x] Expose the selected epoch-2 LoRA in the diagnosis workspace. <!-- Completed 2026-11-15: checksum-verified worker, adapter provenance, and successful GPU diagnosis of an image-platform failure. -->
-- [ ] Add an opt-in, read-only live Kubernetes snapshot collector and preview.
+- [x] Add an opt-in, read-only live Kubernetes snapshot collector and preview. <!-- Completed 2026-11-15: explicit pod/container selection, bounded optional logs, redaction, restart detection, and a verified app-staging capture; no cluster writes. -->

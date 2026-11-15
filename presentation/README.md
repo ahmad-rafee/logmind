@@ -40,6 +40,8 @@ model inference or modifies dataset/model settings. Scientific charts use the
 measured values, not generated mock data. SHA256SUMS pins the delivered artifacts
 and sources; rebuilds can have different PDF/ZIP metadata timestamps.
 
-For a live demonstration, use saved final artifacts to show the actual LoRA result.
-The existing web UI retains its Phase 0 model configuration; it is not wired to the
-fine-tuned adapter. Avoid presenting the default UI model as the measured LoRA arm.
+For a live demonstration, the workbench now offers the selected epoch-2 LoRA
+backend and an opt-in read-only Kubernetes collector. Follow the
+[showcase guide](../docs/WEB_UI.md#live-kubernetes-showcase). Select the trained
+backend explicitly; CPU rules remain the default. Live snapshots are unscored
+and separate from the frozen evaluation presented in this deck.

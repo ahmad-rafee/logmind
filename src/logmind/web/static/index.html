@@ -13,6 +13,7 @@
   <script src="/assets/workbench.js" defer></script>
   <script src="/assets/incidents.js" defer></script>
   <script src="/assets/diagnosis.js" defer></script>
+  <script src="/assets/cluster.js" defer></script>
   <script src="/assets/comparison.js" defer></script>
 </head>
 <body>
@@ -82,6 +83,21 @@
           </div>
           <p id="test-notice" class="info-note" hidden>Held-out test data: inspect for evaluation only. Do not tune rules, prompts, or thresholds on these labels or outputs.</p>
           <details id="evaluation-filters"><summary>Evaluation filters · gold labels</summary><label>Gold category<select id="incident-category"><option value="">All categories</option></select></label><p>These are evaluation labels, not evidence supplied to a predictor.</p></details>
+          <details id="cluster-panel">
+            <summary>Live Kubernetes · read-only snapshot</summary>
+            <p id="cluster-status">Checking collector availability…</p>
+            <p>Collect a selected pod and container. Preview the evidence before diagnosis.
+              Logs are optional; redaction is best effort. Live snapshots are unscored.</p>
+            <label>Namespace<input id="cluster-namespace" placeholder="app-staging"></label>
+            <button class="button" id="cluster-list" type="button">List pods</button>
+            <label>Pod<select id="cluster-pod"></select></label>
+            <label>Container<select id="cluster-container"></select></label>
+            <label><input id="cluster-logs" type="checkbox"> Include current logs (80 lines maximum)</label>
+            <button class="button" id="cluster-capture" type="button">Capture preview</button>
+            <p id="cluster-warnings" role="status"></p>
+            <pre id="cluster-preview"></pre>
+            <button class="button" id="cluster-use" type="button" disabled>Use reviewed snapshot for diagnosis</button>
+          </details>
           <details id="import-panel">
             <summary>Import JSON or JSONL</summary>
             <p>Use approved, redacted snapshots only. Imports stay in this tab and are not saved to the dataset. Limit: 1 MiB and 200 records.</p>

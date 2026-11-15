@@ -230,7 +230,7 @@
     clearSelection();
     const input = event.detail;
     show("selected-id", input.incident_id);
-    show("selected-context", "Saved interactive run · evidence-only snapshot");
+    show("selected-context", input.incident_id.startsWith("live-") ? "Live cluster snapshot · evidence only · unscored" : "Saved interactive run · evidence-only snapshot");
     observations(input);
     show("raw-input-text", JSON.stringify(input, null, 2));
     byId("gold-view").hidden = true;

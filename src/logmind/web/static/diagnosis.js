@@ -98,6 +98,7 @@
       show("diagnosis-telemetry", JSON.stringify({ job_wall_seconds: viewed.elapsed_seconds, model_load_seconds: viewed.progress.model_load_seconds ?? null, measurement: "Unavailable: no record completed" }, null, 2));
       show("diagnosis-provenance", "No record manifest yet. Saved inputs, job metadata, and any captured config/source files remain in the run directory.");
     }
+    if (input?.incident_id.startsWith("live-")) outcome += " · Live showcase: unscored; verify every claim against the captured status.";
     show("diagnosis-outcome", outcome);
     byId("diagnosis-outcome").classList.toggle("invalid-outcome", outcome.startsWith("Invalid") || outcome.startsWith("Inference failure") || viewed.status === "failed");
   }

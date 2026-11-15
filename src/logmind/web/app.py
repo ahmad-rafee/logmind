@@ -13,6 +13,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from logmind.schemas import Category
 from logmind.web.adapter import availability as adapter_availability
+from logmind.web.cluster import Cluster, SnapshotRequest
 from logmind.web.comparison import (
     REPORTS,
     Archive,
@@ -36,8 +37,11 @@ ASSETS = Path(__file__).with_name("static")
 Split = Literal["train", "validation", "test"]
 
 
-def create_app(project: Path | None = None) -> FastAPI:
+def create_app(
+    project: Path | None = None, *, kubeconfig: Path | None = None, kube_context: str | None = None
+) -> FastAPI:
     workspace = Workspace(project or Path.cwd())
+    cluster = Cluster(kubeconfig, kube_context) if kubeconfig and kube_context else None
     jobs = JobManager(workspace.project)
     archive = Archive(workspace.project)
     reviews = ReviewStore(workspace.project)
@@ -73,6 +77,33 @@ def create_app(project: Path | None = None) -> FastAPI:
     @app.get("/api/status")
     def status():
         return workspace.status()
+
+    def cluster_operation(function, *args):
+        if cluster is None:
+            raise HTTPException(
+                503, "Live collection disabled; start with --kubeconfig and --kube-context"
+            )
+        try:
+            return function(*args)
+        except (OSError, ValueError, KeyError) as error:
+            raise HTTPException(422, str(error)) from error
+
+    @app.get("/api/cluster/status")
+    def cluster_status():
+        return {"enabled": cluster is not None, "context": cluster.context if cluster else None}
+
+    @app.get("/api/cluster/pods")
+    def cluster_pods(namespace: str):
+        return cluster_operation(lambda: {"items": cluster.pods(namespace)})
+
+    @app.post("/api/cluster/snapshot")
+    async def cluster_snapshot(request: Request):
+        content = await bounded_body(request)
+        try:
+            payload = SnapshotRequest.model_validate_json(content)
+        except ValueError as error:
+            raise HTTPException(422, str(error)) from error
+        return await run_in_threadpool(cluster_operation, lambda: cluster.snapshot(payload))
 
     @app.get("/api/dataset")
     def dataset():

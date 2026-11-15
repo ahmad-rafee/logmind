@@ -76,8 +76,9 @@ The MVP has four workflows:
 4. **Review worksheet:** edit only permitted ratings and reviewer fields, validate
    the unchanged preregistered sample, and export a new artifact.
 
-This milestone excludes live-cluster connections, repair execution, hosted
-deployment, user accounts, operational monitoring, and new model/prompt experiments.
+The post-Phase 2 showcase adds the selected trained adapter and opt-in live
+snapshots, described below. Repair execution, hosted deployment, user accounts,
+and continuous operational monitoring remain outside the workbench scope.
 The server deliberately has no external-host startup option or CORS configuration.
 Remote deployment would require a separate design.
 
@@ -398,3 +399,64 @@ Interactive records identify the adapter and retain its epoch and checksums.
 These are unscored demonstrations, separate from archived experiments. Serving
 changes may invalidate historical execution locks against the current checkout;
 reproduce published experiments using their archived source snapshots.
+
+### Live Kubernetes showcase
+
+Enable collection explicitly; the server remains on loopback:
+
+```bash
+make web-showcase KUBE_CONFIG=~/.kube/booklet.sa-k3s.yaml KUBE_CONTEXT=default
+# Or use any authorized config/context:
+uv run --locked --extra web --extra model --extra training logmind-web \
+  --kubeconfig /path/to/config --kube-context CONTEXT
+```
+
+Open **Incidents → Live Kubernetes**, enter the namespace, list pods, and choose
+the pod and regular container. Capture a preview, review it for sensitive text,
+and click **Use reviewed snapshot for diagnosis**. Select the trained LoRA backend
+and run diagnosis. Citations link to the captured observations; exports retain the
+exact input and model provenance. Snapshots stay in browser memory until submitted;
+then the usual local job artifacts persist under `experiments/runs/web`.
+
+The collector uses only `kubectl get pods`, `get pod`, `get events` filtered by pod
+UID, and optional current-container `logs`. It never executes suggested checks,
+opens an exec shell, or changes workloads. Prefer a dedicated kubeconfig with
+namespace-scoped RBAC permissions: get/list pods, list events, and optionally get
+pods/log. Existing credentials retain their own permissions; the collector does
+not create or alter RBAC. Config/context selection is server-side only.
+
+Each command has a 10-second API timeout and 15-second process timeout; responses
+above 1 MiB are rejected. Events are limited to the latest 30 returned timestamps;
+logs to 80 lines and 16,000 bytes. Each observation is capped at 16,000 characters.
+Workload env, annotations, and Secret/ConfigMap values are excluded from the output.
+Credential-pattern redaction is best effort, so preview review remains necessary.
+Unavailable events/logs are explicit warnings. Container replacement, restart, or
+state changes detected during collection reject the snapshot. Collection is not
+atomic; pod events can span containers and attempts, and prior termination state
+is labeled historical. No diagnostic label or gold answer is manufactured.
+
+On 2026-11-15, the `default` context in `booklet.sa-k3s.yaml` successfully listed
+`app-staging` pods and captured a running API container without logs or cluster
+writes. Healthy pods demonstrate the collection pipeline; they do not establish
+a failure. Use frozen incidents for a repeatable failure demonstration. Live runs
+are unscored and do not change the frozen dataset or published evaluation.
+
+### Suggested presentation sequence
+
+1. Select the frozen test incident `case-f675c76d0733799914603359` (image-platform
+   mismatch), choose the trained LoRA backend, and diagnose. The verified UI run
+   identified `image_pull_failure`, citing the supplied registry/platform evidence.
+2. Open Live Kubernetes, list `app-staging` pods, select a running API container,
+   and capture without logs. Show the preview and explain the snapshot boundary.
+3. Submit the reviewed snapshot to LoRA and inspect citations against status.
+   In the verified browser run on 2026-11-15, collection and inference completed,
+   but LoRA falsely reported `container_crash` for a Running, ready container with
+   zero restarts. This is an unsupported diagnosis, despite valid output format.
+   Present it as an observed limitation rather than a successful diagnosis.
+
+All 320 tests passed before the final collection-scope/UI labeling changes;
+the affected collector/job checks were rerun afterward. Ruff passed. Browser
+verification exercised list, preview, selection, GPU inference, and rendered
+results with no JavaScript errors. Screenshots and run artifacts are local under
+`experiments/runs/web-showcase-check` and `experiments/runs/web`; no live snapshot
+was added to the frozen dataset or archived scientific results.

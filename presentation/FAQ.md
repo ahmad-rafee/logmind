@@ -60,5 +60,7 @@ metrics, reviews and aggregates. Adapter/base tensors are not in Git; exact loca
 retained adapter paths and hashes are published and needed for inference.
 
 **Can we demo the new model in the UI?**
-The UI remains on the Phase 0 backends. Show a saved final LoRA JSON output and its
-observations for this presentation; do not imply the default UI runs the adapter.
+Yes. Select **Qwen3-1.7B + trained LoRA · epoch 2** in the diagnosis workspace.
+The selected adapter is verified before loading. A read-only live Kubernetes
+collector can supply previewed pod evidence; see the [showcase guide](../docs/WEB_UI.md).
+Live demonstrations are unscored and do not extend the published evaluation.

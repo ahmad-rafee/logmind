@@ -119,4 +119,8 @@ LoRA improved primary category accuracy on this visible frozen test while preser
 
 Presentation delivery inventory (31 entries), SHA256 of presentation/SHA256SUMS:
 
-`e41d221f040f5a99c67ca7152d547e851a77b6c947750685e5148e7b6761ee52`
+`017cc6fd53be54046e5cfdd6333417e71698d40d54e44a1c66d4d5535b3af3eb`
+
+Presentation handoff updated 2026-11-15 for the interactive epoch-2 adapter and
+read-only cluster showcase. Slide artifacts and measured results are unchanged;
+the delivery inventory reflects the updated README and FAQ.

@@ -2,6 +2,12 @@
 
 LogMind is a read-only Kubernetes incident diagnosis project for the MSGAI course, motivated by ZadAlkhier operations. **Phase 0 is complete:** frozen synthetic data, CPU rules, a pinned local instruction-model baseline, strict prediction artifacts, held-out evaluation, reviewed factual support, and repeated cold/warm latency/memory benchmarks. On 50 held-out synthetic cases, rules achieved 100% accuracy and Qwen3-1.7B 50%. See the [Phase 0 report](experiments/PHASE0_REPORT.md) for results, evidence, and limitations.
 
+**Phase 2 is complete:** the selected epoch-2 LoRA reached 82% category accuracy
+on the same previously visible synthetic test, with weaker output validity and
+slower inference than the base model. See the [final report](experiments/PHASE2_FINAL_REPORT.md)
+and [presentation](presentation/README.md). The workbench now includes this
+adapter and an opt-in read-only live cluster showcase; live results are unscored.
+
 Read [Algorithm and code flow](CODE_FLOW.md) for the diagnosis logic, module responsibilities, and end-to-end execution path.
 
 **Phase pre-1 is complete:** the optional local web workbench provides a workspace
@@ -285,7 +291,7 @@ The implementation should create a versioned synthetic/controlled dataset, schem
 
 `schemas.py` defines incidents, prompt-visible inputs, predictions, run manifests, and prediction envelopes that retain invalid raw outputs. `Incident.to_prompt_input()` explicitly selects only incident ID and observations. Future prompt builders must consume this input type. Observation text/details must contain only information available at diagnosis time.
 
-The [scenario catalogue](data/scenarios/README.md) and [template reviews](data/scenarios/templates/README.md) cover all 42 fictional baselines. The [frozen v1 manifest](data/frozen/v1/manifest.json) and candidate bytes remain unchanged. Tests cover data integrity/generation, rules, metrics, model prompt/config boundaries, invalid-output preservation, review validation, and archived evidence. The next roadmap phase is validation-selected prompt/context experiments, keeping the Phase 0 results fixed.
+The [scenario catalogue](data/scenarios/README.md) and [template reviews](data/scenarios/templates/README.md) cover all 42 fictional baselines. The [frozen v1 manifest](data/frozen/v1/manifest.json) and candidate bytes remain unchanged. Tests cover data integrity/generation, rules, metrics, model prompt/config boundaries, invalid-output preservation, review validation, and archived evidence. Phase 1 context/prompt experiments and Phase 2 LoRA evaluation are complete; Phase 3 quantization remains future work. Published results remain fixed.
 
 ## Boundaries
 
@@ -295,3 +301,9 @@ For the trained epoch-2 adapter in the workbench, start
 `uv run --locked --extra web --extra model --extra training logmind-web`, then
 select **Qwen3-1.7B + trained LoRA** in the diagnosis workspace. The selected local
 adapter artifacts must be present. See [the web guide](docs/WEB_UI.md).
+
+A live cluster showcase is also available with explicit read-only collection:
+`make web-showcase KUBE_CONFIG=/path/to/config KUBE_CONTEXT=context`.
+Open **Incidents → Live Kubernetes**, select a pod/container, preview its evidence,
+then run a diagnosis. Logs are opt-in; snapshots are unscored. See the
+[collection limits and demo instructions](docs/WEB_UI.md#live-kubernetes-showcase).

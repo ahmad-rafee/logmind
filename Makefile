@@ -202,3 +202,10 @@ phase1-final-lock: ## Create a new immutable candidate/source/benchmark lock on 
 
 phase1-final-run: ## Run locked paired test confirmation and three-repetition cold/warm GPU benchmarks
 	$(UV) run --locked --extra model logmind phase1-final-run --lock "$(PHASE1_FINAL_LOCK)" --output "$(PHASE1_FINAL_RUN_DIR)"
+
+.PHONY: web-showcase
+# Explicit kubeconfig/context opt in to bounded get/logs collection. No cluster writes.
+# Example: make web-showcase KUBE_CONFIG=~/.kube/booklet.sa-k3s.yaml KUBE_CONTEXT=default
+web-showcase: ## Start trained-adapter UI and read-only live collector (set KUBE_CONFIG/KUBE_CONTEXT)
+	@test -n "$(KUBE_CONFIG)" -a -n "$(KUBE_CONTEXT)" || { echo "Set KUBE_CONFIG and KUBE_CONTEXT"; exit 1; }
+	$(UV) run --locked --extra web --extra model --extra training logmind-web --port "$(WEB_PORT)" --kubeconfig "$(KUBE_CONFIG)" --kube-context "$(KUBE_CONTEXT)"
