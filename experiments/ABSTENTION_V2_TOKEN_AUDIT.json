@@ -1,0 +1,313 @@
+{
+  "scope": "train_only_offline_tokenizer_audit_no_gradients_or_inference",
+  "dataset_manifest_sha256": "845ca768633402dca615a866d2148c620da75687d2260100cbab5e5773768b27",
+  "model_config_sha256": "63f3140f1dfdff742c21abd2baa2b304d3dc9259140953372284a9c63dd50040",
+  "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "transformers": "4.57.6",
+  "auditor_sha256": "b4ab1cf7293cf419742cd5a2bdb9572a673eb2b13077225dcf51c8d0dc05f28c",
+  "max_sequence_tokens": 1718,
+  "max_completion_plus_eos_tokens": 177,
+  "records": 50,
+  "measurements": [
+    {
+      "incident_id": "case-1f7651709eb630b2d6c28965",
+      "prompt_tokens": 1538,
+      "completion_plus_eos_tokens": 148,
+      "sequence_tokens": 1686
+    },
+    {
+      "incident_id": "case-303a16d147ef286a3e33f275",
+      "prompt_tokens": 770,
+      "completion_plus_eos_tokens": 142,
+      "sequence_tokens": 912
+    },
+    {
+      "incident_id": "case-39db090f51c7a6f02b2f9284",
+      "prompt_tokens": 1157,
+      "completion_plus_eos_tokens": 147,
+      "sequence_tokens": 1304
+    },
+    {
+      "incident_id": "case-4925490ceee90d880d85f189",
+      "prompt_tokens": 362,
+      "completion_plus_eos_tokens": 121,
+      "sequence_tokens": 483
+    },
+    {
+      "incident_id": "case-53d6ba60487a2b744034c1c7",
+      "prompt_tokens": 766,
+      "completion_plus_eos_tokens": 142,
+      "sequence_tokens": 908
+    },
+    {
+      "incident_id": "case-5808412f807de226882be0e2",
+      "prompt_tokens": 1166,
+      "completion_plus_eos_tokens": 156,
+      "sequence_tokens": 1322
+    },
+    {
+      "incident_id": "case-66bd9e9edb6445707d0fb65b",
+      "prompt_tokens": 1275,
+      "completion_plus_eos_tokens": 161,
+      "sequence_tokens": 1436
+    },
+    {
+      "incident_id": "case-76fb05cea4019919caaf44cd",
+      "prompt_tokens": 1218,
+      "completion_plus_eos_tokens": 172,
+      "sequence_tokens": 1390
+    },
+    {
+      "incident_id": "case-7ce98d3977aa8f2153ec37c1",
+      "prompt_tokens": 380,
+      "completion_plus_eos_tokens": 113,
+      "sequence_tokens": 493
+    },
+    {
+      "incident_id": "case-9ef769cd0551b1211147eca5",
+      "prompt_tokens": 1351,
+      "completion_plus_eos_tokens": 138,
+      "sequence_tokens": 1489
+    },
+    {
+      "incident_id": "case-a74631a24757f19f19da564a",
+      "prompt_tokens": 1279,
+      "completion_plus_eos_tokens": 161,
+      "sequence_tokens": 1440
+    },
+    {
+      "incident_id": "case-c7c5606d9992243c1a2cabeb",
+      "prompt_tokens": 785,
+      "completion_plus_eos_tokens": 155,
+      "sequence_tokens": 940
+    },
+    {
+      "incident_id": "case-c8a9a482cf0b6248b918da18",
+      "prompt_tokens": 1073,
+      "completion_plus_eos_tokens": 172,
+      "sequence_tokens": 1245
+    },
+    {
+      "incident_id": "case-fc4f9257aaa6f04c0f85b4fa",
+      "prompt_tokens": 1541,
+      "completion_plus_eos_tokens": 177,
+      "sequence_tokens": 1718
+    },
+    {
+      "incident_id": "case-ba8e37ebbe86ee1a388d7ee4",
+      "prompt_tokens": 773,
+      "completion_plus_eos_tokens": 153,
+      "sequence_tokens": 926
+    },
+    {
+      "incident_id": "case-b3e30fe68da42d54edf23818",
+      "prompt_tokens": 774,
+      "completion_plus_eos_tokens": 154,
+      "sequence_tokens": 928
+    },
+    {
+      "incident_id": "case-5bfa29ef856ea17b71afcb16",
+      "prompt_tokens": 839,
+      "completion_plus_eos_tokens": 153,
+      "sequence_tokens": 992
+    },
+    {
+      "incident_id": "case-27b64e86be870b01e6db9c88",
+      "prompt_tokens": 663,
+      "completion_plus_eos_tokens": 134,
+      "sequence_tokens": 797
+    },
+    {
+      "incident_id": "case-88bd4b67f04bf37defe673a2",
+      "prompt_tokens": 661,
+      "completion_plus_eos_tokens": 132,
+      "sequence_tokens": 793
+    },
+    {
+      "incident_id": "case-dad157fca62432d56c498088",
+      "prompt_tokens": 728,
+      "completion_plus_eos_tokens": 133,
+      "sequence_tokens": 861
+    },
+    {
+      "incident_id": "case-1e313f2160120aa97ab79967",
+      "prompt_tokens": 680,
+      "completion_plus_eos_tokens": 168,
+      "sequence_tokens": 848
+    },
+    {
+      "incident_id": "case-b67b948ac8f4e8cd4efeecf3",
+      "prompt_tokens": 676,
+      "completion_plus_eos_tokens": 164,
+      "sequence_tokens": 840
+    },
+    {
+      "incident_id": "case-3fe317732af67c251e3a9ccd",
+      "prompt_tokens": 744,
+      "completion_plus_eos_tokens": 166,
+      "sequence_tokens": 910
+    },
+    {
+      "incident_id": "case-7a7ab18b1cd60ea53996bba1",
+      "prompt_tokens": 718,
+      "completion_plus_eos_tokens": 149,
+      "sequence_tokens": 867
+    },
+    {
+      "incident_id": "case-20916340825c141007f996f1",
+      "prompt_tokens": 722,
+      "completion_plus_eos_tokens": 153,
+      "sequence_tokens": 875
+    },
+    {
+      "incident_id": "case-a362e893fe002a45884e3429",
+      "prompt_tokens": 786,
+      "completion_plus_eos_tokens": 151,
+      "sequence_tokens": 937
+    },
+    {
+      "incident_id": "case-063334d62232ae3af70391b3",
+      "prompt_tokens": 785,
+      "completion_plus_eos_tokens": 135,
+      "sequence_tokens": 920
+    },
+    {
+      "incident_id": "case-bfc2d2a855581b0a26bc1652",
+      "prompt_tokens": 785,
+      "completion_plus_eos_tokens": 134,
+      "sequence_tokens": 919
+    },
+    {
+      "incident_id": "case-022ed253037fffa15411d678",
+      "prompt_tokens": 851,
+      "completion_plus_eos_tokens": 134,
+      "sequence_tokens": 985
+    },
+    {
+      "incident_id": "case-86072a44949180ba24ad3712",
+      "prompt_tokens": 678,
+      "completion_plus_eos_tokens": 154,
+      "sequence_tokens": 832
+    },
+    {
+      "incident_id": "case-836e3060af81c4dbd4e329b7",
+      "prompt_tokens": 678,
+      "completion_plus_eos_tokens": 154,
+      "sequence_tokens": 832
+    },
+    {
+      "incident_id": "case-702e96e193ba94673dd25589",
+      "prompt_tokens": 745,
+      "completion_plus_eos_tokens": 154,
+      "sequence_tokens": 899
+    },
+    {
+      "incident_id": "case-515a20a8991e8d7c1a7c892e",
+      "prompt_tokens": 700,
+      "completion_plus_eos_tokens": 147,
+      "sequence_tokens": 847
+    },
+    {
+      "incident_id": "case-5d904075a2d3a5b93dc6e70d",
+      "prompt_tokens": 699,
+      "completion_plus_eos_tokens": 146,
+      "sequence_tokens": 845
+    },
+    {
+      "incident_id": "case-79e416bb845c13c23a399fb0",
+      "prompt_tokens": 765,
+      "completion_plus_eos_tokens": 145,
+      "sequence_tokens": 910
+    },
+    {
+      "incident_id": "case-aeb896724ca416448846f56e",
+      "prompt_tokens": 781,
+      "completion_plus_eos_tokens": 132,
+      "sequence_tokens": 913
+    },
+    {
+      "incident_id": "case-2228a22b2d526a7edf8a085c",
+      "prompt_tokens": 783,
+      "completion_plus_eos_tokens": 134,
+      "sequence_tokens": 917
+    },
+    {
+      "incident_id": "case-e70b63e42450e93753ea8b54",
+      "prompt_tokens": 848,
+      "completion_plus_eos_tokens": 133,
+      "sequence_tokens": 981
+    },
+    {
+      "incident_id": "case-00d1486cc97ea804de68422e",
+      "prompt_tokens": 852,
+      "completion_plus_eos_tokens": 134,
+      "sequence_tokens": 986
+    },
+    {
+      "incident_id": "case-471fbac24e9102e1f4a66803",
+      "prompt_tokens": 853,
+      "completion_plus_eos_tokens": 135,
+      "sequence_tokens": 988
+    },
+    {
+      "incident_id": "case-f1fee654c9ffab1047a6fff7",
+      "prompt_tokens": 915,
+      "completion_plus_eos_tokens": 130,
+      "sequence_tokens": 1045
+    },
+    {
+      "incident_id": "case-abec54e80abb3000dd44bbe0",
+      "prompt_tokens": 687,
+      "completion_plus_eos_tokens": 133,
+      "sequence_tokens": 820
+    },
+    {
+      "incident_id": "case-4b1d76d020a180fe0b0b8e88",
+      "prompt_tokens": 694,
+      "completion_plus_eos_tokens": 140,
+      "sequence_tokens": 834
+    },
+    {
+      "incident_id": "case-512966c5e9f7113bada0e82d",
+      "prompt_tokens": 758,
+      "completion_plus_eos_tokens": 139,
+      "sequence_tokens": 897
+    },
+    {
+      "incident_id": "case-a453c01884336aea85afd376",
+      "prompt_tokens": 512,
+      "completion_plus_eos_tokens": 130,
+      "sequence_tokens": 642
+    },
+    {
+      "incident_id": "case-ceaa532f75c7275d32460770",
+      "prompt_tokens": 514,
+      "completion_plus_eos_tokens": 132,
+      "sequence_tokens": 646
+    },
+    {
+      "incident_id": "case-8350599462b9f51ff87919e4",
+      "prompt_tokens": 582,
+      "completion_plus_eos_tokens": 134,
+      "sequence_tokens": 716
+    },
+    {
+      "incident_id": "case-f9130d784355d0710eb78270",
+      "prompt_tokens": 608,
+      "completion_plus_eos_tokens": 135,
+      "sequence_tokens": 743
+    },
+    {
+      "incident_id": "case-2125fc44a03312dbb8f3011e",
+      "prompt_tokens": 609,
+      "completion_plus_eos_tokens": 135,
+      "sequence_tokens": 744
+    },
+    {
+      "incident_id": "case-8f3287a02eab421d1900ec60",
+      "prompt_tokens": 674,
+      "completion_plus_eos_tokens": 135,
+      "sequence_tokens": 809
+    }
+  ]
+}

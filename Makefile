@@ -209,3 +209,18 @@ phase1-final-run: ## Run locked paired test confirmation and three-repetition co
 web-showcase: ## Start trained-adapter UI and read-only live collector (set KUBE_CONFIG/KUBE_CONTEXT)
 	@test -n "$(KUBE_CONFIG)" -a -n "$(KUBE_CONTEXT)" || { echo "Set KUBE_CONFIG and KUBE_CONTEXT"; exit 1; }
 	$(UV) run --locked --extra web --extra model --extra training logmind-web --port "$(WEB_PORT)" --kubeconfig "$(KUBE_CONFIG)" --kube-context "$(KUBE_CONTEXT)"
+
+# Candidate preparation is independent of the original locked training experiment.
+# --no-sync retains installed CUDA/web extras; run setup first.
+ABSTENTION_DATA_DIR ?= data/abstention/v2
+ABSTENTION_MANIFEST_SHA256 ?= 845ca768633402dca615a866d2148c620da75687d2260100cbab5e5773768b27
+ABSTENTION_AUDIT ?= experiments/runs/abstention-v2-token-audit.json
+.PHONY: abstention-data abstention-verify abstention-token-audit
+abstention-data: ## Build a new abstention candidate; set ABSTENTION_DATA_DIR to a new directory
+	$(UV) run --locked --no-sync python -m logmind.abstention_data --output "$(ABSTENTION_DATA_DIR)" --seed 42
+
+abstention-verify: ## Verify candidate inventory, supervision, split boundaries, and manifest pin
+	$(UV) run --locked --no-sync python -m logmind.abstention_data --output "$(ABSTENTION_DATA_DIR)" --verify --expected-sha256 "$(ABSTENTION_MANIFEST_SHA256)"
+
+abstention-token-audit: ## Audit train-only token lengths offline; requires cached tokenizer/model extra
+	$(UV) run --locked --no-sync python scripts/audit_abstention_v2.py --dataset "$(ABSTENTION_DATA_DIR)" --output "$(ABSTENTION_AUDIT)"

@@ -312,3 +312,9 @@ Showcase diagnoses also receive a separate application evidence check. Unsupport
 claims display **Diagnosis not supported** while retaining the model's proposal.
 A passing minimum category check does not validate every factual claim. New runs
 export `assessments.jsonl`; structurally valid prediction exports remain unscreened.
+
+A separate [abstention v2 candidate](data/abstention/README.md) now prepares healthy,
+recovered, unrelated-target, and ambiguous snapshots alongside genuine failures.
+It contains 50 train and 36 validation/test records per split, with train-only
+supervision and an offline token audit. See the [data review report](experiments/ABSTENTION_V2_DATA_REPORT.md).
+The adapter has not yet been retrained; v1 data and results stay fixed.
