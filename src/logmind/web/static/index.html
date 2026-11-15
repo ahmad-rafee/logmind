@@ -88,7 +88,8 @@
             <p id="cluster-status">Checking collector availability…</p>
             <p>Collect a selected pod and container. Preview the evidence before diagnosis.
               Logs are optional; redaction is best effort. Live snapshots are unscored.</p>
-            <label>Namespace<input id="cluster-namespace" placeholder="app-staging"></label>
+            <label>Namespace<input id="cluster-namespace" placeholder="e.g. app-staging" required></label>
+            <p id="cluster-selection-hint" role="status">Enter a namespace, then list pods.</p>
             <button class="button" id="cluster-list" type="button">List pods</button>
             <label>Pod<select id="cluster-pod"></select></label>
             <label>Container<select id="cluster-container"></select></label>
