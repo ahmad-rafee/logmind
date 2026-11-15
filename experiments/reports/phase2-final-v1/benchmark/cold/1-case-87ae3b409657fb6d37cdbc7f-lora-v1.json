@@ -1,0 +1,101 @@
+{
+  "arm": "lora-v1",
+  "mode": "cold",
+  "results": [
+    {
+      "record": {
+        "incident_id": "case-87ae3b409657fb6d37cdbc7f",
+        "run": {
+          "run_id": "phase2-final-cold-lora-v1-5a426b52d5c3",
+          "backend_id": "transformers/Qwen/Qwen3-1.7B",
+          "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "prompt_version": "zero-shot-v1",
+          "decoding_settings": {
+            "model_id": "Qwen/Qwen3-1.7B",
+            "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "dtype": "bfloat16",
+            "device": "cuda",
+            "attention": "sdpa",
+            "threads": 4,
+            "seed": 42,
+            "max_input_tokens": 16384,
+            "max_new_tokens": 512,
+            "do_sample": false,
+            "enable_thinking": false,
+            "prompt_version": "zero-shot-v1"
+          },
+          "seed": 42,
+          "dataset_sha256": "f0f449b316eef5035d3f73ca1d26f7dce2464842a1d27dfce9c74e824e31f924",
+          "environment": {
+            "python": "3.12.13",
+            "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+            "cpu": "x86_64",
+            "torch": "2.7.1+cu128",
+            "transformers": "4.57.6",
+            "cuda_runtime": "12.8",
+            "threads": "4",
+            "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+            "precision": "bfloat16",
+            "attention": "sdpa",
+            "split": "test",
+            "prompt_sha256": "4e7350234cdff042a02020c4e55779a3f1b5224d8f4b0b51ec5fe81ed60872cb",
+            "inference_source_sha256": "7e29c1539a570c89c642044b6bf1fb8bcfa7cae82ef3e06ba57668ae5df86ad7",
+            "arm": "lora-v1",
+            "scope": "cold",
+            "final_lock_sha256": "5a426b52d5c354af534689732990247191e54f771060d60a4e0c701cef69b76d",
+            "adapter_inventory_sha256": "5117cfb6892993c45e5a48da7b253b6cd8588b0c9dd6454e67cafa51b50f0a49",
+            "runtime_versions": {
+              "python": "3.12.13",
+              "torch": "2.7.1+cu128",
+              "transformers": "4.57.6",
+              "peft": "0.17.1",
+              "accelerate": "1.15.0",
+              "psutil": "7.2.2",
+              "numpy": "2.5.4",
+              "safetensors": "0.8.0"
+            },
+            "prior_test_visibility": "Phase 0/1 reports, reviews and UI already exposed this split; not a new blinded holdout."
+          }
+        },
+        "raw_response": "{\"incident_id\":\"case-87ae3b409657fb6d37cdbc7f\",\"category\":\"scheduling_failure\",\"root_cause\":\"The workload cannot be scheduled because the required GPU resources are not available on any node.\",\"evidence_ids\":[\"event-1\",\"metadata-1\",\"metadata-2\",\"status-1\"],\"explanation\":\"event-1: 0/2 nodes are available: 2 Insufficient nvidia.com/gpu.; metadata-1: Selected pod vision-worker-p1j8w; single application container; effective requests including overhead/init maxima: {'cpu_millicores': 100, 'memory_bytes': 67108864, 'gpu': 1}; hard placement configuration: {}. No other selectors or affinity constraints.; metadata-2: Complete node/allocation snapshot (two nodes total): [{'name': 'demo-node-a', 'cpu_allocatable_millicores': 2000, 'cpu_requested_millicores': 500, 'memory_allocatable_bytes': 2147483648, 'memory_requested_bytes': 536870912, 'gpu_allocatable': 0, 'gpu_requested': 0, 'labels': {'kubernetes.io/hostname': 'demo-node-a', 'disk': 'ssd'}, 'taints': []}, {'name': 'demo-node-b', 'cpu_allocatable_millicores': 2000, 'cpu_requested_millicores': 500, 'memory_allocatable_bytes': 2147483648, 'memory_requested_bytes': 536870912, 'gpu_allocatable': 0, 'gpu_requested': 0, 'labels': {'kubernetes.io/hostname': 'demo-node-b', 'disk': 'hdd'}, 'taints': []}]; status-1: Observed pod phase Pending; PodScheduled=False, reason=Unschedulable; spec.nodeName is unset and no container has started.\",\"recommended_checks\":[\"Inspect the supplied node and scheduler allocation snapshot and any existing taints, labels, or resource requests without changing them.\",\"Inspect the workload and any required resource limits, GPU, or other allocation constraints without changing them.\"],\"uncertain\":false}",
+        "prediction": {
+          "incident_id": "case-87ae3b409657fb6d37cdbc7f",
+          "category": "scheduling_failure",
+          "root_cause": "The workload cannot be scheduled because the required GPU resources are not available on any node.",
+          "evidence_ids": [
+            "event-1",
+            "metadata-1",
+            "metadata-2",
+            "status-1"
+          ],
+          "explanation": "event-1: 0/2 nodes are available: 2 Insufficient nvidia.com/gpu.; metadata-1: Selected pod vision-worker-p1j8w; single application container; effective requests including overhead/init maxima: {'cpu_millicores': 100, 'memory_bytes': 67108864, 'gpu': 1}; hard placement configuration: {}. No other selectors or affinity constraints.; metadata-2: Complete node/allocation snapshot (two nodes total): [{'name': 'demo-node-a', 'cpu_allocatable_millicores': 2000, 'cpu_requested_millicores': 500, 'memory_allocatable_bytes': 2147483648, 'memory_requested_bytes': 536870912, 'gpu_allocatable': 0, 'gpu_requested': 0, 'labels': {'kubernetes.io/hostname': 'demo-node-a', 'disk': 'ssd'}, 'taints': []}, {'name': 'demo-node-b', 'cpu_allocatable_millicores': 2000, 'cpu_requested_millicores': 500, 'memory_allocatable_bytes': 2147483648, 'memory_requested_bytes': 536870912, 'gpu_allocatable': 0, 'gpu_requested': 0, 'labels': {'kubernetes.io/hostname': 'demo-node-b', 'disk': 'hdd'}, 'taints': []}]; status-1: Observed pod phase Pending; PodScheduled=False, reason=Unschedulable; spec.nodeName is unset and no container has started.",
+          "recommended_checks": [
+            "Inspect the supplied node and scheduler allocation snapshot and any existing taints, labels, or resource requests without changing them.",
+            "Inspect the workload and any required resource limits, GPU, or other allocation constraints without changing them."
+          ],
+          "uncertain": false
+        },
+        "parse_errors": [],
+        "schema_errors": [],
+        "reference_errors": [],
+        "elapsed_seconds": 40.48020052100037
+      },
+      "measurement": {
+        "incident_id": "case-87ae3b409657fb6d37cdbc7f",
+        "input_tokens": 1275,
+        "output_tokens": 496,
+        "elapsed_seconds": 47.38070630199945,
+        "generated_tokens_per_second": 10.468396077478248,
+        "peak_rss_bytes": 4331675648,
+        "process_lifetime_peak_rss_bytes": 4331675648,
+        "gpu_peak_allocated_bytes": 3758883328,
+        "gpu_peak_reserved_bytes": 3825205248,
+        "inference_error": null,
+        "prediction_elapsed_seconds": 40.48020052100037
+      },
+      "repetition": 1
+    }
+  ]
+}

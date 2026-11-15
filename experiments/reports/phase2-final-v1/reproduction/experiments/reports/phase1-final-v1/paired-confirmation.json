@@ -1,0 +1,511 @@
+{
+  "n": 50,
+  "reference_only_correct": 3,
+  "candidate_only_correct": 1,
+  "both_correct": 22,
+  "neither_correct": 24,
+  "changed_cases": 24,
+  "unchanged_raw_equal": 26,
+  "cases": [
+    {
+      "incident_id": "case-08f8a5ff896600acecb5d4d7",
+      "gold_category": "container_crash",
+      "reference_correct": true,
+      "candidate_correct": true,
+      "reference_valid": true,
+      "candidate_valid": true,
+      "input_changed": false,
+      "raw_response_identical": true
+    },
+    {
+      "incident_id": "case-0bae8ead39393949c803ffc4",
+      "gold_category": "probe_failure",
+      "reference_correct": false,
+      "candidate_correct": false,
+      "reference_valid": true,
+      "candidate_valid": true,
+      "input_changed": false,
+      "raw_response_identical": true
+    },
+    {
+      "incident_id": "case-1560b5638a74b686d614f39b",
+      "gold_category": "image_pull_failure",
+      "reference_correct": false,
+      "candidate_correct": false,
+      "reference_valid": true,
+      "candidate_valid": true,
+      "input_changed": true,
+      "raw_response_identical": false
+    },
+    {
+      "incident_id": "case-17b1828094b7e3305584db5f",
+      "gold_category": "probe_failure",
+      "reference_correct": false,
+      "candidate_correct": false,
+      "reference_valid": true,
+      "candidate_valid": true,
+      "input_changed": false,
+      "raw_response_identical": true
+    },
+    {
+      "incident_id": "case-17f6555302dcbfde2aff41ca",
+      "gold_category": "missing_config",
+      "reference_correct": false,
+      "candidate_correct": false,
+      "reference_valid": true,
+      "candidate_valid": true,
+      "input_changed": true,
+      "raw_response_identical": false
+    },
+    {
+      "incident_id": "case-1c92f568302ee68d87cb7945",
+      "gold_category": "probe_failure",
+      "reference_correct": false,
+      "candidate_correct": false,
+      "reference_valid": true,
+      "candidate_valid": true,
+      "input_changed": false,
+      "raw_response_identical": true
+    },
+    {
+      "incident_id": "case-1e87a5aeb61fe4e8fddf845a",
+      "gold_category": "probe_failure",
+      "reference_correct": false,
+      "candidate_correct": false,
+      "reference_valid": true,
+      "candidate_valid": true,
+      "input_changed": false,
+      "raw_response_identical": true
+    },
+    {
+      "incident_id": "case-1ebfa776dfac80434a59b149",
+      "gold_category": "container_crash",
+      "reference_correct": true,
+      "candidate_correct": false,
+      "reference_valid": true,
+      "candidate_valid": false,
+      "input_changed": true,
+      "raw_response_identical": false
+    },
+    {
+      "incident_id": "case-36c2e7847144fbfb028f9d7f",
+      "gold_category": "scheduling_failure",
+      "reference_correct": true,
+      "candidate_correct": true,
+      "reference_valid": true,
+      "candidate_valid": true,
+      "input_changed": false,
+      "raw_response_identical": true
+    },
+    {
+      "incident_id": "case-3e2073c0ec8178e4fd43c619",
+      "gold_category": "oom_killed",
+      "reference_correct": true,
+      "candidate_correct": true,
+      "reference_valid": true,
+      "candidate_valid": true,
+      "input_changed": false,
+      "raw_response_identical": true
+    },
+    {
+      "incident_id": "case-3ec3354c9753eb5082d71ff7",
+      "gold_category": "scheduling_failure",
+      "reference_correct": true,
+      "candidate_correct": true,
+      "reference_valid": true,
+      "candidate_valid": true,
+      "input_changed": true,
+      "raw_response_identical": false
+    },
+    {
+      "incident_id": "case-4beaa7529f3484dc1a65c3b6",
+      "gold_category": "image_pull_failure",
+      "reference_correct": false,
+      "candidate_correct": false,
+      "reference_valid": true,
+      "candidate_valid": true,
+      "input_changed": false,
+      "raw_response_identical": true
+    },
+    {
+      "incident_id": "case-60a970595660fb6fa7b2111d",
+      "gold_category": "missing_config",
+      "reference_correct": false,
+      "candidate_correct": false,
+      "reference_valid": true,
+      "candidate_valid": true,
+      "input_changed": false,
+      "raw_response_identical": true
+    },
+    {
+      "incident_id": "case-617dc99312f01979d63e3a44",
+      "gold_category": "scheduling_failure",
+      "reference_correct": true,
+      "candidate_correct": true,
+      "reference_valid": true,
+      "candidate_valid": true,
+      "input_changed": false,
+      "raw_response_identical": true
+    },
+    {
+      "incident_id": "case-625c2345b64f61346397683b",
+      "gold_category": "container_crash",
+      "reference_correct": true,
+      "candidate_correct": true,
+      "reference_valid": true,
+      "candidate_valid": true,
+      "input_changed": false,
+      "raw_response_identical": true
+    },
+    {
+      "incident_id": "case-657dccc5ef5f3cefc2990e2a",
+      "gold_category": "container_crash",
+      "reference_correct": true,
+      "candidate_correct": true,
+      "reference_valid": true,
+      "candidate_valid": true,
+      "input_changed": true,
+      "raw_response_identical": false
+    },
+    {
+      "incident_id": "case-676d7cab28ce55fddb5ce44d",
+      "gold_category": "missing_config",
+      "reference_correct": false,
+      "candidate_correct": false,
+      "reference_valid": true,
+      "candidate_valid": true,
+      "input_changed": true,
+      "raw_response_identical": false
+    },
+    {
+      "incident_id": "case-7661aa92b42fa47d37eeb480",
+      "gold_category": "oom_killed",
+      "reference_correct": true,
+      "candidate_correct": false,
+      "reference_valid": true,
+      "candidate_valid": false,
+      "input_changed": true,
+      "raw_response_identical": false
+    },
+    {
+      "incident_id": "case-77102bb207902860b3c9238c",
+      "gold_category": "image_pull_failure",
+      "reference_correct": true,
+      "candidate_correct": true,
+      "reference_valid": true,
+      "candidate_valid": true,
+      "input_changed": false,
+      "raw_response_identical": true
+    },
+    {
+      "incident_id": "case-79eda02d37440bff5c28bc48",
+      "gold_category": "container_crash",
+      "reference_correct": true,
+      "candidate_correct": true,
+      "reference_valid": true,
+      "candidate_valid": true,
+      "input_changed": true,
+      "raw_response_identical": false
+    },
+    {
+      "incident_id": "case-7f000e2f3d6dd03c0c187a0a",
+      "gold_category": "missing_config",
+      "reference_correct": false,
+      "candidate_correct": false,
+      "reference_valid": false,
+      "candidate_valid": false,
+      "input_changed": true,
+      "raw_response_identical": false
+    },
+    {
+      "incident_id": "case-8377ef5ecc2eead6dc52cfdd",
+      "gold_category": "oom_killed",
+      "reference_correct": true,
+      "candidate_correct": true,
+      "reference_valid": true,
+      "candidate_valid": true,
+      "input_changed": true,
+      "raw_response_identical": false
+    },
+    {
+      "incident_id": "case-85a5e9d609fe6190da8c8d85",
+      "gold_category": "scheduling_failure",
+      "reference_correct": true,
+      "candidate_correct": true,
+      "reference_valid": true,
+      "candidate_valid": true,
+      "input_changed": true,
+      "raw_response_identical": false
+    },
+    {
+      "incident_id": "case-87ae3b409657fb6d37cdbc7f",
+      "gold_category": "scheduling_failure",
+      "reference_correct": true,
+      "candidate_correct": true,
+      "reference_valid": true,
+      "candidate_valid": true,
+      "input_changed": false,
+      "raw_response_identical": true
+    },
+    {
+      "incident_id": "case-89acecb0a1bd852655e6ed6a",
+      "gold_category": "image_pull_failure",
+      "reference_correct": false,
+      "candidate_correct": true,
+      "reference_valid": true,
+      "candidate_valid": true,
+      "input_changed": true,
+      "raw_response_identical": false
+    },
+    {
+      "incident_id": "case-8aab63f597a90e5b7999bfeb",
+      "gold_category": "missing_config",
+      "reference_correct": false,
+      "candidate_correct": false,
+      "reference_valid": false,
+      "candidate_valid": false,
+      "input_changed": true,
+      "raw_response_identical": false
+    },
+    {
+      "incident_id": "case-8f3aafc53d5ce406db95b3fc",
+      "gold_category": "image_pull_failure",
+      "reference_correct": true,
+      "candidate_correct": true,
+      "reference_valid": true,
+      "candidate_valid": true,
+      "input_changed": true,
+      "raw_response_identical": false
+    },
+    {
+      "incident_id": "case-906162de3dd7a178121e9463",
+      "gold_category": "scheduling_failure",
+      "reference_correct": true,
+      "candidate_correct": true,
+      "reference_valid": true,
+      "candidate_valid": true,
+      "input_changed": false,
+      "raw_response_identical": true
+    },
+    {
+      "incident_id": "case-9775a694c48cfbabdb245839",
+      "gold_category": "scheduling_failure",
+      "reference_correct": true,
+      "candidate_correct": true,
+      "reference_valid": true,
+      "candidate_valid": true,
+      "input_changed": true,
+      "raw_response_identical": false
+    },
+    {
+      "incident_id": "case-a39d3ea5b833b8b00d0f42b8",
+      "gold_category": "missing_config",
+      "reference_correct": false,
+      "candidate_correct": false,
+      "reference_valid": true,
+      "candidate_valid": true,
+      "input_changed": false,
+      "raw_response_identical": true
+    },
+    {
+      "incident_id": "case-a57c495fa8730720c8e8ba94",
+      "gold_category": "image_pull_failure",
+      "reference_correct": false,
+      "candidate_correct": false,
+      "reference_valid": true,
+      "candidate_valid": true,
+      "input_changed": false,
+      "raw_response_identical": true
+    },
+    {
+      "incident_id": "case-ae6148db225c7f117d7de9c5",
+      "gold_category": "container_crash",
+      "reference_correct": true,
+      "candidate_correct": true,
+      "reference_valid": true,
+      "candidate_valid": true,
+      "input_changed": true,
+      "raw_response_identical": false
+    },
+    {
+      "incident_id": "case-b54ee47e42659642bc62de8d",
+      "gold_category": "oom_killed",
+      "reference_correct": false,
+      "candidate_correct": false,
+      "reference_valid": false,
+      "candidate_valid": false,
+      "input_changed": true,
+      "raw_response_identical": false
+    },
+    {
+      "incident_id": "case-b9292bb1efe84e0e4cab3d61",
+      "gold_category": "missing_config",
+      "reference_correct": false,
+      "candidate_correct": false,
+      "reference_valid": true,
+      "candidate_valid": true,
+      "input_changed": false,
+      "raw_response_identical": true
+    },
+    {
+      "incident_id": "case-b98870b3ffb39c94c2b49ba2",
+      "gold_category": "insufficient_evidence",
+      "reference_correct": false,
+      "candidate_correct": false,
+      "reference_valid": true,
+      "candidate_valid": true,
+      "input_changed": false,
+      "raw_response_identical": true
+    },
+    {
+      "incident_id": "case-bcbcb53c59e105aa9afab1fd",
+      "gold_category": "container_crash",
+      "reference_correct": true,
+      "candidate_correct": true,
+      "reference_valid": true,
+      "candidate_valid": true,
+      "input_changed": false,
+      "raw_response_identical": true
+    },
+    {
+      "incident_id": "case-bf509e49b0c71bfeeea51950",
+      "gold_category": "container_crash",
+      "reference_correct": true,
+      "candidate_correct": true,
+      "reference_valid": true,
+      "candidate_valid": true,
+      "input_changed": false,
+      "raw_response_identical": true
+    },
+    {
+      "incident_id": "case-cf743cccf2cd5601f52f356d",
+      "gold_category": "image_pull_failure",
+      "reference_correct": false,
+      "candidate_correct": false,
+      "reference_valid": true,
+      "candidate_valid": true,
+      "input_changed": true,
+      "raw_response_identical": false
+    },
+    {
+      "incident_id": "case-d21a231cc9578109c935d8f8",
+      "gold_category": "insufficient_evidence",
+      "reference_correct": false,
+      "candidate_correct": false,
+      "reference_valid": true,
+      "candidate_valid": true,
+      "input_changed": false,
+      "raw_response_identical": true
+    },
+    {
+      "incident_id": "case-d581f070a786d035276bc967",
+      "gold_category": "probe_failure",
+      "reference_correct": true,
+      "candidate_correct": true,
+      "reference_valid": true,
+      "candidate_valid": true,
+      "input_changed": true,
+      "raw_response_identical": false
+    },
+    {
+      "incident_id": "case-dec52080762d750ede013425",
+      "gold_category": "probe_failure",
+      "reference_correct": false,
+      "candidate_correct": false,
+      "reference_valid": true,
+      "candidate_valid": true,
+      "input_changed": true,
+      "raw_response_identical": false
+    },
+    {
+      "incident_id": "case-def3dd44252959c3934e9e27",
+      "gold_category": "probe_failure",
+      "reference_correct": true,
+      "candidate_correct": false,
+      "reference_valid": true,
+      "candidate_valid": true,
+      "input_changed": true,
+      "raw_response_identical": false
+    },
+    {
+      "incident_id": "case-e321b25d2e2764aa3444f266",
+      "gold_category": "oom_killed",
+      "reference_correct": false,
+      "candidate_correct": false,
+      "reference_valid": false,
+      "candidate_valid": false,
+      "input_changed": true,
+      "raw_response_identical": false
+    },
+    {
+      "incident_id": "case-e3797356aa5caaf36eeac821",
+      "gold_category": "oom_killed",
+      "reference_correct": false,
+      "candidate_correct": false,
+      "reference_valid": false,
+      "candidate_valid": false,
+      "input_changed": false,
+      "raw_response_identical": true
+    },
+    {
+      "incident_id": "case-e65fdf2db525e80f7d999836",
+      "gold_category": "oom_killed",
+      "reference_correct": true,
+      "candidate_correct": true,
+      "reference_valid": true,
+      "candidate_valid": true,
+      "input_changed": false,
+      "raw_response_identical": true
+    },
+    {
+      "incident_id": "case-f18c78f447f75c22418400dc",
+      "gold_category": "probe_failure",
+      "reference_correct": false,
+      "candidate_correct": false,
+      "reference_valid": true,
+      "candidate_valid": true,
+      "input_changed": true,
+      "raw_response_identical": false
+    },
+    {
+      "incident_id": "case-f675c76d0733799914603359",
+      "gold_category": "image_pull_failure",
+      "reference_correct": true,
+      "candidate_correct": true,
+      "reference_valid": true,
+      "candidate_valid": true,
+      "input_changed": false,
+      "raw_response_identical": true
+    },
+    {
+      "incident_id": "case-f8420a7bfdf726611a65b1d6",
+      "gold_category": "oom_killed",
+      "reference_correct": false,
+      "candidate_correct": false,
+      "reference_valid": true,
+      "candidate_valid": true,
+      "input_changed": false,
+      "raw_response_identical": true
+    },
+    {
+      "incident_id": "case-faf1a2411b04e3b006d28fa5",
+      "gold_category": "missing_config",
+      "reference_correct": false,
+      "candidate_correct": false,
+      "reference_valid": true,
+      "candidate_valid": true,
+      "input_changed": false,
+      "raw_response_identical": true
+    },
+    {
+      "incident_id": "case-fce6bb59d662671f28a90e37",
+      "gold_category": "scheduling_failure",
+      "reference_correct": true,
+      "candidate_correct": true,
+      "reference_valid": true,
+      "candidate_valid": true,
+      "input_changed": true,
+      "raw_response_identical": false
+    }
+  ]
+}

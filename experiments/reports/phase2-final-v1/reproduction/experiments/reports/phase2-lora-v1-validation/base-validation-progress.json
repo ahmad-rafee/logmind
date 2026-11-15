@@ -1,0 +1,8 @@
+{
+  "status": "complete",
+  "mode": "base-validation",
+  "optimizer_steps": 0,
+  "microbatches": [],
+  "steps": [],
+  "process_lifetime_peak_rss_bytes": 4347789312
+}

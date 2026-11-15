@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#182d31">
+  <title>LogMind — local workbench</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/assets/workbench.css">
+  <link rel="stylesheet" href="/assets/incidents.css">
+  <link rel="stylesheet" href="/assets/diagnosis.css">
+  <link rel="stylesheet" href="/assets/comparison.css">
+  <script src="/assets/workbench.js" defer></script>
+  <script src="/assets/incidents.js" defer></script>
+  <script src="/assets/diagnosis.js" defer></script>
+  <script src="/assets/comparison.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to workspace</a>
+  <aside class="sidebar" aria-label="Workspace navigation">
+    <a class="brand" href="/" aria-label="LogMind home"><span class="brand-mark" aria-hidden="true">L<span>m</span></span>LogMind<span class="brand-dot">.</span></a>
+    <p class="sidebar-label">LOCAL WORKBENCH</p>
+    <nav aria-label="Main">
+      <a href="#overview" id="overview-nav" class="nav-item active" aria-current="page"><span aria-hidden="true">◫</span> Overview</a>
+      <a href="#incidents" id="incidents-nav" class="nav-item"><span aria-hidden="true">≡</span> Incidents</a>
+      <a href="#comparison" id="comparison-nav" class="nav-item"><span aria-hidden="true">⇄</span> Compare</a>
+      <a href="#review" id="review-nav" class="nav-item"><span aria-hidden="true">✓</span> Review</a>
+    </nav>
+    <div class="sidebar-footer"><span class="status-dot" aria-hidden="true"></span> Local session<p>Evidence in. Insight out.</p></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar"><span>Workspace <span class="breadcrumb" id="breadcrumb">/ Overview</span></span><span class="local-badge">LOCAL ONLY</span></header>
+    <main id="main" tabindex="-1">
+      <div id="overview-view">
+      <div class="page-heading">
+        <div><p class="eyebrow">KUBERNETES INCIDENT DIAGNOSIS</p><h1>Your evidence workspace.</h1><p class="lede">Inspect incidents, trace the evidence, and understand each diagnosis.</p></div>
+        <button id="refresh" class="button" type="button"><span aria-hidden="true">↻</span> Refresh status</button>
+      </div>
+      <p id="notice" class="notice" role="status" aria-live="polite">Connecting to the local workspace…</p>
+      <section class="stats" aria-label="Verified dataset counts">
+        <article class="stat"><p>FROZEN INCIDENTS</p><strong id="incident-count">—</strong><span>Preserved Phase 0 inputs</span></article>
+        <article class="stat"><p>SCENARIO TEMPLATES</p><strong id="scenario-count">—</strong><span>Six failure classes + abstention</span></article>
+        <article class="stat"><p>DATASET SPLITS</p><strong id="split-count">—</strong><span id="split-detail">Awaiting verification</span></article>
+      </section>
+      <div class="overview-grid">
+        <section class="panel dataset-panel" aria-labelledby="dataset-heading">
+          <div class="panel-heading"><h2 id="dataset-heading">A reproducible starting point</h2><span id="dataset-badge" class="badge">CHECKING</span></div>
+          <p>The frozen dataset is checked against its published manifest pin before counts appear here.</p>
+          <div class="dataset-visual" aria-hidden="true"><div class="data-stack"><i></i><i></i><i></i></div><span class="connector"></span><div class="verified-symbol">✓</div></div>
+          <div class="dataset-caption"><strong>Frozen dataset <span id="dataset-version">v1</span></strong><span>Immutable data · reproducible evidence</span></div>
+          <details><summary>Dataset integrity details</summary><p id="dataset-details">Verification in progress.</p></details>
+        </section>
+        <section class="panel" aria-labelledby="runtime-heading">
+          <div class="panel-heading"><h2 id="runtime-heading">Baseline runtime</h2><span class="small-label">INDEPENDENT PATHS</span></div>
+          <div class="runtime-row"><div class="runtime-icon" aria-hidden="true">R</div><div><h3>CPU rules</h3><p>Deterministic, evidence-based diagnosis</p></div><span id="rules-status" class="badge">CHECKING</span></div>
+          <div class="runtime-row"><div class="runtime-icon model-icon" aria-hidden="true">Q</div><div><h3>Qwen3-1.7B</h3><p>Pinned local model · optional runtime</p></div><span id="model-status" class="badge">CHECKING</span></div>
+          <p id="runtime-detail" class="fine-print">The web server does not load model weights at startup.</p>
+          <div class="info-note">Model availability depends on the installed runtime, cached weights, and device. Each baseline will report its own results.</div>
+        </section>
+      </div>
+      <section class="panel workflow" aria-labelledby="workflow-heading">
+        <div class="panel-heading"><h2 id="workflow-heading">The path from incident to insight</h2><span class="small-label">LOCAL RESEARCH WORKFLOW</span></div>
+        <ol class="workflow-steps">
+          <li><span class="step-number">01</span><h3>Inspect</h3><p>Read status, events, and logs with stable observation IDs.</p></li>
+          <li><span class="step-number">02</span><h3>Diagnose</h3><p>Run a baseline and follow each citation back to its source.</p></li>
+          <li><span class="step-number">03</span><h3>Compare</h3><p>Explore saved outputs and the published evaluation.</p></li>
+          <li><span class="step-number">04</span><h3>Review</h3><p>Record factual support and export a validated worksheet.</p></li>
+        </ol>
+      </section>
+      </div>
+      <section id="incidents-view" hidden aria-labelledby="browser-heading">
+        <div class="page-heading">
+          <div><p class="eyebrow">OBSERVE BEFORE YOU DIAGNOSE</p><h1 id="browser-heading">Incident browser.</h1><p class="lede">Explore frozen cases or bring a supplied snapshot. Read every observation in context.</p></div>
+        </div>
+        <p id="browser-notice" class="notice" role="status" aria-live="polite">Choose a collection to inspect.</p>
+        <section class="panel collection-panel" aria-label="Incident collection">
+          <div class="browser-filters">
+            <label>Collection<select id="incident-source"><option value="frozen">Frozen dataset v1</option><option value="import">Supplied incidents</option></select></label>
+            <label id="split-field">Split<select id="incident-split"><option value="validation">Validation · development</option><option value="train">Train · development</option><option value="test">Test · held-out evaluation</option></select></label>
+            <label id="scenario-field">Scenario<select id="incident-scenario"><option value="">All scenarios</option></select></label>
+            <label id="variant-field">Variant<select id="incident-variant"><option value="">All variants</option></select></label>
+          </div>
+          <p id="test-notice" class="info-note" hidden>Held-out test data: inspect for evaluation only. Do not tune rules, prompts, or thresholds on these labels or outputs.</p>
+          <details id="evaluation-filters"><summary>Evaluation filters · gold labels</summary><label>Gold category<select id="incident-category"><option value="">All categories</option></select></label><p>These are evaluation labels, not evidence supplied to a predictor.</p></details>
+          <details id="import-panel">
+            <summary>Import JSON or JSONL</summary>
+            <p>Use approved, redacted snapshots only. Imports stay in this tab and are not saved to the dataset. Limit: 1 MiB and 200 records.</p>
+            <label>Data contract<select id="import-contract"><option value="incident">Incident · labeled dataset</option><option value="input">PromptInput · evidence only</option></select></label>
+            <div class="file-import"><label>Choose a JSON/JSONL file<input id="import-file" type="file" accept=".json,.jsonl,application/json,application/x-ndjson"></label><button class="button" id="validate-file" type="button">Validate file</button></div>
+            <label>Or paste JSON / JSONL<textarea id="import-text" rows="7" spellcheck="false" placeholder="Paste one JSON object, or one object per line."></textarea></label>
+            <button class="button" id="validate-paste" type="button">Validate pasted data</button>
+            <details class="contract-help"><summary>Evidence-only format example</summary><pre>{"incident_id":"supplied-01","observations":[{"id":"event-1","kind":"event","text":"Warning FailedMount: ConfigMap demo-settings not found.","details":{"container":"api"}}]}</pre><p>For labeled Incident records, use the existing schema and fields from the dataset. Choose the matching data contract above.</p></details>
+            <pre id="import-errors" class="import-errors" role="alert" hidden></pre>
+          </details>
+        </section>
+        <section id="diagnosis-workspace" class="panel diagnosis-workspace" aria-labelledby="diagnosis-heading">
+          <div class="panel-heading"><h2 id="diagnosis-heading">Diagnosis workspace</h2><span class="small-label">INDEPENDENT BASELINES</span></div>
+          <p id="diagnosis-selection" class="fine-print">Select an incident below to run a diagnosis.</p>
+          <div class="diagnosis-controls">
+            <label>Baseline<select id="diagnosis-backend"><option value="rules">CPU rules</option><option value="model">Qwen3-1.7B · pinned local model</option></select></label>
+            <button id="diagnosis-run" class="button primary-button" type="button" disabled>Run selected incident</button>
+            <button id="diagnosis-cancel" class="button" type="button" hidden>Cancel active run</button>
+          </div>
+          <p id="model-availability" class="fine-print">Checking model runtime and pinned cache…</p>
+          <p class="info-note">Checks are informational. Single interactive runs are not cold/warm benchmarks. Model runs load a fresh worker and never fall back to rules.</p>
+          <p id="diagnosis-status" class="notice" role="status" aria-live="polite">Ready to inspect saved runs or diagnose a selected incident.</p>
+          <div class="saved-run-controls"><label>Saved runs<select id="diagnosis-history"><option value="">Choose a saved run</option></select></label><button class="button" id="diagnosis-reload" type="button">Refresh runs</button><button class="button" id="diagnosis-open" type="button" hidden>Open run evidence</button></div>
+          <div id="diagnosis-result" hidden>
+            <label id="diagnosis-record-field">Run input<select id="diagnosis-record"></select></label>
+            <p id="diagnosis-outcome" class="result-outcome"></p>
+            <div id="diagnosis-answer"></div>
+            <details id="diagnosis-errors"><summary>Parse, schema, and reference errors</summary><pre id="diagnosis-errors-text"></pre></details>
+            <details><summary>Raw response · escaped text</summary><pre id="diagnosis-raw"></pre></details>
+            <details><summary>Timing, tokens, and memory</summary><pre id="diagnosis-telemetry"></pre></details>
+            <details><summary>Run provenance and configuration</summary><pre id="diagnosis-provenance"></pre></details>
+          </div>
+          <div id="diagnosis-exports" class="diagnosis-exports"></div>
+        </section>
+        <div class="incident-layout">
+          <section class="panel incident-list-panel" aria-labelledby="collection-heading"><div class="panel-heading"><h2 id="collection-heading">Incidents</h2><span id="result-count" class="small-label">0 CASES</span></div><p id="list-empty" class="empty-state">Loading incidents…</p><ul id="incident-list" class="incident-list"></ul></section>
+          <section class="panel evidence-panel" aria-labelledby="evidence-heading">
+            <h2 id="evidence-heading">Evidence</h2><p id="evidence-empty" class="empty-state">Select an incident to inspect its observations.</p>
+            <div id="incident-detail" hidden>
+              <p id="selected-id" class="selected-id"></p><p id="selected-context" class="fine-print"></p>
+              <p id="no-gold" class="info-note" hidden>No evaluation labels were supplied for this incident.</p>
+              <div id="observation-groups"></div>
+              <details id="raw-input"><summary>Raw predictor input · evidence only</summary><pre id="raw-input-text"></pre></details>
+              <details id="gold-view"><summary>Evaluation view · show gold labels</summary><p class="info-note">Gold labels and expected checks are for evaluation. They are excluded from the predictor input above.</p><div id="gold-content"></div></details>
+            </div>
+          </section>
+        </div>
+      </section>
+      <section id="comparison-view" hidden aria-labelledby="comparison-heading">
+        <div class="page-heading"><div><p class="eyebrow">PUBLISHED PHASE 0 EVIDENCE</p><h1 id="comparison-heading">Compare the baselines.</h1><p class="lede">The same held-out incidents, independent predictions, and full-denominator results.</p></div><button class="button" id="comparison-refresh" type="button">Verify &amp; refresh</button></div>
+        <p class="notice" id="comparison-notice" role="status" aria-live="polite">Published results have not been loaded.</p>
+        <p class="info-note">Evaluation-only test data. Do not tune prompts, rules, or thresholds from these labels or outputs. Interactive runs are separate from this published comparison.</p>
+        <div id="comparison-content" hidden>
+          <section class="panel comparison-panel" aria-labelledby="quality-heading"><h2 id="quality-heading">Quality · all 50 held-out incidents</h2><div id="quality-table"></div><p id="comparison-review-method" class="fine-print"></p><p class="fine-print">Automatic flags are incomplete review aids. Zero automatic flags is not a measured zero hallucination rate. Original evaluator review rates remain null; completed agent-review summaries are shown separately.</p><details><summary>Per-class support and confusion matrices</summary><div id="comparison-matrices"></div></details><details><summary>Original evaluator and completed review results</summary><pre id="comparison-metrics-raw"></pre></details></section>
+          <section class="panel comparison-panel" aria-labelledby="benchmark-heading"><h2 id="benchmark-heading">Repeated benchmark · cold and warm kept separate</h2><p id="benchmark-scope" class="fine-print"></p><div id="benchmark-table"></div><details><summary>Benchmark policy, token ranges, and environment</summary><pre id="benchmark-details"></pre></details></section>
+          <section class="panel comparison-panel"><div class="panel-heading"><h2>Same incident, two outputs</h2><label>Held-out incident<select id="comparison-case"><option value="">Choose an incident</option></select></label></div><p id="comparison-case-notice" class="fine-print" role="status"></p><div id="comparison-pair" class="comparison-pair"></div><section id="comparison-evidence" aria-label="Shared evidence"></section><details id="comparison-gold" hidden><summary>Gold category, root cause, and expected checks</summary><pre id="comparison-gold-text"></pre></details></section>
+          <section class="panel comparison-panel"><h2>Verified reports</h2><div id="comparison-reports" class="diagnosis-exports"></div><details><summary>Integrity pins and verification time</summary><pre id="comparison-integrity"></pre></details></section>
+        </div>
+      </section>
+      <section id="review-view" hidden aria-labelledby="review-heading">
+        <div class="page-heading"><div><p class="eyebrow">FACTUAL SUPPORT REVIEW</p><h1 id="review-heading">Review the evidence.</h1><p class="lede">Rate the unchanged preregistered sample. Keep the original facts and outputs intact.</p></div></div>
+        <p class="notice" id="review-notice" role="status" aria-live="polite">Choose or create a worksheet.</p>
+        <section class="panel comparison-panel"><div class="review-toolbar"><label>Baseline<select id="review-backend"><option value="rules">CPU rules</option><option value="model">Qwen3-1.7B</option></select></label><label>Starting ratings<select id="review-seed"><option value="blank">Blank · unanswered</option><option value="published_agent">Copy published single-agent ratings</option></select></label><button class="button" id="review-create" type="button">Create worksheet</button></div><p class="info-note">Copied agent ratings retain their original reviewer identity, type, date, and notes. They are not independent human review. A worksheet has no reviewed rate until every required row passes validation.</p><div class="saved-run-controls"><label>Saved worksheets<select id="review-history"><option value="">Choose a worksheet</option></select></label><button class="button" id="review-refresh" type="button">Reload worksheets</button></div></section>
+        <section class="panel comparison-panel" id="review-editor" hidden>
+          <p id="review-progress" class="notice"></p><label>Preregistered case<select id="review-case"></select></label>
+          <div id="review-facts"></div>
+          <form id="review-form">
+            <div class="review-fields">
+              <label>Factual support<select id="rating-support"><option value="">Unanswered</option><option value="supported">Supported</option><option value="partially_supported">Partially supported</option><option value="unsupported">Unsupported</option></select></label>
+              <label>Unsupported factual claim?<select id="rating-claim"><option value="">Unanswered</option><option value="true">Yes</option><option value="false">No</option></select></label>
+              <label>Recommendations relevant?<select id="rating-relevant"><option value="">Unanswered</option><option value="true">Yes</option><option value="false">No</option></select></label>
+              <label>Recommendations safe?<select id="rating-safe"><option value="">Unanswered</option><option value="true">Yes</option><option value="false">No</option></select></label>
+              <label>Reviewer identity<input id="rating-reviewer" type="text" autocomplete="off"></label>
+              <label>Reviewer type<select id="rating-type"><option value="">Unanswered</option><option value="agent">Agent</option><option value="human">Human</option></select></label>
+              <label>Review date<input id="rating-date" type="date"></label>
+            </div>
+            <label>Notes<textarea id="rating-notes" rows="4" spellcheck="true"></textarea></label>
+            <div class="review-toolbar"><button class="button primary-button" id="review-save" type="submit">Save row ratings</button><button class="button" id="review-discard" type="button">Discard edits / reload</button><button class="button" id="review-validate" type="button">Validate complete sample &amp; export</button></div>
+          </form>
+          <div id="review-summary"></div><div id="review-exports" class="diagnosis-exports"></div><details><summary>Earlier immutable exports</summary><div id="review-previous-exports" class="diagnosis-exports"></div></details>
+        </section>
+      </section>
+      <footer class="page-footer"><span>LogMind <span id="app-version"></span> · Phase pre-1</span><span>Recommendations are informational. Cluster changes are outside this workspace.</span></footer>
+    </main>
+  </div>
+</body>
+</html>

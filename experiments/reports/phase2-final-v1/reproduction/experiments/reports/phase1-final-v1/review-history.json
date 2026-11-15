@@ -1,0 +1,17 @@
+{
+  "reference_raw_responses_matching_phase0": 50,
+  "n": 50,
+  "identical_review_facts_cases": 14,
+  "prior_unsupported_count": 9,
+  "current_unsupported_count": 8,
+  "judgment_differences": [
+    {
+      "incident_id": "case-e3797356aa5caaf36eeac821",
+      "prior_flag": true,
+      "current_flag": false,
+      "prior_notes": "OOMKilled is directly supported, but the response attributes termination to excessive container memory usage without any supplied usage/cgroup measurements establishing that mechanism. The configured limit alone is not proof of the cause. Markdown fences separately invalidate JSON; syntax failure alone is not counted as a factual hallucination. Conditional memory checks remain read-only.",
+      "current_notes": "The selected prepare-index init container has an explicit OOMKilled termination. The response does not attribute that termination to the unstarted api application or assert a measured limit breach/leak. Checking whether limits were exceeded and investigating possible leaks are proposed diagnostics, not observed facts. Markdown fencing invalidates parsing separately."
+    }
+  ],
+  "limitations": "Fresh single-agent re-review, not independent human validation. Any rating disagreement on identical outputs is reviewer judgment variation, not model improvement. Original Phase 0 reviews remain unchanged."
+}

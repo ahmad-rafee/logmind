@@ -1,0 +1,7 @@
+{
+  "source": "experiments/reports/phase1-final-v1/confirmation/zero-shot-v1/review-completed.jsonl",
+  "source_sha256": "a88871df901721b50c534383395a23eb34895fe862172c3b7bdfd9849a4963b8",
+  "all_50_raw_responses_equal": true,
+  "all_14_immutable_worksheet_facts_equal": true,
+  "interpretation": "Carried-forward single-agent judgments; not an independent fresh replication. Prior Phase 0/Phase 1 judgment difference remains documented in Phase 1 review-history.json."
+}

@@ -1,0 +1,24 @@
+{
+  "reviewed_predictions": 14,
+  "unsupported_factual_claims": 8,
+  "reviewed_hallucination_rate": 0.5714285714285714,
+  "support_ratings": {
+    "partially_supported": 8,
+    "supported": 5,
+    "unsupported": 1
+  },
+  "relevant_recommendations": 11,
+  "safe_recommendations": 14,
+  "reviewers": [
+    "Codex"
+  ],
+  "reviewer_types": [
+    "agent"
+  ],
+  "review_dates": [
+    "2026-11-15"
+  ],
+  "sample_sha256": "05f64c6a1626179d3213aad054fd5b9e845ee3d6ca84bdc32676fd64801134d3",
+  "completed_review_sha256": "ef095fbb95f44a8591b0b5e1761bdcdcb55d08284ada37faeef2d492e4e352d1",
+  "limitations": "Single-reviewer results when only one identity is listed. Agent review is not independent human review. This unweighted stratified sample intentionally includes invalid/abstained outputs and correlated synthetic variants; its rate is not an unbiased production estimate."
+}

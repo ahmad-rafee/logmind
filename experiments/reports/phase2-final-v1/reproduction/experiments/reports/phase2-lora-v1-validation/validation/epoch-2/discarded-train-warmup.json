@@ -1,0 +1,84 @@
+{
+  "record": {
+    "incident_id": "case-376250c49bb6718b1dc90206",
+    "run": {
+      "run_id": "discarded-warmup-phase2-epoch-2-qwen-70d244cc86cc-05ec83ee5e99-4e7350234cdf",
+      "backend_id": "transformers/Qwen/Qwen3-1.7B",
+      "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "prompt_version": "zero-shot-v1",
+      "decoding_settings": {
+        "model_id": "Qwen/Qwen3-1.7B",
+        "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "dtype": "bfloat16",
+        "device": "cuda",
+        "attention": "sdpa",
+        "threads": 4,
+        "seed": 42,
+        "max_input_tokens": 16384,
+        "max_new_tokens": 512,
+        "do_sample": false,
+        "enable_thinking": false,
+        "prompt_version": "zero-shot-v1"
+      },
+      "seed": 42,
+      "dataset_sha256": "d1e0353bbbad5369d97c7c3d4950cc7662cc7c3a9e4490d1f67f1ac2c6ce587c",
+      "environment": {
+        "python": "3.12.13",
+        "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+        "cpu": "x86_64",
+        "torch": "2.7.1+cu128",
+        "transformers": "4.57.6",
+        "cuda_runtime": "12.8",
+        "threads": "4",
+        "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+        "precision": "bfloat16",
+        "attention": "sdpa",
+        "split": "train",
+        "prompt_sha256": "4e7350234cdff042a02020c4e55779a3f1b5224d8f4b0b51ec5fe81ed60872cb",
+        "inference_source_sha256": "7e29c1539a570c89c642044b6bf1fb8bcfa7cae82ef3e06ba57668ae5df86ad7",
+        "arm": "epoch-2",
+        "execution_lock_sha256": "6ec7c03a74f334bff99310b6da9fe10a48a901c487b97a53bd81606e187b72e3",
+        "checkpoint": {
+          "epoch": 2,
+          "inventory_sha256": "5117cfb6892993c45e5a48da7b253b6cd8588b0c9dd6454e67cafa51b50f0a49"
+        },
+        "training_optimizer_retained": true,
+        "scope": "discarded_train_warmup"
+      }
+    },
+    "raw_response": "{\"incident_id\":\"case-376250c49bb6718b1dc90206\",\"category\":\"image_pull_failure\",\"root_cause\":\"The private registry rejected the inventory-api image pull, preventing the container from starting.\",\"evidence_ids\":[\"event-2\",\"status-1\"],\"explanation\":\"event-2: 401 Unauthorized: UNAUTHORIZED: authentication required for repository private/inventory-api; status-1: state.waiting.reason=ImagePullBackOff, started=false, restartCount=0\",\"recommended_checks\":[\"Inspect the supplied image repository credentials and their referenced credential object type and presence without including values.\",\"Compare the referenced image repository authentication requirements with the configured credential object and its associated authentication type without changing credentials.\"],\"uncertain\":false}",
+    "prediction": {
+      "incident_id": "case-376250c49bb6718b1dc90206",
+      "category": "image_pull_failure",
+      "root_cause": "The private registry rejected the inventory-api image pull, preventing the container from starting.",
+      "evidence_ids": [
+        "event-2",
+        "status-1"
+      ],
+      "explanation": "event-2: 401 Unauthorized: UNAUTHORIZED: authentication required for repository private/inventory-api; status-1: state.waiting.reason=ImagePullBackOff, started=false, restartCount=0",
+      "recommended_checks": [
+        "Inspect the supplied image repository credentials and their referenced credential object type and presence without including values.",
+        "Compare the referenced image repository authentication requirements with the configured credential object and its associated authentication type without changing credentials."
+      ],
+      "uncertain": false
+    },
+    "parse_errors": [],
+    "schema_errors": [],
+    "reference_errors": [],
+    "elapsed_seconds": 16.95670106599937
+  },
+  "measurement": {
+    "incident_id": "case-376250c49bb6718b1dc90206",
+    "input_tokens": 3747,
+    "output_tokens": 163,
+    "elapsed_seconds": 16.95670106599937,
+    "generated_tokens_per_second": 9.612718851713351,
+    "peak_rss_bytes": 2322456576,
+    "process_lifetime_peak_rss_bytes": 4349063168,
+    "gpu_peak_allocated_bytes": 4364218880,
+    "gpu_peak_reserved_bytes": 6759120896,
+    "inference_error": null
+  }
+}

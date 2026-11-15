@@ -1,0 +1,60 @@
+[hidden] { display: none !important; }
+.collection-panel { margin-bottom: 24px; }
+.browser-filters { display: flex; flex-wrap: wrap; gap: 18px; }
+label { display: block; font-size: 12px; color: var(--ink); line-height: 1.7; }
+select, textarea, input[type="file"] { display: block; width: 100%; margin: 6px 0 12px; font: inherit; color: var(--ink); }
+select, textarea { background: #fff; border: 1px solid #cbd5cf; border-radius: 4px; padding: 9px; }
+select { max-width: 100%; }
+textarea { resize: vertical; font-family: ui-monospace, monospace; font-size: 12px; }
+.browser-filters label { flex: 1; min-width: 140px; }
+.collection-panel details { margin-top: 14px; }
+.collection-panel details p { color: var(--muted); font-size: 12px; line-height: 1.8; }
+.collection-panel details label { margin-top: 12px; }
+#import-contract, #incident-category { max-width: 360px; }
+.file-import { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.file-import label { flex: 1; min-width: 180px; }
+.file-import input { font-size: 12px; }
+.contract-help { margin-bottom: 6px; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 11px; line-height: 1.8; max-width: 100%; }
+.import-errors { color: #8d3b28; background: #f9ebe6; padding: 12px; border-radius: 4px; }
+.incident-layout { display: grid; grid-template-columns: minmax(240px, .75fr) minmax(0, 1.65fr); gap: 24px; align-items: start; }
+.incident-list-panel { padding: 20px 0 0; overflow: hidden; }
+.incident-list-panel .panel-heading { padding: 0 18px 18px; }
+.incident-list { list-style: none; padding: 0; margin: 0; max-height: 740px; overflow-y: auto; }
+.incident-card { display: block; width: 100%; padding: 16px 18px; background: #fff; color: var(--ink); text-align: left; border: 0; border-top: 1px solid var(--line); cursor: pointer; overflow-wrap: anywhere; }
+.incident-card:hover { background: #f5f7f3; }
+.incident-card.selected { background: #edf3ed; box-shadow: inset 3px 0 #52775f; }
+.incident-card:focus-visible { outline-offset: -4px; }
+.incident-card strong { display: block; font-size: 12px; font-weight: 600; }
+.case-id { display: block; font: 10px ui-monospace, monospace; margin-top: 7px; color: var(--muted); }
+.case-meta { display: block; font-size: 10px; margin-top: 8px; color: #526960; }
+.empty-state { font-size: 12px; color: var(--muted); line-height: 1.8; padding: 14px 0; }
+.incident-list-panel .empty-state { padding: 0 18px 20px; }
+.selected-id { font: 12px ui-monospace, monospace; overflow-wrap: anywhere; margin-top: 18px; }
+.observation-group { margin-top: 26px; }
+.observation-group > h3 { font-size: 12px; font-weight: 600; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+.observation { padding: 14px; border: 1px solid var(--line); border-radius: 4px; margin: 12px 0; min-width: 0; }
+.observation h4 { font: 11px ui-monospace, monospace; color: #41684e; margin: 0 0 10px; }
+.observation-context { display: flex; flex-wrap: wrap; gap: 5px; }
+.context-chip { font-size: 9px; background: #f0f3ef; border-radius: 3px; padding: 4px 6px; overflow-wrap: anywhere; max-width: 100%; }
+.observation-text { max-height: 380px; overflow-y: auto; margin: 12px 0; }
+.observation-details { font-size: 10px; padding-top: 10px; }
+.observation-details pre { color: #56655e; }
+#raw-input, #gold-view { margin-top: 24px; }
+#gold-content { font-size: 12px; line-height: 1.8; overflow-wrap: anywhere; }
+#gold-content h3 { font-size: 13px; }
+#gold-content h4 { font-size: 12px; font-weight: 600; }
+#gold-content pre { background: #f5f6f0; padding: 10px; }
+#raw-input-text { max-height: 360px; overflow-y: auto; }
+@media (max-width: 1000px) {
+  .incident-layout { grid-template-columns: 1fr; }
+  .incident-list { max-height: 280px; }
+}
+@media (max-width: 760px) {
+  .sidebar > nav { display: flex; gap: 12px; margin-top: 18px; }
+  .nav-item { font-size: 12px; padding: 9px 12px; }
+  .browser-filters { gap: 8px 14px; }
+  .browser-filters label { min-width: 120px; }
+  .evidence-panel { padding: 18px; }
+  .observation { padding: 10px; }
+}

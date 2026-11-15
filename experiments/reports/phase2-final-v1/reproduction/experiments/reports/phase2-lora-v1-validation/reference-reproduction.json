@@ -1,0 +1,5 @@
+{
+  "prior_phase1_validation_reference_raw_responses_equal": 50,
+  "n": 50,
+  "scope": "Raw response equality; timings and new runtime envelopes are separate"
+}

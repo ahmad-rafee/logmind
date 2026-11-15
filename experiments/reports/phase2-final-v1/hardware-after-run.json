@@ -1,0 +1,4 @@
+{
+  "scope": "Post-run device query, not a measured peak",
+  "nvidia_smi": "name, driver_version, memory.total [MiB]\nNVIDIA GeForce RTX 5060 Laptop GPU, 621.14, 8151 MiB\n"
+}

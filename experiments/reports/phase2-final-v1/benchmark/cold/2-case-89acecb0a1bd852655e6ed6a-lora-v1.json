@@ -1,0 +1,87 @@
+{
+  "arm": "lora-v1",
+  "mode": "cold",
+  "results": [
+    {
+      "record": {
+        "incident_id": "case-89acecb0a1bd852655e6ed6a",
+        "run": {
+          "run_id": "phase2-final-cold-lora-v1-5a426b52d5c3",
+          "backend_id": "transformers/Qwen/Qwen3-1.7B",
+          "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "prompt_version": "zero-shot-v1",
+          "decoding_settings": {
+            "model_id": "Qwen/Qwen3-1.7B",
+            "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "dtype": "bfloat16",
+            "device": "cuda",
+            "attention": "sdpa",
+            "threads": 4,
+            "seed": 42,
+            "max_input_tokens": 16384,
+            "max_new_tokens": 512,
+            "do_sample": false,
+            "enable_thinking": false,
+            "prompt_version": "zero-shot-v1"
+          },
+          "seed": 42,
+          "dataset_sha256": "f0f449b316eef5035d3f73ca1d26f7dce2464842a1d27dfce9c74e824e31f924",
+          "environment": {
+            "python": "3.12.13",
+            "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+            "cpu": "x86_64",
+            "torch": "2.7.1+cu128",
+            "transformers": "4.57.6",
+            "cuda_runtime": "12.8",
+            "threads": "4",
+            "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+            "precision": "bfloat16",
+            "attention": "sdpa",
+            "split": "test",
+            "prompt_sha256": "4e7350234cdff042a02020c4e55779a3f1b5224d8f4b0b51ec5fe81ed60872cb",
+            "inference_source_sha256": "7e29c1539a570c89c642044b6bf1fb8bcfa7cae82ef3e06ba57668ae5df86ad7",
+            "arm": "lora-v1",
+            "scope": "cold",
+            "final_lock_sha256": "5a426b52d5c354af534689732990247191e54f771060d60a4e0c701cef69b76d",
+            "adapter_inventory_sha256": "5117cfb6892993c45e5a48da7b253b6cd8588b0c9dd6454e67cafa51b50f0a49",
+            "runtime_versions": {
+              "python": "3.12.13",
+              "torch": "2.7.1+cu128",
+              "transformers": "4.57.6",
+              "peft": "0.17.1",
+              "accelerate": "1.15.0",
+              "psutil": "7.2.2",
+              "numpy": "2.5.4",
+              "safetensors": "0.8.0"
+            },
+            "prior_test_visibility": "Phase 0/1 reports, reviews and UI already exposed this split; not a new blinded holdout."
+          }
+        },
+        "raw_response": "{\"incident_id\":\"case-89acecb0a1bd852655e6ed6a\",\"category\":\"image_pull_failure\",\"root_cause\":\"The image registry rejected the requested platform/linux/arm64 image tag for the selected container/image-worker:release-9, so the container could not start.\",\"evidence_ids\":[\"event-2\",\"event-1\",\"metadata-3\",\"status-1\",\"metadata-2\",\"context-20\",\"context-12\",\"context-31\",\"context-3\",\"context-29\",\"context-13\",\"context-27\",\"context-15\",\"context-9\",\"context-7\",\"context-28\",\"context-16\",\"context-32\",\"context-26\",\"context-2\",\"context-14\",\"context-30\",\"context-4\",\"context-19\",\"context-21\",\"context-11\",\"context-10\",\"context-5\",\"context-22\",\"context-8\",\"context-23\",\"context-18\",\"context-17\",\"context-6\"],\"explanation\":\"event-2: no match for platform linux/arm64 in manifest: not found; event-1: Pulling image \\\"registry.example.invalid/demo/image-worker:release-9\\\" for container api.; metadata-3: available platform linux/amd64 only; no other platform descriptors.; status-1: state.waiting.reason=ImagePullBackOff, started=false, restartCount=0.; metadata-2: operatingSystem=linux, architecture=arm64.; context-20: The release notes include a formatting update for the English help pages maintained by cedar.; context-12: The release notes include a formatting update for the Arabic help pages maintained by cedar.; context-31: The release notes include a formatting update for the French help pages maintained by cedar.; context-3: The workload documentation lists the owning team as meadow and the handbook edition as 38.; context-29: The documentation index groups this component under section 1 of the service handbook.; context-13: The documentation index groups this component under section 88 of the service handbook.; context-27: The documentation index groups this component under section 1 of the service handbook.; context-15: The supplied workload notes use the sand diagram palette and reference handbook edition 66.; context-9: The documentation index groups this component under section 86 of",
+        "prediction": null,
+        "parse_errors": [
+          "Unterminated string starting at: line 1 column 710 (char 709)"
+        ],
+        "schema_errors": [],
+        "reference_errors": [],
+        "elapsed_seconds": 50.18801822399837
+      },
+      "measurement": {
+        "incident_id": "case-89acecb0a1bd852655e6ed6a",
+        "input_tokens": 3903,
+        "output_tokens": 512,
+        "elapsed_seconds": 57.66434298099921,
+        "generated_tokens_per_second": 8.878970496008382,
+        "peak_rss_bytes": 4332511232,
+        "process_lifetime_peak_rss_bytes": 4332511232,
+        "gpu_peak_allocated_bytes": 4323292160,
+        "gpu_peak_reserved_bytes": 4483710976,
+        "inference_error": null,
+        "prediction_elapsed_seconds": 50.18801822399837
+      },
+      "repetition": 2
+    }
+  ]
+}

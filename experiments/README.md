@@ -1,28 +1,21 @@
 # Baseline experiments
 
-Phase 2 selected BF16 LoRA through a [train-only memory pilot](PHASE2_MEMORY_REPORT.md)
-under the [fixed protocol](PHASE2_MEMORY_PROTOCOL.md): 4.850/5.113 GiB peak
-allocated/reserved VRAM on the longest complete training sequence.
-`make training-memory-pilot` measures three disposable BF16 LoRA optimizer steps
-on the longest complete training sequence; no validation/test inference or adapter
-checkpoint is produced. Use `TRAINING_PILOT_DIR` to choose a fresh output directory.
-The [raw archive](reports/phase2-lora-memory-v1/) includes a CPU-verified captured
-reproduction bundle. The [complete train-target audit](PHASE2_TARGET_REPORT.md) now resolves the
-output budget: maximum 484 tokens including EOS, all 50 targets reviewed.
-The [fixed training protocol](PHASE2_TRAINING_PROTOCOL.md) and
-[scientific plan](configs/phase2-lora-v1.json) now lock epochs, validation selection
-and final evaluation. `make training-plan-verify` checks the preparation/data/review
-pins. The [training runner](PHASE2_RUNNER_REPORT.md) is implemented and tested, with
-a separate [execution lock](configs/phase2-lora-execution-v1.json).
-`make training-execution-verify` checks its code/runtime pins without loading
-weights; `make training-run` launches the fixed 39-update / 200-validation-prediction
-experiment in a new directory. The [completed training/validation report](PHASE2_TRAINING_REPORT.md)
-records 39 updates and 200 validation predictions: epoch 2 was selected at 41/50
-correct (82%) versus 17/50 (34%) base, with 47/50 valid outputs. The
-[raw results archive](reports/phase2-lora-v1-validation/) preserves all epochs and
-captured reproduction inputs. All three adapter tensors are retained locally at
-published paths/hashes, not bundled in Git. No final test inference or prediction
-factual review has run; final selected-adapter/source locking is the next step.
+Phase 2 is complete: [final report](PHASE2_FINAL_REPORT.md),
+[final lock](configs/phase2-final-v1.json), [raw final archive](reports/phase2-final-v1/)
+and [presentation](../presentation/README.md). Test accuracy rose 50% → 82%, but
+validity fell 45/50 → 44/50, sampled unsupported claims remained 8/14 per arm,
+ambiguity abstentions failed and observed unmerged-adapter inference was slower.
+Warm blocked order, prior test visibility, synthetic correlation and single-agent
+review are explicit limitations. Phase 3 has not been run.
+
+The [memory pilot](PHASE2_MEMORY_REPORT.md), [target audit](PHASE2_TARGET_REPORT.md),
+[training protocol](PHASE2_TRAINING_PROTOCOL.md), [runner verification](PHASE2_RUNNER_REPORT.md)
+and [training/validation report](PHASE2_TRAINING_REPORT.md) retain their historical
+evidence. Training completed 39 updates and 200 validation predictions; epoch 2
+was selected by validation before final test. Tensor files are retained locally
+at published paths/hashes, not bundled in Git. CPU reproduction validated final
+quality, reviews and all repeated benchmark aggregates. Reproduce older source
+locks from their captured writable checkout and restore required tensor files.
 
 Phase 1 is complete: see [PHASE1_REPORT.md](PHASE1_REPORT.md), the
 [locked final protocol](PHASE1_FINAL_PROTOCOL.md), and

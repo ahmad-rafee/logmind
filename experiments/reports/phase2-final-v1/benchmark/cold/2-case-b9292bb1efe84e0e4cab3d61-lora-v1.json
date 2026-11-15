@@ -1,0 +1,101 @@
+{
+  "arm": "lora-v1",
+  "mode": "cold",
+  "results": [
+    {
+      "record": {
+        "incident_id": "case-b9292bb1efe84e0e4cab3d61",
+        "run": {
+          "run_id": "phase2-final-cold-lora-v1-5a426b52d5c3",
+          "backend_id": "transformers/Qwen/Qwen3-1.7B",
+          "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "prompt_version": "zero-shot-v1",
+          "decoding_settings": {
+            "model_id": "Qwen/Qwen3-1.7B",
+            "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "dtype": "bfloat16",
+            "device": "cuda",
+            "attention": "sdpa",
+            "threads": 4,
+            "seed": 42,
+            "max_input_tokens": 16384,
+            "max_new_tokens": 512,
+            "do_sample": false,
+            "enable_thinking": false,
+            "prompt_version": "zero-shot-v1"
+          },
+          "seed": 42,
+          "dataset_sha256": "f0f449b316eef5035d3f73ca1d26f7dce2464842a1d27dfce9c74e824e31f924",
+          "environment": {
+            "python": "3.12.13",
+            "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+            "cpu": "x86_64",
+            "torch": "2.7.1+cu128",
+            "transformers": "4.57.6",
+            "cuda_runtime": "12.8",
+            "threads": "4",
+            "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+            "precision": "bfloat16",
+            "attention": "sdpa",
+            "split": "test",
+            "prompt_sha256": "4e7350234cdff042a02020c4e55779a3f1b5224d8f4b0b51ec5fe81ed60872cb",
+            "inference_source_sha256": "7e29c1539a570c89c642044b6bf1fb8bcfa7cae82ef3e06ba57668ae5df86ad7",
+            "arm": "lora-v1",
+            "scope": "cold",
+            "final_lock_sha256": "5a426b52d5c354af534689732990247191e54f771060d60a4e0c701cef69b76d",
+            "adapter_inventory_sha256": "5117cfb6892993c45e5a48da7b253b6cd8588b0c9dd6454e67cafa51b50f0a49",
+            "runtime_versions": {
+              "python": "3.12.13",
+              "torch": "2.7.1+cu128",
+              "transformers": "4.57.6",
+              "peft": "0.17.1",
+              "accelerate": "1.15.0",
+              "psutil": "7.2.2",
+              "numpy": "2.5.4",
+              "safetensors": "0.8.0"
+            },
+            "prior_test_visibility": "Phase 0/1 reports, reviews and UI already exposed this split; not a new blinded holdout."
+          }
+        },
+        "raw_response": "{\"incident_id\":\"case-b9292bb1efe84e0e4cab3d61\",\"category\":\"missing_config\",\"root_cause\":\"The required app-auth-v1 Secret reference is absent, the supplied release change deletes app-auth-v1 and creates app-auth-v2, and the workload reference remains app-auth-v1.\",\"evidence_ids\":[\"event-1\",\"metadata-2\",\"metadata-1\"],\"explanation\":\"event-1: secret \\\"app-auth-v1\\\" not found; metadata-2: Supplied Secret inventory for demo-app/app-auth-v1: object absent; supplied release change deletes app-auth-v1 and creates app-auth-v2; workload reference remains app-auth-v1; metadata-1: Target: gateway-api-z6s3w, container api. Required Secret reference app-auth-v1, namespace demo-app, usage=env, optional=false.\",\"recommended_checks\":[\"Inspect the supplied object and release inventory for the referenced name and namespace.\",\"Inspect the workload reference name, namespace, optional flag, and required key without changing the reference.\",\"Compare the referenced name, namespace, optional flag, and required key with the supplied object and release inventory and workload reference without changing the reference.\"],\"uncertain\":false}",
+        "prediction": {
+          "incident_id": "case-b9292bb1efe84e0e4cab3d61",
+          "category": "missing_config",
+          "root_cause": "The required app-auth-v1 Secret reference is absent, the supplied release change deletes app-auth-v1 and creates app-auth-v2, and the workload reference remains app-auth-v1.",
+          "evidence_ids": [
+            "event-1",
+            "metadata-2",
+            "metadata-1"
+          ],
+          "explanation": "event-1: secret \"app-auth-v1\" not found; metadata-2: Supplied Secret inventory for demo-app/app-auth-v1: object absent; supplied release change deletes app-auth-v1 and creates app-auth-v2; workload reference remains app-auth-v1; metadata-1: Target: gateway-api-z6s3w, container api. Required Secret reference app-auth-v1, namespace demo-app, usage=env, optional=false.",
+          "recommended_checks": [
+            "Inspect the supplied object and release inventory for the referenced name and namespace.",
+            "Inspect the workload reference name, namespace, optional flag, and required key without changing the reference.",
+            "Compare the referenced name, namespace, optional flag, and required key with the supplied object and release inventory and workload reference without changing the reference."
+          ],
+          "uncertain": false
+        },
+        "parse_errors": [],
+        "schema_errors": [],
+        "reference_errors": [],
+        "elapsed_seconds": 27.06777939699532
+      },
+      "measurement": {
+        "incident_id": "case-b9292bb1efe84e0e4cab3d61",
+        "input_tokens": 811,
+        "output_tokens": 253,
+        "elapsed_seconds": 33.759858900994004,
+        "generated_tokens_per_second": 7.494107150801831,
+        "peak_rss_bytes": 4331520000,
+        "process_lifetime_peak_rss_bytes": 4331520000,
+        "gpu_peak_allocated_bytes": 3666453504,
+        "gpu_peak_reserved_bytes": 3709861888,
+        "inference_error": null,
+        "prediction_elapsed_seconds": 27.06777939699532
+      },
+      "repetition": 2
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "arm": "zero-shot-v1",
+  "mode": "cold",
+  "results": [
+    {
+      "record": {
+        "incident_id": "case-b98870b3ffb39c94c2b49ba2",
+        "run": {
+          "run_id": "phase1-final-cold-zero-shot-v1-15f7bd4e7874",
+          "backend_id": "transformers/Qwen/Qwen3-1.7B",
+          "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "prompt_version": "zero-shot-v1",
+          "decoding_settings": {
+            "model_id": "Qwen/Qwen3-1.7B",
+            "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "dtype": "bfloat16",
+            "device": "cuda",
+            "attention": "sdpa",
+            "threads": 4,
+            "seed": 42,
+            "max_input_tokens": 16384,
+            "max_new_tokens": 512,
+            "do_sample": false,
+            "enable_thinking": false,
+            "prompt_version": "zero-shot-v1"
+          },
+          "seed": 42,
+          "dataset_sha256": "f0f449b316eef5035d3f73ca1d26f7dce2464842a1d27dfce9c74e824e31f924",
+          "environment": {
+            "python": "3.12.13",
+            "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+            "cpu": "x86_64",
+            "torch": "2.7.1+cu128",
+            "transformers": "4.57.6",
+            "cuda_runtime": "12.8",
+            "threads": "4",
+            "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+            "precision": "bfloat16",
+            "attention": "sdpa",
+            "split": "test-benchmark",
+            "prompt_sha256": "4e7350234cdff042a02020c4e55779a3f1b5224d8f4b0b51ec5fe81ed60872cb",
+            "inference_source_sha256": "7e29c1539a570c89c642044b6bf1fb8bcfa7cae82ef3e06ba57668ae5df86ad7",
+            "final_lock_sha256": "15f7bd4e78748901b96b6f5f2047548dfdfaaaede95cda8e8526d89945bd26d6",
+            "scope": "cold",
+            "context_selector_source_sha256": "fe1052dd4569a6413afa8959600940dda6590d55b54cdec5046e821766aa0f19",
+            "prior_test_visibility": "Phase 0 reports/reviews and UI already exposed this test split. Confirmation is not a new blind holdout. No tuning or policy changes after this lock."
+          }
+        },
+        "raw_response": "{\n  \"incident_id\": \"case-b98870b3ffb39c94c2b49ba2\",\n  \"category\": \"image_pull_failure\",\n  \"root_cause\": \"The uploader container failed to pull the required image due to an unauthorized authentication error.\",\n  \"evidence_ids\": [\"event-1\"],\n  \"explanation\": \"The event indicates that the uploader container failed to pull the image, resulting in a 401 Unauthorized error. This directly points to an image pull failure.\",\n  \"recommended_checks\": [\n    \"Verify the image URL and credentials for the uploader container.\",\n    \"Check the Kubernetes service account and role bindings for the uploader container.\"\n  ],\n  \"uncertain\": false\n}",
+        "prediction": {
+          "incident_id": "case-b98870b3ffb39c94c2b49ba2",
+          "category": "image_pull_failure",
+          "root_cause": "The uploader container failed to pull the required image due to an unauthorized authentication error.",
+          "evidence_ids": [
+            "event-1"
+          ],
+          "explanation": "The event indicates that the uploader container failed to pull the image, resulting in a 401 Unauthorized error. This directly points to an image pull failure.",
+          "recommended_checks": [
+            "Verify the image URL and credentials for the uploader container.",
+            "Check the Kubernetes service account and role bindings for the uploader container."
+          ],
+          "uncertain": false
+        },
+        "parse_errors": [],
+        "schema_errors": [],
+        "reference_errors": [],
+        "elapsed_seconds": 8.571267754001383
+      },
+      "measurement": {
+        "incident_id": "case-b98870b3ffb39c94c2b49ba2",
+        "input_tokens": 591,
+        "output_tokens": 156,
+        "elapsed_seconds": 13.150604063001083,
+        "generated_tokens_per_second": 11.8625729474209,
+        "peak_rss_bytes": 4324937728,
+        "process_lifetime_peak_rss_bytes": 4324937728,
+        "gpu_peak_allocated_bytes": 3551323648,
+        "gpu_peak_reserved_bytes": 3579838464,
+        "inference_error": null,
+        "selection_seconds": 0.0,
+        "prediction_elapsed_seconds": 8.571267754001383
+      },
+      "repetition": 1
+    }
+  ]
+}

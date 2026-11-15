@@ -1,0 +1,7 @@
+{
+  "slides": 12,
+  "speaker_notes_on_every_slide": true,
+  "shape_bounds_checked": true,
+  "source": "evidence.json",
+  "pdf_and_preview_renderer": "same content/geometry as native PowerPoint; charts rasterized, slide text editable in PPTX"
+}

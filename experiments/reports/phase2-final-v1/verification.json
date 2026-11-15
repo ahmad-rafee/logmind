@@ -1,0 +1,14 @@
+{
+  "pre_inference_workspace_tests_passed": 307,
+  "source_and_adapter_locked_before_test": true,
+  "quality_predictions": 100,
+  "cold_measurements": 48,
+  "warm_measurements": 48,
+  "discarded_train_warmups": 4,
+  "all_inference_errors_zero": true,
+  "completed_reviews_per_arm": 14,
+  "reference_review_reused_only_after_all_immutable_facts_match": true,
+  "cpu_reproduction": "passed",
+  "runtime_source_changes_after_lock": false,
+  "warm_order_amendment": "Pre-test isolated base block then adapter block; cold arm order alternated"
+}

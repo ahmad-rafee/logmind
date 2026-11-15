@@ -1,0 +1,2208 @@
+{
+  "status": "complete",
+  "mode": "train-validation",
+  "optimizer_steps": 39,
+  "microbatches": [
+    {
+      "epoch": 1,
+      "step": 1,
+      "incident_id": "case-92706bfcfa11b10da4ca4227",
+      "loss": 1.7247346639633179
+    },
+    {
+      "epoch": 1,
+      "step": 1,
+      "incident_id": "case-8540a7dca14fd676a14afdb8",
+      "loss": 1.2799172401428223
+    },
+    {
+      "epoch": 1,
+      "step": 1,
+      "incident_id": "case-6f745e2819bd223dd0f186e5",
+      "loss": 2.6357903480529785
+    },
+    {
+      "epoch": 1,
+      "step": 1,
+      "incident_id": "case-4fecb6f24579763ae60dc888",
+      "loss": 3.0472347736358643
+    },
+    {
+      "epoch": 1,
+      "step": 2,
+      "incident_id": "case-34070e317b8d4b2f1d14461a",
+      "loss": 3.5245208740234375
+    },
+    {
+      "epoch": 1,
+      "step": 2,
+      "incident_id": "case-edb2ab486003577493a357fd",
+      "loss": 1.3713572025299072
+    },
+    {
+      "epoch": 1,
+      "step": 2,
+      "incident_id": "case-94c7ce7f4313a0290c97b1ad",
+      "loss": 1.151472806930542
+    },
+    {
+      "epoch": 1,
+      "step": 2,
+      "incident_id": "case-4c03716b674605ac5b0cf568",
+      "loss": 1.393954873085022
+    },
+    {
+      "epoch": 1,
+      "step": 3,
+      "incident_id": "case-a1b16cfc76e03b263e8e34e3",
+      "loss": 0.8097834587097168
+    },
+    {
+      "epoch": 1,
+      "step": 3,
+      "incident_id": "case-5f5b7a5325a123bec3d5f444",
+      "loss": 1.672438383102417
+    },
+    {
+      "epoch": 1,
+      "step": 3,
+      "incident_id": "case-a74631a24757f19f19da564a",
+      "loss": 0.7847521305084229
+    },
+    {
+      "epoch": 1,
+      "step": 3,
+      "incident_id": "case-7769b1ddfdc72cd3fc03ab66",
+      "loss": 1.4939191341400146
+    },
+    {
+      "epoch": 1,
+      "step": 4,
+      "incident_id": "case-50b438aaaec9fc7d585045cb",
+      "loss": 1.65491783618927
+    },
+    {
+      "epoch": 1,
+      "step": 4,
+      "incident_id": "case-303a16d147ef286a3e33f275",
+      "loss": 1.4431955814361572
+    },
+    {
+      "epoch": 1,
+      "step": 4,
+      "incident_id": "case-c9235c8d2a4e7db65a18cc09",
+      "loss": 1.5532244443893433
+    },
+    {
+      "epoch": 1,
+      "step": 4,
+      "incident_id": "case-c8a9a482cf0b6248b918da18",
+      "loss": 1.4481301307678223
+    },
+    {
+      "epoch": 1,
+      "step": 5,
+      "incident_id": "case-4eaedcbf5a91c3e439590d39",
+      "loss": 0.724107563495636
+    },
+    {
+      "epoch": 1,
+      "step": 5,
+      "incident_id": "case-884079d45dae57c6f84e0999",
+      "loss": 1.3129132986068726
+    },
+    {
+      "epoch": 1,
+      "step": 5,
+      "incident_id": "case-bd73b3293052062fa39fc2c2",
+      "loss": 1.4105876684188843
+    },
+    {
+      "epoch": 1,
+      "step": 5,
+      "incident_id": "case-1a806ca0442bca0c3ad7c3f5",
+      "loss": 1.428794264793396
+    },
+    {
+      "epoch": 1,
+      "step": 6,
+      "incident_id": "case-e75fcd5bc7b98c41d796a13f",
+      "loss": 0.6801854968070984
+    },
+    {
+      "epoch": 1,
+      "step": 6,
+      "incident_id": "case-66bd9e9edb6445707d0fb65b",
+      "loss": 0.5238320827484131
+    },
+    {
+      "epoch": 1,
+      "step": 6,
+      "incident_id": "case-af88345baad3d15e8f478049",
+      "loss": 1.0488747358322144
+    },
+    {
+      "epoch": 1,
+      "step": 6,
+      "incident_id": "case-fc4f9257aaa6f04c0f85b4fa",
+      "loss": 0.6834656596183777
+    },
+    {
+      "epoch": 1,
+      "step": 7,
+      "incident_id": "case-d823e789ad336a070a7068c2",
+      "loss": 1.1288894414901733
+    },
+    {
+      "epoch": 1,
+      "step": 7,
+      "incident_id": "case-a4cd60471d4edae56c25616e",
+      "loss": 1.1155747175216675
+    },
+    {
+      "epoch": 1,
+      "step": 7,
+      "incident_id": "case-9ef769cd0551b1211147eca5",
+      "loss": 1.3672688007354736
+    },
+    {
+      "epoch": 1,
+      "step": 7,
+      "incident_id": "case-76fb05cea4019919caaf44cd",
+      "loss": 0.9537099599838257
+    },
+    {
+      "epoch": 1,
+      "step": 8,
+      "incident_id": "case-7ce98d3977aa8f2153ec37c1",
+      "loss": 1.3691622018814087
+    },
+    {
+      "epoch": 1,
+      "step": 8,
+      "incident_id": "case-d922d7fcc220facf9e0081cb",
+      "loss": 1.8596042394638062
+    },
+    {
+      "epoch": 1,
+      "step": 8,
+      "incident_id": "case-f88a6c9d3d57c43bbc5a5e01",
+      "loss": 0.7315152883529663
+    },
+    {
+      "epoch": 1,
+      "step": 8,
+      "incident_id": "case-c288104de2928ae53a6eac2d",
+      "loss": 0.47086185216903687
+    },
+    {
+      "epoch": 1,
+      "step": 9,
+      "incident_id": "case-ad030f48437ea35a79929df5",
+      "loss": 0.4518682360649109
+    },
+    {
+      "epoch": 1,
+      "step": 9,
+      "incident_id": "case-e78276c0de174e659493ab58",
+      "loss": 1.7698160409927368
+    },
+    {
+      "epoch": 1,
+      "step": 9,
+      "incident_id": "case-53d6ba60487a2b744034c1c7",
+      "loss": 1.0149285793304443
+    },
+    {
+      "epoch": 1,
+      "step": 9,
+      "incident_id": "case-fd2f18c199a015445984c386",
+      "loss": 1.24140202999115
+    },
+    {
+      "epoch": 1,
+      "step": 10,
+      "incident_id": "case-fb22b40cd90913bc50dbfbd5",
+      "loss": 0.5307701230049133
+    },
+    {
+      "epoch": 1,
+      "step": 10,
+      "incident_id": "case-2e42e4073f519344eb797268",
+      "loss": 0.9637947082519531
+    },
+    {
+      "epoch": 1,
+      "step": 10,
+      "incident_id": "case-9c51f49715c506d6da5106eb",
+      "loss": 0.41907867789268494
+    },
+    {
+      "epoch": 1,
+      "step": 10,
+      "incident_id": "case-c7c5606d9992243c1a2cabeb",
+      "loss": 1.6839152574539185
+    },
+    {
+      "epoch": 1,
+      "step": 11,
+      "incident_id": "case-357cd4599f28576c4c440d49",
+      "loss": 1.123100757598877
+    },
+    {
+      "epoch": 1,
+      "step": 11,
+      "incident_id": "case-bafb5185779377f2fdb9ff6c",
+      "loss": 0.4931614398956299
+    },
+    {
+      "epoch": 1,
+      "step": 11,
+      "incident_id": "case-376250c49bb6718b1dc90206",
+      "loss": 1.152720332145691
+    },
+    {
+      "epoch": 1,
+      "step": 11,
+      "incident_id": "case-4925490ceee90d880d85f189",
+      "loss": 1.4254390001296997
+    },
+    {
+      "epoch": 1,
+      "step": 12,
+      "incident_id": "case-5808412f807de226882be0e2",
+      "loss": 0.4348052442073822
+    },
+    {
+      "epoch": 1,
+      "step": 12,
+      "incident_id": "case-592113d70b9ff388fdc8dce0",
+      "loss": 1.0836435556411743
+    },
+    {
+      "epoch": 1,
+      "step": 12,
+      "incident_id": "case-60b0faca086e4dcbb0b71e32",
+      "loss": 1.1060649156570435
+    },
+    {
+      "epoch": 1,
+      "step": 12,
+      "incident_id": "case-1f7651709eb630b2d6c28965",
+      "loss": 0.6164370179176331
+    },
+    {
+      "epoch": 1,
+      "step": 13,
+      "incident_id": "case-39db090f51c7a6f02b2f9284",
+      "loss": 1.0339677333831787
+    },
+    {
+      "epoch": 1,
+      "step": 13,
+      "incident_id": "case-cf3ba2e3cf18c8be01063850",
+      "loss": 0.5067296624183655
+    },
+    {
+      "epoch": 2,
+      "step": 14,
+      "incident_id": "case-53d6ba60487a2b744034c1c7",
+      "loss": 0.8024705648422241
+    },
+    {
+      "epoch": 2,
+      "step": 14,
+      "incident_id": "case-bafb5185779377f2fdb9ff6c",
+      "loss": 0.4278907775878906
+    },
+    {
+      "epoch": 2,
+      "step": 14,
+      "incident_id": "case-76fb05cea4019919caaf44cd",
+      "loss": 0.6923794150352478
+    },
+    {
+      "epoch": 2,
+      "step": 14,
+      "incident_id": "case-6f745e2819bd223dd0f186e5",
+      "loss": 0.7040164470672607
+    },
+    {
+      "epoch": 2,
+      "step": 15,
+      "incident_id": "case-60b0faca086e4dcbb0b71e32",
+      "loss": 0.9043765664100647
+    },
+    {
+      "epoch": 2,
+      "step": 15,
+      "incident_id": "case-5808412f807de226882be0e2",
+      "loss": 0.36203184723854065
+    },
+    {
+      "epoch": 2,
+      "step": 15,
+      "incident_id": "case-39db090f51c7a6f02b2f9284",
+      "loss": 0.8780166506767273
+    },
+    {
+      "epoch": 2,
+      "step": 15,
+      "incident_id": "case-c9235c8d2a4e7db65a18cc09",
+      "loss": 0.7396010756492615
+    },
+    {
+      "epoch": 2,
+      "step": 16,
+      "incident_id": "case-4eaedcbf5a91c3e439590d39",
+      "loss": 0.34060361981391907
+    },
+    {
+      "epoch": 2,
+      "step": 16,
+      "incident_id": "case-fd2f18c199a015445984c386",
+      "loss": 0.8165903687477112
+    },
+    {
+      "epoch": 2,
+      "step": 16,
+      "incident_id": "case-fc4f9257aaa6f04c0f85b4fa",
+      "loss": 0.3950378894805908
+    },
+    {
+      "epoch": 2,
+      "step": 16,
+      "incident_id": "case-f88a6c9d3d57c43bbc5a5e01",
+      "loss": 0.5365705490112305
+    },
+    {
+      "epoch": 2,
+      "step": 17,
+      "incident_id": "case-1a806ca0442bca0c3ad7c3f5",
+      "loss": 0.6825279593467712
+    },
+    {
+      "epoch": 2,
+      "step": 17,
+      "incident_id": "case-a4cd60471d4edae56c25616e",
+      "loss": 0.6539230942726135
+    },
+    {
+      "epoch": 2,
+      "step": 17,
+      "incident_id": "case-e75fcd5bc7b98c41d796a13f",
+      "loss": 0.3723451793193817
+    },
+    {
+      "epoch": 2,
+      "step": 17,
+      "incident_id": "case-7ce98d3977aa8f2153ec37c1",
+      "loss": 0.9326862096786499
+    },
+    {
+      "epoch": 2,
+      "step": 18,
+      "incident_id": "case-4925490ceee90d880d85f189",
+      "loss": 1.1249102354049683
+    },
+    {
+      "epoch": 2,
+      "step": 18,
+      "incident_id": "case-7769b1ddfdc72cd3fc03ab66",
+      "loss": 0.5765747427940369
+    },
+    {
+      "epoch": 2,
+      "step": 18,
+      "incident_id": "case-c288104de2928ae53a6eac2d",
+      "loss": 0.32116982340812683
+    },
+    {
+      "epoch": 2,
+      "step": 18,
+      "incident_id": "case-884079d45dae57c6f84e0999",
+      "loss": 0.6082938313484192
+    },
+    {
+      "epoch": 2,
+      "step": 19,
+      "incident_id": "case-592113d70b9ff388fdc8dce0",
+      "loss": 0.6641213297843933
+    },
+    {
+      "epoch": 2,
+      "step": 19,
+      "incident_id": "case-5f5b7a5325a123bec3d5f444",
+      "loss": 0.5132485032081604
+    },
+    {
+      "epoch": 2,
+      "step": 19,
+      "incident_id": "case-357cd4599f28576c4c440d49",
+      "loss": 0.6254854798316956
+    },
+    {
+      "epoch": 2,
+      "step": 19,
+      "incident_id": "case-d823e789ad336a070a7068c2",
+      "loss": 0.6348781585693359
+    },
+    {
+      "epoch": 2,
+      "step": 20,
+      "incident_id": "case-34070e317b8d4b2f1d14461a",
+      "loss": 1.1303982734680176
+    },
+    {
+      "epoch": 2,
+      "step": 20,
+      "incident_id": "case-50b438aaaec9fc7d585045cb",
+      "loss": 0.5986363887786865
+    },
+    {
+      "epoch": 2,
+      "step": 20,
+      "incident_id": "case-9ef769cd0551b1211147eca5",
+      "loss": 0.5966756343841553
+    },
+    {
+      "epoch": 2,
+      "step": 20,
+      "incident_id": "case-94c7ce7f4313a0290c97b1ad",
+      "loss": 0.29744067788124084
+    },
+    {
+      "epoch": 2,
+      "step": 21,
+      "incident_id": "case-303a16d147ef286a3e33f275",
+      "loss": 0.4246704578399658
+    },
+    {
+      "epoch": 2,
+      "step": 21,
+      "incident_id": "case-af88345baad3d15e8f478049",
+      "loss": 0.4700593948364258
+    },
+    {
+      "epoch": 2,
+      "step": 21,
+      "incident_id": "case-c7c5606d9992243c1a2cabeb",
+      "loss": 1.0649150609970093
+    },
+    {
+      "epoch": 2,
+      "step": 21,
+      "incident_id": "case-4fecb6f24579763ae60dc888",
+      "loss": 0.600737988948822
+    },
+    {
+      "epoch": 2,
+      "step": 22,
+      "incident_id": "case-92706bfcfa11b10da4ca4227",
+      "loss": 0.5136910080909729
+    },
+    {
+      "epoch": 2,
+      "step": 22,
+      "incident_id": "case-bd73b3293052062fa39fc2c2",
+      "loss": 0.39774295687675476
+    },
+    {
+      "epoch": 2,
+      "step": 22,
+      "incident_id": "case-fb22b40cd90913bc50dbfbd5",
+      "loss": 0.38122397661209106
+    },
+    {
+      "epoch": 2,
+      "step": 22,
+      "incident_id": "case-9c51f49715c506d6da5106eb",
+      "loss": 0.26775631308555603
+    },
+    {
+      "epoch": 2,
+      "step": 23,
+      "incident_id": "case-ad030f48437ea35a79929df5",
+      "loss": 0.2773396968841553
+    },
+    {
+      "epoch": 2,
+      "step": 23,
+      "incident_id": "case-1f7651709eb630b2d6c28965",
+      "loss": 0.45197898149490356
+    },
+    {
+      "epoch": 2,
+      "step": 23,
+      "incident_id": "case-cf3ba2e3cf18c8be01063850",
+      "loss": 0.3587581515312195
+    },
+    {
+      "epoch": 2,
+      "step": 23,
+      "incident_id": "case-a74631a24757f19f19da564a",
+      "loss": 0.257342129945755
+    },
+    {
+      "epoch": 2,
+      "step": 24,
+      "incident_id": "case-c8a9a482cf0b6248b918da18",
+      "loss": 0.4507848620414734
+    },
+    {
+      "epoch": 2,
+      "step": 24,
+      "incident_id": "case-edb2ab486003577493a357fd",
+      "loss": 0.46843284368515015
+    },
+    {
+      "epoch": 2,
+      "step": 24,
+      "incident_id": "case-376250c49bb6718b1dc90206",
+      "loss": 0.4362086355686188
+    },
+    {
+      "epoch": 2,
+      "step": 24,
+      "incident_id": "case-d922d7fcc220facf9e0081cb",
+      "loss": 0.9253654479980469
+    },
+    {
+      "epoch": 2,
+      "step": 25,
+      "incident_id": "case-8540a7dca14fd676a14afdb8",
+      "loss": 0.23544029891490936
+    },
+    {
+      "epoch": 2,
+      "step": 25,
+      "incident_id": "case-a1b16cfc76e03b263e8e34e3",
+      "loss": 0.22614522278308868
+    },
+    {
+      "epoch": 2,
+      "step": 25,
+      "incident_id": "case-4c03716b674605ac5b0cf568",
+      "loss": 0.2407294064760208
+    },
+    {
+      "epoch": 2,
+      "step": 25,
+      "incident_id": "case-e78276c0de174e659493ab58",
+      "loss": 0.8325945734977722
+    },
+    {
+      "epoch": 2,
+      "step": 26,
+      "incident_id": "case-66bd9e9edb6445707d0fb65b",
+      "loss": 0.20506387948989868
+    },
+    {
+      "epoch": 2,
+      "step": 26,
+      "incident_id": "case-2e42e4073f519344eb797268",
+      "loss": 0.3957330584526062
+    },
+    {
+      "epoch": 3,
+      "step": 27,
+      "incident_id": "case-9ef769cd0551b1211147eca5",
+      "loss": 0.31188827753067017
+    },
+    {
+      "epoch": 3,
+      "step": 27,
+      "incident_id": "case-60b0faca086e4dcbb0b71e32",
+      "loss": 0.41913458704948425
+    },
+    {
+      "epoch": 3,
+      "step": 27,
+      "incident_id": "case-c8a9a482cf0b6248b918da18",
+      "loss": 0.3068605363368988
+    },
+    {
+      "epoch": 3,
+      "step": 27,
+      "incident_id": "case-a1b16cfc76e03b263e8e34e3",
+      "loss": 0.17745503783226013
+    },
+    {
+      "epoch": 3,
+      "step": 28,
+      "incident_id": "case-4925490ceee90d880d85f189",
+      "loss": 0.8168274164199829
+    },
+    {
+      "epoch": 3,
+      "step": 28,
+      "incident_id": "case-592113d70b9ff388fdc8dce0",
+      "loss": 0.26461029052734375
+    },
+    {
+      "epoch": 3,
+      "step": 28,
+      "incident_id": "case-fd2f18c199a015445984c386",
+      "loss": 0.2945084273815155
+    },
+    {
+      "epoch": 3,
+      "step": 28,
+      "incident_id": "case-bd73b3293052062fa39fc2c2",
+      "loss": 0.23444558680057526
+    },
+    {
+      "epoch": 3,
+      "step": 29,
+      "incident_id": "case-53d6ba60487a2b744034c1c7",
+      "loss": 0.20704028010368347
+    },
+    {
+      "epoch": 3,
+      "step": 29,
+      "incident_id": "case-c7c5606d9992243c1a2cabeb",
+      "loss": 0.47120487689971924
+    },
+    {
+      "epoch": 3,
+      "step": 29,
+      "incident_id": "case-c9235c8d2a4e7db65a18cc09",
+      "loss": 0.21277432143688202
+    },
+    {
+      "epoch": 3,
+      "step": 29,
+      "incident_id": "case-9c51f49715c506d6da5106eb",
+      "loss": 0.14646849036216736
+    },
+    {
+      "epoch": 3,
+      "step": 30,
+      "incident_id": "case-cf3ba2e3cf18c8be01063850",
+      "loss": 0.2765101194381714
+    },
+    {
+      "epoch": 3,
+      "step": 30,
+      "incident_id": "case-76fb05cea4019919caaf44cd",
+      "loss": 0.15919359028339386
+    },
+    {
+      "epoch": 3,
+      "step": 30,
+      "incident_id": "case-34070e317b8d4b2f1d14461a",
+      "loss": 0.3729027509689331
+    },
+    {
+      "epoch": 3,
+      "step": 30,
+      "incident_id": "case-a4cd60471d4edae56c25616e",
+      "loss": 0.18201836943626404
+    },
+    {
+      "epoch": 3,
+      "step": 31,
+      "incident_id": "case-8540a7dca14fd676a14afdb8",
+      "loss": 0.12129586189985275
+    },
+    {
+      "epoch": 3,
+      "step": 31,
+      "incident_id": "case-5f5b7a5325a123bec3d5f444",
+      "loss": 0.1131950244307518
+    },
+    {
+      "epoch": 3,
+      "step": 31,
+      "incident_id": "case-303a16d147ef286a3e33f275",
+      "loss": 0.11015187948942184
+    },
+    {
+      "epoch": 3,
+      "step": 31,
+      "incident_id": "case-357cd4599f28576c4c440d49",
+      "loss": 0.2995648980140686
+    },
+    {
+      "epoch": 3,
+      "step": 32,
+      "incident_id": "case-fc4f9257aaa6f04c0f85b4fa",
+      "loss": 0.21796688437461853
+    },
+    {
+      "epoch": 3,
+      "step": 32,
+      "incident_id": "case-4c03716b674605ac5b0cf568",
+      "loss": 0.1785895675420761
+    },
+    {
+      "epoch": 3,
+      "step": 32,
+      "incident_id": "case-92706bfcfa11b10da4ca4227",
+      "loss": 0.282347708940506
+    },
+    {
+      "epoch": 3,
+      "step": 32,
+      "incident_id": "case-2e42e4073f519344eb797268",
+      "loss": 0.09527330100536346
+    },
+    {
+      "epoch": 3,
+      "step": 33,
+      "incident_id": "case-f88a6c9d3d57c43bbc5a5e01",
+      "loss": 0.22832445800304413
+    },
+    {
+      "epoch": 3,
+      "step": 33,
+      "incident_id": "case-fb22b40cd90913bc50dbfbd5",
+      "loss": 0.2016637921333313
+    },
+    {
+      "epoch": 3,
+      "step": 33,
+      "incident_id": "case-7769b1ddfdc72cd3fc03ab66",
+      "loss": 0.07110724598169327
+    },
+    {
+      "epoch": 3,
+      "step": 33,
+      "incident_id": "case-7ce98d3977aa8f2153ec37c1",
+      "loss": 0.7883569002151489
+    },
+    {
+      "epoch": 3,
+      "step": 34,
+      "incident_id": "case-a74631a24757f19f19da564a",
+      "loss": 0.08323416858911514
+    },
+    {
+      "epoch": 3,
+      "step": 34,
+      "incident_id": "case-50b438aaaec9fc7d585045cb",
+      "loss": 0.15124323964118958
+    },
+    {
+      "epoch": 3,
+      "step": 34,
+      "incident_id": "case-d823e789ad336a070a7068c2",
+      "loss": 0.08239913731813431
+    },
+    {
+      "epoch": 3,
+      "step": 34,
+      "incident_id": "case-e75fcd5bc7b98c41d796a13f",
+      "loss": 0.14630956947803497
+    },
+    {
+      "epoch": 3,
+      "step": 35,
+      "incident_id": "case-6f745e2819bd223dd0f186e5",
+      "loss": 0.11364619433879852
+    },
+    {
+      "epoch": 3,
+      "step": 35,
+      "incident_id": "case-ad030f48437ea35a79929df5",
+      "loss": 0.07655566185712814
+    },
+    {
+      "epoch": 3,
+      "step": 35,
+      "incident_id": "case-4eaedcbf5a91c3e439590d39",
+      "loss": 0.1234670951962471
+    },
+    {
+      "epoch": 3,
+      "step": 35,
+      "incident_id": "case-376250c49bb6718b1dc90206",
+      "loss": 0.13151195645332336
+    },
+    {
+      "epoch": 3,
+      "step": 36,
+      "incident_id": "case-1a806ca0442bca0c3ad7c3f5",
+      "loss": 0.06143619492650032
+    },
+    {
+      "epoch": 3,
+      "step": 36,
+      "incident_id": "case-c288104de2928ae53a6eac2d",
+      "loss": 0.066068135201931
+    },
+    {
+      "epoch": 3,
+      "step": 36,
+      "incident_id": "case-edb2ab486003577493a357fd",
+      "loss": 0.2122686505317688
+    },
+    {
+      "epoch": 3,
+      "step": 36,
+      "incident_id": "case-d922d7fcc220facf9e0081cb",
+      "loss": 0.1497032642364502
+    },
+    {
+      "epoch": 3,
+      "step": 37,
+      "incident_id": "case-1f7651709eb630b2d6c28965",
+      "loss": 0.13097159564495087
+    },
+    {
+      "epoch": 3,
+      "step": 37,
+      "incident_id": "case-66bd9e9edb6445707d0fb65b",
+      "loss": 0.0520133338868618
+    },
+    {
+      "epoch": 3,
+      "step": 37,
+      "incident_id": "case-5808412f807de226882be0e2",
+      "loss": 0.09515941888093948
+    },
+    {
+      "epoch": 3,
+      "step": 37,
+      "incident_id": "case-884079d45dae57c6f84e0999",
+      "loss": 0.03492346405982971
+    },
+    {
+      "epoch": 3,
+      "step": 38,
+      "incident_id": "case-4fecb6f24579763ae60dc888",
+      "loss": 0.022620728239417076
+    },
+    {
+      "epoch": 3,
+      "step": 38,
+      "incident_id": "case-39db090f51c7a6f02b2f9284",
+      "loss": 0.0622350350022316
+    },
+    {
+      "epoch": 3,
+      "step": 38,
+      "incident_id": "case-e78276c0de174e659493ab58",
+      "loss": 0.11116886138916016
+    },
+    {
+      "epoch": 3,
+      "step": 38,
+      "incident_id": "case-bafb5185779377f2fdb9ff6c",
+      "loss": 0.09289474785327911
+    },
+    {
+      "epoch": 3,
+      "step": 39,
+      "incident_id": "case-af88345baad3d15e8f478049",
+      "loss": 0.05619821697473526
+    },
+    {
+      "epoch": 3,
+      "step": 39,
+      "incident_id": "case-94c7ce7f4313a0290c97b1ad",
+      "loss": 0.03585508465766907
+    }
+  ],
+  "steps": [
+    {
+      "microbatch_losses": [
+        1.7247346639633179,
+        1.2799172401428223,
+        2.6357903480529785,
+        3.0472347736358643
+      ],
+      "gradient_norm_before_clip": 6.381068229675293,
+      "epoch": 1,
+      "optimizer_step": 1,
+      "group_size": 4,
+      "incident_ids": [
+        "case-92706bfcfa11b10da4ca4227",
+        "case-8540a7dca14fd676a14afdb8",
+        "case-6f745e2819bd223dd0f186e5",
+        "case-4fecb6f24579763ae60dc888"
+      ],
+      "elapsed_seconds": 118.4060343639976,
+      "gpu_peak_allocated_bytes": 5064648704,
+      "gpu_peak_reserved_bytes": 5834276864,
+      "peak_rss_bytes": 2246414336
+    },
+    {
+      "microbatch_losses": [
+        3.5245208740234375,
+        1.3713572025299072,
+        1.151472806930542,
+        1.393954873085022
+      ],
+      "gradient_norm_before_clip": 5.577688217163086,
+      "epoch": 1,
+      "optimizer_step": 2,
+      "group_size": 4,
+      "incident_ids": [
+        "case-34070e317b8d4b2f1d14461a",
+        "case-edb2ab486003577493a357fd",
+        "case-94c7ce7f4313a0290c97b1ad",
+        "case-4c03716b674605ac5b0cf568"
+      ],
+      "elapsed_seconds": 24.07517117399766,
+      "gpu_peak_allocated_bytes": 5166278144,
+      "gpu_peak_reserved_bytes": 5838471168,
+      "peak_rss_bytes": 2246414336
+    },
+    {
+      "microbatch_losses": [
+        0.8097834587097168,
+        1.672438383102417,
+        0.7847521305084229,
+        1.4939191341400146
+      ],
+      "gradient_norm_before_clip": 2.739393949508667,
+      "epoch": 1,
+      "optimizer_step": 3,
+      "group_size": 4,
+      "incident_ids": [
+        "case-a1b16cfc76e03b263e8e34e3",
+        "case-5f5b7a5325a123bec3d5f444",
+        "case-a74631a24757f19f19da564a",
+        "case-7769b1ddfdc72cd3fc03ab66"
+      ],
+      "elapsed_seconds": 10.592035464997025,
+      "gpu_peak_allocated_bytes": 4699456512,
+      "gpu_peak_reserved_bytes": 6727663616,
+      "peak_rss_bytes": 2246414336
+    },
+    {
+      "microbatch_losses": [
+        1.65491783618927,
+        1.4431955814361572,
+        1.5532244443893433,
+        1.4481301307678223
+      ],
+      "gradient_norm_before_clip": 2.438910961151123,
+      "epoch": 1,
+      "optimizer_step": 4,
+      "group_size": 4,
+      "incident_ids": [
+        "case-50b438aaaec9fc7d585045cb",
+        "case-303a16d147ef286a3e33f275",
+        "case-c9235c8d2a4e7db65a18cc09",
+        "case-c8a9a482cf0b6248b918da18"
+      ],
+      "elapsed_seconds": 14.391994001001876,
+      "gpu_peak_allocated_bytes": 4852318720,
+      "gpu_peak_reserved_bytes": 6727663616,
+      "peak_rss_bytes": 2246414336
+    },
+    {
+      "microbatch_losses": [
+        0.724107563495636,
+        1.3129132986068726,
+        1.4105876684188843,
+        1.428794264793396
+      ],
+      "gradient_norm_before_clip": 1.6426142454147339,
+      "epoch": 1,
+      "optimizer_step": 5,
+      "group_size": 4,
+      "incident_ids": [
+        "case-4eaedcbf5a91c3e439590d39",
+        "case-884079d45dae57c6f84e0999",
+        "case-bd73b3293052062fa39fc2c2",
+        "case-1a806ca0442bca0c3ad7c3f5"
+      ],
+      "elapsed_seconds": 13.21115551800176,
+      "gpu_peak_allocated_bytes": 4849676800,
+      "gpu_peak_reserved_bytes": 6727663616,
+      "peak_rss_bytes": 2246545408
+    },
+    {
+      "microbatch_losses": [
+        0.6801854968070984,
+        0.5238320827484131,
+        1.0488747358322144,
+        0.6834656596183777
+      ],
+      "gradient_norm_before_clip": 0.7836229205131531,
+      "epoch": 1,
+      "optimizer_step": 6,
+      "group_size": 4,
+      "incident_ids": [
+        "case-e75fcd5bc7b98c41d796a13f",
+        "case-66bd9e9edb6445707d0fb65b",
+        "case-af88345baad3d15e8f478049",
+        "case-fc4f9257aaa6f04c0f85b4fa"
+      ],
+      "elapsed_seconds": 13.00885244500023,
+      "gpu_peak_allocated_bytes": 4698949120,
+      "gpu_peak_reserved_bytes": 6727663616,
+      "peak_rss_bytes": 2246545408
+    },
+    {
+      "microbatch_losses": [
+        1.1288894414901733,
+        1.1155747175216675,
+        1.3672688007354736,
+        0.9537099599838257
+      ],
+      "gradient_norm_before_clip": 0.8376939296722412,
+      "epoch": 1,
+      "optimizer_step": 7,
+      "group_size": 4,
+      "incident_ids": [
+        "case-d823e789ad336a070a7068c2",
+        "case-a4cd60471d4edae56c25616e",
+        "case-9ef769cd0551b1211147eca5",
+        "case-76fb05cea4019919caaf44cd"
+      ],
+      "elapsed_seconds": 9.564640942000551,
+      "gpu_peak_allocated_bytes": 4217856512,
+      "gpu_peak_reserved_bytes": 6727663616,
+      "peak_rss_bytes": 2246545408
+    },
+    {
+      "microbatch_losses": [
+        1.3691622018814087,
+        1.8596042394638062,
+        0.7315152883529663,
+        0.47086185216903687
+      ],
+      "gradient_norm_before_clip": 0.7092218399047852,
+      "epoch": 1,
+      "optimizer_step": 8,
+      "group_size": 4,
+      "incident_ids": [
+        "case-7ce98d3977aa8f2153ec37c1",
+        "case-d922d7fcc220facf9e0081cb",
+        "case-f88a6c9d3d57c43bbc5a5e01",
+        "case-c288104de2928ae53a6eac2d"
+      ],
+      "elapsed_seconds": 15.830060249998496,
+      "gpu_peak_allocated_bytes": 5134379008,
+      "gpu_peak_reserved_bytes": 6729760768,
+      "peak_rss_bytes": 2246676480
+    },
+    {
+      "microbatch_losses": [
+        0.4518682360649109,
+        1.7698160409927368,
+        1.0149285793304443,
+        1.24140202999115
+      ],
+      "gradient_norm_before_clip": 0.6997255682945251,
+      "epoch": 1,
+      "optimizer_step": 9,
+      "group_size": 4,
+      "incident_ids": [
+        "case-ad030f48437ea35a79929df5",
+        "case-e78276c0de174e659493ab58",
+        "case-53d6ba60487a2b744034c1c7",
+        "case-fd2f18c199a015445984c386"
+      ],
+      "elapsed_seconds": 16.7804092639999,
+      "gpu_peak_allocated_bytes": 4802791936,
+      "gpu_peak_reserved_bytes": 6729760768,
+      "peak_rss_bytes": 2246676480
+    },
+    {
+      "microbatch_losses": [
+        0.5307701230049133,
+        0.9637947082519531,
+        0.41907867789268494,
+        1.6839152574539185
+      ],
+      "gradient_norm_before_clip": 0.581365704536438,
+      "epoch": 1,
+      "optimizer_step": 10,
+      "group_size": 4,
+      "incident_ids": [
+        "case-fb22b40cd90913bc50dbfbd5",
+        "case-2e42e4073f519344eb797268",
+        "case-9c51f49715c506d6da5106eb",
+        "case-c7c5606d9992243c1a2cabeb"
+      ],
+      "elapsed_seconds": 17.030514379002852,
+      "gpu_peak_allocated_bytes": 4966111744,
+      "gpu_peak_reserved_bytes": 6729760768,
+      "peak_rss_bytes": 2246676480
+    },
+    {
+      "microbatch_losses": [
+        1.123100757598877,
+        0.4931614398956299,
+        1.152720332145691,
+        1.4254390001296997
+      ],
+      "gradient_norm_before_clip": 0.8423557281494141,
+      "epoch": 1,
+      "optimizer_step": 11,
+      "group_size": 4,
+      "incident_ids": [
+        "case-357cd4599f28576c4c440d49",
+        "case-bafb5185779377f2fdb9ff6c",
+        "case-376250c49bb6718b1dc90206",
+        "case-4925490ceee90d880d85f189"
+      ],
+      "elapsed_seconds": 19.895867440001894,
+      "gpu_peak_allocated_bytes": 5040416256,
+      "gpu_peak_reserved_bytes": 6731857920,
+      "peak_rss_bytes": 2246676480
+    },
+    {
+      "microbatch_losses": [
+        0.4348052442073822,
+        1.0836435556411743,
+        1.1060649156570435,
+        0.6164370179176331
+      ],
+      "gradient_norm_before_clip": 0.7651575207710266,
+      "epoch": 1,
+      "optimizer_step": 12,
+      "group_size": 4,
+      "incident_ids": [
+        "case-5808412f807de226882be0e2",
+        "case-592113d70b9ff388fdc8dce0",
+        "case-60b0faca086e4dcbb0b71e32",
+        "case-1f7651709eb630b2d6c28965"
+      ],
+      "elapsed_seconds": 18.17048060900197,
+      "gpu_peak_allocated_bytes": 4965376512,
+      "gpu_peak_reserved_bytes": 6731857920,
+      "peak_rss_bytes": 2246676480
+    },
+    {
+      "microbatch_losses": [
+        1.0339677333831787,
+        0.5067296624183655
+      ],
+      "gradient_norm_before_clip": 0.9058362245559692,
+      "epoch": 1,
+      "optimizer_step": 13,
+      "group_size": 2,
+      "incident_ids": [
+        "case-39db090f51c7a6f02b2f9284",
+        "case-cf3ba2e3cf18c8be01063850"
+      ],
+      "elapsed_seconds": 7.501469943999837,
+      "gpu_peak_allocated_bytes": 5192455168,
+      "gpu_peak_reserved_bytes": 6731857920,
+      "peak_rss_bytes": 2246676480
+    },
+    {
+      "microbatch_losses": [
+        0.8024705648422241,
+        0.4278907775878906,
+        0.6923794150352478,
+        0.7040164470672607
+      ],
+      "gradient_norm_before_clip": 0.7149558663368225,
+      "epoch": 2,
+      "optimizer_step": 14,
+      "group_size": 4,
+      "incident_ids": [
+        "case-53d6ba60487a2b744034c1c7",
+        "case-bafb5185779377f2fdb9ff6c",
+        "case-76fb05cea4019919caaf44cd",
+        "case-6f745e2819bd223dd0f186e5"
+      ],
+      "elapsed_seconds": 9.19321557299918,
+      "gpu_peak_allocated_bytes": 5036349440,
+      "gpu_peak_reserved_bytes": 6759120896,
+      "peak_rss_bytes": 2302464000
+    },
+    {
+      "microbatch_losses": [
+        0.9043765664100647,
+        0.36203184723854065,
+        0.8780166506767273,
+        0.7396010756492615
+      ],
+      "gradient_norm_before_clip": 0.7702779769897461,
+      "epoch": 2,
+      "optimizer_step": 15,
+      "group_size": 4,
+      "incident_ids": [
+        "case-60b0faca086e4dcbb0b71e32",
+        "case-5808412f807de226882be0e2",
+        "case-39db090f51c7a6f02b2f9284",
+        "case-c9235c8d2a4e7db65a18cc09"
+      ],
+      "elapsed_seconds": 12.725077693001367,
+      "gpu_peak_allocated_bytes": 4930511360,
+      "gpu_peak_reserved_bytes": 6759120896,
+      "peak_rss_bytes": 2302464000
+    },
+    {
+      "microbatch_losses": [
+        0.34060361981391907,
+        0.8165903687477112,
+        0.3950378894805908,
+        0.5365705490112305
+      ],
+      "gradient_norm_before_clip": 0.6135071516036987,
+      "epoch": 2,
+      "optimizer_step": 16,
+      "group_size": 4,
+      "incident_ids": [
+        "case-4eaedcbf5a91c3e439590d39",
+        "case-fd2f18c199a015445984c386",
+        "case-fc4f9257aaa6f04c0f85b4fa",
+        "case-f88a6c9d3d57c43bbc5a5e01"
+      ],
+      "elapsed_seconds": 7.577816300999984,
+      "gpu_peak_allocated_bytes": 4520656384,
+      "gpu_peak_reserved_bytes": 6759120896,
+      "peak_rss_bytes": 2302464000
+    },
+    {
+      "microbatch_losses": [
+        0.6825279593467712,
+        0.6539230942726135,
+        0.3723451793193817,
+        0.9326862096786499
+      ],
+      "gradient_norm_before_clip": 0.7485809326171875,
+      "epoch": 2,
+      "optimizer_step": 17,
+      "group_size": 4,
+      "incident_ids": [
+        "case-1a806ca0442bca0c3ad7c3f5",
+        "case-a4cd60471d4edae56c25616e",
+        "case-e75fcd5bc7b98c41d796a13f",
+        "case-7ce98d3977aa8f2153ec37c1"
+      ],
+      "elapsed_seconds": 8.587528702999407,
+      "gpu_peak_allocated_bytes": 4814811648,
+      "gpu_peak_reserved_bytes": 6759120896,
+      "peak_rss_bytes": 2302464000
+    },
+    {
+      "microbatch_losses": [
+        1.1249102354049683,
+        0.5765747427940369,
+        0.32116982340812683,
+        0.6082938313484192
+      ],
+      "gradient_norm_before_clip": 0.7587041258811951,
+      "epoch": 2,
+      "optimizer_step": 18,
+      "group_size": 4,
+      "incident_ids": [
+        "case-4925490ceee90d880d85f189",
+        "case-7769b1ddfdc72cd3fc03ab66",
+        "case-c288104de2928ae53a6eac2d",
+        "case-884079d45dae57c6f84e0999"
+      ],
+      "elapsed_seconds": 9.389705011002661,
+      "gpu_peak_allocated_bytes": 5134379008,
+      "gpu_peak_reserved_bytes": 6759120896,
+      "peak_rss_bytes": 2302464000
+    },
+    {
+      "microbatch_losses": [
+        0.6641213297843933,
+        0.5132485032081604,
+        0.6254854798316956,
+        0.6348781585693359
+      ],
+      "gradient_norm_before_clip": 0.6884350776672363,
+      "epoch": 2,
+      "optimizer_step": 19,
+      "group_size": 4,
+      "incident_ids": [
+        "case-592113d70b9ff388fdc8dce0",
+        "case-5f5b7a5325a123bec3d5f444",
+        "case-357cd4599f28576c4c440d49",
+        "case-d823e789ad336a070a7068c2"
+      ],
+      "elapsed_seconds": 5.55882678800117,
+      "gpu_peak_allocated_bytes": 4185363968,
+      "gpu_peak_reserved_bytes": 6759120896,
+      "peak_rss_bytes": 2302464000
+    },
+    {
+      "microbatch_losses": [
+        1.1303982734680176,
+        0.5986363887786865,
+        0.5966756343841553,
+        0.29744067788124084
+      ],
+      "gradient_norm_before_clip": 0.7562999129295349,
+      "epoch": 2,
+      "optimizer_step": 20,
+      "group_size": 4,
+      "incident_ids": [
+        "case-34070e317b8d4b2f1d14461a",
+        "case-50b438aaaec9fc7d585045cb",
+        "case-9ef769cd0551b1211147eca5",
+        "case-94c7ce7f4313a0290c97b1ad"
+      ],
+      "elapsed_seconds": 5.903761018998921,
+      "gpu_peak_allocated_bytes": 4699710464,
+      "gpu_peak_reserved_bytes": 6759120896,
+      "peak_rss_bytes": 2302464000
+    },
+    {
+      "microbatch_losses": [
+        0.4246704578399658,
+        0.4700593948364258,
+        1.0649150609970093,
+        0.600737988948822
+      ],
+      "gradient_norm_before_clip": 0.9118613004684448,
+      "epoch": 2,
+      "optimizer_step": 21,
+      "group_size": 4,
+      "incident_ids": [
+        "case-303a16d147ef286a3e33f275",
+        "case-af88345baad3d15e8f478049",
+        "case-c7c5606d9992243c1a2cabeb",
+        "case-4fecb6f24579763ae60dc888"
+      ],
+      "elapsed_seconds": 5.188770571003261,
+      "gpu_peak_allocated_bytes": 4261061120,
+      "gpu_peak_reserved_bytes": 6759120896,
+      "peak_rss_bytes": 2302464000
+    },
+    {
+      "microbatch_losses": [
+        0.5136910080909729,
+        0.39774295687675476,
+        0.38122397661209106,
+        0.26775631308555603
+      ],
+      "gradient_norm_before_clip": 0.6598380208015442,
+      "epoch": 2,
+      "optimizer_step": 22,
+      "group_size": 4,
+      "incident_ids": [
+        "case-92706bfcfa11b10da4ca4227",
+        "case-bd73b3293052062fa39fc2c2",
+        "case-fb22b40cd90913bc50dbfbd5",
+        "case-9c51f49715c506d6da5106eb"
+      ],
+      "elapsed_seconds": 8.118045199000335,
+      "gpu_peak_allocated_bytes": 4734197760,
+      "gpu_peak_reserved_bytes": 6759120896,
+      "peak_rss_bytes": 2302464000
+    },
+    {
+      "microbatch_losses": [
+        0.2773396968841553,
+        0.45197898149490356,
+        0.3587581515312195,
+        0.257342129945755
+      ],
+      "gradient_norm_before_clip": 0.6999934911727905,
+      "epoch": 2,
+      "optimizer_step": 23,
+      "group_size": 4,
+      "incident_ids": [
+        "case-ad030f48437ea35a79929df5",
+        "case-1f7651709eb630b2d6c28965",
+        "case-cf3ba2e3cf18c8be01063850",
+        "case-a74631a24757f19f19da564a"
+      ],
+      "elapsed_seconds": 13.081493172001501,
+      "gpu_peak_allocated_bytes": 5192455168,
+      "gpu_peak_reserved_bytes": 6759120896,
+      "peak_rss_bytes": 2302464000
+    },
+    {
+      "microbatch_losses": [
+        0.4507848620414734,
+        0.46843284368515015,
+        0.4362086355686188,
+        0.9253654479980469
+      ],
+      "gradient_norm_before_clip": 0.9310241341590881,
+      "epoch": 2,
+      "optimizer_step": 24,
+      "group_size": 4,
+      "incident_ids": [
+        "case-c8a9a482cf0b6248b918da18",
+        "case-edb2ab486003577493a357fd",
+        "case-376250c49bb6718b1dc90206",
+        "case-d922d7fcc220facf9e0081cb"
+      ],
+      "elapsed_seconds": 15.264920353001799,
+      "gpu_peak_allocated_bytes": 5166278144,
+      "gpu_peak_reserved_bytes": 6759120896,
+      "peak_rss_bytes": 2302464000
+    },
+    {
+      "microbatch_losses": [
+        0.23544029891490936,
+        0.22614522278308868,
+        0.2407294064760208,
+        0.8325945734977722
+      ],
+      "gradient_norm_before_clip": 0.928277313709259,
+      "epoch": 2,
+      "optimizer_step": 25,
+      "group_size": 4,
+      "incident_ids": [
+        "case-8540a7dca14fd676a14afdb8",
+        "case-a1b16cfc76e03b263e8e34e3",
+        "case-4c03716b674605ac5b0cf568",
+        "case-e78276c0de174e659493ab58"
+      ],
+      "elapsed_seconds": 18.488977935998264,
+      "gpu_peak_allocated_bytes": 5099513856,
+      "gpu_peak_reserved_bytes": 6759120896,
+      "peak_rss_bytes": 2302464000
+    },
+    {
+      "microbatch_losses": [
+        0.20506387948989868,
+        0.3957330584526062
+      ],
+      "gradient_norm_before_clip": 0.9041558504104614,
+      "epoch": 2,
+      "optimizer_step": 26,
+      "group_size": 2,
+      "incident_ids": [
+        "case-66bd9e9edb6445707d0fb65b",
+        "case-2e42e4073f519344eb797268"
+      ],
+      "elapsed_seconds": 7.5659470110003895,
+      "gpu_peak_allocated_bytes": 4966111744,
+      "gpu_peak_reserved_bytes": 6759120896,
+      "peak_rss_bytes": 2302464000
+    },
+    {
+      "microbatch_losses": [
+        0.31188827753067017,
+        0.41913458704948425,
+        0.3068605363368988,
+        0.17745503783226013
+      ],
+      "gradient_norm_before_clip": 0.7550353407859802,
+      "epoch": 3,
+      "optimizer_step": 27,
+      "group_size": 4,
+      "incident_ids": [
+        "case-9ef769cd0551b1211147eca5",
+        "case-60b0faca086e4dcbb0b71e32",
+        "case-c8a9a482cf0b6248b918da18",
+        "case-a1b16cfc76e03b263e8e34e3"
+      ],
+      "elapsed_seconds": 9.637463808998291,
+      "gpu_peak_allocated_bytes": 4965376512,
+      "gpu_peak_reserved_bytes": 6759120896,
+      "peak_rss_bytes": 2322456576
+    },
+    {
+      "microbatch_losses": [
+        0.8168274164199829,
+        0.26461029052734375,
+        0.2945084273815155,
+        0.23444558680057526
+      ],
+      "gradient_norm_before_clip": 1.3597663640975952,
+      "epoch": 3,
+      "optimizer_step": 28,
+      "group_size": 4,
+      "incident_ids": [
+        "case-4925490ceee90d880d85f189",
+        "case-592113d70b9ff388fdc8dce0",
+        "case-fd2f18c199a015445984c386",
+        "case-bd73b3293052062fa39fc2c2"
+      ],
+      "elapsed_seconds": 4.937254976997792,
+      "gpu_peak_allocated_bytes": 4250539520,
+      "gpu_peak_reserved_bytes": 6759120896,
+      "peak_rss_bytes": 2322456576
+    },
+    {
+      "microbatch_losses": [
+        0.20704028010368347,
+        0.47120487689971924,
+        0.21277432143688202,
+        0.14646849036216736
+      ],
+      "gradient_norm_before_clip": 1.0318050384521484,
+      "epoch": 3,
+      "optimizer_step": 29,
+      "group_size": 4,
+      "incident_ids": [
+        "case-53d6ba60487a2b744034c1c7",
+        "case-c7c5606d9992243c1a2cabeb",
+        "case-c9235c8d2a4e7db65a18cc09",
+        "case-9c51f49715c506d6da5106eb"
+      ],
+      "elapsed_seconds": 8.200833513001271,
+      "gpu_peak_allocated_bytes": 4852318720,
+      "gpu_peak_reserved_bytes": 6759120896,
+      "peak_rss_bytes": 2322456576
+    },
+    {
+      "microbatch_losses": [
+        0.2765101194381714,
+        0.15919359028339386,
+        0.3729027509689331,
+        0.18201836943626404
+      ],
+      "gradient_norm_before_clip": 1.1076356172561646,
+      "epoch": 3,
+      "optimizer_step": 30,
+      "group_size": 4,
+      "incident_ids": [
+        "case-cf3ba2e3cf18c8be01063850",
+        "case-76fb05cea4019919caaf44cd",
+        "case-34070e317b8d4b2f1d14461a",
+        "case-a4cd60471d4edae56c25616e"
+      ],
+      "elapsed_seconds": 9.67105816899857,
+      "gpu_peak_allocated_bytes": 5157590016,
+      "gpu_peak_reserved_bytes": 6759120896,
+      "peak_rss_bytes": 2322456576
+    },
+    {
+      "microbatch_losses": [
+        0.12129586189985275,
+        0.1131950244307518,
+        0.11015187948942184,
+        0.2995648980140686
+      ],
+      "gradient_norm_before_clip": 1.0005419254302979,
+      "epoch": 3,
+      "optimizer_step": 31,
+      "group_size": 4,
+      "incident_ids": [
+        "case-8540a7dca14fd676a14afdb8",
+        "case-5f5b7a5325a123bec3d5f444",
+        "case-303a16d147ef286a3e33f275",
+        "case-357cd4599f28576c4c440d49"
+      ],
+      "elapsed_seconds": 9.077476810001826,
+      "gpu_peak_allocated_bytes": 5099513856,
+      "gpu_peak_reserved_bytes": 6759120896,
+      "peak_rss_bytes": 2322456576
+    },
+    {
+      "microbatch_losses": [
+        0.21796688437461853,
+        0.1785895675420761,
+        0.282347708940506,
+        0.09527330100536346
+      ],
+      "gradient_norm_before_clip": 0.8579495549201965,
+      "epoch": 3,
+      "optimizer_step": 32,
+      "group_size": 4,
+      "incident_ids": [
+        "case-fc4f9257aaa6f04c0f85b4fa",
+        "case-4c03716b674605ac5b0cf568",
+        "case-92706bfcfa11b10da4ca4227",
+        "case-2e42e4073f519344eb797268"
+      ],
+      "elapsed_seconds": 13.905436747998465,
+      "gpu_peak_allocated_bytes": 5030759936,
+      "gpu_peak_reserved_bytes": 6759120896,
+      "peak_rss_bytes": 2322456576
+    },
+    {
+      "microbatch_losses": [
+        0.22832445800304413,
+        0.2016637921333313,
+        0.07110724598169327,
+        0.7883569002151489
+      ],
+      "gradient_norm_before_clip": 1.676421880722046,
+      "epoch": 3,
+      "optimizer_step": 33,
+      "group_size": 4,
+      "incident_ids": [
+        "case-f88a6c9d3d57c43bbc5a5e01",
+        "case-fb22b40cd90913bc50dbfbd5",
+        "case-7769b1ddfdc72cd3fc03ab66",
+        "case-7ce98d3977aa8f2153ec37c1"
+      ],
+      "elapsed_seconds": 6.376363845000014,
+      "gpu_peak_allocated_bytes": 4545436672,
+      "gpu_peak_reserved_bytes": 6759120896,
+      "peak_rss_bytes": 2322456576
+    },
+    {
+      "microbatch_losses": [
+        0.08323416858911514,
+        0.15124323964118958,
+        0.08239913731813431,
+        0.14630956947803497
+      ],
+      "gradient_norm_before_clip": 0.7991670370101929,
+      "epoch": 3,
+      "optimizer_step": 34,
+      "group_size": 4,
+      "incident_ids": [
+        "case-a74631a24757f19f19da564a",
+        "case-50b438aaaec9fc7d585045cb",
+        "case-d823e789ad336a070a7068c2",
+        "case-e75fcd5bc7b98c41d796a13f"
+      ],
+      "elapsed_seconds": 6.830696477998572,
+      "gpu_peak_allocated_bytes": 4664591360,
+      "gpu_peak_reserved_bytes": 6759120896,
+      "peak_rss_bytes": 2322456576
+    },
+    {
+      "microbatch_losses": [
+        0.11364619433879852,
+        0.07655566185712814,
+        0.1234670951962471,
+        0.13151195645332336
+      ],
+      "gradient_norm_before_clip": 0.9253495931625366,
+      "epoch": 3,
+      "optimizer_step": 35,
+      "group_size": 4,
+      "incident_ids": [
+        "case-6f745e2819bd223dd0f186e5",
+        "case-ad030f48437ea35a79929df5",
+        "case-4eaedcbf5a91c3e439590d39",
+        "case-376250c49bb6718b1dc90206"
+      ],
+      "elapsed_seconds": 14.026815118999366,
+      "gpu_peak_allocated_bytes": 5040416256,
+      "gpu_peak_reserved_bytes": 6759120896,
+      "peak_rss_bytes": 2322456576
+    },
+    {
+      "microbatch_losses": [
+        0.06143619492650032,
+        0.066068135201931,
+        0.2122686505317688,
+        0.1497032642364502
+      ],
+      "gradient_norm_before_clip": 0.8870699405670166,
+      "epoch": 3,
+      "optimizer_step": 36,
+      "group_size": 4,
+      "incident_ids": [
+        "case-1a806ca0442bca0c3ad7c3f5",
+        "case-c288104de2928ae53a6eac2d",
+        "case-edb2ab486003577493a357fd",
+        "case-d922d7fcc220facf9e0081cb"
+      ],
+      "elapsed_seconds": 17.197219028999825,
+      "gpu_peak_allocated_bytes": 5166278144,
+      "gpu_peak_reserved_bytes": 6759120896,
+      "peak_rss_bytes": 2322456576
+    },
+    {
+      "microbatch_losses": [
+        0.13097159564495087,
+        0.0520133338868618,
+        0.09515941888093948,
+        0.03492346405982971
+      ],
+      "gradient_norm_before_clip": 0.6147854328155518,
+      "epoch": 3,
+      "optimizer_step": 37,
+      "group_size": 4,
+      "incident_ids": [
+        "case-1f7651709eb630b2d6c28965",
+        "case-66bd9e9edb6445707d0fb65b",
+        "case-5808412f807de226882be0e2",
+        "case-884079d45dae57c6f84e0999"
+      ],
+      "elapsed_seconds": 6.167265436997695,
+      "gpu_peak_allocated_bytes": 4698949120,
+      "gpu_peak_reserved_bytes": 6759120896,
+      "peak_rss_bytes": 2322456576
+    },
+    {
+      "microbatch_losses": [
+        0.022620728239417076,
+        0.0622350350022316,
+        0.11116886138916016,
+        0.09289474785327911
+      ],
+      "gradient_norm_before_clip": 0.7588654160499573,
+      "epoch": 3,
+      "optimizer_step": 38,
+      "group_size": 4,
+      "incident_ids": [
+        "case-4fecb6f24579763ae60dc888",
+        "case-39db090f51c7a6f02b2f9284",
+        "case-e78276c0de174e659493ab58",
+        "case-bafb5185779377f2fdb9ff6c"
+      ],
+      "elapsed_seconds": 8.30021137100266,
+      "gpu_peak_allocated_bytes": 4802791936,
+      "gpu_peak_reserved_bytes": 6759120896,
+      "peak_rss_bytes": 2322456576
+    },
+    {
+      "microbatch_losses": [
+        0.05619821697473526,
+        0.03585508465766907
+      ],
+      "gradient_norm_before_clip": 0.7621785402297974,
+      "epoch": 3,
+      "optimizer_step": 39,
+      "group_size": 2,
+      "incident_ids": [
+        "case-af88345baad3d15e8f478049",
+        "case-94c7ce7f4313a0290c97b1ad"
+      ],
+      "elapsed_seconds": 3.6218069620008464,
+      "gpu_peak_allocated_bytes": 4699710464,
+      "gpu_peak_reserved_bytes": 6759120896,
+      "peak_rss_bytes": 2322456576
+    }
+  ],
+  "trainable_parameters": 8716288,
+  "trainable_names": [
+    "base_model.model.model.layers.0.self_attn.q_proj.lora_A.default.weight",
+    "base_model.model.model.layers.0.self_attn.q_proj.lora_B.default.weight",
+    "base_model.model.model.layers.0.self_attn.k_proj.lora_A.default.weight",
+    "base_model.model.model.layers.0.self_attn.k_proj.lora_B.default.weight",
+    "base_model.model.model.layers.0.self_attn.v_proj.lora_A.default.weight",
+    "base_model.model.model.layers.0.self_attn.v_proj.lora_B.default.weight",
+    "base_model.model.model.layers.0.self_attn.o_proj.lora_A.default.weight",
+    "base_model.model.model.layers.0.self_attn.o_proj.lora_B.default.weight",
+    "base_model.model.model.layers.0.mlp.gate_proj.lora_A.default.weight",
+    "base_model.model.model.layers.0.mlp.gate_proj.lora_B.default.weight",
+    "base_model.model.model.layers.0.mlp.up_proj.lora_A.default.weight",
+    "base_model.model.model.layers.0.mlp.up_proj.lora_B.default.weight",
+    "base_model.model.model.layers.0.mlp.down_proj.lora_A.default.weight",
+    "base_model.model.model.layers.0.mlp.down_proj.lora_B.default.weight",
+    "base_model.model.model.layers.1.self_attn.q_proj.lora_A.default.weight",
+    "base_model.model.model.layers.1.self_attn.q_proj.lora_B.default.weight",
+    "base_model.model.model.layers.1.self_attn.k_proj.lora_A.default.weight",
+    "base_model.model.model.layers.1.self_attn.k_proj.lora_B.default.weight",
+    "base_model.model.model.layers.1.self_attn.v_proj.lora_A.default.weight",
+    "base_model.model.model.layers.1.self_attn.v_proj.lora_B.default.weight",
+    "base_model.model.model.layers.1.self_attn.o_proj.lora_A.default.weight",
+    "base_model.model.model.layers.1.self_attn.o_proj.lora_B.default.weight",
+    "base_model.model.model.layers.1.mlp.gate_proj.lora_A.default.weight",
+    "base_model.model.model.layers.1.mlp.gate_proj.lora_B.default.weight",
+    "base_model.model.model.layers.1.mlp.up_proj.lora_A.default.weight",
+    "base_model.model.model.layers.1.mlp.up_proj.lora_B.default.weight",
+    "base_model.model.model.layers.1.mlp.down_proj.lora_A.default.weight",
+    "base_model.model.model.layers.1.mlp.down_proj.lora_B.default.weight",
+    "base_model.model.model.layers.2.self_attn.q_proj.lora_A.default.weight",
+    "base_model.model.model.layers.2.self_attn.q_proj.lora_B.default.weight",
+    "base_model.model.model.layers.2.self_attn.k_proj.lora_A.default.weight",
+    "base_model.model.model.layers.2.self_attn.k_proj.lora_B.default.weight",
+    "base_model.model.model.layers.2.self_attn.v_proj.lora_A.default.weight",
+    "base_model.model.model.layers.2.self_attn.v_proj.lora_B.default.weight",
+    "base_model.model.model.layers.2.self_attn.o_proj.lora_A.default.weight",
+    "base_model.model.model.layers.2.self_attn.o_proj.lora_B.default.weight",
+    "base_model.model.model.layers.2.mlp.gate_proj.lora_A.default.weight",
+    "base_model.model.model.layers.2.mlp.gate_proj.lora_B.default.weight",
+    "base_model.model.model.layers.2.mlp.up_proj.lora_A.default.weight",
+    "base_model.model.model.layers.2.mlp.up_proj.lora_B.default.weight",
+    "base_model.model.model.layers.2.mlp.down_proj.lora_A.default.weight",
+    "base_model.model.model.layers.2.mlp.down_proj.lora_B.default.weight",
+    "base_model.model.model.layers.3.self_attn.q_proj.lora_A.default.weight",
+    "base_model.model.model.layers.3.self_attn.q_proj.lora_B.default.weight",
+    "base_model.model.model.layers.3.self_attn.k_proj.lora_A.default.weight",
+    "base_model.model.model.layers.3.self_attn.k_proj.lora_B.default.weight",
+    "base_model.model.model.layers.3.self_attn.v_proj.lora_A.default.weight",
+    "base_model.model.model.layers.3.self_attn.v_proj.lora_B.default.weight",
+    "base_model.model.model.layers.3.self_attn.o_proj.lora_A.default.weight",
+    "base_model.model.model.layers.3.self_attn.o_proj.lora_B.default.weight",
+    "base_model.model.model.layers.3.mlp.gate_proj.lora_A.default.weight",
+    "base_model.model.model.layers.3.mlp.gate_proj.lora_B.default.weight",
+    "base_model.model.model.layers.3.mlp.up_proj.lora_A.default.weight",
+    "base_model.model.model.layers.3.mlp.up_proj.lora_B.default.weight",
+    "base_model.model.model.layers.3.mlp.down_proj.lora_A.default.weight",
+    "base_model.model.model.layers.3.mlp.down_proj.lora_B.default.weight",
+    "base_model.model.model.layers.4.self_attn.q_proj.lora_A.default.weight",
+    "base_model.model.model.layers.4.self_attn.q_proj.lora_B.default.weight",
+    "base_model.model.model.layers.4.self_attn.k_proj.lora_A.default.weight",
+    "base_model.model.model.layers.4.self_attn.k_proj.lora_B.default.weight",
+    "base_model.model.model.layers.4.self_attn.v_proj.lora_A.default.weight",
+    "base_model.model.model.layers.4.self_attn.v_proj.lora_B.default.weight",
+    "base_model.model.model.layers.4.self_attn.o_proj.lora_A.default.weight",
+    "base_model.model.model.layers.4.self_attn.o_proj.lora_B.default.weight",
+    "base_model.model.model.layers.4.mlp.gate_proj.lora_A.default.weight",
+    "base_model.model.model.layers.4.mlp.gate_proj.lora_B.default.weight",
+    "base_model.model.model.layers.4.mlp.up_proj.lora_A.default.weight",
+    "base_model.model.model.layers.4.mlp.up_proj.lora_B.default.weight",
+    "base_model.model.model.layers.4.mlp.down_proj.lora_A.default.weight",
+    "base_model.model.model.layers.4.mlp.down_proj.lora_B.default.weight",
+    "base_model.model.model.layers.5.self_attn.q_proj.lora_A.default.weight",
+    "base_model.model.model.layers.5.self_attn.q_proj.lora_B.default.weight",
+    "base_model.model.model.layers.5.self_attn.k_proj.lora_A.default.weight",
+    "base_model.model.model.layers.5.self_attn.k_proj.lora_B.default.weight",
+    "base_model.model.model.layers.5.self_attn.v_proj.lora_A.default.weight",
+    "base_model.model.model.layers.5.self_attn.v_proj.lora_B.default.weight",
+    "base_model.model.model.layers.5.self_attn.o_proj.lora_A.default.weight",
+    "base_model.model.model.layers.5.self_attn.o_proj.lora_B.default.weight",
+    "base_model.model.model.layers.5.mlp.gate_proj.lora_A.default.weight",
+    "base_model.model.model.layers.5.mlp.gate_proj.lora_B.default.weight",
+    "base_model.model.model.layers.5.mlp.up_proj.lora_A.default.weight",
+    "base_model.model.model.layers.5.mlp.up_proj.lora_B.default.weight",
+    "base_model.model.model.layers.5.mlp.down_proj.lora_A.default.weight",
+    "base_model.model.model.layers.5.mlp.down_proj.lora_B.default.weight",
+    "base_model.model.model.layers.6.self_attn.q_proj.lora_A.default.weight",
+    "base_model.model.model.layers.6.self_attn.q_proj.lora_B.default.weight",
+    "base_model.model.model.layers.6.self_attn.k_proj.lora_A.default.weight",
+    "base_model.model.model.layers.6.self_attn.k_proj.lora_B.default.weight",
+    "base_model.model.model.layers.6.self_attn.v_proj.lora_A.default.weight",
+    "base_model.model.model.layers.6.self_attn.v_proj.lora_B.default.weight",
+    "base_model.model.model.layers.6.self_attn.o_proj.lora_A.default.weight",
+    "base_model.model.model.layers.6.self_attn.o_proj.lora_B.default.weight",
+    "base_model.model.model.layers.6.mlp.gate_proj.lora_A.default.weight",
+    "base_model.model.model.layers.6.mlp.gate_proj.lora_B.default.weight",
+    "base_model.model.model.layers.6.mlp.up_proj.lora_A.default.weight",
+    "base_model.model.model.layers.6.mlp.up_proj.lora_B.default.weight",
+    "base_model.model.model.layers.6.mlp.down_proj.lora_A.default.weight",
+    "base_model.model.model.layers.6.mlp.down_proj.lora_B.default.weight",
+    "base_model.model.model.layers.7.self_attn.q_proj.lora_A.default.weight",
+    "base_model.model.model.layers.7.self_attn.q_proj.lora_B.default.weight",
+    "base_model.model.model.layers.7.self_attn.k_proj.lora_A.default.weight",
+    "base_model.model.model.layers.7.self_attn.k_proj.lora_B.default.weight",
+    "base_model.model.model.layers.7.self_attn.v_proj.lora_A.default.weight",
+    "base_model.model.model.layers.7.self_attn.v_proj.lora_B.default.weight",
+    "base_model.model.model.layers.7.self_attn.o_proj.lora_A.default.weight",
+    "base_model.model.model.layers.7.self_attn.o_proj.lora_B.default.weight",
+    "base_model.model.model.layers.7.mlp.gate_proj.lora_A.default.weight",
+    "base_model.model.model.layers.7.mlp.gate_proj.lora_B.default.weight",
+    "base_model.model.model.layers.7.mlp.up_proj.lora_A.default.weight",
+    "base_model.model.model.layers.7.mlp.up_proj.lora_B.default.weight",
+    "base_model.model.model.layers.7.mlp.down_proj.lora_A.default.weight",
+    "base_model.model.model.layers.7.mlp.down_proj.lora_B.default.weight",
+    "base_model.model.model.layers.8.self_attn.q_proj.lora_A.default.weight",
+    "base_model.model.model.layers.8.self_attn.q_proj.lora_B.default.weight",
+    "base_model.model.model.layers.8.self_attn.k_proj.lora_A.default.weight",
+    "base_model.model.model.layers.8.self_attn.k_proj.lora_B.default.weight",
+    "base_model.model.model.layers.8.self_attn.v_proj.lora_A.default.weight",
+    "base_model.model.model.layers.8.self_attn.v_proj.lora_B.default.weight",
+    "base_model.model.model.layers.8.self_attn.o_proj.lora_A.default.weight",
+    "base_model.model.model.layers.8.self_attn.o_proj.lora_B.default.weight",
+    "base_model.model.model.layers.8.mlp.gate_proj.lora_A.default.weight",
+    "base_model.model.model.layers.8.mlp.gate_proj.lora_B.default.weight",
+    "base_model.model.model.layers.8.mlp.up_proj.lora_A.default.weight",
+    "base_model.model.model.layers.8.mlp.up_proj.lora_B.default.weight",
+    "base_model.model.model.layers.8.mlp.down_proj.lora_A.default.weight",
+    "base_model.model.model.layers.8.mlp.down_proj.lora_B.default.weight",
+    "base_model.model.model.layers.9.self_attn.q_proj.lora_A.default.weight",
+    "base_model.model.model.layers.9.self_attn.q_proj.lora_B.default.weight",
+    "base_model.model.model.layers.9.self_attn.k_proj.lora_A.default.weight",
+    "base_model.model.model.layers.9.self_attn.k_proj.lora_B.default.weight",
+    "base_model.model.model.layers.9.self_attn.v_proj.lora_A.default.weight",
+    "base_model.model.model.layers.9.self_attn.v_proj.lora_B.default.weight",
+    "base_model.model.model.layers.9.self_attn.o_proj.lora_A.default.weight",
+    "base_model.model.model.layers.9.self_attn.o_proj.lora_B.default.weight",
+    "base_model.model.model.layers.9.mlp.gate_proj.lora_A.default.weight",
+    "base_model.model.model.layers.9.mlp.gate_proj.lora_B.default.weight",
+    "base_model.model.model.layers.9.mlp.up_proj.lora_A.default.weight",
+    "base_model.model.model.layers.9.mlp.up_proj.lora_B.default.weight",
+    "base_model.model.model.layers.9.mlp.down_proj.lora_A.default.weight",
+    "base_model.model.model.layers.9.mlp.down_proj.lora_B.default.weight",
+    "base_model.model.model.layers.10.self_attn.q_proj.lora_A.default.weight",
+    "base_model.model.model.layers.10.self_attn.q_proj.lora_B.default.weight",
+    "base_model.model.model.layers.10.self_attn.k_proj.lora_A.default.weight",
+    "base_model.model.model.layers.10.self_attn.k_proj.lora_B.default.weight",
+    "base_model.model.model.layers.10.self_attn.v_proj.lora_A.default.weight",
+    "base_model.model.model.layers.10.self_attn.v_proj.lora_B.default.weight",
+    "base_model.model.model.layers.10.self_attn.o_proj.lora_A.default.weight",
+    "base_model.model.model.layers.10.self_attn.o_proj.lora_B.default.weight",
+    "base_model.model.model.layers.10.mlp.gate_proj.lora_A.default.weight",
+    "base_model.model.model.layers.10.mlp.gate_proj.lora_B.default.weight",
+    "base_model.model.model.layers.10.mlp.up_proj.lora_A.default.weight",
+    "base_model.model.model.layers.10.mlp.up_proj.lora_B.default.weight",
+    "base_model.model.model.layers.10.mlp.down_proj.lora_A.default.weight",
+    "base_model.model.model.layers.10.mlp.down_proj.lora_B.default.weight",
+    "base_model.model.model.layers.11.self_attn.q_proj.lora_A.default.weight",
+    "base_model.model.model.layers.11.self_attn.q_proj.lora_B.default.weight",
+    "base_model.model.model.layers.11.self_attn.k_proj.lora_A.default.weight",
+    "base_model.model.model.layers.11.self_attn.k_proj.lora_B.default.weight",
+    "base_model.model.model.layers.11.self_attn.v_proj.lora_A.default.weight",
+    "base_model.model.model.layers.11.self_attn.v_proj.lora_B.default.weight",
+    "base_model.model.model.layers.11.self_attn.o_proj.lora_A.default.weight",
+    "base_model.model.model.layers.11.self_attn.o_proj.lora_B.default.weight",
+    "base_model.model.model.layers.11.mlp.gate_proj.lora_A.default.weight",
+    "base_model.model.model.layers.11.mlp.gate_proj.lora_B.default.weight",
+    "base_model.model.model.layers.11.mlp.up_proj.lora_A.default.weight",
+    "base_model.model.model.layers.11.mlp.up_proj.lora_B.default.weight",
+    "base_model.model.model.layers.11.mlp.down_proj.lora_A.default.weight",
+    "base_model.model.model.layers.11.mlp.down_proj.lora_B.default.weight",
+    "base_model.model.model.layers.12.self_attn.q_proj.lora_A.default.weight",
+    "base_model.model.model.layers.12.self_attn.q_proj.lora_B.default.weight",
+    "base_model.model.model.layers.12.self_attn.k_proj.lora_A.default.weight",
+    "base_model.model.model.layers.12.self_attn.k_proj.lora_B.default.weight",
+    "base_model.model.model.layers.12.self_attn.v_proj.lora_A.default.weight",
+    "base_model.model.model.layers.12.self_attn.v_proj.lora_B.default.weight",
+    "base_model.model.model.layers.12.self_attn.o_proj.lora_A.default.weight",
+    "base_model.model.model.layers.12.self_attn.o_proj.lora_B.default.weight",
+    "base_model.model.model.layers.12.mlp.gate_proj.lora_A.default.weight",
+    "base_model.model.model.layers.12.mlp.gate_proj.lora_B.default.weight",
+    "base_model.model.model.layers.12.mlp.up_proj.lora_A.default.weight",
+    "base_model.model.model.layers.12.mlp.up_proj.lora_B.default.weight",
+    "base_model.model.model.layers.12.mlp.down_proj.lora_A.default.weight",
+    "base_model.model.model.layers.12.mlp.down_proj.lora_B.default.weight",
+    "base_model.model.model.layers.13.self_attn.q_proj.lora_A.default.weight",
+    "base_model.model.model.layers.13.self_attn.q_proj.lora_B.default.weight",
+    "base_model.model.model.layers.13.self_attn.k_proj.lora_A.default.weight",
+    "base_model.model.model.layers.13.self_attn.k_proj.lora_B.default.weight",
+    "base_model.model.model.layers.13.self_attn.v_proj.lora_A.default.weight",
+    "base_model.model.model.layers.13.self_attn.v_proj.lora_B.default.weight",
+    "base_model.model.model.layers.13.self_attn.o_proj.lora_A.default.weight",
+    "base_model.model.model.layers.13.self_attn.o_proj.lora_B.default.weight",
+    "base_model.model.model.layers.13.mlp.gate_proj.lora_A.default.weight",
+    "base_model.model.model.layers.13.mlp.gate_proj.lora_B.default.weight",
+    "base_model.model.model.layers.13.mlp.up_proj.lora_A.default.weight",
+    "base_model.model.model.layers.13.mlp.up_proj.lora_B.default.weight",
+    "base_model.model.model.layers.13.mlp.down_proj.lora_A.default.weight",
+    "base_model.model.model.layers.13.mlp.down_proj.lora_B.default.weight",
+    "base_model.model.model.layers.14.self_attn.q_proj.lora_A.default.weight",
+    "base_model.model.model.layers.14.self_attn.q_proj.lora_B.default.weight",
+    "base_model.model.model.layers.14.self_attn.k_proj.lora_A.default.weight",
+    "base_model.model.model.layers.14.self_attn.k_proj.lora_B.default.weight",
+    "base_model.model.model.layers.14.self_attn.v_proj.lora_A.default.weight",
+    "base_model.model.model.layers.14.self_attn.v_proj.lora_B.default.weight",
+    "base_model.model.model.layers.14.self_attn.o_proj.lora_A.default.weight",
+    "base_model.model.model.layers.14.self_attn.o_proj.lora_B.default.weight",
+    "base_model.model.model.layers.14.mlp.gate_proj.lora_A.default.weight",
+    "base_model.model.model.layers.14.mlp.gate_proj.lora_B.default.weight",
+    "base_model.model.model.layers.14.mlp.up_proj.lora_A.default.weight",
+    "base_model.model.model.layers.14.mlp.up_proj.lora_B.default.weight",
+    "base_model.model.model.layers.14.mlp.down_proj.lora_A.default.weight",
+    "base_model.model.model.layers.14.mlp.down_proj.lora_B.default.weight",
+    "base_model.model.model.layers.15.self_attn.q_proj.lora_A.default.weight",
+    "base_model.model.model.layers.15.self_attn.q_proj.lora_B.default.weight",
+    "base_model.model.model.layers.15.self_attn.k_proj.lora_A.default.weight",
+    "base_model.model.model.layers.15.self_attn.k_proj.lora_B.default.weight",
+    "base_model.model.model.layers.15.self_attn.v_proj.lora_A.default.weight",
+    "base_model.model.model.layers.15.self_attn.v_proj.lora_B.default.weight",
+    "base_model.model.model.layers.15.self_attn.o_proj.lora_A.default.weight",
+    "base_model.model.model.layers.15.self_attn.o_proj.lora_B.default.weight",
+    "base_model.model.model.layers.15.mlp.gate_proj.lora_A.default.weight",
+    "base_model.model.model.layers.15.mlp.gate_proj.lora_B.default.weight",
+    "base_model.model.model.layers.15.mlp.up_proj.lora_A.default.weight",
+    "base_model.model.model.layers.15.mlp.up_proj.lora_B.default.weight",
+    "base_model.model.model.layers.15.mlp.down_proj.lora_A.default.weight",
+    "base_model.model.model.layers.15.mlp.down_proj.lora_B.default.weight",
+    "base_model.model.model.layers.16.self_attn.q_proj.lora_A.default.weight",
+    "base_model.model.model.layers.16.self_attn.q_proj.lora_B.default.weight",
+    "base_model.model.model.layers.16.self_attn.k_proj.lora_A.default.weight",
+    "base_model.model.model.layers.16.self_attn.k_proj.lora_B.default.weight",
+    "base_model.model.model.layers.16.self_attn.v_proj.lora_A.default.weight",
+    "base_model.model.model.layers.16.self_attn.v_proj.lora_B.default.weight",
+    "base_model.model.model.layers.16.self_attn.o_proj.lora_A.default.weight",
+    "base_model.model.model.layers.16.self_attn.o_proj.lora_B.default.weight",
+    "base_model.model.model.layers.16.mlp.gate_proj.lora_A.default.weight",
+    "base_model.model.model.layers.16.mlp.gate_proj.lora_B.default.weight",
+    "base_model.model.model.layers.16.mlp.up_proj.lora_A.default.weight",
+    "base_model.model.model.layers.16.mlp.up_proj.lora_B.default.weight",
+    "base_model.model.model.layers.16.mlp.down_proj.lora_A.default.weight",
+    "base_model.model.model.layers.16.mlp.down_proj.lora_B.default.weight",
+    "base_model.model.model.layers.17.self_attn.q_proj.lora_A.default.weight",
+    "base_model.model.model.layers.17.self_attn.q_proj.lora_B.default.weight",
+    "base_model.model.model.layers.17.self_attn.k_proj.lora_A.default.weight",
+    "base_model.model.model.layers.17.self_attn.k_proj.lora_B.default.weight",
+    "base_model.model.model.layers.17.self_attn.v_proj.lora_A.default.weight",
+    "base_model.model.model.layers.17.self_attn.v_proj.lora_B.default.weight",
+    "base_model.model.model.layers.17.self_attn.o_proj.lora_A.default.weight",
+    "base_model.model.model.layers.17.self_attn.o_proj.lora_B.default.weight",
+    "base_model.model.model.layers.17.mlp.gate_proj.lora_A.default.weight",
+    "base_model.model.model.layers.17.mlp.gate_proj.lora_B.default.weight",
+    "base_model.model.model.layers.17.mlp.up_proj.lora_A.default.weight",
+    "base_model.model.model.layers.17.mlp.up_proj.lora_B.default.weight",
+    "base_model.model.model.layers.17.mlp.down_proj.lora_A.default.weight",
+    "base_model.model.model.layers.17.mlp.down_proj.lora_B.default.weight",
+    "base_model.model.model.layers.18.self_attn.q_proj.lora_A.default.weight",
+    "base_model.model.model.layers.18.self_attn.q_proj.lora_B.default.weight",
+    "base_model.model.model.layers.18.self_attn.k_proj.lora_A.default.weight",
+    "base_model.model.model.layers.18.self_attn.k_proj.lora_B.default.weight",
+    "base_model.model.model.layers.18.self_attn.v_proj.lora_A.default.weight",
+    "base_model.model.model.layers.18.self_attn.v_proj.lora_B.default.weight",
+    "base_model.model.model.layers.18.self_attn.o_proj.lora_A.default.weight",
+    "base_model.model.model.layers.18.self_attn.o_proj.lora_B.default.weight",
+    "base_model.model.model.layers.18.mlp.gate_proj.lora_A.default.weight",
+    "base_model.model.model.layers.18.mlp.gate_proj.lora_B.default.weight",
+    "base_model.model.model.layers.18.mlp.up_proj.lora_A.default.weight",
+    "base_model.model.model.layers.18.mlp.up_proj.lora_B.default.weight",
+    "base_model.model.model.layers.18.mlp.down_proj.lora_A.default.weight",
+    "base_model.model.model.layers.18.mlp.down_proj.lora_B.default.weight",
+    "base_model.model.model.layers.19.self_attn.q_proj.lora_A.default.weight",
+    "base_model.model.model.layers.19.self_attn.q_proj.lora_B.default.weight",
+    "base_model.model.model.layers.19.self_attn.k_proj.lora_A.default.weight",
+    "base_model.model.model.layers.19.self_attn.k_proj.lora_B.default.weight",
+    "base_model.model.model.layers.19.self_attn.v_proj.lora_A.default.weight",
+    "base_model.model.model.layers.19.self_attn.v_proj.lora_B.default.weight",
+    "base_model.model.model.layers.19.self_attn.o_proj.lora_A.default.weight",
+    "base_model.model.model.layers.19.self_attn.o_proj.lora_B.default.weight",
+    "base_model.model.model.layers.19.mlp.gate_proj.lora_A.default.weight",
+    "base_model.model.model.layers.19.mlp.gate_proj.lora_B.default.weight",
+    "base_model.model.model.layers.19.mlp.up_proj.lora_A.default.weight",
+    "base_model.model.model.layers.19.mlp.up_proj.lora_B.default.weight",
+    "base_model.model.model.layers.19.mlp.down_proj.lora_A.default.weight",
+    "base_model.model.model.layers.19.mlp.down_proj.lora_B.default.weight",
+    "base_model.model.model.layers.20.self_attn.q_proj.lora_A.default.weight",
+    "base_model.model.model.layers.20.self_attn.q_proj.lora_B.default.weight",
+    "base_model.model.model.layers.20.self_attn.k_proj.lora_A.default.weight",
+    "base_model.model.model.layers.20.self_attn.k_proj.lora_B.default.weight",
+    "base_model.model.model.layers.20.self_attn.v_proj.lora_A.default.weight",
+    "base_model.model.model.layers.20.self_attn.v_proj.lora_B.default.weight",
+    "base_model.model.model.layers.20.self_attn.o_proj.lora_A.default.weight",
+    "base_model.model.model.layers.20.self_attn.o_proj.lora_B.default.weight",
+    "base_model.model.model.layers.20.mlp.gate_proj.lora_A.default.weight",
+    "base_model.model.model.layers.20.mlp.gate_proj.lora_B.default.weight",
+    "base_model.model.model.layers.20.mlp.up_proj.lora_A.default.weight",
+    "base_model.model.model.layers.20.mlp.up_proj.lora_B.default.weight",
+    "base_model.model.model.layers.20.mlp.down_proj.lora_A.default.weight",
+    "base_model.model.model.layers.20.mlp.down_proj.lora_B.default.weight",
+    "base_model.model.model.layers.21.self_attn.q_proj.lora_A.default.weight",
+    "base_model.model.model.layers.21.self_attn.q_proj.lora_B.default.weight",
+    "base_model.model.model.layers.21.self_attn.k_proj.lora_A.default.weight",
+    "base_model.model.model.layers.21.self_attn.k_proj.lora_B.default.weight",
+    "base_model.model.model.layers.21.self_attn.v_proj.lora_A.default.weight",
+    "base_model.model.model.layers.21.self_attn.v_proj.lora_B.default.weight",
+    "base_model.model.model.layers.21.self_attn.o_proj.lora_A.default.weight",
+    "base_model.model.model.layers.21.self_attn.o_proj.lora_B.default.weight",
+    "base_model.model.model.layers.21.mlp.gate_proj.lora_A.default.weight",
+    "base_model.model.model.layers.21.mlp.gate_proj.lora_B.default.weight",
+    "base_model.model.model.layers.21.mlp.up_proj.lora_A.default.weight",
+    "base_model.model.model.layers.21.mlp.up_proj.lora_B.default.weight",
+    "base_model.model.model.layers.21.mlp.down_proj.lora_A.default.weight",
+    "base_model.model.model.layers.21.mlp.down_proj.lora_B.default.weight",
+    "base_model.model.model.layers.22.self_attn.q_proj.lora_A.default.weight",
+    "base_model.model.model.layers.22.self_attn.q_proj.lora_B.default.weight",
+    "base_model.model.model.layers.22.self_attn.k_proj.lora_A.default.weight",
+    "base_model.model.model.layers.22.self_attn.k_proj.lora_B.default.weight",
+    "base_model.model.model.layers.22.self_attn.v_proj.lora_A.default.weight",
+    "base_model.model.model.layers.22.self_attn.v_proj.lora_B.default.weight",
+    "base_model.model.model.layers.22.self_attn.o_proj.lora_A.default.weight",
+    "base_model.model.model.layers.22.self_attn.o_proj.lora_B.default.weight",
+    "base_model.model.model.layers.22.mlp.gate_proj.lora_A.default.weight",
+    "base_model.model.model.layers.22.mlp.gate_proj.lora_B.default.weight",
+    "base_model.model.model.layers.22.mlp.up_proj.lora_A.default.weight",
+    "base_model.model.model.layers.22.mlp.up_proj.lora_B.default.weight",
+    "base_model.model.model.layers.22.mlp.down_proj.lora_A.default.weight",
+    "base_model.model.model.layers.22.mlp.down_proj.lora_B.default.weight",
+    "base_model.model.model.layers.23.self_attn.q_proj.lora_A.default.weight",
+    "base_model.model.model.layers.23.self_attn.q_proj.lora_B.default.weight",
+    "base_model.model.model.layers.23.self_attn.k_proj.lora_A.default.weight",
+    "base_model.model.model.layers.23.self_attn.k_proj.lora_B.default.weight",
+    "base_model.model.model.layers.23.self_attn.v_proj.lora_A.default.weight",
+    "base_model.model.model.layers.23.self_attn.v_proj.lora_B.default.weight",
+    "base_model.model.model.layers.23.self_attn.o_proj.lora_A.default.weight",
+    "base_model.model.model.layers.23.self_attn.o_proj.lora_B.default.weight",
+    "base_model.model.model.layers.23.mlp.gate_proj.lora_A.default.weight",
+    "base_model.model.model.layers.23.mlp.gate_proj.lora_B.default.weight",
+    "base_model.model.model.layers.23.mlp.up_proj.lora_A.default.weight",
+    "base_model.model.model.layers.23.mlp.up_proj.lora_B.default.weight",
+    "base_model.model.model.layers.23.mlp.down_proj.lora_A.default.weight",
+    "base_model.model.model.layers.23.mlp.down_proj.lora_B.default.weight",
+    "base_model.model.model.layers.24.self_attn.q_proj.lora_A.default.weight",
+    "base_model.model.model.layers.24.self_attn.q_proj.lora_B.default.weight",
+    "base_model.model.model.layers.24.self_attn.k_proj.lora_A.default.weight",
+    "base_model.model.model.layers.24.self_attn.k_proj.lora_B.default.weight",
+    "base_model.model.model.layers.24.self_attn.v_proj.lora_A.default.weight",
+    "base_model.model.model.layers.24.self_attn.v_proj.lora_B.default.weight",
+    "base_model.model.model.layers.24.self_attn.o_proj.lora_A.default.weight",
+    "base_model.model.model.layers.24.self_attn.o_proj.lora_B.default.weight",
+    "base_model.model.model.layers.24.mlp.gate_proj.lora_A.default.weight",
+    "base_model.model.model.layers.24.mlp.gate_proj.lora_B.default.weight",
+    "base_model.model.model.layers.24.mlp.up_proj.lora_A.default.weight",
+    "base_model.model.model.layers.24.mlp.up_proj.lora_B.default.weight",
+    "base_model.model.model.layers.24.mlp.down_proj.lora_A.default.weight",
+    "base_model.model.model.layers.24.mlp.down_proj.lora_B.default.weight",
+    "base_model.model.model.layers.25.self_attn.q_proj.lora_A.default.weight",
+    "base_model.model.model.layers.25.self_attn.q_proj.lora_B.default.weight",
+    "base_model.model.model.layers.25.self_attn.k_proj.lora_A.default.weight",
+    "base_model.model.model.layers.25.self_attn.k_proj.lora_B.default.weight",
+    "base_model.model.model.layers.25.self_attn.v_proj.lora_A.default.weight",
+    "base_model.model.model.layers.25.self_attn.v_proj.lora_B.default.weight",
+    "base_model.model.model.layers.25.self_attn.o_proj.lora_A.default.weight",
+    "base_model.model.model.layers.25.self_attn.o_proj.lora_B.default.weight",
+    "base_model.model.model.layers.25.mlp.gate_proj.lora_A.default.weight",
+    "base_model.model.model.layers.25.mlp.gate_proj.lora_B.default.weight",
+    "base_model.model.model.layers.25.mlp.up_proj.lora_A.default.weight",
+    "base_model.model.model.layers.25.mlp.up_proj.lora_B.default.weight",
+    "base_model.model.model.layers.25.mlp.down_proj.lora_A.default.weight",
+    "base_model.model.model.layers.25.mlp.down_proj.lora_B.default.weight",
+    "base_model.model.model.layers.26.self_attn.q_proj.lora_A.default.weight",
+    "base_model.model.model.layers.26.self_attn.q_proj.lora_B.default.weight",
+    "base_model.model.model.layers.26.self_attn.k_proj.lora_A.default.weight",
+    "base_model.model.model.layers.26.self_attn.k_proj.lora_B.default.weight",
+    "base_model.model.model.layers.26.self_attn.v_proj.lora_A.default.weight",
+    "base_model.model.model.layers.26.self_attn.v_proj.lora_B.default.weight",
+    "base_model.model.model.layers.26.self_attn.o_proj.lora_A.default.weight",
+    "base_model.model.model.layers.26.self_attn.o_proj.lora_B.default.weight",
+    "base_model.model.model.layers.26.mlp.gate_proj.lora_A.default.weight",
+    "base_model.model.model.layers.26.mlp.gate_proj.lora_B.default.weight",
+    "base_model.model.model.layers.26.mlp.up_proj.lora_A.default.weight",
+    "base_model.model.model.layers.26.mlp.up_proj.lora_B.default.weight",
+    "base_model.model.model.layers.26.mlp.down_proj.lora_A.default.weight",
+    "base_model.model.model.layers.26.mlp.down_proj.lora_B.default.weight",
+    "base_model.model.model.layers.27.self_attn.q_proj.lora_A.default.weight",
+    "base_model.model.model.layers.27.self_attn.q_proj.lora_B.default.weight",
+    "base_model.model.model.layers.27.self_attn.k_proj.lora_A.default.weight",
+    "base_model.model.model.layers.27.self_attn.k_proj.lora_B.default.weight",
+    "base_model.model.model.layers.27.self_attn.v_proj.lora_A.default.weight",
+    "base_model.model.model.layers.27.self_attn.v_proj.lora_B.default.weight",
+    "base_model.model.model.layers.27.self_attn.o_proj.lora_A.default.weight",
+    "base_model.model.model.layers.27.self_attn.o_proj.lora_B.default.weight",
+    "base_model.model.model.layers.27.mlp.gate_proj.lora_A.default.weight",
+    "base_model.model.model.layers.27.mlp.gate_proj.lora_B.default.weight",
+    "base_model.model.model.layers.27.mlp.up_proj.lora_A.default.weight",
+    "base_model.model.model.layers.27.mlp.up_proj.lora_B.default.weight",
+    "base_model.model.model.layers.27.mlp.down_proj.lora_A.default.weight",
+    "base_model.model.model.layers.27.mlp.down_proj.lora_B.default.weight"
+  ],
+  "setup_peak_allocated_bytes": 3476619776,
+  "setup_peak_reserved_bytes": 3485466624,
+  "epoch": 3,
+  "epoch_order": [
+    "case-9ef769cd0551b1211147eca5",
+    "case-60b0faca086e4dcbb0b71e32",
+    "case-c8a9a482cf0b6248b918da18",
+    "case-a1b16cfc76e03b263e8e34e3",
+    "case-4925490ceee90d880d85f189",
+    "case-592113d70b9ff388fdc8dce0",
+    "case-fd2f18c199a015445984c386",
+    "case-bd73b3293052062fa39fc2c2",
+    "case-53d6ba60487a2b744034c1c7",
+    "case-c7c5606d9992243c1a2cabeb",
+    "case-c9235c8d2a4e7db65a18cc09",
+    "case-9c51f49715c506d6da5106eb",
+    "case-cf3ba2e3cf18c8be01063850",
+    "case-76fb05cea4019919caaf44cd",
+    "case-34070e317b8d4b2f1d14461a",
+    "case-a4cd60471d4edae56c25616e",
+    "case-8540a7dca14fd676a14afdb8",
+    "case-5f5b7a5325a123bec3d5f444",
+    "case-303a16d147ef286a3e33f275",
+    "case-357cd4599f28576c4c440d49",
+    "case-fc4f9257aaa6f04c0f85b4fa",
+    "case-4c03716b674605ac5b0cf568",
+    "case-92706bfcfa11b10da4ca4227",
+    "case-2e42e4073f519344eb797268",
+    "case-f88a6c9d3d57c43bbc5a5e01",
+    "case-fb22b40cd90913bc50dbfbd5",
+    "case-7769b1ddfdc72cd3fc03ab66",
+    "case-7ce98d3977aa8f2153ec37c1",
+    "case-a74631a24757f19f19da564a",
+    "case-50b438aaaec9fc7d585045cb",
+    "case-d823e789ad336a070a7068c2",
+    "case-e75fcd5bc7b98c41d796a13f",
+    "case-6f745e2819bd223dd0f186e5",
+    "case-ad030f48437ea35a79929df5",
+    "case-4eaedcbf5a91c3e439590d39",
+    "case-376250c49bb6718b1dc90206",
+    "case-1a806ca0442bca0c3ad7c3f5",
+    "case-c288104de2928ae53a6eac2d",
+    "case-edb2ab486003577493a357fd",
+    "case-d922d7fcc220facf9e0081cb",
+    "case-1f7651709eb630b2d6c28965",
+    "case-66bd9e9edb6445707d0fb65b",
+    "case-5808412f807de226882be0e2",
+    "case-884079d45dae57c6f84e0999",
+    "case-4fecb6f24579763ae60dc888",
+    "case-39db090f51c7a6f02b2f9284",
+    "case-e78276c0de174e659493ab58",
+    "case-bafb5185779377f2fdb9ff6c",
+    "case-af88345baad3d15e8f478049",
+    "case-94c7ce7f4313a0290c97b1ad"
+  ],
+  "current_step": 39,
+  "adapter_update_squared_l2": 57.98014336079359,
+  "process_lifetime_peak_rss_bytes": 4349063168
+}

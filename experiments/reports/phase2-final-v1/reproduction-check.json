@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "scope": "Captured writable-source CPU reproduction; no model inference or training",
+  "import_path": "/tmp/logmind-phase2-final-repro-ouqvhx_q/run/reproduction/src/logmind/phase2_final.py",
+  "selected_adapter_and_historical_training_pins_verified": true,
+  "all_final_source_dependency_data_runtime_pins_verified": true,
+  "both_quality_metric_review_and_cold_warm_summaries_match": true,
+  "tensor_restoration": "Used the exact retained local selected adapter; tensors not bundled in Git archive"
+}

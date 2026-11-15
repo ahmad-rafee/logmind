@@ -1,0 +1,14 @@
+{
+  "zero-shot-v1": {
+    "parse_error_cases": 5,
+    "schema_error_cases": 0,
+    "reference_error_cases": 0,
+    "output_cap_hits": 0
+  },
+  "lora-v1": {
+    "parse_error_cases": 6,
+    "schema_error_cases": 0,
+    "reference_error_cases": 0,
+    "output_cap_hits": 4
+  }
+}

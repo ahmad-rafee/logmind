@@ -1,0 +1,104 @@
+{
+  "arm": "lora-v1",
+  "mode": "cold",
+  "results": [
+    {
+      "record": {
+        "incident_id": "case-1c92f568302ee68d87cb7945",
+        "run": {
+          "run_id": "phase2-final-cold-lora-v1-5a426b52d5c3",
+          "backend_id": "transformers/Qwen/Qwen3-1.7B",
+          "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "prompt_version": "zero-shot-v1",
+          "decoding_settings": {
+            "model_id": "Qwen/Qwen3-1.7B",
+            "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "dtype": "bfloat16",
+            "device": "cuda",
+            "attention": "sdpa",
+            "threads": 4,
+            "seed": 42,
+            "max_input_tokens": 16384,
+            "max_new_tokens": 512,
+            "do_sample": false,
+            "enable_thinking": false,
+            "prompt_version": "zero-shot-v1"
+          },
+          "seed": 42,
+          "dataset_sha256": "f0f449b316eef5035d3f73ca1d26f7dce2464842a1d27dfce9c74e824e31f924",
+          "environment": {
+            "python": "3.12.13",
+            "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+            "cpu": "x86_64",
+            "torch": "2.7.1+cu128",
+            "transformers": "4.57.6",
+            "cuda_runtime": "12.8",
+            "threads": "4",
+            "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+            "precision": "bfloat16",
+            "attention": "sdpa",
+            "split": "test",
+            "prompt_sha256": "4e7350234cdff042a02020c4e55779a3f1b5224d8f4b0b51ec5fe81ed60872cb",
+            "inference_source_sha256": "7e29c1539a570c89c642044b6bf1fb8bcfa7cae82ef3e06ba57668ae5df86ad7",
+            "arm": "lora-v1",
+            "scope": "cold",
+            "final_lock_sha256": "5a426b52d5c354af534689732990247191e54f771060d60a4e0c701cef69b76d",
+            "adapter_inventory_sha256": "5117cfb6892993c45e5a48da7b253b6cd8588b0c9dd6454e67cafa51b50f0a49",
+            "runtime_versions": {
+              "python": "3.12.13",
+              "torch": "2.7.1+cu128",
+              "transformers": "4.57.6",
+              "peft": "0.17.1",
+              "accelerate": "1.15.0",
+              "psutil": "7.2.2",
+              "numpy": "2.5.4",
+              "safetensors": "0.8.0"
+            },
+            "prior_test_visibility": "Phase 0/1 reports, reviews and UI already exposed this split; not a new blinded holdout."
+          }
+        },
+        "raw_response": "{\"incident_id\":\"case-1c92f568302ee68d87cb7945\",\"category\":\"probe_failure\",\"root_cause\":\"The liveness probe for the report-api-w5c1k container failed, causing the container to be restarted and the workload to remain in Running state.\",\"evidence_ids\":[\"event-1\",\"event-2\",\"event-3\",\"event-kill\",\"termination-1\",\"status-1\"],\"explanation\":\"event-1: Liveness probe failed: context deadline exceeded (Client.Timeout exceeded while awaiting headers).; event-2: Liveness probe failed: context deadline exceeded (Client.Timeout exceeded while awaiting headers).; event-3: Liveness probe failed: context deadline exceeded (Client.Timeout exceeded while awaiting headers).; event-kill: Container api failed liveness probe, will be restarted.; termination-1: api attempt 1 terminated after probe-triggered shutdown: reason=Error, exitCode=143; status-1: Reported pod phase Running; api awaits restart after attempt 1, state.waiting.reason=CrashLoopBackOff, ready=false\",\"recommended_checks\":[\"Inspect the liveness probe configuration and request timing without changing the workload definition.\",\"Inspect the recorded liveness probe start and finish times, client timeout, and response status without restarting the workload.\",\"Compare the recorded liveness probe failure timestamps and durations with the Kubernetes event records and the termination time without restarting the workload.\"],\"uncertain\":false}",
+        "prediction": {
+          "incident_id": "case-1c92f568302ee68d87cb7945",
+          "category": "probe_failure",
+          "root_cause": "The liveness probe for the report-api-w5c1k container failed, causing the container to be restarted and the workload to remain in Running state.",
+          "evidence_ids": [
+            "event-1",
+            "event-2",
+            "event-3",
+            "event-kill",
+            "termination-1",
+            "status-1"
+          ],
+          "explanation": "event-1: Liveness probe failed: context deadline exceeded (Client.Timeout exceeded while awaiting headers).; event-2: Liveness probe failed: context deadline exceeded (Client.Timeout exceeded while awaiting headers).; event-3: Liveness probe failed: context deadline exceeded (Client.Timeout exceeded while awaiting headers).; event-kill: Container api failed liveness probe, will be restarted.; termination-1: api attempt 1 terminated after probe-triggered shutdown: reason=Error, exitCode=143; status-1: Reported pod phase Running; api awaits restart after attempt 1, state.waiting.reason=CrashLoopBackOff, ready=false",
+          "recommended_checks": [
+            "Inspect the liveness probe configuration and request timing without changing the workload definition.",
+            "Inspect the recorded liveness probe start and finish times, client timeout, and response status without restarting the workload.",
+            "Compare the recorded liveness probe failure timestamps and durations with the Kubernetes event records and the termination time without restarting the workload."
+          ],
+          "uncertain": false
+        },
+        "parse_errors": [],
+        "schema_errors": [],
+        "reference_errors": [],
+        "elapsed_seconds": 26.886295757998596
+      },
+      "measurement": {
+        "incident_id": "case-1c92f568302ee68d87cb7945",
+        "input_tokens": 1641,
+        "output_tokens": 306,
+        "elapsed_seconds": 33.538591565004026,
+        "generated_tokens_per_second": 9.123817838531327,
+        "peak_rss_bytes": 4332384256,
+        "process_lifetime_peak_rss_bytes": 4332384256,
+        "gpu_peak_allocated_bytes": 3836310016,
+        "gpu_peak_reserved_bytes": 3902799872,
+        "inference_error": null,
+        "prediction_elapsed_seconds": 26.886295757998596
+      },
+      "repetition": 1
+    }
+  ]
+}

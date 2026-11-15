@@ -1,0 +1,10 @@
+{
+  "status": "approved",
+  "reviewed_targets": 50,
+  "reviewers": [
+    "Codex (single agent)"
+  ],
+  "review_type": "single_agent_not_independent_human_review",
+  "completed_sha256": "fadee5dcbff5be80cedc6d58bf1be149b383ea82ac2cfc4f79bad8d1d2b29671",
+  "targets_sha256": "1c905a7a31e4e119f970af5553b7c9061916bf8dba625afd18574877e850a020"
+}

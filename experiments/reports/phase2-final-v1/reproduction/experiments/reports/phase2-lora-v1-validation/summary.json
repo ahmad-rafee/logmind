@@ -1,0 +1,352 @@
+{
+  "scope": "Train/validation only; no test inference",
+  "selected_epoch": 2,
+  "validation": {
+    "base": {
+      "n": 50,
+      "scenarios": 14,
+      "correct": 17,
+      "accuracy": 0.34,
+      "valid_outputs": 36,
+      "macro_f1_six_classes": 0.3655677655677656,
+      "answerable_accuracy": 0.3541666666666667,
+      "abstention_rate": 0.0,
+      "correct_abstention_rate": 0.0,
+      "automatic_flagged_predictions": 0,
+      "reviewed_hallucination_rate": null,
+      "output_cap_hits": 0,
+      "parse_error_cases": 13,
+      "schema_error_cases": 0,
+      "reference_error_cases": 1,
+      "inference_errors": 0,
+      "per_scenario": {
+        "image-04": {
+          "correct": 1,
+          "n": 4
+        },
+        "config-04": {
+          "correct": 0,
+          "n": 4
+        },
+        "schedule-04": {
+          "correct": 3,
+          "n": 4
+        },
+        "probe-04": {
+          "correct": 0,
+          "n": 4
+        },
+        "oom-03": {
+          "correct": 1,
+          "n": 4
+        },
+        "config-03": {
+          "correct": 0,
+          "n": 4
+        },
+        "schedule-03": {
+          "correct": 4,
+          "n": 4
+        },
+        "image-03": {
+          "correct": 3,
+          "n": 4
+        },
+        "probe-03": {
+          "correct": 0,
+          "n": 4
+        },
+        "crash-04": {
+          "correct": 3,
+          "n": 4
+        },
+        "oom-04": {
+          "correct": 1,
+          "n": 4
+        },
+        "crash-03": {
+          "correct": 1,
+          "n": 4
+        },
+        "unknown-04": {
+          "correct": 0,
+          "n": 1
+        },
+        "unknown-03": {
+          "correct": 0,
+          "n": 1
+        }
+      },
+      "mean_quality_prediction_seconds": 20.0162796135799
+    },
+    "epoch-1": {
+      "n": 50,
+      "scenarios": 14,
+      "correct": 17,
+      "accuracy": 0.34,
+      "valid_outputs": 25,
+      "macro_f1_six_classes": 0.42630748880748875,
+      "answerable_accuracy": 0.3541666666666667,
+      "abstention_rate": 0.02,
+      "correct_abstention_rate": 0.0,
+      "automatic_flagged_predictions": 0,
+      "reviewed_hallucination_rate": null,
+      "output_cap_hits": 19,
+      "parse_error_cases": 23,
+      "schema_error_cases": 2,
+      "reference_error_cases": 0,
+      "inference_errors": 0,
+      "per_scenario": {
+        "image-04": {
+          "correct": 2,
+          "n": 4
+        },
+        "config-04": {
+          "correct": 1,
+          "n": 4
+        },
+        "schedule-04": {
+          "correct": 1,
+          "n": 4
+        },
+        "probe-04": {
+          "correct": 1,
+          "n": 4
+        },
+        "oom-03": {
+          "correct": 3,
+          "n": 4
+        },
+        "config-03": {
+          "correct": 2,
+          "n": 4
+        },
+        "schedule-03": {
+          "correct": 0,
+          "n": 4
+        },
+        "image-03": {
+          "correct": 3,
+          "n": 4
+        },
+        "probe-03": {
+          "correct": 3,
+          "n": 4
+        },
+        "crash-04": {
+          "correct": 0,
+          "n": 4
+        },
+        "oom-04": {
+          "correct": 1,
+          "n": 4
+        },
+        "crash-03": {
+          "correct": 0,
+          "n": 4
+        },
+        "unknown-04": {
+          "correct": 0,
+          "n": 1
+        },
+        "unknown-03": {
+          "correct": 0,
+          "n": 1
+        }
+      },
+      "mean_quality_prediction_seconds": 29.039569822000193
+    },
+    "epoch-2": {
+      "n": 50,
+      "scenarios": 14,
+      "correct": 41,
+      "accuracy": 0.82,
+      "valid_outputs": 47,
+      "macro_f1_six_classes": 0.8483974358974359,
+      "answerable_accuracy": 0.8333333333333334,
+      "abstention_rate": 0.02,
+      "correct_abstention_rate": 0.5,
+      "automatic_flagged_predictions": 0,
+      "reviewed_hallucination_rate": null,
+      "output_cap_hits": 2,
+      "parse_error_cases": 3,
+      "schema_error_cases": 0,
+      "reference_error_cases": 0,
+      "inference_errors": 0,
+      "per_scenario": {
+        "image-04": {
+          "correct": 4,
+          "n": 4
+        },
+        "config-04": {
+          "correct": 3,
+          "n": 4
+        },
+        "schedule-04": {
+          "correct": 4,
+          "n": 4
+        },
+        "probe-04": {
+          "correct": 3,
+          "n": 4
+        },
+        "oom-03": {
+          "correct": 4,
+          "n": 4
+        },
+        "config-03": {
+          "correct": 4,
+          "n": 4
+        },
+        "schedule-03": {
+          "correct": 3,
+          "n": 4
+        },
+        "image-03": {
+          "correct": 4,
+          "n": 4
+        },
+        "probe-03": {
+          "correct": 4,
+          "n": 4
+        },
+        "crash-04": {
+          "correct": 0,
+          "n": 4
+        },
+        "oom-04": {
+          "correct": 3,
+          "n": 4
+        },
+        "crash-03": {
+          "correct": 4,
+          "n": 4
+        },
+        "unknown-04": {
+          "correct": 1,
+          "n": 1
+        },
+        "unknown-03": {
+          "correct": 0,
+          "n": 1
+        }
+      },
+      "mean_quality_prediction_seconds": 21.114386333019866
+    },
+    "epoch-3": {
+      "n": 50,
+      "scenarios": 14,
+      "correct": 40,
+      "accuracy": 0.8,
+      "valid_outputs": 47,
+      "macro_f1_six_classes": 0.8359432234432235,
+      "answerable_accuracy": 0.8125,
+      "abstention_rate": 0.04,
+      "correct_abstention_rate": 0.5,
+      "automatic_flagged_predictions": 0,
+      "reviewed_hallucination_rate": null,
+      "output_cap_hits": 2,
+      "parse_error_cases": 3,
+      "schema_error_cases": 0,
+      "reference_error_cases": 0,
+      "inference_errors": 0,
+      "per_scenario": {
+        "image-04": {
+          "correct": 4,
+          "n": 4
+        },
+        "config-04": {
+          "correct": 3,
+          "n": 4
+        },
+        "schedule-04": {
+          "correct": 2,
+          "n": 4
+        },
+        "probe-04": {
+          "correct": 2,
+          "n": 4
+        },
+        "oom-03": {
+          "correct": 4,
+          "n": 4
+        },
+        "config-03": {
+          "correct": 4,
+          "n": 4
+        },
+        "schedule-03": {
+          "correct": 3,
+          "n": 4
+        },
+        "image-03": {
+          "correct": 4,
+          "n": 4
+        },
+        "probe-03": {
+          "correct": 4,
+          "n": 4
+        },
+        "crash-04": {
+          "correct": 1,
+          "n": 4
+        },
+        "oom-04": {
+          "correct": 4,
+          "n": 4
+        },
+        "crash-03": {
+          "correct": 4,
+          "n": 4
+        },
+        "unknown-04": {
+          "correct": 1,
+          "n": 1
+        },
+        "unknown-03": {
+          "correct": 0,
+          "n": 1
+        }
+      },
+      "mean_quality_prediction_seconds": 20.798042906039917
+    }
+  },
+  "training_epochs": [
+    {
+      "epoch": 1,
+      "microbatches": 50,
+      "steps": 13,
+      "online_mean_microbatch_loss": 1.217006689310074,
+      "optimizer_step_seconds_total": 298.45868579500166
+    },
+    {
+      "epoch": 2,
+      "microbatches": 50,
+      "steps": 13,
+      "online_mean_microbatch_loss": 0.5563123127818108,
+      "optimizer_step_seconds_total": 126.64408533000824
+    },
+    {
+      "epoch": 3,
+      "microbatches": 50,
+      "steps": 13,
+      "online_mean_microbatch_loss": 0.19307128470391036,
+      "optimizer_step_seconds_total": 117.9499022669952
+    }
+  ],
+  "optimizer_steps": 39,
+  "microbatch_visits": 150,
+  "train_n": 50,
+  "validation_n": 50,
+  "adapter_update_squared_l2": 57.98014336079359,
+  "training_peak_allocated_bytes": 5192455168,
+  "training_peak_reserved_bytes": 6759120896,
+  "training_peak_sampled_rss_bytes": 2322456576,
+  "training_worker_lifetime_rss_bytes": 4349063168,
+  "paired_validation_correctness": {
+    "both_correct": 13,
+    "base_only_correct": 4,
+    "adapter_only_correct": 28,
+    "neither_correct": 5
+  }
+}

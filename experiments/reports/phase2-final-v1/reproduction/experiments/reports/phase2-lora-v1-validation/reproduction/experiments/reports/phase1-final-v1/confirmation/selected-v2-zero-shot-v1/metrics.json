@@ -1,0 +1,194 @@
+{
+  "n": 50,
+  "scenarios": 14,
+  "responses": 50,
+  "missing_outputs": 0,
+  "correct": 23,
+  "accuracy": 0.46,
+  "answerable_support": 48,
+  "answerable_accuracy": 0.4791666666666667,
+  "macro_f1_six_classes": 0.4441850814399834,
+  "per_class": {
+    "container_crash": {
+      "support": 8,
+      "precision": 0.3684210526315789,
+      "recall": 0.875,
+      "f1": 0.5185185185185185
+    },
+    "oom_killed": {
+      "support": 8,
+      "precision": 0.3333333333333333,
+      "recall": 0.375,
+      "f1": 0.35294117647058826
+    },
+    "image_pull_failure": {
+      "support": 8,
+      "precision": 0.6666666666666666,
+      "recall": 0.5,
+      "f1": 0.5714285714285714
+    },
+    "probe_failure": {
+      "support": 8,
+      "precision": 1.0,
+      "recall": 0.125,
+      "f1": 0.2222222222222222
+    },
+    "missing_config": {
+      "support": 8,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "scheduling_failure": {
+      "support": 8,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "confusion_matrix": {
+    "container_crash": {
+      "container_crash": 7,
+      "oom_killed": 0,
+      "image_pull_failure": 0,
+      "probe_failure": 0,
+      "missing_config": 0,
+      "scheduling_failure": 0,
+      "insufficient_evidence": 0,
+      "invalid": 1
+    },
+    "oom_killed": {
+      "container_crash": 1,
+      "oom_killed": 3,
+      "image_pull_failure": 0,
+      "probe_failure": 0,
+      "missing_config": 0,
+      "scheduling_failure": 0,
+      "insufficient_evidence": 0,
+      "invalid": 4
+    },
+    "image_pull_failure": {
+      "container_crash": 0,
+      "oom_killed": 4,
+      "image_pull_failure": 4,
+      "probe_failure": 0,
+      "missing_config": 0,
+      "scheduling_failure": 0,
+      "insufficient_evidence": 0,
+      "invalid": 0
+    },
+    "probe_failure": {
+      "container_crash": 7,
+      "oom_killed": 0,
+      "image_pull_failure": 0,
+      "probe_failure": 1,
+      "missing_config": 0,
+      "scheduling_failure": 0,
+      "insufficient_evidence": 0,
+      "invalid": 0
+    },
+    "missing_config": {
+      "container_crash": 3,
+      "oom_killed": 2,
+      "image_pull_failure": 1,
+      "probe_failure": 0,
+      "missing_config": 0,
+      "scheduling_failure": 0,
+      "insufficient_evidence": 0,
+      "invalid": 2
+    },
+    "scheduling_failure": {
+      "container_crash": 0,
+      "oom_killed": 0,
+      "image_pull_failure": 0,
+      "probe_failure": 0,
+      "missing_config": 0,
+      "scheduling_failure": 8,
+      "insufficient_evidence": 0,
+      "invalid": 0
+    },
+    "insufficient_evidence": {
+      "container_crash": 1,
+      "oom_killed": 0,
+      "image_pull_failure": 1,
+      "probe_failure": 0,
+      "missing_config": 0,
+      "scheduling_failure": 0,
+      "insufficient_evidence": 0,
+      "invalid": 0
+    }
+  },
+  "json_parse_success_rate": 0.86,
+  "strict_schema_success_rate": 0.86,
+  "valid_outputs": 43,
+  "valid_output_rate": 0.86,
+  "reference_success_rate": 0.86,
+  "abstentions": 0,
+  "abstention_rate": 0.0,
+  "answerable_abstentions": 0,
+  "ambiguous_support": 2,
+  "correct_abstention_rate": 0.0,
+  "abstention_groups": {
+    "missing_diagnostics": {
+      "support": 1,
+      "correct_abstentions": 0,
+      "correct_abstention_rate": 0.0
+    },
+    "target_ambiguity": {
+      "support": 1,
+      "correct_abstentions": 0,
+      "correct_abstention_rate": 0.0
+    }
+  },
+  "automatic_flagged_predictions": 0,
+  "automatic_flags_by_code": {},
+  "reviewed_hallucination_rate": null,
+  "metric_policy": "Invalid or missing outputs are incorrect. Reference failures invalidate classification even if JSON/schema pass. Macro-F1 averages six classes, including zero-support classes as zero; abstentions on answerable cases are false negatives and class predictions on abstention cases are false positives. Automatic flags are incomplete review aids, not reviewed hallucination measurements. Variants are not independent scenarios.",
+  "dataset_sha256": "451c87853a25ea0f87521a028c73ad50ec05612abeeda837e29e06b9a99bd20b",
+  "records_sha256": "2528ac59adec3aa6d695817e5168365ffb62eb980d89ee521c1a97156ae3ac4d",
+  "evaluator_sha256": "7fc01d86e728497676d6f6341a8d82736361307d24431abbbddbccfd51a9bcd2",
+  "selector_sha256": "455e661f8bb034a21f4e9f634faa8061230e159cd1bd8925a9af3314c2d52a0a",
+  "run": {
+    "run_id": "phase1-final-confirmation-selected-v2-zero-shot-v1-15f7bd4e7874",
+    "backend_id": "transformers/Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "prompt_version": "selected-v2-zero-shot-v1",
+    "decoding_settings": {
+      "model_id": "Qwen/Qwen3-1.7B",
+      "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "dtype": "bfloat16",
+      "device": "cuda",
+      "attention": "sdpa",
+      "threads": 4,
+      "seed": 42,
+      "max_input_tokens": 16384,
+      "max_new_tokens": 512,
+      "do_sample": false,
+      "enable_thinking": false,
+      "prompt_version": "selected-v2-zero-shot-v1"
+    },
+    "seed": 42,
+    "dataset_sha256": "451c87853a25ea0f87521a028c73ad50ec05612abeeda837e29e06b9a99bd20b",
+    "environment": {
+      "python": "3.12.13",
+      "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+      "cpu": "x86_64",
+      "torch": "2.7.1+cu128",
+      "transformers": "4.57.6",
+      "cuda_runtime": "12.8",
+      "threads": "4",
+      "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "precision": "bfloat16",
+      "attention": "sdpa",
+      "split": "test-confirmation",
+      "prompt_sha256": "4e7350234cdff042a02020c4e55779a3f1b5224d8f4b0b51ec5fe81ed60872cb",
+      "inference_source_sha256": "7e29c1539a570c89c642044b6bf1fb8bcfa7cae82ef3e06ba57668ae5df86ad7",
+      "final_lock_sha256": "15f7bd4e78748901b96b6f5f2047548dfdfaaaede95cda8e8526d89945bd26d6",
+      "scope": "confirmation",
+      "context_selector_source_sha256": "fe1052dd4569a6413afa8959600940dda6590d55b54cdec5046e821766aa0f19",
+      "prior_test_visibility": "Phase 0 reports/reviews and UI already exposed this test split. Confirmation is not a new blind holdout. No tuning or policy changes after this lock."
+    }
+  }
+}

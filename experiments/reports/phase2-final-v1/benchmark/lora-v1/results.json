@@ -1,0 +1,2178 @@
+{
+  "arm": "lora-v1",
+  "mode": "warm",
+  "results": [
+    {
+      "record": {
+        "incident_id": "case-bf509e49b0c71bfeeea51950",
+        "run": {
+          "run_id": "phase2-final-warm-lora-v1-5a426b52d5c3",
+          "backend_id": "transformers/Qwen/Qwen3-1.7B",
+          "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "prompt_version": "zero-shot-v1",
+          "decoding_settings": {
+            "model_id": "Qwen/Qwen3-1.7B",
+            "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "dtype": "bfloat16",
+            "device": "cuda",
+            "attention": "sdpa",
+            "threads": 4,
+            "seed": 42,
+            "max_input_tokens": 16384,
+            "max_new_tokens": 512,
+            "do_sample": false,
+            "enable_thinking": false,
+            "prompt_version": "zero-shot-v1"
+          },
+          "seed": 42,
+          "dataset_sha256": "f0f449b316eef5035d3f73ca1d26f7dce2464842a1d27dfce9c74e824e31f924",
+          "environment": {
+            "python": "3.12.13",
+            "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+            "cpu": "x86_64",
+            "torch": "2.7.1+cu128",
+            "transformers": "4.57.6",
+            "cuda_runtime": "12.8",
+            "threads": "4",
+            "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+            "precision": "bfloat16",
+            "attention": "sdpa",
+            "split": "test",
+            "prompt_sha256": "4e7350234cdff042a02020c4e55779a3f1b5224d8f4b0b51ec5fe81ed60872cb",
+            "inference_source_sha256": "7e29c1539a570c89c642044b6bf1fb8bcfa7cae82ef3e06ba57668ae5df86ad7",
+            "arm": "lora-v1",
+            "scope": "warm",
+            "final_lock_sha256": "5a426b52d5c354af534689732990247191e54f771060d60a4e0c701cef69b76d",
+            "adapter_inventory_sha256": "5117cfb6892993c45e5a48da7b253b6cd8588b0c9dd6454e67cafa51b50f0a49",
+            "runtime_versions": {
+              "python": "3.12.13",
+              "torch": "2.7.1+cu128",
+              "transformers": "4.57.6",
+              "peft": "0.17.1",
+              "accelerate": "1.15.0",
+              "psutil": "7.2.2",
+              "numpy": "2.5.4",
+              "safetensors": "0.8.0"
+            },
+            "prior_test_visibility": "Phase 0/1 reports, reviews and UI already exposed this split; not a new blinded holdout."
+          }
+        },
+        "raw_response": "{\"incident_id\":\"case-bf509e49b0c71bfeeea51950\",\"category\":\"container_crash\",\"root_cause\":\"The worker container exited with an unhandled exception, causing the CrashLoopBackOff restart loop.\",\"evidence_ids\":[\"log-1\",\"log-2\",\"termination-1\"],\"explanation\":\"log-1: Traceback: File \\\"/srv/worker/main.py\\\", line 6: import parcel_codec\",\"log-2: ModuleNotFoundError: No module named 'parcel_codec'; unhandled startup exception, exiting with code 1\",\"termination-1: Container worker attempt 1 terminated: reason=Error, exitCode=1, startedAt=2026-10-19T09:00:01Z, finishedAt=2026-10-19T09:00:04Z\",\"recommended_checks\":[\"Inspect the container startup traceback and module imports without changing the code.\",\"Compare the deployed image and installed dependencies with the application requirements without rebuilding or redeploying.\"],\"uncertain\":false}",
+        "prediction": null,
+        "parse_errors": [
+          "Expecting ':' delimiter: line 1 column 443 (char 442)"
+        ],
+        "schema_errors": [],
+        "reference_errors": [],
+        "elapsed_seconds": 19.550297235997277
+      },
+      "measurement": {
+        "incident_id": "case-bf509e49b0c71bfeeea51950",
+        "input_tokens": 1190,
+        "output_tokens": 233,
+        "elapsed_seconds": 19.550297235997277,
+        "generated_tokens_per_second": 11.917977368189844,
+        "peak_rss_bytes": 1813741568,
+        "process_lifetime_peak_rss_bytes": 4331712512,
+        "gpu_peak_allocated_bytes": 3739460608,
+        "gpu_peak_reserved_bytes": 4439670784,
+        "inference_error": null
+      },
+      "repetition": 1
+    },
+    {
+      "record": {
+        "incident_id": "case-f675c76d0733799914603359",
+        "run": {
+          "run_id": "phase2-final-warm-lora-v1-5a426b52d5c3",
+          "backend_id": "transformers/Qwen/Qwen3-1.7B",
+          "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "prompt_version": "zero-shot-v1",
+          "decoding_settings": {
+            "model_id": "Qwen/Qwen3-1.7B",
+            "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "dtype": "bfloat16",
+            "device": "cuda",
+            "attention": "sdpa",
+            "threads": 4,
+            "seed": 42,
+            "max_input_tokens": 16384,
+            "max_new_tokens": 512,
+            "do_sample": false,
+            "enable_thinking": false,
+            "prompt_version": "zero-shot-v1"
+          },
+          "seed": 42,
+          "dataset_sha256": "f0f449b316eef5035d3f73ca1d26f7dce2464842a1d27dfce9c74e824e31f924",
+          "environment": {
+            "python": "3.12.13",
+            "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+            "cpu": "x86_64",
+            "torch": "2.7.1+cu128",
+            "transformers": "4.57.6",
+            "cuda_runtime": "12.8",
+            "threads": "4",
+            "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+            "precision": "bfloat16",
+            "attention": "sdpa",
+            "split": "test",
+            "prompt_sha256": "4e7350234cdff042a02020c4e55779a3f1b5224d8f4b0b51ec5fe81ed60872cb",
+            "inference_source_sha256": "7e29c1539a570c89c642044b6bf1fb8bcfa7cae82ef3e06ba57668ae5df86ad7",
+            "arm": "lora-v1",
+            "scope": "warm",
+            "final_lock_sha256": "5a426b52d5c354af534689732990247191e54f771060d60a4e0c701cef69b76d",
+            "adapter_inventory_sha256": "5117cfb6892993c45e5a48da7b253b6cd8588b0c9dd6454e67cafa51b50f0a49",
+            "runtime_versions": {
+              "python": "3.12.13",
+              "torch": "2.7.1+cu128",
+              "transformers": "4.57.6",
+              "peft": "0.17.1",
+              "accelerate": "1.15.0",
+              "psutil": "7.2.2",
+              "numpy": "2.5.4",
+              "safetensors": "0.8.0"
+            },
+            "prior_test_visibility": "Phase 0/1 reports, reviews and UI already exposed this split; not a new blinded holdout."
+          }
+        },
+        "raw_response": "{\"incident_id\":\"case-f675c76d0733799914603359\",\"category\":\"image_pull_failure\",\"root_cause\":\"The selected image registry reported that the requested platform/linux/arm64 image was not available, so the container could not start.\",\"evidence_ids\":[\"event-2\",\"metadata-3\"],\"explanation\":\"event-2: no match for platform linux/arm64 in manifest: not found; metadata-3: available platform linux/amd64 only\",\"recommended_checks\":[\"Inspect the supplied image index and available platform descriptors without changing the registry or workload.\",\"Compare the selected node and image platform with the registry's available platform list without pulling or updating images.\"],\"uncertain\":false}",
+        "prediction": {
+          "incident_id": "case-f675c76d0733799914603359",
+          "category": "image_pull_failure",
+          "root_cause": "The selected image registry reported that the requested platform/linux/arm64 image was not available, so the container could not start.",
+          "evidence_ids": [
+            "event-2",
+            "metadata-3"
+          ],
+          "explanation": "event-2: no match for platform linux/arm64 in manifest: not found; metadata-3: available platform linux/amd64 only",
+          "recommended_checks": [
+            "Inspect the supplied image index and available platform descriptors without changing the registry or workload.",
+            "Compare the selected node and image platform with the registry's available platform list without pulling or updating images."
+          ],
+          "uncertain": false
+        },
+        "parse_errors": [],
+        "schema_errors": [],
+        "reference_errors": [],
+        "elapsed_seconds": 13.573578479998105
+      },
+      "measurement": {
+        "incident_id": "case-f675c76d0733799914603359",
+        "input_tokens": 1462,
+        "output_tokens": 157,
+        "elapsed_seconds": 13.573578479998105,
+        "generated_tokens_per_second": 11.566588739392024,
+        "peak_rss_bytes": 1814790144,
+        "process_lifetime_peak_rss_bytes": 4331712512,
+        "gpu_peak_allocated_bytes": 3797752832,
+        "gpu_peak_reserved_bytes": 4439670784,
+        "inference_error": null
+      },
+      "repetition": 1
+    },
+    {
+      "record": {
+        "incident_id": "case-b98870b3ffb39c94c2b49ba2",
+        "run": {
+          "run_id": "phase2-final-warm-lora-v1-5a426b52d5c3",
+          "backend_id": "transformers/Qwen/Qwen3-1.7B",
+          "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "prompt_version": "zero-shot-v1",
+          "decoding_settings": {
+            "model_id": "Qwen/Qwen3-1.7B",
+            "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "dtype": "bfloat16",
+            "device": "cuda",
+            "attention": "sdpa",
+            "threads": 4,
+            "seed": 42,
+            "max_input_tokens": 16384,
+            "max_new_tokens": 512,
+            "do_sample": false,
+            "enable_thinking": false,
+            "prompt_version": "zero-shot-v1"
+          },
+          "seed": 42,
+          "dataset_sha256": "f0f449b316eef5035d3f73ca1d26f7dce2464842a1d27dfce9c74e824e31f924",
+          "environment": {
+            "python": "3.12.13",
+            "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+            "cpu": "x86_64",
+            "torch": "2.7.1+cu128",
+            "transformers": "4.57.6",
+            "cuda_runtime": "12.8",
+            "threads": "4",
+            "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+            "precision": "bfloat16",
+            "attention": "sdpa",
+            "split": "test",
+            "prompt_sha256": "4e7350234cdff042a02020c4e55779a3f1b5224d8f4b0b51ec5fe81ed60872cb",
+            "inference_source_sha256": "7e29c1539a570c89c642044b6bf1fb8bcfa7cae82ef3e06ba57668ae5df86ad7",
+            "arm": "lora-v1",
+            "scope": "warm",
+            "final_lock_sha256": "5a426b52d5c354af534689732990247191e54f771060d60a4e0c701cef69b76d",
+            "adapter_inventory_sha256": "5117cfb6892993c45e5a48da7b253b6cd8588b0c9dd6454e67cafa51b50f0a49",
+            "runtime_versions": {
+              "python": "3.12.13",
+              "torch": "2.7.1+cu128",
+              "transformers": "4.57.6",
+              "peft": "0.17.1",
+              "accelerate": "1.15.0",
+              "psutil": "7.2.2",
+              "numpy": "2.5.4",
+              "safetensors": "0.8.0"
+            },
+            "prior_test_visibility": "Phase 0/1 reports, reviews and UI already exposed this split; not a new blinded holdout."
+          }
+        },
+        "raw_response": "{\"incident_id\":\"case-b98870b3ffb39c94c2b49ba2\",\"category\":\"image_pull_failure\",\"root_cause\":\"The incident-supplied metadata and event records show that the uploader image could not be pulled, and the metrics-sidecar readiness probe failed, but the incident request does not select a target container.\",\"evidence_ids\":[\"event-1\",\"metadata-1\"],\"explanation\":\"event-1: uploader: Failed to pull image registry.example.invalid/demo/uploader:release-1: 401 Unauthorized: authentication required.; metadata-1: Pod snapshot contains containers uploader and metrics-sidecar; the incident request does not select a target container.\",\"recommended_checks\":[\"Inspect the incident-supplied metadata and event records without changing any configuration.\",\"Compare the incident-supplied container names and request target with the deployed workload definition and readiness/liveness probe records.\"],\"uncertain\":false}",
+        "prediction": {
+          "incident_id": "case-b98870b3ffb39c94c2b49ba2",
+          "category": "image_pull_failure",
+          "root_cause": "The incident-supplied metadata and event records show that the uploader image could not be pulled, and the metrics-sidecar readiness probe failed, but the incident request does not select a target container.",
+          "evidence_ids": [
+            "event-1",
+            "metadata-1"
+          ],
+          "explanation": "event-1: uploader: Failed to pull image registry.example.invalid/demo/uploader:release-1: 401 Unauthorized: authentication required.; metadata-1: Pod snapshot contains containers uploader and metrics-sidecar; the incident request does not select a target container.",
+          "recommended_checks": [
+            "Inspect the incident-supplied metadata and event records without changing any configuration.",
+            "Compare the incident-supplied container names and request target with the deployed workload definition and readiness/liveness probe records."
+          ],
+          "uncertain": false
+        },
+        "parse_errors": [],
+        "schema_errors": [],
+        "reference_errors": [],
+        "elapsed_seconds": 16.74409067200031
+      },
+      "measurement": {
+        "incident_id": "case-b98870b3ffb39c94c2b49ba2",
+        "input_tokens": 591,
+        "output_tokens": 190,
+        "elapsed_seconds": 16.74409067200031,
+        "generated_tokens_per_second": 11.347286856115781,
+        "peak_rss_bytes": 1814921216,
+        "process_lifetime_peak_rss_bytes": 4331712512,
+        "gpu_peak_allocated_bytes": 3612673536,
+        "gpu_peak_reserved_bytes": 4439670784,
+        "inference_error": null
+      },
+      "repetition": 1
+    },
+    {
+      "record": {
+        "incident_id": "case-b9292bb1efe84e0e4cab3d61",
+        "run": {
+          "run_id": "phase2-final-warm-lora-v1-5a426b52d5c3",
+          "backend_id": "transformers/Qwen/Qwen3-1.7B",
+          "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "prompt_version": "zero-shot-v1",
+          "decoding_settings": {
+            "model_id": "Qwen/Qwen3-1.7B",
+            "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "dtype": "bfloat16",
+            "device": "cuda",
+            "attention": "sdpa",
+            "threads": 4,
+            "seed": 42,
+            "max_input_tokens": 16384,
+            "max_new_tokens": 512,
+            "do_sample": false,
+            "enable_thinking": false,
+            "prompt_version": "zero-shot-v1"
+          },
+          "seed": 42,
+          "dataset_sha256": "f0f449b316eef5035d3f73ca1d26f7dce2464842a1d27dfce9c74e824e31f924",
+          "environment": {
+            "python": "3.12.13",
+            "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+            "cpu": "x86_64",
+            "torch": "2.7.1+cu128",
+            "transformers": "4.57.6",
+            "cuda_runtime": "12.8",
+            "threads": "4",
+            "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+            "precision": "bfloat16",
+            "attention": "sdpa",
+            "split": "test",
+            "prompt_sha256": "4e7350234cdff042a02020c4e55779a3f1b5224d8f4b0b51ec5fe81ed60872cb",
+            "inference_source_sha256": "7e29c1539a570c89c642044b6bf1fb8bcfa7cae82ef3e06ba57668ae5df86ad7",
+            "arm": "lora-v1",
+            "scope": "warm",
+            "final_lock_sha256": "5a426b52d5c354af534689732990247191e54f771060d60a4e0c701cef69b76d",
+            "adapter_inventory_sha256": "5117cfb6892993c45e5a48da7b253b6cd8588b0c9dd6454e67cafa51b50f0a49",
+            "runtime_versions": {
+              "python": "3.12.13",
+              "torch": "2.7.1+cu128",
+              "transformers": "4.57.6",
+              "peft": "0.17.1",
+              "accelerate": "1.15.0",
+              "psutil": "7.2.2",
+              "numpy": "2.5.4",
+              "safetensors": "0.8.0"
+            },
+            "prior_test_visibility": "Phase 0/1 reports, reviews and UI already exposed this split; not a new blinded holdout."
+          }
+        },
+        "raw_response": "{\"incident_id\":\"case-b9292bb1efe84e0e4cab3d61\",\"category\":\"missing_config\",\"root_cause\":\"The required app-auth-v1 Secret reference is absent, the supplied release change deletes app-auth-v1 and creates app-auth-v2, and the workload reference remains app-auth-v1.\",\"evidence_ids\":[\"event-1\",\"metadata-2\",\"metadata-1\"],\"explanation\":\"event-1: secret \\\"app-auth-v1\\\" not found; metadata-2: Supplied Secret inventory for demo-app/app-auth-v1: object absent; supplied release change deletes app-auth-v1 and creates app-auth-v2; workload reference remains app-auth-v1; metadata-1: Target: gateway-api-z6s3w, container api. Required Secret reference app-auth-v1, namespace demo-app, usage=env, optional=false.\",\"recommended_checks\":[\"Inspect the supplied object and release inventory for the referenced name and namespace.\",\"Inspect the workload reference name, namespace, optional flag, and required key without changing the reference.\",\"Compare the referenced name, namespace, optional flag, and required key with the supplied object and release inventory and workload reference without changing the reference.\"],\"uncertain\":false}",
+        "prediction": {
+          "incident_id": "case-b9292bb1efe84e0e4cab3d61",
+          "category": "missing_config",
+          "root_cause": "The required app-auth-v1 Secret reference is absent, the supplied release change deletes app-auth-v1 and creates app-auth-v2, and the workload reference remains app-auth-v1.",
+          "evidence_ids": [
+            "event-1",
+            "metadata-2",
+            "metadata-1"
+          ],
+          "explanation": "event-1: secret \"app-auth-v1\" not found; metadata-2: Supplied Secret inventory for demo-app/app-auth-v1: object absent; supplied release change deletes app-auth-v1 and creates app-auth-v2; workload reference remains app-auth-v1; metadata-1: Target: gateway-api-z6s3w, container api. Required Secret reference app-auth-v1, namespace demo-app, usage=env, optional=false.",
+          "recommended_checks": [
+            "Inspect the supplied object and release inventory for the referenced name and namespace.",
+            "Inspect the workload reference name, namespace, optional flag, and required key without changing the reference.",
+            "Compare the referenced name, namespace, optional flag, and required key with the supplied object and release inventory and workload reference without changing the reference."
+          ],
+          "uncertain": false
+        },
+        "parse_errors": [],
+        "schema_errors": [],
+        "reference_errors": [],
+        "elapsed_seconds": 23.75804215000244
+      },
+      "measurement": {
+        "incident_id": "case-b9292bb1efe84e0e4cab3d61",
+        "input_tokens": 811,
+        "output_tokens": 253,
+        "elapsed_seconds": 23.75804215000244,
+        "generated_tokens_per_second": 10.649025639512725,
+        "peak_rss_bytes": 1814921216,
+        "process_lifetime_peak_rss_bytes": 4331712512,
+        "gpu_peak_allocated_bytes": 3659338752,
+        "gpu_peak_reserved_bytes": 4439670784,
+        "inference_error": null
+      },
+      "repetition": 1
+    },
+    {
+      "record": {
+        "incident_id": "case-8377ef5ecc2eead6dc52cfdd",
+        "run": {
+          "run_id": "phase2-final-warm-lora-v1-5a426b52d5c3",
+          "backend_id": "transformers/Qwen/Qwen3-1.7B",
+          "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "prompt_version": "zero-shot-v1",
+          "decoding_settings": {
+            "model_id": "Qwen/Qwen3-1.7B",
+            "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "dtype": "bfloat16",
+            "device": "cuda",
+            "attention": "sdpa",
+            "threads": 4,
+            "seed": 42,
+            "max_input_tokens": 16384,
+            "max_new_tokens": 512,
+            "do_sample": false,
+            "enable_thinking": false,
+            "prompt_version": "zero-shot-v1"
+          },
+          "seed": 42,
+          "dataset_sha256": "f0f449b316eef5035d3f73ca1d26f7dce2464842a1d27dfce9c74e824e31f924",
+          "environment": {
+            "python": "3.12.13",
+            "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+            "cpu": "x86_64",
+            "torch": "2.7.1+cu128",
+            "transformers": "4.57.6",
+            "cuda_runtime": "12.8",
+            "threads": "4",
+            "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+            "precision": "bfloat16",
+            "attention": "sdpa",
+            "split": "test",
+            "prompt_sha256": "4e7350234cdff042a02020c4e55779a3f1b5224d8f4b0b51ec5fe81ed60872cb",
+            "inference_source_sha256": "7e29c1539a570c89c642044b6bf1fb8bcfa7cae82ef3e06ba57668ae5df86ad7",
+            "arm": "lora-v1",
+            "scope": "warm",
+            "final_lock_sha256": "5a426b52d5c354af534689732990247191e54f771060d60a4e0c701cef69b76d",
+            "adapter_inventory_sha256": "5117cfb6892993c45e5a48da7b253b6cd8588b0c9dd6454e67cafa51b50f0a49",
+            "runtime_versions": {
+              "python": "3.12.13",
+              "torch": "2.7.1+cu128",
+              "transformers": "4.57.6",
+              "peft": "0.17.1",
+              "accelerate": "1.15.0",
+              "psutil": "7.2.2",
+              "numpy": "2.5.4",
+              "safetensors": "0.8.0"
+            },
+            "prior_test_visibility": "Phase 0/1 reports, reviews and UI already exposed this split; not a new blinded holdout."
+          }
+        },
+        "raw_response": "{\"incident_id\":\"case-8377ef5ecc2eead6dc52cfdd\",\"category\":\"oom_killed\",\"root_cause\":\"The JVM process was terminated by the OOM killer after it exhausted the container memory limit.\",\"evidence_ids\":[\"log-1\",\"log-2\",\"termination-1\",\"metadata-2\",\"log-3\"],\"explanation\":\"log-1: nonheap_resident_bytes=33554432; log-2: requested_allocation_bytes=16777216; termination-1: reason=OOMKilled; metadata-2: JVM command includes -Xmx512m; maximum heap is 536870912 bytes; log-3: memory.max=268435456 memory.peak=268435456; memory.events.local oom increased 0->1 and oom_kill increased 0->1\",\"recommended_checks\":[\"Inspect the supplied memory and OOM event records for the selected attempt.\",\"Compare the container and JVM memory limits and requested allocations with the recorded cgroup and heap values.\"],\"uncertain\":false}",
+        "prediction": {
+          "incident_id": "case-8377ef5ecc2eead6dc52cfdd",
+          "category": "oom_killed",
+          "root_cause": "The JVM process was terminated by the OOM killer after it exhausted the container memory limit.",
+          "evidence_ids": [
+            "log-1",
+            "log-2",
+            "termination-1",
+            "metadata-2",
+            "log-3"
+          ],
+          "explanation": "log-1: nonheap_resident_bytes=33554432; log-2: requested_allocation_bytes=16777216; termination-1: reason=OOMKilled; metadata-2: JVM command includes -Xmx512m; maximum heap is 536870912 bytes; log-3: memory.max=268435456 memory.peak=268435456; memory.events.local oom increased 0->1 and oom_kill increased 0->1",
+          "recommended_checks": [
+            "Inspect the supplied memory and OOM event records for the selected attempt.",
+            "Compare the container and JVM memory limits and requested allocations with the recorded cgroup and heap values."
+          ],
+          "uncertain": false
+        },
+        "parse_errors": [],
+        "schema_errors": [],
+        "reference_errors": [],
+        "elapsed_seconds": 21.404525988000387
+      },
+      "measurement": {
+        "incident_id": "case-8377ef5ecc2eead6dc52cfdd",
+        "input_tokens": 1864,
+        "output_tokens": 247,
+        "elapsed_seconds": 21.404525988000387,
+        "generated_tokens_per_second": 11.539615506480775,
+        "peak_rss_bytes": 1815052288,
+        "process_lifetime_peak_rss_bytes": 4331712512,
+        "gpu_peak_allocated_bytes": 3890447872,
+        "gpu_peak_reserved_bytes": 4439670784,
+        "inference_error": null
+      },
+      "repetition": 1
+    },
+    {
+      "record": {
+        "incident_id": "case-1c92f568302ee68d87cb7945",
+        "run": {
+          "run_id": "phase2-final-warm-lora-v1-5a426b52d5c3",
+          "backend_id": "transformers/Qwen/Qwen3-1.7B",
+          "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "prompt_version": "zero-shot-v1",
+          "decoding_settings": {
+            "model_id": "Qwen/Qwen3-1.7B",
+            "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "dtype": "bfloat16",
+            "device": "cuda",
+            "attention": "sdpa",
+            "threads": 4,
+            "seed": 42,
+            "max_input_tokens": 16384,
+            "max_new_tokens": 512,
+            "do_sample": false,
+            "enable_thinking": false,
+            "prompt_version": "zero-shot-v1"
+          },
+          "seed": 42,
+          "dataset_sha256": "f0f449b316eef5035d3f73ca1d26f7dce2464842a1d27dfce9c74e824e31f924",
+          "environment": {
+            "python": "3.12.13",
+            "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+            "cpu": "x86_64",
+            "torch": "2.7.1+cu128",
+            "transformers": "4.57.6",
+            "cuda_runtime": "12.8",
+            "threads": "4",
+            "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+            "precision": "bfloat16",
+            "attention": "sdpa",
+            "split": "test",
+            "prompt_sha256": "4e7350234cdff042a02020c4e55779a3f1b5224d8f4b0b51ec5fe81ed60872cb",
+            "inference_source_sha256": "7e29c1539a570c89c642044b6bf1fb8bcfa7cae82ef3e06ba57668ae5df86ad7",
+            "arm": "lora-v1",
+            "scope": "warm",
+            "final_lock_sha256": "5a426b52d5c354af534689732990247191e54f771060d60a4e0c701cef69b76d",
+            "adapter_inventory_sha256": "5117cfb6892993c45e5a48da7b253b6cd8588b0c9dd6454e67cafa51b50f0a49",
+            "runtime_versions": {
+              "python": "3.12.13",
+              "torch": "2.7.1+cu128",
+              "transformers": "4.57.6",
+              "peft": "0.17.1",
+              "accelerate": "1.15.0",
+              "psutil": "7.2.2",
+              "numpy": "2.5.4",
+              "safetensors": "0.8.0"
+            },
+            "prior_test_visibility": "Phase 0/1 reports, reviews and UI already exposed this split; not a new blinded holdout."
+          }
+        },
+        "raw_response": "{\"incident_id\":\"case-1c92f568302ee68d87cb7945\",\"category\":\"probe_failure\",\"root_cause\":\"The liveness probe for the report-api-w5c1k container failed, causing the container to be restarted and the workload to remain in Running state.\",\"evidence_ids\":[\"event-1\",\"event-2\",\"event-3\",\"event-kill\",\"termination-1\",\"status-1\"],\"explanation\":\"event-1: Liveness probe failed: context deadline exceeded (Client.Timeout exceeded while awaiting headers).; event-2: Liveness probe failed: context deadline exceeded (Client.Timeout exceeded while awaiting headers).; event-3: Liveness probe failed: context deadline exceeded (Client.Timeout exceeded while awaiting headers).; event-kill: Container api failed liveness probe, will be restarted.; termination-1: api attempt 1 terminated after probe-triggered shutdown: reason=Error, exitCode=143; status-1: Reported pod phase Running; api awaits restart after attempt 1, state.waiting.reason=CrashLoopBackOff, ready=false\",\"recommended_checks\":[\"Inspect the liveness probe configuration and request timing without changing the workload definition.\",\"Inspect the recorded liveness probe start and finish times, client timeout, and response status without restarting the workload.\",\"Compare the recorded liveness probe failure timestamps and durations with the Kubernetes event records and the termination time without restarting the workload.\"],\"uncertain\":false}",
+        "prediction": {
+          "incident_id": "case-1c92f568302ee68d87cb7945",
+          "category": "probe_failure",
+          "root_cause": "The liveness probe for the report-api-w5c1k container failed, causing the container to be restarted and the workload to remain in Running state.",
+          "evidence_ids": [
+            "event-1",
+            "event-2",
+            "event-3",
+            "event-kill",
+            "termination-1",
+            "status-1"
+          ],
+          "explanation": "event-1: Liveness probe failed: context deadline exceeded (Client.Timeout exceeded while awaiting headers).; event-2: Liveness probe failed: context deadline exceeded (Client.Timeout exceeded while awaiting headers).; event-3: Liveness probe failed: context deadline exceeded (Client.Timeout exceeded while awaiting headers).; event-kill: Container api failed liveness probe, will be restarted.; termination-1: api attempt 1 terminated after probe-triggered shutdown: reason=Error, exitCode=143; status-1: Reported pod phase Running; api awaits restart after attempt 1, state.waiting.reason=CrashLoopBackOff, ready=false",
+          "recommended_checks": [
+            "Inspect the liveness probe configuration and request timing without changing the workload definition.",
+            "Inspect the recorded liveness probe start and finish times, client timeout, and response status without restarting the workload.",
+            "Compare the recorded liveness probe failure timestamps and durations with the Kubernetes event records and the termination time without restarting the workload."
+          ],
+          "uncertain": false
+        },
+        "parse_errors": [],
+        "schema_errors": [],
+        "reference_errors": [],
+        "elapsed_seconds": 25.887325135998253
+      },
+      "measurement": {
+        "incident_id": "case-1c92f568302ee68d87cb7945",
+        "input_tokens": 1641,
+        "output_tokens": 306,
+        "elapsed_seconds": 25.887325135998253,
+        "generated_tokens_per_second": 11.820456474063603,
+        "peak_rss_bytes": 1815052288,
+        "process_lifetime_peak_rss_bytes": 4331712512,
+        "gpu_peak_allocated_bytes": 3835503104,
+        "gpu_peak_reserved_bytes": 4439670784,
+        "inference_error": null
+      },
+      "repetition": 1
+    },
+    {
+      "record": {
+        "incident_id": "case-87ae3b409657fb6d37cdbc7f",
+        "run": {
+          "run_id": "phase2-final-warm-lora-v1-5a426b52d5c3",
+          "backend_id": "transformers/Qwen/Qwen3-1.7B",
+          "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "prompt_version": "zero-shot-v1",
+          "decoding_settings": {
+            "model_id": "Qwen/Qwen3-1.7B",
+            "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "dtype": "bfloat16",
+            "device": "cuda",
+            "attention": "sdpa",
+            "threads": 4,
+            "seed": 42,
+            "max_input_tokens": 16384,
+            "max_new_tokens": 512,
+            "do_sample": false,
+            "enable_thinking": false,
+            "prompt_version": "zero-shot-v1"
+          },
+          "seed": 42,
+          "dataset_sha256": "f0f449b316eef5035d3f73ca1d26f7dce2464842a1d27dfce9c74e824e31f924",
+          "environment": {
+            "python": "3.12.13",
+            "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+            "cpu": "x86_64",
+            "torch": "2.7.1+cu128",
+            "transformers": "4.57.6",
+            "cuda_runtime": "12.8",
+            "threads": "4",
+            "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+            "precision": "bfloat16",
+            "attention": "sdpa",
+            "split": "test",
+            "prompt_sha256": "4e7350234cdff042a02020c4e55779a3f1b5224d8f4b0b51ec5fe81ed60872cb",
+            "inference_source_sha256": "7e29c1539a570c89c642044b6bf1fb8bcfa7cae82ef3e06ba57668ae5df86ad7",
+            "arm": "lora-v1",
+            "scope": "warm",
+            "final_lock_sha256": "5a426b52d5c354af534689732990247191e54f771060d60a4e0c701cef69b76d",
+            "adapter_inventory_sha256": "5117cfb6892993c45e5a48da7b253b6cd8588b0c9dd6454e67cafa51b50f0a49",
+            "runtime_versions": {
+              "python": "3.12.13",
+              "torch": "2.7.1+cu128",
+              "transformers": "4.57.6",
+              "peft": "0.17.1",
+              "accelerate": "1.15.0",
+              "psutil": "7.2.2",
+              "numpy": "2.5.4",
+              "safetensors": "0.8.0"
+            },
+            "prior_test_visibility": "Phase 0/1 reports, reviews and UI already exposed this split; not a new blinded holdout."
+          }
+        },
+        "raw_response": "{\"incident_id\":\"case-87ae3b409657fb6d37cdbc7f\",\"category\":\"scheduling_failure\",\"root_cause\":\"The workload cannot be scheduled because the required GPU resources are not available on any node.\",\"evidence_ids\":[\"event-1\",\"metadata-1\",\"metadata-2\",\"status-1\"],\"explanation\":\"event-1: 0/2 nodes are available: 2 Insufficient nvidia.com/gpu.; metadata-1: Selected pod vision-worker-p1j8w; single application container; effective requests including overhead/init maxima: {'cpu_millicores': 100, 'memory_bytes': 67108864, 'gpu': 1}; hard placement configuration: {}. No other selectors or affinity constraints.; metadata-2: Complete node/allocation snapshot (two nodes total): [{'name': 'demo-node-a', 'cpu_allocatable_millicores': 2000, 'cpu_requested_millicores': 500, 'memory_allocatable_bytes': 2147483648, 'memory_requested_bytes': 536870912, 'gpu_allocatable': 0, 'gpu_requested': 0, 'labels': {'kubernetes.io/hostname': 'demo-node-a', 'disk': 'ssd'}, 'taints': []}, {'name': 'demo-node-b', 'cpu_allocatable_millicores': 2000, 'cpu_requested_millicores': 500, 'memory_allocatable_bytes': 2147483648, 'memory_requested_bytes': 536870912, 'gpu_allocatable': 0, 'gpu_requested': 0, 'labels': {'kubernetes.io/hostname': 'demo-node-b', 'disk': 'hdd'}, 'taints': []}]; status-1: Observed pod phase Pending; PodScheduled=False, reason=Unschedulable; spec.nodeName is unset and no container has started.\",\"recommended_checks\":[\"Inspect the supplied node and scheduler allocation snapshot and any existing taints, labels, or resource requests without changing them.\",\"Inspect the workload and any required resource limits, GPU, or other allocation constraints without changing them.\"],\"uncertain\":false}",
+        "prediction": {
+          "incident_id": "case-87ae3b409657fb6d37cdbc7f",
+          "category": "scheduling_failure",
+          "root_cause": "The workload cannot be scheduled because the required GPU resources are not available on any node.",
+          "evidence_ids": [
+            "event-1",
+            "metadata-1",
+            "metadata-2",
+            "status-1"
+          ],
+          "explanation": "event-1: 0/2 nodes are available: 2 Insufficient nvidia.com/gpu.; metadata-1: Selected pod vision-worker-p1j8w; single application container; effective requests including overhead/init maxima: {'cpu_millicores': 100, 'memory_bytes': 67108864, 'gpu': 1}; hard placement configuration: {}. No other selectors or affinity constraints.; metadata-2: Complete node/allocation snapshot (two nodes total): [{'name': 'demo-node-a', 'cpu_allocatable_millicores': 2000, 'cpu_requested_millicores': 500, 'memory_allocatable_bytes': 2147483648, 'memory_requested_bytes': 536870912, 'gpu_allocatable': 0, 'gpu_requested': 0, 'labels': {'kubernetes.io/hostname': 'demo-node-a', 'disk': 'ssd'}, 'taints': []}, {'name': 'demo-node-b', 'cpu_allocatable_millicores': 2000, 'cpu_requested_millicores': 500, 'memory_allocatable_bytes': 2147483648, 'memory_requested_bytes': 536870912, 'gpu_allocatable': 0, 'gpu_requested': 0, 'labels': {'kubernetes.io/hostname': 'demo-node-b', 'disk': 'hdd'}, 'taints': []}]; status-1: Observed pod phase Pending; PodScheduled=False, reason=Unschedulable; spec.nodeName is unset and no container has started.",
+          "recommended_checks": [
+            "Inspect the supplied node and scheduler allocation snapshot and any existing taints, labels, or resource requests without changing them.",
+            "Inspect the workload and any required resource limits, GPU, or other allocation constraints without changing them."
+          ],
+          "uncertain": false
+        },
+        "parse_errors": [],
+        "schema_errors": [],
+        "reference_errors": [],
+        "elapsed_seconds": 41.69549513200036
+      },
+      "measurement": {
+        "incident_id": "case-87ae3b409657fb6d37cdbc7f",
+        "input_tokens": 1275,
+        "output_tokens": 496,
+        "elapsed_seconds": 41.69549513200036,
+        "generated_tokens_per_second": 11.895769517300469,
+        "peak_rss_bytes": 1815052288,
+        "process_lifetime_peak_rss_bytes": 4331712512,
+        "gpu_peak_allocated_bytes": 3758637568,
+        "gpu_peak_reserved_bytes": 4439670784,
+        "inference_error": null
+      },
+      "repetition": 1
+    },
+    {
+      "record": {
+        "incident_id": "case-89acecb0a1bd852655e6ed6a",
+        "run": {
+          "run_id": "phase2-final-warm-lora-v1-5a426b52d5c3",
+          "backend_id": "transformers/Qwen/Qwen3-1.7B",
+          "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "prompt_version": "zero-shot-v1",
+          "decoding_settings": {
+            "model_id": "Qwen/Qwen3-1.7B",
+            "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "dtype": "bfloat16",
+            "device": "cuda",
+            "attention": "sdpa",
+            "threads": 4,
+            "seed": 42,
+            "max_input_tokens": 16384,
+            "max_new_tokens": 512,
+            "do_sample": false,
+            "enable_thinking": false,
+            "prompt_version": "zero-shot-v1"
+          },
+          "seed": 42,
+          "dataset_sha256": "f0f449b316eef5035d3f73ca1d26f7dce2464842a1d27dfce9c74e824e31f924",
+          "environment": {
+            "python": "3.12.13",
+            "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+            "cpu": "x86_64",
+            "torch": "2.7.1+cu128",
+            "transformers": "4.57.6",
+            "cuda_runtime": "12.8",
+            "threads": "4",
+            "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+            "precision": "bfloat16",
+            "attention": "sdpa",
+            "split": "test",
+            "prompt_sha256": "4e7350234cdff042a02020c4e55779a3f1b5224d8f4b0b51ec5fe81ed60872cb",
+            "inference_source_sha256": "7e29c1539a570c89c642044b6bf1fb8bcfa7cae82ef3e06ba57668ae5df86ad7",
+            "arm": "lora-v1",
+            "scope": "warm",
+            "final_lock_sha256": "5a426b52d5c354af534689732990247191e54f771060d60a4e0c701cef69b76d",
+            "adapter_inventory_sha256": "5117cfb6892993c45e5a48da7b253b6cd8588b0c9dd6454e67cafa51b50f0a49",
+            "runtime_versions": {
+              "python": "3.12.13",
+              "torch": "2.7.1+cu128",
+              "transformers": "4.57.6",
+              "peft": "0.17.1",
+              "accelerate": "1.15.0",
+              "psutil": "7.2.2",
+              "numpy": "2.5.4",
+              "safetensors": "0.8.0"
+            },
+            "prior_test_visibility": "Phase 0/1 reports, reviews and UI already exposed this split; not a new blinded holdout."
+          }
+        },
+        "raw_response": "{\"incident_id\":\"case-89acecb0a1bd852655e6ed6a\",\"category\":\"image_pull_failure\",\"root_cause\":\"The image registry rejected the requested platform/linux/arm64 image tag for the selected container/image-worker:release-9, so the container could not start.\",\"evidence_ids\":[\"event-2\",\"event-1\",\"metadata-3\",\"status-1\",\"metadata-2\",\"context-20\",\"context-12\",\"context-31\",\"context-3\",\"context-29\",\"context-13\",\"context-27\",\"context-15\",\"context-9\",\"context-7\",\"context-28\",\"context-16\",\"context-32\",\"context-26\",\"context-2\",\"context-14\",\"context-30\",\"context-4\",\"context-19\",\"context-21\",\"context-11\",\"context-10\",\"context-5\",\"context-22\",\"context-8\",\"context-23\",\"context-18\",\"context-17\",\"context-6\"],\"explanation\":\"event-2: no match for platform linux/arm64 in manifest: not found; event-1: Pulling image \\\"registry.example.invalid/demo/image-worker:release-9\\\" for container api.; metadata-3: available platform linux/amd64 only; no other platform descriptors.; status-1: state.waiting.reason=ImagePullBackOff, started=false, restartCount=0.; metadata-2: operatingSystem=linux, architecture=arm64.; context-20: The release notes include a formatting update for the English help pages maintained by cedar.; context-12: The release notes include a formatting update for the Arabic help pages maintained by cedar.; context-31: The release notes include a formatting update for the French help pages maintained by cedar.; context-3: The workload documentation lists the owning team as meadow and the handbook edition as 38.; context-29: The documentation index groups this component under section 1 of the service handbook.; context-13: The documentation index groups this component under section 88 of the service handbook.; context-27: The documentation index groups this component under section 1 of the service handbook.; context-15: The supplied workload notes use the sand diagram palette and reference handbook edition 66.; context-9: The documentation index groups this component under section 86 of",
+        "prediction": null,
+        "parse_errors": [
+          "Unterminated string starting at: line 1 column 710 (char 709)"
+        ],
+        "schema_errors": [],
+        "reference_errors": [],
+        "elapsed_seconds": 48.766723509994335
+      },
+      "measurement": {
+        "incident_id": "case-89acecb0a1bd852655e6ed6a",
+        "input_tokens": 3903,
+        "output_tokens": 512,
+        "elapsed_seconds": 48.766723509994335,
+        "generated_tokens_per_second": 10.498962471716391,
+        "peak_rss_bytes": 1815183360,
+        "process_lifetime_peak_rss_bytes": 4331712512,
+        "gpu_peak_allocated_bytes": 4320822272,
+        "gpu_peak_reserved_bytes": 4632608768,
+        "inference_error": null
+      },
+      "repetition": 1
+    },
+    {
+      "record": {
+        "incident_id": "case-bf509e49b0c71bfeeea51950",
+        "run": {
+          "run_id": "phase2-final-warm-lora-v1-5a426b52d5c3",
+          "backend_id": "transformers/Qwen/Qwen3-1.7B",
+          "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "prompt_version": "zero-shot-v1",
+          "decoding_settings": {
+            "model_id": "Qwen/Qwen3-1.7B",
+            "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "dtype": "bfloat16",
+            "device": "cuda",
+            "attention": "sdpa",
+            "threads": 4,
+            "seed": 42,
+            "max_input_tokens": 16384,
+            "max_new_tokens": 512,
+            "do_sample": false,
+            "enable_thinking": false,
+            "prompt_version": "zero-shot-v1"
+          },
+          "seed": 42,
+          "dataset_sha256": "f0f449b316eef5035d3f73ca1d26f7dce2464842a1d27dfce9c74e824e31f924",
+          "environment": {
+            "python": "3.12.13",
+            "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+            "cpu": "x86_64",
+            "torch": "2.7.1+cu128",
+            "transformers": "4.57.6",
+            "cuda_runtime": "12.8",
+            "threads": "4",
+            "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+            "precision": "bfloat16",
+            "attention": "sdpa",
+            "split": "test",
+            "prompt_sha256": "4e7350234cdff042a02020c4e55779a3f1b5224d8f4b0b51ec5fe81ed60872cb",
+            "inference_source_sha256": "7e29c1539a570c89c642044b6bf1fb8bcfa7cae82ef3e06ba57668ae5df86ad7",
+            "arm": "lora-v1",
+            "scope": "warm",
+            "final_lock_sha256": "5a426b52d5c354af534689732990247191e54f771060d60a4e0c701cef69b76d",
+            "adapter_inventory_sha256": "5117cfb6892993c45e5a48da7b253b6cd8588b0c9dd6454e67cafa51b50f0a49",
+            "runtime_versions": {
+              "python": "3.12.13",
+              "torch": "2.7.1+cu128",
+              "transformers": "4.57.6",
+              "peft": "0.17.1",
+              "accelerate": "1.15.0",
+              "psutil": "7.2.2",
+              "numpy": "2.5.4",
+              "safetensors": "0.8.0"
+            },
+            "prior_test_visibility": "Phase 0/1 reports, reviews and UI already exposed this split; not a new blinded holdout."
+          }
+        },
+        "raw_response": "{\"incident_id\":\"case-bf509e49b0c71bfeeea51950\",\"category\":\"container_crash\",\"root_cause\":\"The worker container exited with an unhandled exception, causing the CrashLoopBackOff restart loop.\",\"evidence_ids\":[\"log-1\",\"log-2\",\"termination-1\"],\"explanation\":\"log-1: Traceback: File \\\"/srv/worker/main.py\\\", line 6: import parcel_codec\",\"log-2: ModuleNotFoundError: No module named 'parcel_codec'; unhandled startup exception, exiting with code 1\",\"termination-1: Container worker attempt 1 terminated: reason=Error, exitCode=1, startedAt=2026-10-19T09:00:01Z, finishedAt=2026-10-19T09:00:04Z\",\"recommended_checks\":[\"Inspect the container startup traceback and module imports without changing the code.\",\"Compare the deployed image and installed dependencies with the application requirements without rebuilding or redeploying.\"],\"uncertain\":false}",
+        "prediction": null,
+        "parse_errors": [
+          "Expecting ':' delimiter: line 1 column 443 (char 442)"
+        ],
+        "schema_errors": [],
+        "reference_errors": [],
+        "elapsed_seconds": 19.558960522001144
+      },
+      "measurement": {
+        "incident_id": "case-bf509e49b0c71bfeeea51950",
+        "input_tokens": 1190,
+        "output_tokens": 233,
+        "elapsed_seconds": 19.558960522001144,
+        "generated_tokens_per_second": 11.912698516769693,
+        "peak_rss_bytes": 1815183360,
+        "process_lifetime_peak_rss_bytes": 4331712512,
+        "gpu_peak_allocated_bytes": 3739460608,
+        "gpu_peak_reserved_bytes": 4632608768,
+        "inference_error": null
+      },
+      "repetition": 2
+    },
+    {
+      "record": {
+        "incident_id": "case-f675c76d0733799914603359",
+        "run": {
+          "run_id": "phase2-final-warm-lora-v1-5a426b52d5c3",
+          "backend_id": "transformers/Qwen/Qwen3-1.7B",
+          "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "prompt_version": "zero-shot-v1",
+          "decoding_settings": {
+            "model_id": "Qwen/Qwen3-1.7B",
+            "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "dtype": "bfloat16",
+            "device": "cuda",
+            "attention": "sdpa",
+            "threads": 4,
+            "seed": 42,
+            "max_input_tokens": 16384,
+            "max_new_tokens": 512,
+            "do_sample": false,
+            "enable_thinking": false,
+            "prompt_version": "zero-shot-v1"
+          },
+          "seed": 42,
+          "dataset_sha256": "f0f449b316eef5035d3f73ca1d26f7dce2464842a1d27dfce9c74e824e31f924",
+          "environment": {
+            "python": "3.12.13",
+            "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+            "cpu": "x86_64",
+            "torch": "2.7.1+cu128",
+            "transformers": "4.57.6",
+            "cuda_runtime": "12.8",
+            "threads": "4",
+            "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+            "precision": "bfloat16",
+            "attention": "sdpa",
+            "split": "test",
+            "prompt_sha256": "4e7350234cdff042a02020c4e55779a3f1b5224d8f4b0b51ec5fe81ed60872cb",
+            "inference_source_sha256": "7e29c1539a570c89c642044b6bf1fb8bcfa7cae82ef3e06ba57668ae5df86ad7",
+            "arm": "lora-v1",
+            "scope": "warm",
+            "final_lock_sha256": "5a426b52d5c354af534689732990247191e54f771060d60a4e0c701cef69b76d",
+            "adapter_inventory_sha256": "5117cfb6892993c45e5a48da7b253b6cd8588b0c9dd6454e67cafa51b50f0a49",
+            "runtime_versions": {
+              "python": "3.12.13",
+              "torch": "2.7.1+cu128",
+              "transformers": "4.57.6",
+              "peft": "0.17.1",
+              "accelerate": "1.15.0",
+              "psutil": "7.2.2",
+              "numpy": "2.5.4",
+              "safetensors": "0.8.0"
+            },
+            "prior_test_visibility": "Phase 0/1 reports, reviews and UI already exposed this split; not a new blinded holdout."
+          }
+        },
+        "raw_response": "{\"incident_id\":\"case-f675c76d0733799914603359\",\"category\":\"image_pull_failure\",\"root_cause\":\"The selected image registry reported that the requested platform/linux/arm64 image was not available, so the container could not start.\",\"evidence_ids\":[\"event-2\",\"metadata-3\"],\"explanation\":\"event-2: no match for platform linux/arm64 in manifest: not found; metadata-3: available platform linux/amd64 only\",\"recommended_checks\":[\"Inspect the supplied image index and available platform descriptors without changing the registry or workload.\",\"Compare the selected node and image platform with the registry's available platform list without pulling or updating images.\"],\"uncertain\":false}",
+        "prediction": {
+          "incident_id": "case-f675c76d0733799914603359",
+          "category": "image_pull_failure",
+          "root_cause": "The selected image registry reported that the requested platform/linux/arm64 image was not available, so the container could not start.",
+          "evidence_ids": [
+            "event-2",
+            "metadata-3"
+          ],
+          "explanation": "event-2: no match for platform linux/arm64 in manifest: not found; metadata-3: available platform linux/amd64 only",
+          "recommended_checks": [
+            "Inspect the supplied image index and available platform descriptors without changing the registry or workload.",
+            "Compare the selected node and image platform with the registry's available platform list without pulling or updating images."
+          ],
+          "uncertain": false
+        },
+        "parse_errors": [],
+        "schema_errors": [],
+        "reference_errors": [],
+        "elapsed_seconds": 13.394106047002424
+      },
+      "measurement": {
+        "incident_id": "case-f675c76d0733799914603359",
+        "input_tokens": 1462,
+        "output_tokens": 157,
+        "elapsed_seconds": 13.394106047002424,
+        "generated_tokens_per_second": 11.721573612233442,
+        "peak_rss_bytes": 1815183360,
+        "process_lifetime_peak_rss_bytes": 4331712512,
+        "gpu_peak_allocated_bytes": 3797752832,
+        "gpu_peak_reserved_bytes": 4632608768,
+        "inference_error": null
+      },
+      "repetition": 2
+    },
+    {
+      "record": {
+        "incident_id": "case-b98870b3ffb39c94c2b49ba2",
+        "run": {
+          "run_id": "phase2-final-warm-lora-v1-5a426b52d5c3",
+          "backend_id": "transformers/Qwen/Qwen3-1.7B",
+          "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "prompt_version": "zero-shot-v1",
+          "decoding_settings": {
+            "model_id": "Qwen/Qwen3-1.7B",
+            "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "dtype": "bfloat16",
+            "device": "cuda",
+            "attention": "sdpa",
+            "threads": 4,
+            "seed": 42,
+            "max_input_tokens": 16384,
+            "max_new_tokens": 512,
+            "do_sample": false,
+            "enable_thinking": false,
+            "prompt_version": "zero-shot-v1"
+          },
+          "seed": 42,
+          "dataset_sha256": "f0f449b316eef5035d3f73ca1d26f7dce2464842a1d27dfce9c74e824e31f924",
+          "environment": {
+            "python": "3.12.13",
+            "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+            "cpu": "x86_64",
+            "torch": "2.7.1+cu128",
+            "transformers": "4.57.6",
+            "cuda_runtime": "12.8",
+            "threads": "4",
+            "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+            "precision": "bfloat16",
+            "attention": "sdpa",
+            "split": "test",
+            "prompt_sha256": "4e7350234cdff042a02020c4e55779a3f1b5224d8f4b0b51ec5fe81ed60872cb",
+            "inference_source_sha256": "7e29c1539a570c89c642044b6bf1fb8bcfa7cae82ef3e06ba57668ae5df86ad7",
+            "arm": "lora-v1",
+            "scope": "warm",
+            "final_lock_sha256": "5a426b52d5c354af534689732990247191e54f771060d60a4e0c701cef69b76d",
+            "adapter_inventory_sha256": "5117cfb6892993c45e5a48da7b253b6cd8588b0c9dd6454e67cafa51b50f0a49",
+            "runtime_versions": {
+              "python": "3.12.13",
+              "torch": "2.7.1+cu128",
+              "transformers": "4.57.6",
+              "peft": "0.17.1",
+              "accelerate": "1.15.0",
+              "psutil": "7.2.2",
+              "numpy": "2.5.4",
+              "safetensors": "0.8.0"
+            },
+            "prior_test_visibility": "Phase 0/1 reports, reviews and UI already exposed this split; not a new blinded holdout."
+          }
+        },
+        "raw_response": "{\"incident_id\":\"case-b98870b3ffb39c94c2b49ba2\",\"category\":\"image_pull_failure\",\"root_cause\":\"The incident-supplied metadata and event records show that the uploader image could not be pulled, and the metrics-sidecar readiness probe failed, but the incident request does not select a target container.\",\"evidence_ids\":[\"event-1\",\"metadata-1\"],\"explanation\":\"event-1: uploader: Failed to pull image registry.example.invalid/demo/uploader:release-1: 401 Unauthorized: authentication required.; metadata-1: Pod snapshot contains containers uploader and metrics-sidecar; the incident request does not select a target container.\",\"recommended_checks\":[\"Inspect the incident-supplied metadata and event records without changing any configuration.\",\"Compare the incident-supplied container names and request target with the deployed workload definition and readiness/liveness probe records.\"],\"uncertain\":false}",
+        "prediction": {
+          "incident_id": "case-b98870b3ffb39c94c2b49ba2",
+          "category": "image_pull_failure",
+          "root_cause": "The incident-supplied metadata and event records show that the uploader image could not be pulled, and the metrics-sidecar readiness probe failed, but the incident request does not select a target container.",
+          "evidence_ids": [
+            "event-1",
+            "metadata-1"
+          ],
+          "explanation": "event-1: uploader: Failed to pull image registry.example.invalid/demo/uploader:release-1: 401 Unauthorized: authentication required.; metadata-1: Pod snapshot contains containers uploader and metrics-sidecar; the incident request does not select a target container.",
+          "recommended_checks": [
+            "Inspect the incident-supplied metadata and event records without changing any configuration.",
+            "Compare the incident-supplied container names and request target with the deployed workload definition and readiness/liveness probe records."
+          ],
+          "uncertain": false
+        },
+        "parse_errors": [],
+        "schema_errors": [],
+        "reference_errors": [],
+        "elapsed_seconds": 16.016839905998495
+      },
+      "measurement": {
+        "incident_id": "case-b98870b3ffb39c94c2b49ba2",
+        "input_tokens": 591,
+        "output_tokens": 190,
+        "elapsed_seconds": 16.016839905998495,
+        "generated_tokens_per_second": 11.862514772894919,
+        "peak_rss_bytes": 1815183360,
+        "process_lifetime_peak_rss_bytes": 4331712512,
+        "gpu_peak_allocated_bytes": 3612673536,
+        "gpu_peak_reserved_bytes": 4632608768,
+        "inference_error": null
+      },
+      "repetition": 2
+    },
+    {
+      "record": {
+        "incident_id": "case-b9292bb1efe84e0e4cab3d61",
+        "run": {
+          "run_id": "phase2-final-warm-lora-v1-5a426b52d5c3",
+          "backend_id": "transformers/Qwen/Qwen3-1.7B",
+          "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "prompt_version": "zero-shot-v1",
+          "decoding_settings": {
+            "model_id": "Qwen/Qwen3-1.7B",
+            "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "dtype": "bfloat16",
+            "device": "cuda",
+            "attention": "sdpa",
+            "threads": 4,
+            "seed": 42,
+            "max_input_tokens": 16384,
+            "max_new_tokens": 512,
+            "do_sample": false,
+            "enable_thinking": false,
+            "prompt_version": "zero-shot-v1"
+          },
+          "seed": 42,
+          "dataset_sha256": "f0f449b316eef5035d3f73ca1d26f7dce2464842a1d27dfce9c74e824e31f924",
+          "environment": {
+            "python": "3.12.13",
+            "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+            "cpu": "x86_64",
+            "torch": "2.7.1+cu128",
+            "transformers": "4.57.6",
+            "cuda_runtime": "12.8",
+            "threads": "4",
+            "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+            "precision": "bfloat16",
+            "attention": "sdpa",
+            "split": "test",
+            "prompt_sha256": "4e7350234cdff042a02020c4e55779a3f1b5224d8f4b0b51ec5fe81ed60872cb",
+            "inference_source_sha256": "7e29c1539a570c89c642044b6bf1fb8bcfa7cae82ef3e06ba57668ae5df86ad7",
+            "arm": "lora-v1",
+            "scope": "warm",
+            "final_lock_sha256": "5a426b52d5c354af534689732990247191e54f771060d60a4e0c701cef69b76d",
+            "adapter_inventory_sha256": "5117cfb6892993c45e5a48da7b253b6cd8588b0c9dd6454e67cafa51b50f0a49",
+            "runtime_versions": {
+              "python": "3.12.13",
+              "torch": "2.7.1+cu128",
+              "transformers": "4.57.6",
+              "peft": "0.17.1",
+              "accelerate": "1.15.0",
+              "psutil": "7.2.2",
+              "numpy": "2.5.4",
+              "safetensors": "0.8.0"
+            },
+            "prior_test_visibility": "Phase 0/1 reports, reviews and UI already exposed this split; not a new blinded holdout."
+          }
+        },
+        "raw_response": "{\"incident_id\":\"case-b9292bb1efe84e0e4cab3d61\",\"category\":\"missing_config\",\"root_cause\":\"The required app-auth-v1 Secret reference is absent, the supplied release change deletes app-auth-v1 and creates app-auth-v2, and the workload reference remains app-auth-v1.\",\"evidence_ids\":[\"event-1\",\"metadata-2\",\"metadata-1\"],\"explanation\":\"event-1: secret \\\"app-auth-v1\\\" not found; metadata-2: Supplied Secret inventory for demo-app/app-auth-v1: object absent; supplied release change deletes app-auth-v1 and creates app-auth-v2; workload reference remains app-auth-v1; metadata-1: Target: gateway-api-z6s3w, container api. Required Secret reference app-auth-v1, namespace demo-app, usage=env, optional=false.\",\"recommended_checks\":[\"Inspect the supplied object and release inventory for the referenced name and namespace.\",\"Inspect the workload reference name, namespace, optional flag, and required key without changing the reference.\",\"Compare the referenced name, namespace, optional flag, and required key with the supplied object and release inventory and workload reference without changing the reference.\"],\"uncertain\":false}",
+        "prediction": {
+          "incident_id": "case-b9292bb1efe84e0e4cab3d61",
+          "category": "missing_config",
+          "root_cause": "The required app-auth-v1 Secret reference is absent, the supplied release change deletes app-auth-v1 and creates app-auth-v2, and the workload reference remains app-auth-v1.",
+          "evidence_ids": [
+            "event-1",
+            "metadata-2",
+            "metadata-1"
+          ],
+          "explanation": "event-1: secret \"app-auth-v1\" not found; metadata-2: Supplied Secret inventory for demo-app/app-auth-v1: object absent; supplied release change deletes app-auth-v1 and creates app-auth-v2; workload reference remains app-auth-v1; metadata-1: Target: gateway-api-z6s3w, container api. Required Secret reference app-auth-v1, namespace demo-app, usage=env, optional=false.",
+          "recommended_checks": [
+            "Inspect the supplied object and release inventory for the referenced name and namespace.",
+            "Inspect the workload reference name, namespace, optional flag, and required key without changing the reference.",
+            "Compare the referenced name, namespace, optional flag, and required key with the supplied object and release inventory and workload reference without changing the reference."
+          ],
+          "uncertain": false
+        },
+        "parse_errors": [],
+        "schema_errors": [],
+        "reference_errors": [],
+        "elapsed_seconds": 21.3606971420013
+      },
+      "measurement": {
+        "incident_id": "case-b9292bb1efe84e0e4cab3d61",
+        "input_tokens": 811,
+        "output_tokens": 253,
+        "elapsed_seconds": 21.3606971420013,
+        "generated_tokens_per_second": 11.844182721102717,
+        "peak_rss_bytes": 1815314432,
+        "process_lifetime_peak_rss_bytes": 4331712512,
+        "gpu_peak_allocated_bytes": 3659338752,
+        "gpu_peak_reserved_bytes": 4632608768,
+        "inference_error": null
+      },
+      "repetition": 2
+    },
+    {
+      "record": {
+        "incident_id": "case-8377ef5ecc2eead6dc52cfdd",
+        "run": {
+          "run_id": "phase2-final-warm-lora-v1-5a426b52d5c3",
+          "backend_id": "transformers/Qwen/Qwen3-1.7B",
+          "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "prompt_version": "zero-shot-v1",
+          "decoding_settings": {
+            "model_id": "Qwen/Qwen3-1.7B",
+            "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "dtype": "bfloat16",
+            "device": "cuda",
+            "attention": "sdpa",
+            "threads": 4,
+            "seed": 42,
+            "max_input_tokens": 16384,
+            "max_new_tokens": 512,
+            "do_sample": false,
+            "enable_thinking": false,
+            "prompt_version": "zero-shot-v1"
+          },
+          "seed": 42,
+          "dataset_sha256": "f0f449b316eef5035d3f73ca1d26f7dce2464842a1d27dfce9c74e824e31f924",
+          "environment": {
+            "python": "3.12.13",
+            "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+            "cpu": "x86_64",
+            "torch": "2.7.1+cu128",
+            "transformers": "4.57.6",
+            "cuda_runtime": "12.8",
+            "threads": "4",
+            "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+            "precision": "bfloat16",
+            "attention": "sdpa",
+            "split": "test",
+            "prompt_sha256": "4e7350234cdff042a02020c4e55779a3f1b5224d8f4b0b51ec5fe81ed60872cb",
+            "inference_source_sha256": "7e29c1539a570c89c642044b6bf1fb8bcfa7cae82ef3e06ba57668ae5df86ad7",
+            "arm": "lora-v1",
+            "scope": "warm",
+            "final_lock_sha256": "5a426b52d5c354af534689732990247191e54f771060d60a4e0c701cef69b76d",
+            "adapter_inventory_sha256": "5117cfb6892993c45e5a48da7b253b6cd8588b0c9dd6454e67cafa51b50f0a49",
+            "runtime_versions": {
+              "python": "3.12.13",
+              "torch": "2.7.1+cu128",
+              "transformers": "4.57.6",
+              "peft": "0.17.1",
+              "accelerate": "1.15.0",
+              "psutil": "7.2.2",
+              "numpy": "2.5.4",
+              "safetensors": "0.8.0"
+            },
+            "prior_test_visibility": "Phase 0/1 reports, reviews and UI already exposed this split; not a new blinded holdout."
+          }
+        },
+        "raw_response": "{\"incident_id\":\"case-8377ef5ecc2eead6dc52cfdd\",\"category\":\"oom_killed\",\"root_cause\":\"The JVM process was terminated by the OOM killer after it exhausted the container memory limit.\",\"evidence_ids\":[\"log-1\",\"log-2\",\"termination-1\",\"metadata-2\",\"log-3\"],\"explanation\":\"log-1: nonheap_resident_bytes=33554432; log-2: requested_allocation_bytes=16777216; termination-1: reason=OOMKilled; metadata-2: JVM command includes -Xmx512m; maximum heap is 536870912 bytes; log-3: memory.max=268435456 memory.peak=268435456; memory.events.local oom increased 0->1 and oom_kill increased 0->1\",\"recommended_checks\":[\"Inspect the supplied memory and OOM event records for the selected attempt.\",\"Compare the container and JVM memory limits and requested allocations with the recorded cgroup and heap values.\"],\"uncertain\":false}",
+        "prediction": {
+          "incident_id": "case-8377ef5ecc2eead6dc52cfdd",
+          "category": "oom_killed",
+          "root_cause": "The JVM process was terminated by the OOM killer after it exhausted the container memory limit.",
+          "evidence_ids": [
+            "log-1",
+            "log-2",
+            "termination-1",
+            "metadata-2",
+            "log-3"
+          ],
+          "explanation": "log-1: nonheap_resident_bytes=33554432; log-2: requested_allocation_bytes=16777216; termination-1: reason=OOMKilled; metadata-2: JVM command includes -Xmx512m; maximum heap is 536870912 bytes; log-3: memory.max=268435456 memory.peak=268435456; memory.events.local oom increased 0->1 and oom_kill increased 0->1",
+          "recommended_checks": [
+            "Inspect the supplied memory and OOM event records for the selected attempt.",
+            "Compare the container and JVM memory limits and requested allocations with the recorded cgroup and heap values."
+          ],
+          "uncertain": false
+        },
+        "parse_errors": [],
+        "schema_errors": [],
+        "reference_errors": [],
+        "elapsed_seconds": 21.924440187998698
+      },
+      "measurement": {
+        "incident_id": "case-8377ef5ecc2eead6dc52cfdd",
+        "input_tokens": 1864,
+        "output_tokens": 247,
+        "elapsed_seconds": 21.924440187998698,
+        "generated_tokens_per_second": 11.265966103673026,
+        "peak_rss_bytes": 1815314432,
+        "process_lifetime_peak_rss_bytes": 4331712512,
+        "gpu_peak_allocated_bytes": 3890447872,
+        "gpu_peak_reserved_bytes": 4632608768,
+        "inference_error": null
+      },
+      "repetition": 2
+    },
+    {
+      "record": {
+        "incident_id": "case-1c92f568302ee68d87cb7945",
+        "run": {
+          "run_id": "phase2-final-warm-lora-v1-5a426b52d5c3",
+          "backend_id": "transformers/Qwen/Qwen3-1.7B",
+          "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "prompt_version": "zero-shot-v1",
+          "decoding_settings": {
+            "model_id": "Qwen/Qwen3-1.7B",
+            "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "dtype": "bfloat16",
+            "device": "cuda",
+            "attention": "sdpa",
+            "threads": 4,
+            "seed": 42,
+            "max_input_tokens": 16384,
+            "max_new_tokens": 512,
+            "do_sample": false,
+            "enable_thinking": false,
+            "prompt_version": "zero-shot-v1"
+          },
+          "seed": 42,
+          "dataset_sha256": "f0f449b316eef5035d3f73ca1d26f7dce2464842a1d27dfce9c74e824e31f924",
+          "environment": {
+            "python": "3.12.13",
+            "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+            "cpu": "x86_64",
+            "torch": "2.7.1+cu128",
+            "transformers": "4.57.6",
+            "cuda_runtime": "12.8",
+            "threads": "4",
+            "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+            "precision": "bfloat16",
+            "attention": "sdpa",
+            "split": "test",
+            "prompt_sha256": "4e7350234cdff042a02020c4e55779a3f1b5224d8f4b0b51ec5fe81ed60872cb",
+            "inference_source_sha256": "7e29c1539a570c89c642044b6bf1fb8bcfa7cae82ef3e06ba57668ae5df86ad7",
+            "arm": "lora-v1",
+            "scope": "warm",
+            "final_lock_sha256": "5a426b52d5c354af534689732990247191e54f771060d60a4e0c701cef69b76d",
+            "adapter_inventory_sha256": "5117cfb6892993c45e5a48da7b253b6cd8588b0c9dd6454e67cafa51b50f0a49",
+            "runtime_versions": {
+              "python": "3.12.13",
+              "torch": "2.7.1+cu128",
+              "transformers": "4.57.6",
+              "peft": "0.17.1",
+              "accelerate": "1.15.0",
+              "psutil": "7.2.2",
+              "numpy": "2.5.4",
+              "safetensors": "0.8.0"
+            },
+            "prior_test_visibility": "Phase 0/1 reports, reviews and UI already exposed this split; not a new blinded holdout."
+          }
+        },
+        "raw_response": "{\"incident_id\":\"case-1c92f568302ee68d87cb7945\",\"category\":\"probe_failure\",\"root_cause\":\"The liveness probe for the report-api-w5c1k container failed, causing the container to be restarted and the workload to remain in Running state.\",\"evidence_ids\":[\"event-1\",\"event-2\",\"event-3\",\"event-kill\",\"termination-1\",\"status-1\"],\"explanation\":\"event-1: Liveness probe failed: context deadline exceeded (Client.Timeout exceeded while awaiting headers).; event-2: Liveness probe failed: context deadline exceeded (Client.Timeout exceeded while awaiting headers).; event-3: Liveness probe failed: context deadline exceeded (Client.Timeout exceeded while awaiting headers).; event-kill: Container api failed liveness probe, will be restarted.; termination-1: api attempt 1 terminated after probe-triggered shutdown: reason=Error, exitCode=143; status-1: Reported pod phase Running; api awaits restart after attempt 1, state.waiting.reason=CrashLoopBackOff, ready=false\",\"recommended_checks\":[\"Inspect the liveness probe configuration and request timing without changing the workload definition.\",\"Inspect the recorded liveness probe start and finish times, client timeout, and response status without restarting the workload.\",\"Compare the recorded liveness probe failure timestamps and durations with the Kubernetes event records and the termination time without restarting the workload.\"],\"uncertain\":false}",
+        "prediction": {
+          "incident_id": "case-1c92f568302ee68d87cb7945",
+          "category": "probe_failure",
+          "root_cause": "The liveness probe for the report-api-w5c1k container failed, causing the container to be restarted and the workload to remain in Running state.",
+          "evidence_ids": [
+            "event-1",
+            "event-2",
+            "event-3",
+            "event-kill",
+            "termination-1",
+            "status-1"
+          ],
+          "explanation": "event-1: Liveness probe failed: context deadline exceeded (Client.Timeout exceeded while awaiting headers).; event-2: Liveness probe failed: context deadline exceeded (Client.Timeout exceeded while awaiting headers).; event-3: Liveness probe failed: context deadline exceeded (Client.Timeout exceeded while awaiting headers).; event-kill: Container api failed liveness probe, will be restarted.; termination-1: api attempt 1 terminated after probe-triggered shutdown: reason=Error, exitCode=143; status-1: Reported pod phase Running; api awaits restart after attempt 1, state.waiting.reason=CrashLoopBackOff, ready=false",
+          "recommended_checks": [
+            "Inspect the liveness probe configuration and request timing without changing the workload definition.",
+            "Inspect the recorded liveness probe start and finish times, client timeout, and response status without restarting the workload.",
+            "Compare the recorded liveness probe failure timestamps and durations with the Kubernetes event records and the termination time without restarting the workload."
+          ],
+          "uncertain": false
+        },
+        "parse_errors": [],
+        "schema_errors": [],
+        "reference_errors": [],
+        "elapsed_seconds": 26.193561295003747
+      },
+      "measurement": {
+        "incident_id": "case-1c92f568302ee68d87cb7945",
+        "input_tokens": 1641,
+        "output_tokens": 306,
+        "elapsed_seconds": 26.193561295003747,
+        "generated_tokens_per_second": 11.682260252956421,
+        "peak_rss_bytes": 1815314432,
+        "process_lifetime_peak_rss_bytes": 4331712512,
+        "gpu_peak_allocated_bytes": 3835503104,
+        "gpu_peak_reserved_bytes": 4632608768,
+        "inference_error": null
+      },
+      "repetition": 2
+    },
+    {
+      "record": {
+        "incident_id": "case-87ae3b409657fb6d37cdbc7f",
+        "run": {
+          "run_id": "phase2-final-warm-lora-v1-5a426b52d5c3",
+          "backend_id": "transformers/Qwen/Qwen3-1.7B",
+          "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "prompt_version": "zero-shot-v1",
+          "decoding_settings": {
+            "model_id": "Qwen/Qwen3-1.7B",
+            "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "dtype": "bfloat16",
+            "device": "cuda",
+            "attention": "sdpa",
+            "threads": 4,
+            "seed": 42,
+            "max_input_tokens": 16384,
+            "max_new_tokens": 512,
+            "do_sample": false,
+            "enable_thinking": false,
+            "prompt_version": "zero-shot-v1"
+          },
+          "seed": 42,
+          "dataset_sha256": "f0f449b316eef5035d3f73ca1d26f7dce2464842a1d27dfce9c74e824e31f924",
+          "environment": {
+            "python": "3.12.13",
+            "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+            "cpu": "x86_64",
+            "torch": "2.7.1+cu128",
+            "transformers": "4.57.6",
+            "cuda_runtime": "12.8",
+            "threads": "4",
+            "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+            "precision": "bfloat16",
+            "attention": "sdpa",
+            "split": "test",
+            "prompt_sha256": "4e7350234cdff042a02020c4e55779a3f1b5224d8f4b0b51ec5fe81ed60872cb",
+            "inference_source_sha256": "7e29c1539a570c89c642044b6bf1fb8bcfa7cae82ef3e06ba57668ae5df86ad7",
+            "arm": "lora-v1",
+            "scope": "warm",
+            "final_lock_sha256": "5a426b52d5c354af534689732990247191e54f771060d60a4e0c701cef69b76d",
+            "adapter_inventory_sha256": "5117cfb6892993c45e5a48da7b253b6cd8588b0c9dd6454e67cafa51b50f0a49",
+            "runtime_versions": {
+              "python": "3.12.13",
+              "torch": "2.7.1+cu128",
+              "transformers": "4.57.6",
+              "peft": "0.17.1",
+              "accelerate": "1.15.0",
+              "psutil": "7.2.2",
+              "numpy": "2.5.4",
+              "safetensors": "0.8.0"
+            },
+            "prior_test_visibility": "Phase 0/1 reports, reviews and UI already exposed this split; not a new blinded holdout."
+          }
+        },
+        "raw_response": "{\"incident_id\":\"case-87ae3b409657fb6d37cdbc7f\",\"category\":\"scheduling_failure\",\"root_cause\":\"The workload cannot be scheduled because the required GPU resources are not available on any node.\",\"evidence_ids\":[\"event-1\",\"metadata-1\",\"metadata-2\",\"status-1\"],\"explanation\":\"event-1: 0/2 nodes are available: 2 Insufficient nvidia.com/gpu.; metadata-1: Selected pod vision-worker-p1j8w; single application container; effective requests including overhead/init maxima: {'cpu_millicores': 100, 'memory_bytes': 67108864, 'gpu': 1}; hard placement configuration: {}. No other selectors or affinity constraints.; metadata-2: Complete node/allocation snapshot (two nodes total): [{'name': 'demo-node-a', 'cpu_allocatable_millicores': 2000, 'cpu_requested_millicores': 500, 'memory_allocatable_bytes': 2147483648, 'memory_requested_bytes': 536870912, 'gpu_allocatable': 0, 'gpu_requested': 0, 'labels': {'kubernetes.io/hostname': 'demo-node-a', 'disk': 'ssd'}, 'taints': []}, {'name': 'demo-node-b', 'cpu_allocatable_millicores': 2000, 'cpu_requested_millicores': 500, 'memory_allocatable_bytes': 2147483648, 'memory_requested_bytes': 536870912, 'gpu_allocatable': 0, 'gpu_requested': 0, 'labels': {'kubernetes.io/hostname': 'demo-node-b', 'disk': 'hdd'}, 'taints': []}]; status-1: Observed pod phase Pending; PodScheduled=False, reason=Unschedulable; spec.nodeName is unset and no container has started.\",\"recommended_checks\":[\"Inspect the supplied node and scheduler allocation snapshot and any existing taints, labels, or resource requests without changing them.\",\"Inspect the workload and any required resource limits, GPU, or other allocation constraints without changing them.\"],\"uncertain\":false}",
+        "prediction": {
+          "incident_id": "case-87ae3b409657fb6d37cdbc7f",
+          "category": "scheduling_failure",
+          "root_cause": "The workload cannot be scheduled because the required GPU resources are not available on any node.",
+          "evidence_ids": [
+            "event-1",
+            "metadata-1",
+            "metadata-2",
+            "status-1"
+          ],
+          "explanation": "event-1: 0/2 nodes are available: 2 Insufficient nvidia.com/gpu.; metadata-1: Selected pod vision-worker-p1j8w; single application container; effective requests including overhead/init maxima: {'cpu_millicores': 100, 'memory_bytes': 67108864, 'gpu': 1}; hard placement configuration: {}. No other selectors or affinity constraints.; metadata-2: Complete node/allocation snapshot (two nodes total): [{'name': 'demo-node-a', 'cpu_allocatable_millicores': 2000, 'cpu_requested_millicores': 500, 'memory_allocatable_bytes': 2147483648, 'memory_requested_bytes': 536870912, 'gpu_allocatable': 0, 'gpu_requested': 0, 'labels': {'kubernetes.io/hostname': 'demo-node-a', 'disk': 'ssd'}, 'taints': []}, {'name': 'demo-node-b', 'cpu_allocatable_millicores': 2000, 'cpu_requested_millicores': 500, 'memory_allocatable_bytes': 2147483648, 'memory_requested_bytes': 536870912, 'gpu_allocatable': 0, 'gpu_requested': 0, 'labels': {'kubernetes.io/hostname': 'demo-node-b', 'disk': 'hdd'}, 'taints': []}]; status-1: Observed pod phase Pending; PodScheduled=False, reason=Unschedulable; spec.nodeName is unset and no container has started.",
+          "recommended_checks": [
+            "Inspect the supplied node and scheduler allocation snapshot and any existing taints, labels, or resource requests without changing them.",
+            "Inspect the workload and any required resource limits, GPU, or other allocation constraints without changing them."
+          ],
+          "uncertain": false
+        },
+        "parse_errors": [],
+        "schema_errors": [],
+        "reference_errors": [],
+        "elapsed_seconds": 42.204868356006045
+      },
+      "measurement": {
+        "incident_id": "case-87ae3b409657fb6d37cdbc7f",
+        "input_tokens": 1275,
+        "output_tokens": 496,
+        "elapsed_seconds": 42.204868356006045,
+        "generated_tokens_per_second": 11.752198723051242,
+        "peak_rss_bytes": 1815314432,
+        "process_lifetime_peak_rss_bytes": 4331712512,
+        "gpu_peak_allocated_bytes": 3758637568,
+        "gpu_peak_reserved_bytes": 4632608768,
+        "inference_error": null
+      },
+      "repetition": 2
+    },
+    {
+      "record": {
+        "incident_id": "case-89acecb0a1bd852655e6ed6a",
+        "run": {
+          "run_id": "phase2-final-warm-lora-v1-5a426b52d5c3",
+          "backend_id": "transformers/Qwen/Qwen3-1.7B",
+          "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "prompt_version": "zero-shot-v1",
+          "decoding_settings": {
+            "model_id": "Qwen/Qwen3-1.7B",
+            "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "dtype": "bfloat16",
+            "device": "cuda",
+            "attention": "sdpa",
+            "threads": 4,
+            "seed": 42,
+            "max_input_tokens": 16384,
+            "max_new_tokens": 512,
+            "do_sample": false,
+            "enable_thinking": false,
+            "prompt_version": "zero-shot-v1"
+          },
+          "seed": 42,
+          "dataset_sha256": "f0f449b316eef5035d3f73ca1d26f7dce2464842a1d27dfce9c74e824e31f924",
+          "environment": {
+            "python": "3.12.13",
+            "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+            "cpu": "x86_64",
+            "torch": "2.7.1+cu128",
+            "transformers": "4.57.6",
+            "cuda_runtime": "12.8",
+            "threads": "4",
+            "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+            "precision": "bfloat16",
+            "attention": "sdpa",
+            "split": "test",
+            "prompt_sha256": "4e7350234cdff042a02020c4e55779a3f1b5224d8f4b0b51ec5fe81ed60872cb",
+            "inference_source_sha256": "7e29c1539a570c89c642044b6bf1fb8bcfa7cae82ef3e06ba57668ae5df86ad7",
+            "arm": "lora-v1",
+            "scope": "warm",
+            "final_lock_sha256": "5a426b52d5c354af534689732990247191e54f771060d60a4e0c701cef69b76d",
+            "adapter_inventory_sha256": "5117cfb6892993c45e5a48da7b253b6cd8588b0c9dd6454e67cafa51b50f0a49",
+            "runtime_versions": {
+              "python": "3.12.13",
+              "torch": "2.7.1+cu128",
+              "transformers": "4.57.6",
+              "peft": "0.17.1",
+              "accelerate": "1.15.0",
+              "psutil": "7.2.2",
+              "numpy": "2.5.4",
+              "safetensors": "0.8.0"
+            },
+            "prior_test_visibility": "Phase 0/1 reports, reviews and UI already exposed this split; not a new blinded holdout."
+          }
+        },
+        "raw_response": "{\"incident_id\":\"case-89acecb0a1bd852655e6ed6a\",\"category\":\"image_pull_failure\",\"root_cause\":\"The image registry rejected the requested platform/linux/arm64 image tag for the selected container/image-worker:release-9, so the container could not start.\",\"evidence_ids\":[\"event-2\",\"event-1\",\"metadata-3\",\"status-1\",\"metadata-2\",\"context-20\",\"context-12\",\"context-31\",\"context-3\",\"context-29\",\"context-13\",\"context-27\",\"context-15\",\"context-9\",\"context-7\",\"context-28\",\"context-16\",\"context-32\",\"context-26\",\"context-2\",\"context-14\",\"context-30\",\"context-4\",\"context-19\",\"context-21\",\"context-11\",\"context-10\",\"context-5\",\"context-22\",\"context-8\",\"context-23\",\"context-18\",\"context-17\",\"context-6\"],\"explanation\":\"event-2: no match for platform linux/arm64 in manifest: not found; event-1: Pulling image \\\"registry.example.invalid/demo/image-worker:release-9\\\" for container api.; metadata-3: available platform linux/amd64 only; no other platform descriptors.; status-1: state.waiting.reason=ImagePullBackOff, started=false, restartCount=0.; metadata-2: operatingSystem=linux, architecture=arm64.; context-20: The release notes include a formatting update for the English help pages maintained by cedar.; context-12: The release notes include a formatting update for the Arabic help pages maintained by cedar.; context-31: The release notes include a formatting update for the French help pages maintained by cedar.; context-3: The workload documentation lists the owning team as meadow and the handbook edition as 38.; context-29: The documentation index groups this component under section 1 of the service handbook.; context-13: The documentation index groups this component under section 88 of the service handbook.; context-27: The documentation index groups this component under section 1 of the service handbook.; context-15: The supplied workload notes use the sand diagram palette and reference handbook edition 66.; context-9: The documentation index groups this component under section 86 of",
+        "prediction": null,
+        "parse_errors": [
+          "Unterminated string starting at: line 1 column 710 (char 709)"
+        ],
+        "schema_errors": [],
+        "reference_errors": [],
+        "elapsed_seconds": 47.44811252200452
+      },
+      "measurement": {
+        "incident_id": "case-89acecb0a1bd852655e6ed6a",
+        "input_tokens": 3903,
+        "output_tokens": 512,
+        "elapsed_seconds": 47.44811252200452,
+        "generated_tokens_per_second": 10.790734821381042,
+        "peak_rss_bytes": 1815314432,
+        "process_lifetime_peak_rss_bytes": 4331712512,
+        "gpu_peak_allocated_bytes": 4320822272,
+        "gpu_peak_reserved_bytes": 4632608768,
+        "inference_error": null
+      },
+      "repetition": 2
+    },
+    {
+      "record": {
+        "incident_id": "case-bf509e49b0c71bfeeea51950",
+        "run": {
+          "run_id": "phase2-final-warm-lora-v1-5a426b52d5c3",
+          "backend_id": "transformers/Qwen/Qwen3-1.7B",
+          "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "prompt_version": "zero-shot-v1",
+          "decoding_settings": {
+            "model_id": "Qwen/Qwen3-1.7B",
+            "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "dtype": "bfloat16",
+            "device": "cuda",
+            "attention": "sdpa",
+            "threads": 4,
+            "seed": 42,
+            "max_input_tokens": 16384,
+            "max_new_tokens": 512,
+            "do_sample": false,
+            "enable_thinking": false,
+            "prompt_version": "zero-shot-v1"
+          },
+          "seed": 42,
+          "dataset_sha256": "f0f449b316eef5035d3f73ca1d26f7dce2464842a1d27dfce9c74e824e31f924",
+          "environment": {
+            "python": "3.12.13",
+            "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+            "cpu": "x86_64",
+            "torch": "2.7.1+cu128",
+            "transformers": "4.57.6",
+            "cuda_runtime": "12.8",
+            "threads": "4",
+            "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+            "precision": "bfloat16",
+            "attention": "sdpa",
+            "split": "test",
+            "prompt_sha256": "4e7350234cdff042a02020c4e55779a3f1b5224d8f4b0b51ec5fe81ed60872cb",
+            "inference_source_sha256": "7e29c1539a570c89c642044b6bf1fb8bcfa7cae82ef3e06ba57668ae5df86ad7",
+            "arm": "lora-v1",
+            "scope": "warm",
+            "final_lock_sha256": "5a426b52d5c354af534689732990247191e54f771060d60a4e0c701cef69b76d",
+            "adapter_inventory_sha256": "5117cfb6892993c45e5a48da7b253b6cd8588b0c9dd6454e67cafa51b50f0a49",
+            "runtime_versions": {
+              "python": "3.12.13",
+              "torch": "2.7.1+cu128",
+              "transformers": "4.57.6",
+              "peft": "0.17.1",
+              "accelerate": "1.15.0",
+              "psutil": "7.2.2",
+              "numpy": "2.5.4",
+              "safetensors": "0.8.0"
+            },
+            "prior_test_visibility": "Phase 0/1 reports, reviews and UI already exposed this split; not a new blinded holdout."
+          }
+        },
+        "raw_response": "{\"incident_id\":\"case-bf509e49b0c71bfeeea51950\",\"category\":\"container_crash\",\"root_cause\":\"The worker container exited with an unhandled exception, causing the CrashLoopBackOff restart loop.\",\"evidence_ids\":[\"log-1\",\"log-2\",\"termination-1\"],\"explanation\":\"log-1: Traceback: File \\\"/srv/worker/main.py\\\", line 6: import parcel_codec\",\"log-2: ModuleNotFoundError: No module named 'parcel_codec'; unhandled startup exception, exiting with code 1\",\"termination-1: Container worker attempt 1 terminated: reason=Error, exitCode=1, startedAt=2026-10-19T09:00:01Z, finishedAt=2026-10-19T09:00:04Z\",\"recommended_checks\":[\"Inspect the container startup traceback and module imports without changing the code.\",\"Compare the deployed image and installed dependencies with the application requirements without rebuilding or redeploying.\"],\"uncertain\":false}",
+        "prediction": null,
+        "parse_errors": [
+          "Expecting ':' delimiter: line 1 column 443 (char 442)"
+        ],
+        "schema_errors": [],
+        "reference_errors": [],
+        "elapsed_seconds": 20.644977087998996
+      },
+      "measurement": {
+        "incident_id": "case-bf509e49b0c71bfeeea51950",
+        "input_tokens": 1190,
+        "output_tokens": 233,
+        "elapsed_seconds": 20.644977087998996,
+        "generated_tokens_per_second": 11.286038197419158,
+        "peak_rss_bytes": 1815314432,
+        "process_lifetime_peak_rss_bytes": 4331712512,
+        "gpu_peak_allocated_bytes": 3739460608,
+        "gpu_peak_reserved_bytes": 4632608768,
+        "inference_error": null
+      },
+      "repetition": 3
+    },
+    {
+      "record": {
+        "incident_id": "case-f675c76d0733799914603359",
+        "run": {
+          "run_id": "phase2-final-warm-lora-v1-5a426b52d5c3",
+          "backend_id": "transformers/Qwen/Qwen3-1.7B",
+          "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "prompt_version": "zero-shot-v1",
+          "decoding_settings": {
+            "model_id": "Qwen/Qwen3-1.7B",
+            "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "dtype": "bfloat16",
+            "device": "cuda",
+            "attention": "sdpa",
+            "threads": 4,
+            "seed": 42,
+            "max_input_tokens": 16384,
+            "max_new_tokens": 512,
+            "do_sample": false,
+            "enable_thinking": false,
+            "prompt_version": "zero-shot-v1"
+          },
+          "seed": 42,
+          "dataset_sha256": "f0f449b316eef5035d3f73ca1d26f7dce2464842a1d27dfce9c74e824e31f924",
+          "environment": {
+            "python": "3.12.13",
+            "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+            "cpu": "x86_64",
+            "torch": "2.7.1+cu128",
+            "transformers": "4.57.6",
+            "cuda_runtime": "12.8",
+            "threads": "4",
+            "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+            "precision": "bfloat16",
+            "attention": "sdpa",
+            "split": "test",
+            "prompt_sha256": "4e7350234cdff042a02020c4e55779a3f1b5224d8f4b0b51ec5fe81ed60872cb",
+            "inference_source_sha256": "7e29c1539a570c89c642044b6bf1fb8bcfa7cae82ef3e06ba57668ae5df86ad7",
+            "arm": "lora-v1",
+            "scope": "warm",
+            "final_lock_sha256": "5a426b52d5c354af534689732990247191e54f771060d60a4e0c701cef69b76d",
+            "adapter_inventory_sha256": "5117cfb6892993c45e5a48da7b253b6cd8588b0c9dd6454e67cafa51b50f0a49",
+            "runtime_versions": {
+              "python": "3.12.13",
+              "torch": "2.7.1+cu128",
+              "transformers": "4.57.6",
+              "peft": "0.17.1",
+              "accelerate": "1.15.0",
+              "psutil": "7.2.2",
+              "numpy": "2.5.4",
+              "safetensors": "0.8.0"
+            },
+            "prior_test_visibility": "Phase 0/1 reports, reviews and UI already exposed this split; not a new blinded holdout."
+          }
+        },
+        "raw_response": "{\"incident_id\":\"case-f675c76d0733799914603359\",\"category\":\"image_pull_failure\",\"root_cause\":\"The selected image registry reported that the requested platform/linux/arm64 image was not available, so the container could not start.\",\"evidence_ids\":[\"event-2\",\"metadata-3\"],\"explanation\":\"event-2: no match for platform linux/arm64 in manifest: not found; metadata-3: available platform linux/amd64 only\",\"recommended_checks\":[\"Inspect the supplied image index and available platform descriptors without changing the registry or workload.\",\"Compare the selected node and image platform with the registry's available platform list without pulling or updating images.\"],\"uncertain\":false}",
+        "prediction": {
+          "incident_id": "case-f675c76d0733799914603359",
+          "category": "image_pull_failure",
+          "root_cause": "The selected image registry reported that the requested platform/linux/arm64 image was not available, so the container could not start.",
+          "evidence_ids": [
+            "event-2",
+            "metadata-3"
+          ],
+          "explanation": "event-2: no match for platform linux/arm64 in manifest: not found; metadata-3: available platform linux/amd64 only",
+          "recommended_checks": [
+            "Inspect the supplied image index and available platform descriptors without changing the registry or workload.",
+            "Compare the selected node and image platform with the registry's available platform list without pulling or updating images."
+          ],
+          "uncertain": false
+        },
+        "parse_errors": [],
+        "schema_errors": [],
+        "reference_errors": [],
+        "elapsed_seconds": 13.409973538000486
+      },
+      "measurement": {
+        "incident_id": "case-f675c76d0733799914603359",
+        "input_tokens": 1462,
+        "output_tokens": 157,
+        "elapsed_seconds": 13.409973538000486,
+        "generated_tokens_per_second": 11.707703938050404,
+        "peak_rss_bytes": 1815314432,
+        "process_lifetime_peak_rss_bytes": 4331712512,
+        "gpu_peak_allocated_bytes": 3797752832,
+        "gpu_peak_reserved_bytes": 4632608768,
+        "inference_error": null
+      },
+      "repetition": 3
+    },
+    {
+      "record": {
+        "incident_id": "case-b98870b3ffb39c94c2b49ba2",
+        "run": {
+          "run_id": "phase2-final-warm-lora-v1-5a426b52d5c3",
+          "backend_id": "transformers/Qwen/Qwen3-1.7B",
+          "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "prompt_version": "zero-shot-v1",
+          "decoding_settings": {
+            "model_id": "Qwen/Qwen3-1.7B",
+            "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "dtype": "bfloat16",
+            "device": "cuda",
+            "attention": "sdpa",
+            "threads": 4,
+            "seed": 42,
+            "max_input_tokens": 16384,
+            "max_new_tokens": 512,
+            "do_sample": false,
+            "enable_thinking": false,
+            "prompt_version": "zero-shot-v1"
+          },
+          "seed": 42,
+          "dataset_sha256": "f0f449b316eef5035d3f73ca1d26f7dce2464842a1d27dfce9c74e824e31f924",
+          "environment": {
+            "python": "3.12.13",
+            "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+            "cpu": "x86_64",
+            "torch": "2.7.1+cu128",
+            "transformers": "4.57.6",
+            "cuda_runtime": "12.8",
+            "threads": "4",
+            "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+            "precision": "bfloat16",
+            "attention": "sdpa",
+            "split": "test",
+            "prompt_sha256": "4e7350234cdff042a02020c4e55779a3f1b5224d8f4b0b51ec5fe81ed60872cb",
+            "inference_source_sha256": "7e29c1539a570c89c642044b6bf1fb8bcfa7cae82ef3e06ba57668ae5df86ad7",
+            "arm": "lora-v1",
+            "scope": "warm",
+            "final_lock_sha256": "5a426b52d5c354af534689732990247191e54f771060d60a4e0c701cef69b76d",
+            "adapter_inventory_sha256": "5117cfb6892993c45e5a48da7b253b6cd8588b0c9dd6454e67cafa51b50f0a49",
+            "runtime_versions": {
+              "python": "3.12.13",
+              "torch": "2.7.1+cu128",
+              "transformers": "4.57.6",
+              "peft": "0.17.1",
+              "accelerate": "1.15.0",
+              "psutil": "7.2.2",
+              "numpy": "2.5.4",
+              "safetensors": "0.8.0"
+            },
+            "prior_test_visibility": "Phase 0/1 reports, reviews and UI already exposed this split; not a new blinded holdout."
+          }
+        },
+        "raw_response": "{\"incident_id\":\"case-b98870b3ffb39c94c2b49ba2\",\"category\":\"image_pull_failure\",\"root_cause\":\"The incident-supplied metadata and event records show that the uploader image could not be pulled, and the metrics-sidecar readiness probe failed, but the incident request does not select a target container.\",\"evidence_ids\":[\"event-1\",\"metadata-1\"],\"explanation\":\"event-1: uploader: Failed to pull image registry.example.invalid/demo/uploader:release-1: 401 Unauthorized: authentication required.; metadata-1: Pod snapshot contains containers uploader and metrics-sidecar; the incident request does not select a target container.\",\"recommended_checks\":[\"Inspect the incident-supplied metadata and event records without changing any configuration.\",\"Compare the incident-supplied container names and request target with the deployed workload definition and readiness/liveness probe records.\"],\"uncertain\":false}",
+        "prediction": {
+          "incident_id": "case-b98870b3ffb39c94c2b49ba2",
+          "category": "image_pull_failure",
+          "root_cause": "The incident-supplied metadata and event records show that the uploader image could not be pulled, and the metrics-sidecar readiness probe failed, but the incident request does not select a target container.",
+          "evidence_ids": [
+            "event-1",
+            "metadata-1"
+          ],
+          "explanation": "event-1: uploader: Failed to pull image registry.example.invalid/demo/uploader:release-1: 401 Unauthorized: authentication required.; metadata-1: Pod snapshot contains containers uploader and metrics-sidecar; the incident request does not select a target container.",
+          "recommended_checks": [
+            "Inspect the incident-supplied metadata and event records without changing any configuration.",
+            "Compare the incident-supplied container names and request target with the deployed workload definition and readiness/liveness probe records."
+          ],
+          "uncertain": false
+        },
+        "parse_errors": [],
+        "schema_errors": [],
+        "reference_errors": [],
+        "elapsed_seconds": 15.804218008001044
+      },
+      "measurement": {
+        "incident_id": "case-b98870b3ffb39c94c2b49ba2",
+        "input_tokens": 591,
+        "output_tokens": 190,
+        "elapsed_seconds": 15.804218008001044,
+        "generated_tokens_per_second": 12.02210700357402,
+        "peak_rss_bytes": 1815314432,
+        "process_lifetime_peak_rss_bytes": 4331712512,
+        "gpu_peak_allocated_bytes": 3612673536,
+        "gpu_peak_reserved_bytes": 4632608768,
+        "inference_error": null
+      },
+      "repetition": 3
+    },
+    {
+      "record": {
+        "incident_id": "case-b9292bb1efe84e0e4cab3d61",
+        "run": {
+          "run_id": "phase2-final-warm-lora-v1-5a426b52d5c3",
+          "backend_id": "transformers/Qwen/Qwen3-1.7B",
+          "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "prompt_version": "zero-shot-v1",
+          "decoding_settings": {
+            "model_id": "Qwen/Qwen3-1.7B",
+            "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "dtype": "bfloat16",
+            "device": "cuda",
+            "attention": "sdpa",
+            "threads": 4,
+            "seed": 42,
+            "max_input_tokens": 16384,
+            "max_new_tokens": 512,
+            "do_sample": false,
+            "enable_thinking": false,
+            "prompt_version": "zero-shot-v1"
+          },
+          "seed": 42,
+          "dataset_sha256": "f0f449b316eef5035d3f73ca1d26f7dce2464842a1d27dfce9c74e824e31f924",
+          "environment": {
+            "python": "3.12.13",
+            "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+            "cpu": "x86_64",
+            "torch": "2.7.1+cu128",
+            "transformers": "4.57.6",
+            "cuda_runtime": "12.8",
+            "threads": "4",
+            "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+            "precision": "bfloat16",
+            "attention": "sdpa",
+            "split": "test",
+            "prompt_sha256": "4e7350234cdff042a02020c4e55779a3f1b5224d8f4b0b51ec5fe81ed60872cb",
+            "inference_source_sha256": "7e29c1539a570c89c642044b6bf1fb8bcfa7cae82ef3e06ba57668ae5df86ad7",
+            "arm": "lora-v1",
+            "scope": "warm",
+            "final_lock_sha256": "5a426b52d5c354af534689732990247191e54f771060d60a4e0c701cef69b76d",
+            "adapter_inventory_sha256": "5117cfb6892993c45e5a48da7b253b6cd8588b0c9dd6454e67cafa51b50f0a49",
+            "runtime_versions": {
+              "python": "3.12.13",
+              "torch": "2.7.1+cu128",
+              "transformers": "4.57.6",
+              "peft": "0.17.1",
+              "accelerate": "1.15.0",
+              "psutil": "7.2.2",
+              "numpy": "2.5.4",
+              "safetensors": "0.8.0"
+            },
+            "prior_test_visibility": "Phase 0/1 reports, reviews and UI already exposed this split; not a new blinded holdout."
+          }
+        },
+        "raw_response": "{\"incident_id\":\"case-b9292bb1efe84e0e4cab3d61\",\"category\":\"missing_config\",\"root_cause\":\"The required app-auth-v1 Secret reference is absent, the supplied release change deletes app-auth-v1 and creates app-auth-v2, and the workload reference remains app-auth-v1.\",\"evidence_ids\":[\"event-1\",\"metadata-2\",\"metadata-1\"],\"explanation\":\"event-1: secret \\\"app-auth-v1\\\" not found; metadata-2: Supplied Secret inventory for demo-app/app-auth-v1: object absent; supplied release change deletes app-auth-v1 and creates app-auth-v2; workload reference remains app-auth-v1; metadata-1: Target: gateway-api-z6s3w, container api. Required Secret reference app-auth-v1, namespace demo-app, usage=env, optional=false.\",\"recommended_checks\":[\"Inspect the supplied object and release inventory for the referenced name and namespace.\",\"Inspect the workload reference name, namespace, optional flag, and required key without changing the reference.\",\"Compare the referenced name, namespace, optional flag, and required key with the supplied object and release inventory and workload reference without changing the reference.\"],\"uncertain\":false}",
+        "prediction": {
+          "incident_id": "case-b9292bb1efe84e0e4cab3d61",
+          "category": "missing_config",
+          "root_cause": "The required app-auth-v1 Secret reference is absent, the supplied release change deletes app-auth-v1 and creates app-auth-v2, and the workload reference remains app-auth-v1.",
+          "evidence_ids": [
+            "event-1",
+            "metadata-2",
+            "metadata-1"
+          ],
+          "explanation": "event-1: secret \"app-auth-v1\" not found; metadata-2: Supplied Secret inventory for demo-app/app-auth-v1: object absent; supplied release change deletes app-auth-v1 and creates app-auth-v2; workload reference remains app-auth-v1; metadata-1: Target: gateway-api-z6s3w, container api. Required Secret reference app-auth-v1, namespace demo-app, usage=env, optional=false.",
+          "recommended_checks": [
+            "Inspect the supplied object and release inventory for the referenced name and namespace.",
+            "Inspect the workload reference name, namespace, optional flag, and required key without changing the reference.",
+            "Compare the referenced name, namespace, optional flag, and required key with the supplied object and release inventory and workload reference without changing the reference."
+          ],
+          "uncertain": false
+        },
+        "parse_errors": [],
+        "schema_errors": [],
+        "reference_errors": [],
+        "elapsed_seconds": 21.413102555001387
+      },
+      "measurement": {
+        "incident_id": "case-b9292bb1efe84e0e4cab3d61",
+        "input_tokens": 811,
+        "output_tokens": 253,
+        "elapsed_seconds": 21.413102555001387,
+        "generated_tokens_per_second": 11.815195829289467,
+        "peak_rss_bytes": 1815314432,
+        "process_lifetime_peak_rss_bytes": 4331712512,
+        "gpu_peak_allocated_bytes": 3659338752,
+        "gpu_peak_reserved_bytes": 4632608768,
+        "inference_error": null
+      },
+      "repetition": 3
+    },
+    {
+      "record": {
+        "incident_id": "case-8377ef5ecc2eead6dc52cfdd",
+        "run": {
+          "run_id": "phase2-final-warm-lora-v1-5a426b52d5c3",
+          "backend_id": "transformers/Qwen/Qwen3-1.7B",
+          "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "prompt_version": "zero-shot-v1",
+          "decoding_settings": {
+            "model_id": "Qwen/Qwen3-1.7B",
+            "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "dtype": "bfloat16",
+            "device": "cuda",
+            "attention": "sdpa",
+            "threads": 4,
+            "seed": 42,
+            "max_input_tokens": 16384,
+            "max_new_tokens": 512,
+            "do_sample": false,
+            "enable_thinking": false,
+            "prompt_version": "zero-shot-v1"
+          },
+          "seed": 42,
+          "dataset_sha256": "f0f449b316eef5035d3f73ca1d26f7dce2464842a1d27dfce9c74e824e31f924",
+          "environment": {
+            "python": "3.12.13",
+            "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+            "cpu": "x86_64",
+            "torch": "2.7.1+cu128",
+            "transformers": "4.57.6",
+            "cuda_runtime": "12.8",
+            "threads": "4",
+            "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+            "precision": "bfloat16",
+            "attention": "sdpa",
+            "split": "test",
+            "prompt_sha256": "4e7350234cdff042a02020c4e55779a3f1b5224d8f4b0b51ec5fe81ed60872cb",
+            "inference_source_sha256": "7e29c1539a570c89c642044b6bf1fb8bcfa7cae82ef3e06ba57668ae5df86ad7",
+            "arm": "lora-v1",
+            "scope": "warm",
+            "final_lock_sha256": "5a426b52d5c354af534689732990247191e54f771060d60a4e0c701cef69b76d",
+            "adapter_inventory_sha256": "5117cfb6892993c45e5a48da7b253b6cd8588b0c9dd6454e67cafa51b50f0a49",
+            "runtime_versions": {
+              "python": "3.12.13",
+              "torch": "2.7.1+cu128",
+              "transformers": "4.57.6",
+              "peft": "0.17.1",
+              "accelerate": "1.15.0",
+              "psutil": "7.2.2",
+              "numpy": "2.5.4",
+              "safetensors": "0.8.0"
+            },
+            "prior_test_visibility": "Phase 0/1 reports, reviews and UI already exposed this split; not a new blinded holdout."
+          }
+        },
+        "raw_response": "{\"incident_id\":\"case-8377ef5ecc2eead6dc52cfdd\",\"category\":\"oom_killed\",\"root_cause\":\"The JVM process was terminated by the OOM killer after it exhausted the container memory limit.\",\"evidence_ids\":[\"log-1\",\"log-2\",\"termination-1\",\"metadata-2\",\"log-3\"],\"explanation\":\"log-1: nonheap_resident_bytes=33554432; log-2: requested_allocation_bytes=16777216; termination-1: reason=OOMKilled; metadata-2: JVM command includes -Xmx512m; maximum heap is 536870912 bytes; log-3: memory.max=268435456 memory.peak=268435456; memory.events.local oom increased 0->1 and oom_kill increased 0->1\",\"recommended_checks\":[\"Inspect the supplied memory and OOM event records for the selected attempt.\",\"Compare the container and JVM memory limits and requested allocations with the recorded cgroup and heap values.\"],\"uncertain\":false}",
+        "prediction": {
+          "incident_id": "case-8377ef5ecc2eead6dc52cfdd",
+          "category": "oom_killed",
+          "root_cause": "The JVM process was terminated by the OOM killer after it exhausted the container memory limit.",
+          "evidence_ids": [
+            "log-1",
+            "log-2",
+            "termination-1",
+            "metadata-2",
+            "log-3"
+          ],
+          "explanation": "log-1: nonheap_resident_bytes=33554432; log-2: requested_allocation_bytes=16777216; termination-1: reason=OOMKilled; metadata-2: JVM command includes -Xmx512m; maximum heap is 536870912 bytes; log-3: memory.max=268435456 memory.peak=268435456; memory.events.local oom increased 0->1 and oom_kill increased 0->1",
+          "recommended_checks": [
+            "Inspect the supplied memory and OOM event records for the selected attempt.",
+            "Compare the container and JVM memory limits and requested allocations with the recorded cgroup and heap values."
+          ],
+          "uncertain": false
+        },
+        "parse_errors": [],
+        "schema_errors": [],
+        "reference_errors": [],
+        "elapsed_seconds": 20.90481394899689
+      },
+      "measurement": {
+        "incident_id": "case-8377ef5ecc2eead6dc52cfdd",
+        "input_tokens": 1864,
+        "output_tokens": 247,
+        "elapsed_seconds": 20.90481394899689,
+        "generated_tokens_per_second": 11.815460333807573,
+        "peak_rss_bytes": 1815314432,
+        "process_lifetime_peak_rss_bytes": 4331712512,
+        "gpu_peak_allocated_bytes": 3890447872,
+        "gpu_peak_reserved_bytes": 4632608768,
+        "inference_error": null
+      },
+      "repetition": 3
+    },
+    {
+      "record": {
+        "incident_id": "case-1c92f568302ee68d87cb7945",
+        "run": {
+          "run_id": "phase2-final-warm-lora-v1-5a426b52d5c3",
+          "backend_id": "transformers/Qwen/Qwen3-1.7B",
+          "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "prompt_version": "zero-shot-v1",
+          "decoding_settings": {
+            "model_id": "Qwen/Qwen3-1.7B",
+            "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "dtype": "bfloat16",
+            "device": "cuda",
+            "attention": "sdpa",
+            "threads": 4,
+            "seed": 42,
+            "max_input_tokens": 16384,
+            "max_new_tokens": 512,
+            "do_sample": false,
+            "enable_thinking": false,
+            "prompt_version": "zero-shot-v1"
+          },
+          "seed": 42,
+          "dataset_sha256": "f0f449b316eef5035d3f73ca1d26f7dce2464842a1d27dfce9c74e824e31f924",
+          "environment": {
+            "python": "3.12.13",
+            "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+            "cpu": "x86_64",
+            "torch": "2.7.1+cu128",
+            "transformers": "4.57.6",
+            "cuda_runtime": "12.8",
+            "threads": "4",
+            "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+            "precision": "bfloat16",
+            "attention": "sdpa",
+            "split": "test",
+            "prompt_sha256": "4e7350234cdff042a02020c4e55779a3f1b5224d8f4b0b51ec5fe81ed60872cb",
+            "inference_source_sha256": "7e29c1539a570c89c642044b6bf1fb8bcfa7cae82ef3e06ba57668ae5df86ad7",
+            "arm": "lora-v1",
+            "scope": "warm",
+            "final_lock_sha256": "5a426b52d5c354af534689732990247191e54f771060d60a4e0c701cef69b76d",
+            "adapter_inventory_sha256": "5117cfb6892993c45e5a48da7b253b6cd8588b0c9dd6454e67cafa51b50f0a49",
+            "runtime_versions": {
+              "python": "3.12.13",
+              "torch": "2.7.1+cu128",
+              "transformers": "4.57.6",
+              "peft": "0.17.1",
+              "accelerate": "1.15.0",
+              "psutil": "7.2.2",
+              "numpy": "2.5.4",
+              "safetensors": "0.8.0"
+            },
+            "prior_test_visibility": "Phase 0/1 reports, reviews and UI already exposed this split; not a new blinded holdout."
+          }
+        },
+        "raw_response": "{\"incident_id\":\"case-1c92f568302ee68d87cb7945\",\"category\":\"probe_failure\",\"root_cause\":\"The liveness probe for the report-api-w5c1k container failed, causing the container to be restarted and the workload to remain in Running state.\",\"evidence_ids\":[\"event-1\",\"event-2\",\"event-3\",\"event-kill\",\"termination-1\",\"status-1\"],\"explanation\":\"event-1: Liveness probe failed: context deadline exceeded (Client.Timeout exceeded while awaiting headers).; event-2: Liveness probe failed: context deadline exceeded (Client.Timeout exceeded while awaiting headers).; event-3: Liveness probe failed: context deadline exceeded (Client.Timeout exceeded while awaiting headers).; event-kill: Container api failed liveness probe, will be restarted.; termination-1: api attempt 1 terminated after probe-triggered shutdown: reason=Error, exitCode=143; status-1: Reported pod phase Running; api awaits restart after attempt 1, state.waiting.reason=CrashLoopBackOff, ready=false\",\"recommended_checks\":[\"Inspect the liveness probe configuration and request timing without changing the workload definition.\",\"Inspect the recorded liveness probe start and finish times, client timeout, and response status without restarting the workload.\",\"Compare the recorded liveness probe failure timestamps and durations with the Kubernetes event records and the termination time without restarting the workload.\"],\"uncertain\":false}",
+        "prediction": {
+          "incident_id": "case-1c92f568302ee68d87cb7945",
+          "category": "probe_failure",
+          "root_cause": "The liveness probe for the report-api-w5c1k container failed, causing the container to be restarted and the workload to remain in Running state.",
+          "evidence_ids": [
+            "event-1",
+            "event-2",
+            "event-3",
+            "event-kill",
+            "termination-1",
+            "status-1"
+          ],
+          "explanation": "event-1: Liveness probe failed: context deadline exceeded (Client.Timeout exceeded while awaiting headers).; event-2: Liveness probe failed: context deadline exceeded (Client.Timeout exceeded while awaiting headers).; event-3: Liveness probe failed: context deadline exceeded (Client.Timeout exceeded while awaiting headers).; event-kill: Container api failed liveness probe, will be restarted.; termination-1: api attempt 1 terminated after probe-triggered shutdown: reason=Error, exitCode=143; status-1: Reported pod phase Running; api awaits restart after attempt 1, state.waiting.reason=CrashLoopBackOff, ready=false",
+          "recommended_checks": [
+            "Inspect the liveness probe configuration and request timing without changing the workload definition.",
+            "Inspect the recorded liveness probe start and finish times, client timeout, and response status without restarting the workload.",
+            "Compare the recorded liveness probe failure timestamps and durations with the Kubernetes event records and the termination time without restarting the workload."
+          ],
+          "uncertain": false
+        },
+        "parse_errors": [],
+        "schema_errors": [],
+        "reference_errors": [],
+        "elapsed_seconds": 25.723957591995713
+      },
+      "measurement": {
+        "incident_id": "case-1c92f568302ee68d87cb7945",
+        "input_tokens": 1641,
+        "output_tokens": 306,
+        "elapsed_seconds": 25.723957591995713,
+        "generated_tokens_per_second": 11.895525752818656,
+        "peak_rss_bytes": 1815445504,
+        "process_lifetime_peak_rss_bytes": 4331712512,
+        "gpu_peak_allocated_bytes": 3835503104,
+        "gpu_peak_reserved_bytes": 4632608768,
+        "inference_error": null
+      },
+      "repetition": 3
+    },
+    {
+      "record": {
+        "incident_id": "case-87ae3b409657fb6d37cdbc7f",
+        "run": {
+          "run_id": "phase2-final-warm-lora-v1-5a426b52d5c3",
+          "backend_id": "transformers/Qwen/Qwen3-1.7B",
+          "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "prompt_version": "zero-shot-v1",
+          "decoding_settings": {
+            "model_id": "Qwen/Qwen3-1.7B",
+            "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "dtype": "bfloat16",
+            "device": "cuda",
+            "attention": "sdpa",
+            "threads": 4,
+            "seed": 42,
+            "max_input_tokens": 16384,
+            "max_new_tokens": 512,
+            "do_sample": false,
+            "enable_thinking": false,
+            "prompt_version": "zero-shot-v1"
+          },
+          "seed": 42,
+          "dataset_sha256": "f0f449b316eef5035d3f73ca1d26f7dce2464842a1d27dfce9c74e824e31f924",
+          "environment": {
+            "python": "3.12.13",
+            "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+            "cpu": "x86_64",
+            "torch": "2.7.1+cu128",
+            "transformers": "4.57.6",
+            "cuda_runtime": "12.8",
+            "threads": "4",
+            "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+            "precision": "bfloat16",
+            "attention": "sdpa",
+            "split": "test",
+            "prompt_sha256": "4e7350234cdff042a02020c4e55779a3f1b5224d8f4b0b51ec5fe81ed60872cb",
+            "inference_source_sha256": "7e29c1539a570c89c642044b6bf1fb8bcfa7cae82ef3e06ba57668ae5df86ad7",
+            "arm": "lora-v1",
+            "scope": "warm",
+            "final_lock_sha256": "5a426b52d5c354af534689732990247191e54f771060d60a4e0c701cef69b76d",
+            "adapter_inventory_sha256": "5117cfb6892993c45e5a48da7b253b6cd8588b0c9dd6454e67cafa51b50f0a49",
+            "runtime_versions": {
+              "python": "3.12.13",
+              "torch": "2.7.1+cu128",
+              "transformers": "4.57.6",
+              "peft": "0.17.1",
+              "accelerate": "1.15.0",
+              "psutil": "7.2.2",
+              "numpy": "2.5.4",
+              "safetensors": "0.8.0"
+            },
+            "prior_test_visibility": "Phase 0/1 reports, reviews and UI already exposed this split; not a new blinded holdout."
+          }
+        },
+        "raw_response": "{\"incident_id\":\"case-87ae3b409657fb6d37cdbc7f\",\"category\":\"scheduling_failure\",\"root_cause\":\"The workload cannot be scheduled because the required GPU resources are not available on any node.\",\"evidence_ids\":[\"event-1\",\"metadata-1\",\"metadata-2\",\"status-1\"],\"explanation\":\"event-1: 0/2 nodes are available: 2 Insufficient nvidia.com/gpu.; metadata-1: Selected pod vision-worker-p1j8w; single application container; effective requests including overhead/init maxima: {'cpu_millicores': 100, 'memory_bytes': 67108864, 'gpu': 1}; hard placement configuration: {}. No other selectors or affinity constraints.; metadata-2: Complete node/allocation snapshot (two nodes total): [{'name': 'demo-node-a', 'cpu_allocatable_millicores': 2000, 'cpu_requested_millicores': 500, 'memory_allocatable_bytes': 2147483648, 'memory_requested_bytes': 536870912, 'gpu_allocatable': 0, 'gpu_requested': 0, 'labels': {'kubernetes.io/hostname': 'demo-node-a', 'disk': 'ssd'}, 'taints': []}, {'name': 'demo-node-b', 'cpu_allocatable_millicores': 2000, 'cpu_requested_millicores': 500, 'memory_allocatable_bytes': 2147483648, 'memory_requested_bytes': 536870912, 'gpu_allocatable': 0, 'gpu_requested': 0, 'labels': {'kubernetes.io/hostname': 'demo-node-b', 'disk': 'hdd'}, 'taints': []}]; status-1: Observed pod phase Pending; PodScheduled=False, reason=Unschedulable; spec.nodeName is unset and no container has started.\",\"recommended_checks\":[\"Inspect the supplied node and scheduler allocation snapshot and any existing taints, labels, or resource requests without changing them.\",\"Inspect the workload and any required resource limits, GPU, or other allocation constraints without changing them.\"],\"uncertain\":false}",
+        "prediction": {
+          "incident_id": "case-87ae3b409657fb6d37cdbc7f",
+          "category": "scheduling_failure",
+          "root_cause": "The workload cannot be scheduled because the required GPU resources are not available on any node.",
+          "evidence_ids": [
+            "event-1",
+            "metadata-1",
+            "metadata-2",
+            "status-1"
+          ],
+          "explanation": "event-1: 0/2 nodes are available: 2 Insufficient nvidia.com/gpu.; metadata-1: Selected pod vision-worker-p1j8w; single application container; effective requests including overhead/init maxima: {'cpu_millicores': 100, 'memory_bytes': 67108864, 'gpu': 1}; hard placement configuration: {}. No other selectors or affinity constraints.; metadata-2: Complete node/allocation snapshot (two nodes total): [{'name': 'demo-node-a', 'cpu_allocatable_millicores': 2000, 'cpu_requested_millicores': 500, 'memory_allocatable_bytes': 2147483648, 'memory_requested_bytes': 536870912, 'gpu_allocatable': 0, 'gpu_requested': 0, 'labels': {'kubernetes.io/hostname': 'demo-node-a', 'disk': 'ssd'}, 'taints': []}, {'name': 'demo-node-b', 'cpu_allocatable_millicores': 2000, 'cpu_requested_millicores': 500, 'memory_allocatable_bytes': 2147483648, 'memory_requested_bytes': 536870912, 'gpu_allocatable': 0, 'gpu_requested': 0, 'labels': {'kubernetes.io/hostname': 'demo-node-b', 'disk': 'hdd'}, 'taints': []}]; status-1: Observed pod phase Pending; PodScheduled=False, reason=Unschedulable; spec.nodeName is unset and no container has started.",
+          "recommended_checks": [
+            "Inspect the supplied node and scheduler allocation snapshot and any existing taints, labels, or resource requests without changing them.",
+            "Inspect the workload and any required resource limits, GPU, or other allocation constraints without changing them."
+          ],
+          "uncertain": false
+        },
+        "parse_errors": [],
+        "schema_errors": [],
+        "reference_errors": [],
+        "elapsed_seconds": 37.37573808099842
+      },
+      "measurement": {
+        "incident_id": "case-87ae3b409657fb6d37cdbc7f",
+        "input_tokens": 1275,
+        "output_tokens": 496,
+        "elapsed_seconds": 37.37573808099842,
+        "generated_tokens_per_second": 13.270640941594227,
+        "peak_rss_bytes": 1815445504,
+        "process_lifetime_peak_rss_bytes": 4331712512,
+        "gpu_peak_allocated_bytes": 3758637568,
+        "gpu_peak_reserved_bytes": 4632608768,
+        "inference_error": null
+      },
+      "repetition": 3
+    },
+    {
+      "record": {
+        "incident_id": "case-89acecb0a1bd852655e6ed6a",
+        "run": {
+          "run_id": "phase2-final-warm-lora-v1-5a426b52d5c3",
+          "backend_id": "transformers/Qwen/Qwen3-1.7B",
+          "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "prompt_version": "zero-shot-v1",
+          "decoding_settings": {
+            "model_id": "Qwen/Qwen3-1.7B",
+            "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "dtype": "bfloat16",
+            "device": "cuda",
+            "attention": "sdpa",
+            "threads": 4,
+            "seed": 42,
+            "max_input_tokens": 16384,
+            "max_new_tokens": 512,
+            "do_sample": false,
+            "enable_thinking": false,
+            "prompt_version": "zero-shot-v1"
+          },
+          "seed": 42,
+          "dataset_sha256": "f0f449b316eef5035d3f73ca1d26f7dce2464842a1d27dfce9c74e824e31f924",
+          "environment": {
+            "python": "3.12.13",
+            "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+            "cpu": "x86_64",
+            "torch": "2.7.1+cu128",
+            "transformers": "4.57.6",
+            "cuda_runtime": "12.8",
+            "threads": "4",
+            "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+            "precision": "bfloat16",
+            "attention": "sdpa",
+            "split": "test",
+            "prompt_sha256": "4e7350234cdff042a02020c4e55779a3f1b5224d8f4b0b51ec5fe81ed60872cb",
+            "inference_source_sha256": "7e29c1539a570c89c642044b6bf1fb8bcfa7cae82ef3e06ba57668ae5df86ad7",
+            "arm": "lora-v1",
+            "scope": "warm",
+            "final_lock_sha256": "5a426b52d5c354af534689732990247191e54f771060d60a4e0c701cef69b76d",
+            "adapter_inventory_sha256": "5117cfb6892993c45e5a48da7b253b6cd8588b0c9dd6454e67cafa51b50f0a49",
+            "runtime_versions": {
+              "python": "3.12.13",
+              "torch": "2.7.1+cu128",
+              "transformers": "4.57.6",
+              "peft": "0.17.1",
+              "accelerate": "1.15.0",
+              "psutil": "7.2.2",
+              "numpy": "2.5.4",
+              "safetensors": "0.8.0"
+            },
+            "prior_test_visibility": "Phase 0/1 reports, reviews and UI already exposed this split; not a new blinded holdout."
+          }
+        },
+        "raw_response": "{\"incident_id\":\"case-89acecb0a1bd852655e6ed6a\",\"category\":\"image_pull_failure\",\"root_cause\":\"The image registry rejected the requested platform/linux/arm64 image tag for the selected container/image-worker:release-9, so the container could not start.\",\"evidence_ids\":[\"event-2\",\"event-1\",\"metadata-3\",\"status-1\",\"metadata-2\",\"context-20\",\"context-12\",\"context-31\",\"context-3\",\"context-29\",\"context-13\",\"context-27\",\"context-15\",\"context-9\",\"context-7\",\"context-28\",\"context-16\",\"context-32\",\"context-26\",\"context-2\",\"context-14\",\"context-30\",\"context-4\",\"context-19\",\"context-21\",\"context-11\",\"context-10\",\"context-5\",\"context-22\",\"context-8\",\"context-23\",\"context-18\",\"context-17\",\"context-6\"],\"explanation\":\"event-2: no match for platform linux/arm64 in manifest: not found; event-1: Pulling image \\\"registry.example.invalid/demo/image-worker:release-9\\\" for container api.; metadata-3: available platform linux/amd64 only; no other platform descriptors.; status-1: state.waiting.reason=ImagePullBackOff, started=false, restartCount=0.; metadata-2: operatingSystem=linux, architecture=arm64.; context-20: The release notes include a formatting update for the English help pages maintained by cedar.; context-12: The release notes include a formatting update for the Arabic help pages maintained by cedar.; context-31: The release notes include a formatting update for the French help pages maintained by cedar.; context-3: The workload documentation lists the owning team as meadow and the handbook edition as 38.; context-29: The documentation index groups this component under section 1 of the service handbook.; context-13: The documentation index groups this component under section 88 of the service handbook.; context-27: The documentation index groups this component under section 1 of the service handbook.; context-15: The supplied workload notes use the sand diagram palette and reference handbook edition 66.; context-9: The documentation index groups this component under section 86 of",
+        "prediction": null,
+        "parse_errors": [
+          "Unterminated string starting at: line 1 column 710 (char 709)"
+        ],
+        "schema_errors": [],
+        "reference_errors": [],
+        "elapsed_seconds": 37.40634653699817
+      },
+      "measurement": {
+        "incident_id": "case-89acecb0a1bd852655e6ed6a",
+        "input_tokens": 3903,
+        "output_tokens": 512,
+        "elapsed_seconds": 37.40634653699817,
+        "generated_tokens_per_second": 13.687516889509295,
+        "peak_rss_bytes": 1815445504,
+        "process_lifetime_peak_rss_bytes": 4331712512,
+        "gpu_peak_allocated_bytes": 4320822272,
+        "gpu_peak_reserved_bytes": 4632608768,
+        "inference_error": null
+      },
+      "repetition": 3
+    }
+  ]
+}

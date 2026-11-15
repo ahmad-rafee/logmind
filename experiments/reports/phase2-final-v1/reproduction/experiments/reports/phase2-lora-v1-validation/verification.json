@@ -1,0 +1,10 @@
+{
+  "pre_run_workspace_tests_passed": 305,
+  "execution_sources_unchanged_since_pre_run_checks": true,
+  "39_optimizer_updates_and_all_seeded_epoch_orders_verified": true,
+  "all_200_validation_predictions_and_4_discarded_train_warmups_no_inference_errors": true,
+  "all_150_train_visits_and_two_example_tails_verified": true,
+  "tensor_inventory_cpu_reproduction": "passed",
+  "prior_reference_raw_response_matches": 50,
+  "test_inference_performed": false
+}

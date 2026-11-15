@@ -1,0 +1,14 @@
+[
+  {
+    "epoch": 1,
+    "inventory_sha256": "761eaff14a7ed34dd3519be53c327bd3f71d244aaa447189fc7129a4d848952d"
+  },
+  {
+    "epoch": 2,
+    "inventory_sha256": "5117cfb6892993c45e5a48da7b253b6cd8588b0c9dd6454e67cafa51b50f0a49"
+  },
+  {
+    "epoch": 3,
+    "inventory_sha256": "ebd47eecf309f2b8f4ca643ebcbdb5902664247fd4c4b02bff63d245b278a159"
+  }
+]

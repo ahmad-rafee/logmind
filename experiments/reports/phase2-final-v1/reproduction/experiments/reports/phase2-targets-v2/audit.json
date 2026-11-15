@@ -1,0 +1,16 @@
+{
+  "target_version": "gold-excerpts-v2",
+  "n": 50,
+  "scenarios": 14,
+  "max_original_completion_tokens": 514,
+  "max_completion_tokens": 484,
+  "max_sequence_tokens": 4327,
+  "all_original_gold_excerpts_retained": true,
+  "non_explanation_fields_unchanged": true,
+  "input_presentation": "unchanged_full_original_json_zero-shot-v1",
+  "completion_budget_including_eos": 512,
+  "review_status": "pending_separate_complete_review",
+  "train_sha256": "3b52220554477992a3919c1c9e8dea771fe42a9ba862f156a2e826f51afdfa32",
+  "dataset_manifest_sha256": "c60c7ebcdbcee390c571627dc1e2b444eb380e6197f64304eb42bc3d17b04d87",
+  "model_config_sha256": "63f3140f1dfdff742c21abd2baa2b304d3dc9259140953372284a9c63dd50040"
+}

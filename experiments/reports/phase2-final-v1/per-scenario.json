@@ -1,0 +1,118 @@
+{
+  "zero-shot-v1": {
+    "crash-06": {
+      "correct": 4,
+      "n": 4
+    },
+    "probe-06": {
+      "correct": 0,
+      "n": 4
+    },
+    "image-06": {
+      "correct": 0,
+      "n": 4
+    },
+    "probe-05": {
+      "correct": 2,
+      "n": 4
+    },
+    "config-06": {
+      "correct": 0,
+      "n": 4
+    },
+    "schedule-05": {
+      "correct": 4,
+      "n": 4
+    },
+    "oom-06": {
+      "correct": 4,
+      "n": 4
+    },
+    "config-05": {
+      "correct": 0,
+      "n": 4
+    },
+    "crash-05": {
+      "correct": 4,
+      "n": 4
+    },
+    "image-05": {
+      "correct": 3,
+      "n": 4
+    },
+    "schedule-06": {
+      "correct": 4,
+      "n": 4
+    },
+    "oom-05": {
+      "correct": 0,
+      "n": 4
+    },
+    "unknown-06": {
+      "correct": 0,
+      "n": 1
+    },
+    "unknown-05": {
+      "correct": 0,
+      "n": 1
+    }
+  },
+  "lora-v1": {
+    "crash-06": {
+      "correct": 4,
+      "n": 4
+    },
+    "probe-06": {
+      "correct": 4,
+      "n": 4
+    },
+    "image-06": {
+      "correct": 4,
+      "n": 4
+    },
+    "probe-05": {
+      "correct": 4,
+      "n": 4
+    },
+    "config-06": {
+      "correct": 4,
+      "n": 4
+    },
+    "schedule-05": {
+      "correct": 2,
+      "n": 4
+    },
+    "oom-06": {
+      "correct": 4,
+      "n": 4
+    },
+    "config-05": {
+      "correct": 4,
+      "n": 4
+    },
+    "crash-05": {
+      "correct": 1,
+      "n": 4
+    },
+    "image-05": {
+      "correct": 3,
+      "n": 4
+    },
+    "schedule-06": {
+      "correct": 3,
+      "n": 4
+    },
+    "oom-05": {
+      "correct": 4,
+      "n": 4
+    },
+    "unknown-06": {
+      "correct": 0,
+      "n": 1
+    },
+    "unknown-05": {
+      "correct": 0,
+      "n": 1
+    }
+  }
+}

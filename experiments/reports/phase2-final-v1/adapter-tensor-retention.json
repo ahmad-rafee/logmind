@@ -1,0 +1,12 @@
+{
+  "tensor_bundled_in_git_archive": false,
+  "selected_epoch": 2,
+  "checkpoint_inventory_sha256": "5117cfb6892993c45e5a48da7b253b6cd8588b0c9dd6454e67cafa51b50f0a49",
+  "tensor_sha256": "983d82627e6170508f48430508e6cce5534a8d18452aea4075c90f16195fe125",
+  "tensor_bytes": 34916720,
+  "retained_local_paths": [
+    "experiments/runs/phase2-final-v1/adapter/adapter_model.safetensors",
+    "experiments/runs/phase2-lora-v1/checkpoints/epoch-2/adapter_model.safetensors"
+  ],
+  "restore_requirement": "Restore the exact tensor into the copied adapter and historical selected-checkpoint directories before verification/inference."
+}

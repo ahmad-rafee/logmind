@@ -53,37 +53,36 @@ make phase1-final-run PHASE1_FINAL_RUN_DIR=experiments/runs/my-phase1-final
 ```
 
 Use a fresh output path. After source/dependency changes, use a writable copy of
-the final archive's captured reproduction bundle, which matches the lock. The
-**Phase 2 training/validation is complete; final evaluation is pending.** The fixed
-three-epoch LoRA run completed 39 updates and selected **epoch 2**: **82% validation
-accuracy (41/50)** versus **34% (17/50)** for the fresh base control, with **47/50
-valid outputs**. See the [training report](experiments/PHASE2_TRAINING_REPORT.md)
-for all epochs, per-scenario regressions, memory measurements and limitations.
-No new test inference or prediction factual review has occurred.
+the final archive's captured reproduction bundle, which matches the lock.
 
-The [scientific protocol](experiments/PHASE2_TRAINING_PROTOCOL.md),
-[training plan](experiments/configs/phase2-lora-v1.json) and
-[execution-source lock](experiments/configs/phase2-lora-execution-v1.json) stayed
-fixed throughout. Full original inputs and the 512-token output limit were kept;
-no context filtering or quantization was combined with adaptation. The earlier
-[memory pilot](experiments/PHASE2_MEMORY_REPORT.md),
-[50-target audit](experiments/PHASE2_TARGET_REPORT.md) and
-[runner verification](experiments/PHASE2_RUNNER_REPORT.md) retain their evidence.
+**Phase 2 is complete.** The locked epoch-2 LoRA adapter achieved **82% test
+accuracy (41/50)** versus **50% (25/50)** for the fresh base, with six-class macro-F1
+**0.4821 → 0.8839**. The tradeoffs matter: validity fell **45/50 → 44/50**, the
+single-agent stratified review flagged **8/14 outputs in both arms**, both ambiguity
+abstentions failed, and observed unmerged-adapter inference was slower. See the
+[final report](experiments/PHASE2_FINAL_REPORT.md) for complete results and limits.
 
-All three adapter tensors remain in `experiments/runs/phase2-lora-v1/checkpoints/`.
-The [results archive](experiments/reports/phase2-lora-v1-validation/) records their
-exact local paths and hashes; tensor files and base weights are not bundled in Git.
-The selected adapter is `epoch-2/adapter_model.safetensors`. Keep the retained
-files available for checkpoint verification and final inference.
+The [12-slide presentation](presentation/README.md) includes
+[PowerPoint](presentation/logmind-phase2.pptx), [PDF](presentation/logmind-phase2.pdf)
+and [speaker notes](presentation/speaker-notes.md). The [final archive](experiments/reports/phase2-final-v1/)
+retains raw outputs, reviews, benchmark strata and CPU-verified reproduction inputs.
+The warm-order amendment was documented before test; prior test visibility,
+correlated synthetic variants and single-agent judgment remain explicit.
 
-```bash
-make training-execution-verify
-```
+Training used three fixed epochs / 39 updates, with epoch 2 selected only on
+validation. The [training report](experiments/PHASE2_TRAINING_REPORT.md),
+[scientific protocol](experiments/PHASE2_TRAINING_PROTOCOL.md) and
+[final lock](experiments/configs/phase2-final-v1.json) preserve those decisions.
+No context filtering, quantization or test-based retuning was combined with LoRA.
+Phase 3 quantization/combined-system experiments remain future work.
 
-The runner refuses existing output paths and has no test mode. Reproduction needs
-cached pinned base weights and a fresh run directory. Next: implement and lock
-final selected-adapter confirmation, factual review and repeated benchmarks before
-new test inference; validation gains do not establish final-test performance.
+Adapter tensors remain locally in `experiments/runs/phase2-lora-v1/checkpoints/`
+and the selected copy in `experiments/runs/phase2-final-v1/adapter/`. Exact paths,
+sizes and hashes are recorded in the archives; tensor/base weights are not bundled
+in Git. Historical training/Phase 1 locks require their captured source checkout
+because later final-runner additions changed the working source inventory. Use
+fresh output directories for reproduction, and never execute/install inside a
+published archive. The web UI retains its original Phase 0 configuration.
 
 ## Setup and commands
 
