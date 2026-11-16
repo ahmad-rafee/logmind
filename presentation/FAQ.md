@@ -1,83 +1,102 @@
 # Presenter Q&A
 
-**What did LoRA improve?**
-The exact supported primary category, scored over all 50 test cases: 25 → 41 correct.
-Six-class macro-F1 rose 0.4821 → 0.8839. This is a visible synthetic confirmation
-set, not an independent production guarantee.
+**What is the contribution?**
+A local, read-only snapshot-to-diagnosis workflow with scoped observations,
+strict raw-output records, versioned experiments, and an explicit abstention path.
+The work also shows where adaptation, format validation, and category checks fall
+short of verifying an explanation.
 
-**Did factual reliability improve?**
-The reviewed sample did not establish a gain: unsupported-claim flags were 8/14 in
-both arms. One example gets missing_config correct but incorrectly says the
-ConfigMap is absent in demo-shared, where the inventory says it exists. Existing
-citation IDs do not prove support; another output misattributes note text to IDs.
+**Are 82% and 97% directly comparable?**
+No. Study A measured 25/50 base and 41/50 original LoRA on v1. Study B measured
+14/36 base, 18/36 original LoRA, and 35/36 v2 on a new dataset. The matched Study B
+comparison is 18/36 → 35/36, not 41/50 → 35/36 on one test set.
 
-**Why can accuracy be 82% while only 44/50 outputs are valid?**
-Every invalid output counts wrong. All 41 correct cases were valid; six outputs
-failed parsing and three other valid outputs had the wrong category. Neither
-ambiguity case was correctly abstained on. A 512-token cap remained fixed.
+**Why were rules at 100%?**
+The original authored corpus contains explicit diagnostic signatures covered by
+the rules. That is a strong comparator on that corpus, not universal Kubernetes
+coverage. The deck does not claim that v2 beats rules or that rules cover all
+independent operational scenarios.
 
-**Why are rules at 100%?**
-The authored synthetic corpus contains explicit diagnostic signatures that the
-read-only rules cover well. That is a strong result on this corpus, not universal
-Kubernetes diagnosis. LoRA did not beat that historical ceiling. Independent,
-broader real or controlled-cluster snapshots are needed for a stronger claim.
+**Why use LoRA?**
+It trains low-rank A and B while the base W stays frozen: W' = W + (alpha/r)BA.
+These runs used a BF16 Qwen3-1.7B base, FP32 adapters, rank 8, alpha 16 and dropout
+.05. Only 8,716,288 adapter parameters trained. Three epochs comprised 39 updates.
+The full runtime and exact model revision are locked in the experiment archives.
 
-**Why choose epoch 2?**
-All three epochs were planned in advance. Validation correct counts were 17, 41,
-40, with base 17. The rule was greatest correct count, then validity, then earliest
-epoch. Epoch 2 won before new test generation; no test-based retuning occurred.
+**What changed in v2?**
+Training has 20 abstentions out of 50 instead of two. It includes normal services,
+completed Jobs, recovered attempts, unrelated-container errors, missing evidence
+and absent target selection, alongside genuine failures and train-only v1 replay.
+Targets are shorter and selection balances failures with abstentions. The new
+adapter starts from the base; it does not continue the original adapter. These
+changes and selected epoch differences prevent a data-only causal claim.
 
-**Why BF16 LoRA rather than QLoRA?**
-The real train-only memory pilot completed updates on the longest train sequence.
-The complete run subsequently used 4.836 GiB peak allocated training memory. No
-4-bit training/inference was required or tested; quantization remains Phase 3.
+**How do you avoid an always-abstaining model?**
+Selection maximizes the lower of correct failure and correct uncertain-abstention
+counts, then total correct, validity and earlier epoch. Epoch 1's 0/18 failures
+lost to epoch 3's 17/18. Confirmation required failure retention, absolute floors,
+fewer normal-target abstention failures, and no increase in invalid outputs.
 
-**Was inference faster?**
-The observed unmerged adapter was slower. Cold median/p95 were 18.75/21.12 seconds
-base versus 29.43/52.05 adapter; warm 10.96/14.96 versus 21.41/46.66. Cold order
-alternated; warm arms ran in separate blocks per a documented pre-test amendment.
-Output lengths, host/temperature and caches confound causal attribution.
+**Why epoch 2 in one study and epoch 3 in the other?**
+Study A selected epoch 2 on original validation accuracy: 41/50 versus epoch 3's
+40/50. Study B selected epoch 3 on the new balanced validation rule: 17/18 failures
+and 18/18 abstentions. Both selections and adapter hashes were fixed before their
+respective final confirmation runs. Old and new selected update counts differ.
 
-**Why not merge or quantize now?**
-Those would change the evaluated configuration. Measure them separately before
-combining methods; neither better speed nor unchanged accuracy is established.
+**Why is one v2 answer still incorrect?**
+It copied an incident ID incorrectly. All 36 responses parsed as JSON and matched
+the field schema, but only 35 passed references. The model's scheduling category
+was appropriate; the reference failure still counts wrong. No repair or retry was
+used to improve the research score.
 
-**What does “held out” mean here?**
-Scenario IDs are disjoint across train, validation and test. However, earlier
-phases/reviews/UI already exposed test, and related synthetic variants share
-mechanisms and wording. It is not a new blinded holdout or 50 independent trials.
+**Do JSON constraints solve factual errors?**
+No. They constrain syntax, fields and supplied IDs. The application screen checks
+minimum category evidence for the selected target/attempt and keeps raw output.
+Neither verifies every sentence. Study B's primary scores used neither JSON token
+filtering nor application overrides; the UI demo uses a separate serving mode.
 
-**Who reviewed factual claims?**
-One Codex agent. Adapter outputs were reviewed fresh; base judgments were carried
-forward only after all 50 raw responses and every immutable field of the 14-case
-worksheet matched the earlier reference. This is not independent human review.
-Full case notes, provenance and reviewer-interpretation limits are archived.
+**Does zero false failure claims mean the model is reliable in production?**
+No. V2 made zero valid failure claims on 12 normal/recovered/unrelated-target test
+views, representing only four related baseline scenarios. Both datasets are
+synthetic with shared families and same-author gold visibility. V2 regression
+performance on original v1 was not measured. Independent scenarios are still needed.
 
-**Can the result be reproduced?**
-Source/data/configuration/dependency/adapter hashes are locked; raw responses and
-all benchmarks/reviews are archived. Captured-source CPU reproduction matched all
-metrics, reviews and aggregates. Adapter/base tensors are not in Git; exact locally
-retained adapter paths and hashes are published and needed for inference.
+**What did factual review find?**
+Study A's original stratified sample flagged unsupported claims in 8/14 base and
+8/14 LoRA outputs. Study B's supplementary all-baseline sample flagged 9/12 base,
+7/12 original LoRA and 2/12 v2 outputs. Different samples mean no direct 8/14 →
+2/12 population comparison. One Codex agent reviewed them, not independent humans.
+The two residual v2 errors deny a supplied restart and time-aligned diagnostics.
 
-**Can we demo the new model in the UI?**
-Yes. Select **LoRA v2 · structured JSON · abstention trained** in the diagnosis workspace.
-This mode adds constrained decoding and differs from the original research decoder.
-The selected adapter is verified before loading. A read-only live Kubernetes
-collector can supply previewed pod evidence; see the [showcase guide](../docs/WEB_UI.md).
-Live demonstrations are unscored and do not extend the published evaluation.
+**Is the held-out test blinded?**
+No. Scenario identities and views are isolated, but families/templates overlap.
+Original v1 test had prior phase/UI visibility; Codex inspected v2 gold during
+synthetic authoring/review. The Qwen training process used train targets only,
+and no test inference occurred before checkpoint selection. This is a controlled
+scenario-held-out experiment with explicit limits, not independent field validation.
 
-**Does the live application now catch the healthy-pod false alarm?**
-The separate application evidence check rejects the observed unsupported current
-crash and scheduling claims and preserves the original model proposal. A passing
-category screen still requires factual review. The original adapter remains unchanged; a fresh v2 adapter was subsequently
-trained and evaluated separately. Application checks do not change published
-model scores.
+**Was LoRA faster or smaller?**
+The original unmerged adapter was slower in the measured configuration: warm
+median/p95 10.96/14.96 seconds base versus 21.41/46.66 LoRA. Warm arms were blocked
+in base-then-adapter order, with host/cache/output-length confounds. V2 has no
+matched cold/warm speed benchmark. Its incidental timings cannot establish a
+speedup. Quantization and adapter merging remain separate future experiments.
 
-**What changed with abstention v2?**
-The new raw adapter correctly classified 35/36 new synthetic test views versus
-18/36 for the original adapter, with 18/18 correct abstentions and 17/18 genuine
-failures. The 36 views cover 12 shared-family scenarios, not independent live
-incidents. A same-agent review still found unsupported factual claims in 2/12
-baseline outputs. The current UI uses this selected adapter with separate JSON
-constraints and application checks. See the v2 report; the deck retains the
-original experiment rather than substituting these new scores.
+**What can the audience see in the demo?**
+The saved staging replay now returns insufficient_evidence with uncertain=true
+and status/log citations. It is a model abstention, not a hidden replacement by
+rules. A character-bound notification exposes the clipped explanation ending.
+The replay is unscored and the captured status is not a current-health guarantee.
+See [DEMO.md](DEMO.md) for the 75-second path and offline fallback.
+
+**Can this be reproduced?**
+Raw outputs, reviews, source/data/dependency hashes, selection and tensor pins are
+archived. Captured-source CPU analysis reproduced the metrics exactly. Tensors
+are retained locally outside Git and must be restored for inference and some
+integrity checks. Work in a writable snapshot copy, never inside sealed archives.
+
+**What comes next?**
+Broader independently collected or controlled-cluster scenarios, independent
+human factual review, and regression checks. Evaluate quantization separately
+before combining it with adaptation or context selection. No production rollout
+or Phase 3 quantization result is claimed.

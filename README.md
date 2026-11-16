@@ -70,7 +70,9 @@ abstentions failed, and observed unmerged-adapter inference was slower. See the
 
 The [12-slide presentation](presentation/README.md) includes
 [PowerPoint](presentation/logmind-phase2.pptx), [PDF](presentation/logmind-phase2.pdf)
-and [speaker notes](presentation/speaker-notes.md). The [final archive](experiments/reports/phase2-final-v1/)
+and [speaker notes](presentation/speaker-notes.md), covering the original study,
+abstention-v2 results, and a [short demo with fallback](presentation/DEMO.md).
+The [final archive](experiments/reports/phase2-final-v1/)
 retains raw outputs, reviews, benchmark strata and CPU-verified reproduction inputs.
 The warm-order amendment was documented before test; prior test visibility,
 correlated synthetic variants and single-agent judgment remain explicit.

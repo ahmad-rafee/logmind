@@ -2,6 +2,19 @@
   "slides": 12,
   "speaker_notes_on_every_slide": true,
   "shape_bounds_checked": true,
-  "source": "evidence.json",
+  "rendered_text_bounds_checked": true,
+  "sources": [
+    "evidence.json",
+    "abstention-v2-evidence.json"
+  ],
+  "evidence_sha256": {
+    "evidence.json": "502deb64bdb9a2c2e278af65bf758c63e5d983e5d8aa924d8433704946c30e81",
+    "abstention-v2-evidence.json": "94c49c53f469e2f5e551ef30cdc6c2f9c990b10dfe9eb333677471732ade6829"
+  },
+  "study_a_test_n": 50,
+  "study_b_test_views": 36,
+  "study_b_test_scenarios": 12,
+  "live_replay_unscored": true,
+  "font_metrics": "Liberation Sans for PDF/measurement; metrically compatible Arial in PPTX",
   "pdf_and_preview_renderer": "same content/geometry as native PowerPoint; charts rasterized, slide text editable in PPTX"
 }

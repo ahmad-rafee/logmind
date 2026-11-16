@@ -4,6 +4,7 @@ Run with the isolated versions in build-deps.txt; never modifies the model runti
 
 # Long literal slide copy and speaker notes share one evidence source.
 # ruff: noqa: E501
+import hashlib
 import json
 from pathlib import Path
 
@@ -23,16 +24,43 @@ from pptx.util import Inches, Pt
 ROOT = Path(__file__).resolve().parent
 E = json.loads((ROOT / "evidence.json").read_text())
 assert E["status"] == "final_reviewed_and_benchmarked"
+V2_BYTES = (ROOT / "abstention-v2-evidence.json").read_bytes()
+assert (
+    V2_BYTES == (ROOT.parent / "experiments/reports/abstention-lora-v2/analysis.json").read_bytes()
+)
+V = json.loads(V2_BYTES)
+assert V["behavioral_improvement_criterion_met"] is True
+assert E["test"]["zero-shot-v1"]["n"] == 50 and V["test"]["new-lora"]["n"] == 36
 BASE, LORA = "zero-shot-v1", "lora-v1"
 b, a = E["test"][BASE], E["test"][LORA]
 rb, ra = E["review"][BASE], E["review"][LORA]
+# Slide copy intentionally names these sealed outcomes; fail if evidence is swapped.
+assert [b["correct"], a["correct"], b["valid_outputs"], a["valid_outputs"]] == [25, 41, 45, 44]
+assert [rb["unsupported_factual_claims"], ra["unsupported_factual_claims"]] == [8, 8]
+assert [V["test"][arm]["category_correct"] for arm in ("base", "old-lora", "new-lora")] == [
+    14,
+    18,
+    35,
+]
+assert [
+    V["test"]["new-lora"][k]
+    for k in ("failure_correct", "abstention_correct", "valid", "normal_false_failure_claims")
+] == [17, 18, 35, 0]
+assert [
+    V["test"]["old-lora"][k]
+    for k in ("failure_correct", "abstention_correct", "normal_false_failure_claims")
+] == [14, 4, 6]
+assert [
+    V["supplementary_review"]["summaries"][arm]["unsupported_factual_claims"]
+    for arm in ("base", "old-lora", "new-lora")
+] == [9, 7, 2]
 BG, INK, TEAL, GRAY, RUST = "#F7F5F0", "#152C36", "#008577", "#7B8790", "#BD6848"
 W, H = 13.333333, 7.5
 (ROOT / "assets").mkdir(exist_ok=True)
 (ROOT / "previews").mkdir(exist_ok=True)
 plt.rcParams.update(
     {
-        "font.family": "DejaVu Sans",
+        "font.family": "Liberation Sans",
         "font.size": 15,
         "axes.spines.top": False,
         "axes.spines.right": False,
@@ -48,7 +76,7 @@ plt.rcParams.update(
 )
 
 
-def chart(name, labels, values, colors, title, ylim=None, ylabel=None):
+def chart(name, labels, values, colors, title, ylim=None, ylabel=None, denominator=None):
     fig, ax = plt.subplots(figsize=(7.4, 4.1), layout="constrained")
     bars = ax.bar(labels, values, color=colors, width=0.58)
     if ylim:
@@ -60,7 +88,7 @@ def chart(name, labels, values, colors, title, ylim=None, ylabel=None):
     ax.set_axisbelow(True)
     for bar, value in zip(bars, values, strict=True):
         ax.annotate(
-            f"{value:.0f}%",
+            f"{value:.0f}/{denominator}" if denominator else f"{value:.0f}%",
             (bar.get_x() + bar.get_width() / 2, value),
             xytext=(0, 7),
             textcoords="offset points",
@@ -74,35 +102,38 @@ def chart(name, labels, values, colors, title, ylim=None, ylabel=None):
     return str(path)
 
 
-validation = chart(
-    "validation",
-    ["Base", "Epoch 1", "Epoch 2", "Epoch 3"],
-    [34, 34, 82, 80],
-    [GRAY, GRAY, TEAL, GRAY],
-    "Validation checkpoint selection",
-    (0, 104),
-    "Correct / all 50 cases (%)",
-)
 quality = chart(
-    "test",
-    ["Base", "LoRA"],
-    [b["accuracy"] * 100, a["accuracy"] * 100],
+    "original-test",
+    ["Base", "Original LoRA"],
+    [b["correct"], a["correct"]],
     [GRAY, TEAL],
-    "Final test accuracy",
-    (0, 108),
-    "Correct / all 50 cases (%)",
+    "Study A · original v1 test",
+    (0, 57),
+    "Correct categories",
+    50,
 )
-review = chart(
-    "review",
-    ["Base", "LoRA"],
+v2quality = chart(
+    "abstention-test",
+    ["Base", "Original LoRA", "LoRA v2"],
+    [V["test"][arm]["category_correct"] for arm in ("base", "old-lora", "new-lora")],
+    [GRAY, RUST, TEAL],
+    "Study B · new v2 test",
+    (0, 42),
+    "Correct categories",
+    36,
+)
+v2review = chart(
+    "abstention-review",
+    ["Base", "Original LoRA", "LoRA v2"],
     [
-        100 * rb["unsupported_factual_claims"] / rb["reviewed_predictions"],
-        100 * ra["unsupported_factual_claims"] / ra["reviewed_predictions"],
+        V["supplementary_review"]["summaries"][arm]["unsupported_factual_claims"]
+        for arm in ("base", "old-lora", "new-lora")
     ],
-    [GRAY, TEAL],
-    "Sampled unsupported factual claims",
-    (0, 105),
-    "Reviewed outputs with a claim (%)",
+    [GRAY, RUST, TEAL],
+    "Study B · unsupported factual claims",
+    (0, 14),
+    "Flagged baseline outputs",
+    12,
 )
 fig, axs = plt.subplots(1, 2, figsize=(11.6, 4.1), layout="constrained")
 for idx, arm in enumerate((BASE, LORA)):
@@ -150,7 +181,7 @@ plt.close(fig)
 slides = []
 
 
-def slide(section, title, notes):
+def slide(section, title, notes, footer="LOGMIND / MSGAI / Evidence through 16 Nov 2026"):
     e = [
         ("rect", 0, 0, W, H, BG),
         ("rect", 0.48, 0.42, 0.09, 0.37, TEAL),
@@ -162,7 +193,7 @@ def slide(section, title, notes):
             7.12,
             10,
             0.23,
-            "LOGMIND  /  Frozen synthetic v1  /  Results frozen 15 Nov 2026",
+            footer,
             10,
             False,
             GRAY,
@@ -192,304 +223,342 @@ def image(e, x, y, w, h, path):
     e.append(("image", x, y, w, h, str(path)))
 
 
-sources = "Sources: experiments/PHASE2_FINAL_REPORT.md; experiments/reports/phase2-final-v1/. "
+sources_a = (
+    "Study A sources: experiments/PHASE2_FINAL_REPORT.md and experiments/reports/phase2-final-v1/. "
+)
+sources_b = "Study B sources: experiments/ABSTENTION_V2_REPORT.md and experiments/reports/abstention-lora-v2/analysis.json. "
+scope_a = "STUDY A / Original v1 test: 50 synthetic records / Previously visible"
+scope_b = "STUDY B / New v2 test: 36 related views of 12 scenarios / Raw model outputs"
+
 e = slide(
-    "MSGAI research prototype",
-    "LogMind: evidence-grounded Kubernetes diagnosis",
-    sources
-    + "The project is motivated by ZadAlkhier operations, but the evaluation data are synthetic snapshots, not a production validation. The research question is whether a small local instruction model can produce useful, evidence-linked diagnoses, and how prompting, adaptation, factual reliability and inference cost interact. We will distinguish validation used for selection from final confirmation. The final test has prior visibility from earlier phases; it is not a newly blinded holdout. Suggested opening: start with the operational need, then make the measured scope explicit. Timing: 45 seconds.",
+    "MSGAI / Research prototype",
+    "LogMind: diagnose from evidence—and abstain",
+    "Opening, 30 seconds. LogMind grew from ZadAlkhier operational needs: make a Kubernetes snapshot easier to understand without changing a cluster. The question is whether a small local model can identify a supported cause, cite evidence, and decline a diagnosis when the snapshot does not establish one. We will follow two distinct experiments and a live-showcase failure. Study A used the original synthetic v1 test. Study B introduced normal-operation and abstention examples. Their scores must not be treated as one continuous leaderboard. Sources: both results reports and docs/WEB_UI.md.",
 )
 txt(
     e,
-    0.75,
+    0.8,
     2.48,
-    11.9,
-    1.3,
-    "A local model, strict JSON outputs,\nand an auditable evaluation path.",
+    11.7,
+    1.05,
+    "A local Kubernetes assistant with\nread-only inputs and inspectable answers.",
     29,
 )
-box(e, 0.75, 4.2, 3.6, 2.05, "50", "final test snapshots")
-box(e, 4.63, 4.2, 3.6, 2.05, f"{100 * a['accuracy']:.0f}%", "LoRA final accuracy")
-box(e, 8.52, 4.2, 3.6, 2.05, "8 GB", "class of GPU used")
+box(e, 0.8, 4.25, 3.65, 1.9, "Observe", "selected container + attempt")
+box(e, 4.8, 4.25, 3.65, 1.9, "Diagnose", "cite the supplied evidence")
+box(e, 8.8, 4.25, 3.65, 1.9, "Abstain", "when no cause is established")
 
 e = slide(
-    "Problem",
-    "Diagnose the supported cause from a supplied snapshot",
-    "Source: README.md, DATA_AND_EVALUATION.md and scenario templates. Kubernetes symptoms can have different underlying causes: exit 137 alone does not prove OOM, readiness failure is different from a liveness-triggered shutdown, and an old attempt must not explain the current failure. The system receives only supplied observations. It produces a structured diagnosis and read-only checks; it does not execute remediation. The main failure risks are unsupported deeper causes, mixed attempts and confident answers when evidence is incomplete. Motivation comes from operations, while the measured corpus remains deliberately synthetic. Timing: 45 seconds.",
-)
-bullets(
-    e,
-    0.8,
-    2.45,
-    7.5,
-    [
-        "Separate primary causes from downstream symptoms.",
-        "Preserve container, attempt and timeline identity.",
-        "Abstain when diagnostics or a single target are missing.",
-        "Recommend read-only inspection checks.",
-    ],
-    gap=0.88,
-)
-box(e, 9, 2.6, 3.1, 2.45, "7", "six cause classes\n+ insufficient evidence")
-
-e = slide(
-    "Method",
-    "An explicit boundary between evidence and evaluation",
-    "Sources: CODE_FLOW.md; src/logmind/prompts.py, schemas.py and evaluation.py. Only PromptInput fields enter the prompt: incident ID and supplied observations. Gold category, root cause, scenario identity and expected actions remain outside model input. During supervised training, gold is the answer to learn, not part of the system/user prefix. Raw model text is retained and reparsed. JSON syntax, exact schema and evidence references are separate checks; invalid outputs count incorrect in the full denominator. Factual review then checks whether cited observations actually support the prose. Timing: 55 seconds.",
+    "System boundary",
+    "From a selected snapshot to a reviewable proposal",
+    "50 seconds. Collection and diagnosis are separate. A user selects a namespace, pod and regular container, previews the read-only snapshot, and submits only incident ID and observations. Status, events and optional logs retain observation IDs. Gold labels and scenario identities stay outside the prompt. Qwen3-1.7B or a LoRA adapter generates a proposal. JSON/schema/reference checks establish structural validity; the application evidence screen tests minimum category signals. Neither verifies every sentence. A reviewer compares the answer with the input. Recommended checks are informational and are never executed. Sources: schemas.py, prompts.py, web/worker.py, web/evidence_check.py, docs/WEB_UI.md.",
 )
 for i, (label, detail) in enumerate(
     [
         ("Snapshot", "status / events / logs"),
-        ("PromptInput", "explicit allowlist"),
-        ("Local model", "base or LoRA"),
-        ("Strict JSON", "syntax + references"),
+        ("Local model", "Qwen3-1.7B + LoRA"),
+        ("Validate", "JSON + references"),
+        ("Evidence check", "accept or abstain"),
     ]
 ):
-    x = 0.75 + i * 3.1
-    e.append(("rect", x, 2.6, 2.77, 1.58, "#E7EEEA"))
-    txt(e, x + 0.15, 2.85, 2.48, 0.48, label, 23, True)
-    txt(e, x + 0.15, 3.43, 2.5, 0.6, detail, 16)
+    x = 0.8 + i * 3.1
+    e.append(("rect", x, 2.5, 2.8, 1.65, "#E7EEEA"))
+    txt(e, x + 0.16, 2.78, 2.5, 0.42, label, 21, True)
+    txt(e, x + 0.16, 3.39, 2.5, 0.55, detail, 16)
     if i < 3:
-        txt(e, x + 2.83, 3.04, 0.28, 0.4, "›", 25, True, TEAL)
-txt(
-    e,
-    0.85,
-    4.85,
-    11.8,
-    1.1,
-    "Full-denominator scoring + factual review + repeated runtime measurements",
-    25,
-    True,
-)
-
-e = slide(
-    "Data",
-    "150 synthetic incidents; scenario-isolated splits",
-    "Sources: DATA_AND_EVALUATION.md and data/frozen/v1/manifest.json. There are 42 scenario templates and 150 seeded synthetic records. Each split contains 50 records and 14 distinct scenarios. The six answerable classes have related baseline, wording, noisy and long variants; ambiguity cases add missing-diagnostic and target-selection challenges where supported. These variants are correlated, so 50 records are not 50 independent production incidents. The final test was already visible during prior phases, and validation does not contain every ambiguity group. No real production-data generalization claim follows. Timing: 55 seconds.",
-)
-for x, value, label in [
-    (0.75, "50", "train / 14 scenarios"),
-    (4.63, "50", "validation / 14 scenarios"),
-    (8.52, "50", "test / 14 scenarios"),
-]:
-    box(e, x, 2.45, 3.6, 2, value, label)
-bullets(
-    e,
-    0.85,
-    4.9,
-    11.5,
-    [
-        "Crash, OOM, image pull, probes, missing config, scheduling.",
-        "Seeded wording/noise/long variants; strict JSONL contracts.",
-    ],
-    size=21,
-    gap=0.75,
-)
-txt(
-    e,
-    0.85,
-    6.35,
-    11.6,
-    0.4,
-    "Limits: correlated variants, synthetic coverage, previously visible test.",
-    18,
-    True,
-    RUST,
-)
-
-e = slide(
-    "Phase 0",
-    "Strong rules; a local-model baseline with room to improve",
-    "Source: experiments/PHASE0_REPORT.md. Historical Phase 0 test accuracy was 100% for the authored rules and 50% for Qwen3-1.7B. The rules exploit explicit diagnostic facts in this small synthetic corpus; their ceiling is not evidence of universal Kubernetes diagnosis. Their result remains an important comparator, rather than a baseline to hide. The model baseline showed that strict output checks and factual review were needed. Historical results are separated from the freshly measured final base control and from matched runtime comparisons. Timing: 45 seconds.",
-)
-box(e, 0.8, 2.5, 5.6, 2.2, "100%", "rules on this authored synthetic test")
-box(e, 6.75, 2.5, 5.6, 2.2, "50%", "historical Qwen3-1.7B test accuracy")
+        txt(e, x + 2.83, 3.06, 0.25, 0.4, "›", 25, True, TEAL)
+txt(e, 0.9, 4.78, 11.5, 0.65, "The reviewer sees the proposal and its original evidence.", 25, True)
 txt(
     e,
     0.9,
-    5.25,
-    11.4,
-    1,
-    "A useful research baseline, with a limited claim about production coverage.",
-    24,
-    True,
+    5.75,
+    11.5,
+    0.65,
+    "Gold labels stay outside the prompt. Cluster changes stay outside the system.",
+    21,
 )
 
 e = slide(
-    "Phase 1",
-    "Input reduction did not improve final diagnosis accuracy",
-    "Source: experiments/PHASE1_REPORT.md. Context-v2 retained every original gold excerpt and removed only allowlisted supplied documentation/display notes. The selected candidate saved 34.75% of input tokens on test, but accuracy was 46% versus 50% for full original input. Median latency was similar and the candidate tail was worse. This is an important negative finding: evidence retention and smaller inputs are not sufficient to establish better diagnosis, factual support or speed. The LoRA experiment therefore kept full original inputs and isolated adaptation. Timing: 50 seconds.",
+    "Study A / Baselines",
+    "Reproducible snapshots gave us a useful starting point",
+    "50 seconds. Original v1 contains 150 synthetic records from 42 authored scenarios: 50 records and 14 scenarios in each split. Variants of a scenario stay together, but families and diagnostic signatures are related. The deterministic rules achieved 100% on this small authored test; the local base model achieved 50%. Keep that strong rules comparator visible without claiming universal coverage. Phase 1 context reduction saved 34.75% of input tokens and retained supplied gold excerpts, but test accuracy fell from 50% to 46%. Smaller inputs did not establish better diagnosis. Source: data/frozen/v1/manifest.json, PHASE0_REPORT.md, PHASE1_REPORT.md.",
+    scope_a,
 )
-box(e, 0.8, 2.5, 3.6, 2.25, "34.75%", "fewer input tokens")
-box(e, 4.65, 2.5, 3.6, 2.25, "174/174", "original gold excerpts retained")
-box(e, 8.5, 2.5, 3.6, 2.25, "50 → 46%", "reference → selected accuracy")
-txt(e, 0.9, 5.3, 11.7, 0.9, "The adaptation experiment kept full original inputs.", 25, True, RUST)
-
-e = slide(
-    "Phase 2 design",
-    "One fixed LoRA experiment on the frozen train split",
-    "Sources: experiments/PHASE2_TRAINING_PROTOCOL.md, PHASE2_TRAINING_REPORT.md and configs/phase2-lora-v1.json. The base Qwen3-1.7B revision stayed frozen in BF16; 8,716,288 FP32 LoRA parameters trained across attention and MLP projections. Rank was 8, alpha 16 and dropout 0.05. AdamW learning rate was 2e-4, batch one with accumulation four and actual-size scaling for the two-row tail. Three epochs produced 39 updates and 150 visits. The assistant-answer-plus-EOS objective masked prompt loss, with no truncation, quantization or prompt/context changes. Training used only train scenarios. Timing: 55 seconds.",
-)
+box(e, 0.8, 2.4, 3.65, 1.95, "50 / 50 / 50", "train / validation / test")
+box(e, 4.8, 2.4, 3.65, 1.95, "100%", "rules on the authored v1 test")
+box(e, 8.8, 2.4, 3.65, 1.95, "50%", "Qwen base on the v1 test")
 bullets(
     e,
-    0.85,
-    2.35,
-    7.2,
+    0.9,
+    4.9,
+    11.4,
     [
-        "Frozen BF16 base; 8.72M FP32 adapter parameters.",
-        "Rank 8 / alpha 16 / dropout 0.05.",
-        "Three epochs, 39 updates, seed 42.",
-        "Full original JSON; greedy 512-token decoding.",
+        "Six causes: crash, OOM, image pull, probes, missing config, scheduling.",
+        "Context reduction saved tokens, but accuracy fell: 50% → 46%.",
     ],
-    size=22,
-    gap=0.85,
-)
-box(e, 8.75, 2.55, 3.35, 2.4, "4.84 GiB", "observed training peak\nallocated GPU memory")
-
-txt(e, 0.85, 6.0, 7.4, 0.5, "W' = W + (alpha/r) BA", 25, True, TEAL)
-txt(e, 0.85, 6.5, 7.4, 0.35, "Train low-rank A and B; keep W frozen.", 17)
-
-e = slide(
-    "Selection",
-    "Choose on validation; lock the adapter before test",
-    "Source: experiments/PHASE2_TRAINING_REPORT.md and the scientific/final locks. All 50 validation cases were scored for the fresh base and every epoch. Correct counts were 17, 17, 41 and 40; validity was 36, 25, 47 and 47. Epoch two won on the preregistered primary correct-count rule. The valid-output and earliest-epoch tie rules were not needed. We did not stop after a promising checkpoint, change the decoding cap, retrain after test or select by prose quality. The selected checkpoint inventory and complete execution source were hashed before new test generation. Timing: 55 seconds.",
-)
-image(e, 0.75, 2.15, 7.55, 4.2, validation)
-box(e, 8.65, 2.5, 3.45, 2, "Epoch 2", "41/50 correct; 47/50 valid")
-txt(e, 8.7, 5.0, 3.45, 1.2, "Primary rule:\naccuracy → validity → earliest epoch", 19, True)
-
-e = slide(
-    "Final confirmation",
-    "Measure the selected adapter once on all 50 test cases",
-    sources
-    + f"The fresh base scored {b['correct']}/50 and the locked epoch-two adapter scored {a['correct']}/50. Invalid outputs remain incorrect. The six-class macro-F1 values are {b['macro_f1_six_classes']:.4f} and {a['macro_f1_six_classes']:.4f}; validity is {b['valid_outputs']}/50 and {a['valid_outputs']}/50. This is confirmation on the same previously visible synthetic test set, not a new blinded holdout. Show per-scenario regressions and ambiguity supports in the report rather than hiding them behind aggregate accuracy. Factual support is evaluated separately on the next slide. Timing: 60 seconds.",
-)
-image(e, 0.75, 2.15, 7.55, 4.2, quality)
-box(e, 8.65, 2.5, 3.45, 2, f"{a['valid_outputs']}/50", "LoRA valid outputs")
-txt(
-    e,
-    8.75,
-    4.95,
-    3.4,
-    1.15,
-    f"Macro-F1\n{b['macro_f1_six_classes']:.3f} → {a['macro_f1_six_classes']:.3f}",
-    24,
-    True,
+    21,
+    0.78,
 )
 txt(
     e,
-    0.85,
+    0.9,
     6.55,
     11.4,
-    0.35,
-    "Previously visible synthetic test; no test-based retuning.",
+    0.3,
+    "Related variants; prior test visibility; no production-validation claim.",
     17,
     True,
     RUST,
 )
 
 e = slide(
-    "Factual support",
-    "Correct labels and supported explanations are separate",
-    sources
-    + f"The preregistered outcome-stratified review covers {rb['reviewed_predictions']} base and {ra['reviewed_predictions']} adapter outputs, including invalid and ambiguous cases. Unsupported factual-claim flags are {rb['unsupported_factual_claims']}/{rb['reviewed_predictions']} versus {ra['unsupported_factual_claims']}/{ra['reviewed_predictions']}. These are unweighted sample rates from a single agent, not independent human review or unbiased population hallucination estimates. Existing evidence IDs do not prove support. Review checks deeper causes, selected attempts, resource names and read-only recommendation safety. Any reused reference judgments are disclosed in the report after exact input/output equality checks. Timing: 60 seconds.",
+    "Study A / Adaptation",
+    "LoRA improved labels; factual reliability did not follow",
+    sources_a
+    + "65 seconds. The original selected epoch-2 adapter scored 41/50 categories versus the fresh base's 25/50. All invalid outputs remain incorrect. LoRA trains low-rank A and B while the base W stays frozen: W' = W + (alpha/r)BA. This run used rank 8, alpha 16, dropout .05, a BF16 base and FP32 adapters. The 8.72M adapter parameters trained for a three-epoch budget, and epoch two won on validation before final confirmation. Validity actually fell from 45/50 to 44/50. Both arms missed both ambiguity abstentions. A same-agent, stratified 14-output review flagged unsupported factual claims in 8/14 for each arm. This is not a population hallucination rate.",
+    scope_a,
 )
-image(e, 0.75, 2.15, 7.55, 4.2, review)
-box(
-    e,
-    8.65,
-    2.5,
-    3.45,
-    2,
-    f"{ra['unsupported_factual_claims']}/{ra['reviewed_predictions']}",
-    "LoRA sampled outputs\nwith an unsupported claim",
-)
+image(e, 0.65, 2.22, 7.4, 4.1, quality)
+box(e, 8.55, 2.52, 3.7, 1.9, "8/14 → 8/14", "sampled unsupported claims")
 txt(
     e,
     8.7,
-    5.0,
-    3.5,
-    1.1,
-    "Single agent.\nStratified sample.\nNot a population rate.",
+    4.73,
+    3.65,
+    1.15,
+    "Validity: 45/50 → 44/50\nAmbiguity: 0/2 in both arms\nSingle-agent review",
+    20,
+)
+txt(
+    e,
+    0.9,
+    6.48,
+    11.4,
+    0.4,
+    "Frozen W + low-rank update (α/r)BA · rank 8 · 8.72M trained parameters",
     18,
     True,
-    RUST,
+    TEAL,
 )
 
 e = slide(
-    "Runtime and memory",
-    "Report measured cost alongside diagnosis quality",
-    sources
-    + "The benchmark uses eight previously fixed test cases, including a long-context case, with three repetitions per case/arm/mode: 96 measurements. Cold timing includes fresh imports, checks, model/adapter loading and prediction. Warm timing excludes loading and one discarded train warmup per arm. The p95 diamond is a tail percentile, not a confidence interval. Warm arms ran in separate base-then-adapter blocks because only one independent model fits comfortably; order, temperature, host and cache effects remain confounds. Cold arm order alternated. No optimizer was retained. Report output lengths and cold scopes separately. Timing: 65 seconds.",
+    "Study A / Inference cost",
+    "The unmerged adapter was slower in our measurements",
+    sources_a
+    + "45 seconds. The original benchmark had eight fixed inputs and three repetitions per arm and mode: 24 cold and 24 warm observations per arm. Warm median latency was 10.96 seconds for base and 21.41 for LoRA; p95 was 14.96 versus 46.66 seconds. The diamond is a tail percentile, not a confidence interval. Peak allocated warm GPU memory was approximately 3.83 and 4.02 GiB. Cold order alternated, but warm models ran in separate base-then-adapter blocks under a documented amendment. Host, cache, temperature and output length remain confounds. Do not call this a causal adapter speed comparison, and do not transfer these measurements to v2. Quantization has not been evaluated.",
+    scope_a,
 )
-image(e, 0.75, 2.25, 11.8, 4.15, perf)
+image(e, 0.75, 2.25, 11.8, 4.05, perf)
 txt(
     e,
-    0.85,
-    6.58,
-    11.7,
-    0.35,
-    "24 observations per arm/mode. Warm blocked order; no guaranteed causal speedup.",
+    0.9,
+    6.48,
+    11.5,
+    0.43,
+    "24 observations per arm/mode · Warm blocked order · V2 has no matched speed benchmark",
     16,
     True,
     RUST,
 )
 
 e = slide(
-    "Findings and next experiments",
-    "A reproducible result with explicit limits",
-    sources
-    + f"The measured final test accuracy was {100 * b['accuracy']:.0f}% for base and {100 * a['accuracy']:.0f}% for LoRA. The project contributes reproducible scenario-isolated data, strict output/evidence checks, a controlled adaptation comparison, factual review and measured runtime/memory. Context reduction gave a negative accuracy result despite token savings. Keep the limitations central: small synthetic correlated data, prior test visibility, single-agent review and warm-order confounding. Next experiments should broaden independent controlled-cluster snapshots and evaluate quantization separately before combining changes. Phase three has not been run. Timing: 55 seconds, then questions.",
+    "Observed showcase failure",
+    "Running and ready—yet the model claimed a crash",
+    "45 seconds. After the original study, the local UI was connected to an authorized staging cluster through explicit read-only collection. The selected container was Running and ready, restart count zero, with successful startup logs. The original LoRA still asserted a container crash, even with a valid structured response and real citation IDs. That is a factual and target-evidence failure, not just malformed JSON. The example here is sanitized and shortened; no production logs or identifiers are embedded in the deck. The replay is unscored and separate from both synthetic studies. Source: docs/WEB_UI.md and local saved run a3061821-aba3-49ff-b380-f70884ad58b2.",
+    "SHOWCASE / Sanitized illustration of an observed snapshot / Unscored",
 )
+e.append(("rect", 0.8, 2.45, 5.7, 3.55, "#E7EEEA"))
+e.append(("rect", 6.85, 2.45, 5.65, 3.55, "#F4E8DF"))
+txt(e, 1.05, 2.72, 5.2, 0.5, "Supplied evidence", 24, True, TEAL)
 bullets(
     e,
-    0.85,
-    2.35,
-    11.6,
+    1.05,
+    3.55,
+    5.1,
+    ["State: Running; ready: true", "Restart count: 0", "Logs: successful startup"],
+    22,
+    0.62,
+)
+txt(e, 7.12, 2.72, 5.05, 0.5, "Original model proposal", 24, True, RUST)
+txt(e, 7.12, 3.55, 5.05, 0.55, "container_crash", 28, True, RUST)
+txt(e, 7.12, 4.35, 5.05, 1, "The container exited\nwithout restarting.", 24)
+txt(
+    e,
+    0.95,
+    6.38,
+    11.4,
+    0.45,
+    "An existing citation can still be used incorrectly. JSON validity is not truth.",
+    21,
+    True,
+)
+
+e = slide(
+    "Three distinct corrections",
+    "Three layers address format, support, and abstention",
+    "55 seconds. First, constrained decoding prevents many malformed JSON and invented-ID outputs; it does not decide whether a crash is supported. Second, a conservative application screen checks the selected target and attempt, minimum category signals and conflicting current state. It rejects unsupported proposals while keeping the model's raw answer unchanged. This is application protection, not a repaired model prediction or a full factual verifier. Third, a new dataset and fresh adapter teach normal-operation, recovered and ambiguous snapshots. The primary v2 research scores use raw decoding, so the application screen cannot conceal model errors. Sources: web/structured.py, web/evidence_check.py, abstention_data.py, ABSTENTION_V2_TRAINING_PROTOCOL.md.",
+)
+for y, number, title, detail in [
+    (2.35, "01", "Constrain the format", "Valid JSON and supplied IDs; no factual guarantee."),
+    (
+        3.72,
+        "02",
+        "Screen evidence",
+        "Reject unsupported proposals; preserve the raw model answer.",
+    ),
+    (
+        5.09,
+        "03",
+        "Teach abstention",
+        "Add normal, recovered, unrelated-target and incomplete snapshots.",
+    ),
+]:
+    e.append(("rect", 0.8, y, 11.7, 1.15, "#E7EEEA"))
+    txt(e, 1.02, y + 0.24, 0.7, 0.5, number, 27, True, TEAL)
+    txt(e, 1.95, y + 0.2, 4.05, 0.45, title, 23, True)
+    txt(e, 6.25, y + 0.23, 5.9, 0.75, detail, 19)
+
+e = slide(
+    "Study B / V2 design",
+    "Train abstention alongside genuine failure detection",
+    sources_b
+    + "65 seconds. V2 has 50 train examples, of which 20 are abstentions, versus two of 50 in v1. Training replays only the 14 original train baselines; v1 validation and test never enter gradients. The new validation and test splits each have 36 related views from 12 scenarios. There are six genuine-failure categories and six abstention families. Use a fresh rank-8 adapter on the same pinned base, with the same three-epoch, 39-update budget. Data composition and shorter target explanations both changed; selected epochs differ too. After every epoch, score all validation views. Select by the minimum of correct failures and correct uncertain abstentions, then total correct, validity and earlier epoch. This prevents selecting by abstention alone. Epoch three won before test. Shared templates and same-author gold visibility limit the claim.",
+    "STUDY B / Separate data and target format / No test-based tuning",
+)
+box(e, 0.8, 2.35, 3.65, 1.95, "20 / 50", "train examples teach abstention")
+box(e, 4.8, 2.35, 3.65, 1.95, "36 / 36", "validation / test views")
+box(e, 8.8, 2.35, 3.65, 1.95, "Epoch 3", "chosen on balanced validation")
+bullets(
+    e,
+    0.9,
+    4.77,
+    11.4,
     [
-        f"Final test accuracy: {100 * b['accuracy']:.0f}% base → {100 * a['accuracy']:.0f}% LoRA.",
-        f"Unsupported claims: {rb['unsupported_factual_claims']}/14 → {ra['unsupported_factual_claims']}/14; observed warm latency increased.",
-        "Limits: synthetic correlation, prior visibility, single-agent review.",
-        "Next: independent scenarios and separate quantization experiments.",
+        "Normal service, completed Job, recovery, unrelated failure, missing evidence, no target.",
+        "Fresh LoRA; 39 updates. Select for both failure detection and abstention.",
     ],
-    size=23,
-    gap=0.95,
+    20,
+    0.78,
 )
 txt(
     e,
     0.9,
-    6.45,
-    11.2,
-    0.4,
-    "All claims trace to versioned reports, raw outputs and checksums.",
+    6.5,
+    11.5,
+    0.35,
+    "Three views per new scenario; related families across splits; author-reviewed gold.",
+    17,
+    True,
+    RUST,
+)
+
+e = slide(
+    "Study B / Matched raw-model test",
+    "V2 improved both failure detection and abstention",
+    sources_b
+    + "70 seconds. All three controls used the same raw-model prompt and 512-token budget, with no JSON filter, repair or application override. Category-correct counts were 14/36 for base, 18/36 for original LoRA and 35/36 for v2. Original LoRA detected 14/18 genuine failures and correctly abstained on 4/18; v2 reached 17/18 and 18/18. On the 12 normal/recovered/unrelated-target views, valid failure claims fell from six to zero; old had two invalid outputs, new none in that subset. The one invalid v2 response copied an incident ID incorrectly on a scheduling case and still counts wrong. All 36 v2 responses parsed as JSON. Baseline-only accuracy was 7/12 original versus 12/12 v2. The 36 views are correlated; these are separate data from Study A, not an 82%-to-97% progression on one test set. V2 regression performance on original v1 was not measured.",
+    scope_b,
+)
+image(e, 0.65, 2.22, 7.4, 4.1, v2quality)
+for y, label, value in [
+    (2.5, "Failure correct /18", "14 → 17"),
+    (3.77, "Correct abstentions /18", "4 → 18"),
+    (5.04, "Normal-target false claims /12", "6 → 0"),
+]:
+    txt(e, 8.62, y, 3.8, 0.38, label, 17, True)
+    txt(e, 8.62, y + 0.43, 3.8, 0.62, value, 33, True, TEAL)
+txt(
+    e,
+    0.9,
+    6.55,
+    11.4,
+    0.34,
+    "Original LoRA → V2; same new test. One reference-ID error remains incorrect.",
+    17,
+    True,
+    RUST,
+)
+
+e = slide(
+    "Study B / Factual review",
+    "Better abstention still leaves explanation errors",
+    sources_b
+    + "60 seconds. Supplementary same-agent review covered all 12 baseline test outputs per arm, the same input IDs across arms. Unsupported factual claims were flagged in 9/12 base, 7/12 original LoRA, and 2/12 v2 outputs. This post-selection review is not the original 14-case outcome-stratified policy, not independent human review and not a population hallucination rate. Two v2 answers correctly abstained yet denied supplied evidence: a recovered case had restart_count=1 and historical termination, and a completed Job had aligned timestamps and success logs. All 12 v2 recommendation lists were read-only under this review, but this small sample does not certify the system. The application screen verifies minimum category signals, not these entire sentences. Sources include manual-baseline-review.json.",
+    "STUDY B / Supplementary review: 12 baseline outputs per arm / Same agent",
+)
+image(e, 0.65, 2.22, 7.4, 4.1, v2review)
+txt(e, 8.55, 2.47, 3.85, 0.55, "Residual v2 errors", 24, True, RUST)
+txt(e, 8.55, 3.28, 3.85, 1.12, "Denies a restart\ndespite restart_count=1.", 22)
+txt(e, 8.55, 4.72, 3.85, 1.23, "Denies aligned diagnostics\ndespite matching completion logs.", 22)
+txt(
+    e,
+    0.9,
+    6.52,
+    11.4,
+    0.35,
+    "Correct abstention is not proof that every explanatory clause is supported.",
     18,
+    True,
+    RUST,
+)
+
+e = slide(
+    "60–75 second showcase",
+    "The same snapshot now produces an abstention",
+    "75 seconds, including the demo. Open the local workbench at /#incidents and choose the saved v2 replay d98125af-700a-4c5f-aea5-e63940b8c947. Its inputs are byte-identical to the original unsupported crash run a3061821-aba3-49ff-b380-f70884ad58b2. Show the Running/ready status and startup logs, the insufficient_evidence category, uncertain=true, and status/log citations. This time the model abstained; the application did not replace a failure proposal. The UI uses separately configured structured decoding, unlike Study B's raw scoring. A text field hit its 240-character bound and has a fragment; show the generation note rather than claiming a perfect explanation. If collection or GPU is unavailable, use this slide and saved evidence as the fallback. New live collection remains read-only with optional logs and preview. No repair is executed. Sources: docs/WEB_UI.md and presentation/DEMO.md.",
+    "SHOWCASE / Saved staging replay / Unscored / Structured serving mode",
+)
+e.append(("rect", 0.8, 2.4, 11.7, 1.2, "#E7EEEA"))
+txt(
+    e, 1.05, 2.69, 11.2, 0.55, "Running + ready + zero restarts + successful startup logs", 25, True
+)
+box(e, 0.8, 4.0, 5.65, 1.95, "Original: crash", "unsupported proposal; retained for inspection")
+box(e, 6.85, 4.0, 5.65, 1.95, "V2: abstain", "no failure established; uncertain = true")
+txt(
+    e,
+    0.95,
+    6.4,
+    11.3,
+    0.42,
+    "Preview → select v2 → follow citations. Saved replay is the fallback.",
+    20,
+    True,
+)
+
+e = slide(
+    "Takeaways and next work",
+    "Evidence, abstention, and review belong together",
+    "45 seconds. The original study showed that adaptation can improve labels without improving factual review or speed. The live failure exposed missing normal-operation coverage. V2 improved matched raw-model abstention and failure detection on a new synthetic test, while attributed review still found explanation errors. The contributions are a local read-only workflow, strict auditable records, versioned scenario groups and a reproducible correction cycle. Both studies remain small and synthetic with shared families and same-agent review; Study A also has prior test visibility and benchmark-order confounding. Next priorities are independent operational/controlled-cluster scenarios and human factual review, followed by separate quantization experiments. Phase 3 is not complete. End on a bounded claim: the model should explain what the supplied evidence supports, and decline what it does not.",
+)
+bullets(
+    e,
+    0.9,
+    2.38,
+    11.5,
+    [
+        "Data coverage changed the model's decision—not just its output format.",
+        "Keep raw answers, citations, rejected claims, and evaluation denominators.",
+        "Next: independent scenarios and human factual review.",
+        "Quantization is future work; speed and reliability must be measured separately.",
+    ],
+    23,
+    0.92,
+)
+txt(
+    e,
+    0.95,
+    6.43,
+    11.3,
+    0.45,
+    "Abstain when the supplied evidence does not establish a cause.",
+    21,
     True,
     TEAL,
 )
 
 
-slides[6]["notes"] += (
-    " For an adapted linear weight, the update is (alpha/r) BA: A and B are low-rank "
-    "trainable matrices while W stays frozen. The tested inference path keeps the "
-    "adapter unmerged. Method reference: Hu et al., LoRA (2021), arXiv:2106.09685."
-)
-slides[9]["notes"] += (
-    " Concrete example: the missing_config label is correct, but the root cause says "
-    "renderer-settings is absent in demo-shared when the inventory says it exists there; "
-    "the missing object is in demo-app. Another output assigns historical attempt-1 OOM "
-    "to current attempt 3. These explain why category accuracy and factual support differ."
-)
-slides[10]["notes"] += (
-    f" Cold median/p95: base {E['benchmark'][BASE]['cold']['median_seconds']:.2f}/"
-    f"{E['benchmark'][BASE]['cold']['p95_seconds']:.2f} seconds, adapter "
-    f"{E['benchmark'][LORA]['cold']['median_seconds']:.2f}/"
-    f"{E['benchmark'][LORA]['cold']['p95_seconds']:.2f} seconds. "
-    "Warm peaks are isolated inference allocations, not training reservations."
-)
-
-
 def wrapped(value, width, size, bold):
-    prop = FontProperties(family="DejaVu Sans", size=size, weight="bold" if bold else "normal")
+    prop = FontProperties(family="Liberation Sans", size=size, weight="bold" if bold else "normal")
     lines = []
     for paragraph in value.split("\n"):
         current = ""
@@ -522,8 +591,11 @@ assert len(slides) == 12
 prs = Presentation()
 prs.slide_width = Inches(W)
 prs.slide_height = Inches(H)
-prs.core_properties.title = "LogMind — Phase 2 results"
-prs.core_properties.subject = "Frozen evidence-grounded Kubernetes diagnosis experiment"
+prs.core_properties.title = "LogMind — evidence, diagnosis, and abstention"
+prs.core_properties.subject = (
+    "Original study and separate abstention-v2 experiment; read-only showcase"
+)
+prs.core_properties.author = "LogMind project"
 
 
 def draw_element(ax, element):
@@ -546,7 +618,10 @@ def draw_element(ax, element):
         ax.imshow(Image.open(data[0]), extent=(x, x + w, y + h, y), aspect="auto", zorder=2)
 
 
-with PdfPages(ROOT / "logmind-phase2.pdf") as pdf:
+with PdfPages(
+    ROOT / "logmind-phase2.pdf",
+    metadata={"Title": prs.core_properties.title, "Author": "LogMind project"},
+) as pdf:
     for index, item in enumerate(slides, 1):
         native = prs.slides.add_slide(prs.slide_layouts[6])
         fig = plt.figure(figsize=(W, H))
@@ -583,12 +658,28 @@ with PdfPages(ROOT / "logmind-phase2.pdf") as pdf:
                     para.space_after = Pt(0)
                     para.line_spacing = 1.15
         native.notes_slide.notes_text_frame.text = item["notes"]
+        fig.canvas.draw()
+        renderer = fig.canvas.get_renderer()
+        text_elements = [el for el in item["elements"] if el[0] == "text"]
+        for artist, element in zip(ax.texts, text_elements, strict=True):
+            _, x, y, w, h, *_ = element
+            bounds = artist.get_window_extent(renderer).transformed(ax.transData.inverted())
+            assert bounds.x0 >= x - 0.02 and bounds.x1 <= x + w + 0.02, (
+                item["title"],
+                artist.get_text(),
+                "rendered text width",
+            )
+            assert bounds.y0 >= y - 0.02 and bounds.y1 <= y + h + 0.12, (
+                item["title"],
+                artist.get_text(),
+                "rendered text height",
+            )
         pdf.savefig(fig)
         fig.savefig(ROOT / "previews" / f"{index:02d}.png", dpi=100)
         plt.close(fig)
 prs.save(ROOT / "logmind-phase2.pptx")
 (ROOT / "speaker-notes.md").write_text(
-    "# LogMind — 12-slide speaker notes\n\nTarget length: approximately 10–12 minutes, plus questions.\n\n"
+    "# LogMind — refined 12-slide speaker notes\n\nTarget: approximately 11 minutes including the short demo, plus questions. Studies A and B use different datasets.\n\n"
     + "".join(f"## {i}. {s['title']}\n\n{s['notes']}\n\n" for i, s in enumerate(slides, 1))
 )
 thumbs = []
@@ -600,6 +691,8 @@ contact = Image.new("RGB", (533 * 3, 300 * 4), "#DFE4DF")
 for i, im in enumerate(thumbs):
     contact.paste(im, ((i % 3) * 533, (i // 3) * 300))
 contact.save(ROOT / "overview.png")
+for path in (ROOT / "assets").glob("*.svg"):
+    path.write_text("\n".join(line.rstrip() for line in path.read_text().splitlines()) + "\n")
 check = Presentation(ROOT / "logmind-phase2.pptx")
 assert len(check.slides) == 12 and all(
     len(s.notes_slide.notes_text_frame.text) > 100 for s in check.slides
@@ -610,7 +703,17 @@ assert len(check.slides) == 12 and all(
             "slides": 12,
             "speaker_notes_on_every_slide": True,
             "shape_bounds_checked": True,
-            "source": "evidence.json",
+            "rendered_text_bounds_checked": True,
+            "sources": ["evidence.json", "abstention-v2-evidence.json"],
+            "evidence_sha256": {
+                name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
+                for name in ("evidence.json", "abstention-v2-evidence.json")
+            },
+            "study_a_test_n": 50,
+            "study_b_test_views": 36,
+            "study_b_test_scenarios": 12,
+            "live_replay_unscored": True,
+            "font_metrics": "Liberation Sans for PDF/measurement; metrically compatible Arial in PPTX",
             "pdf_and_preview_renderer": "same content/geometry as native PowerPoint; charts rasterized, slide text editable in PPTX",
         },
         indent=2,

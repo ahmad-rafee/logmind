@@ -117,10 +117,12 @@ All 307 pre-inference tests, lint/format and builds passed; model/runtime source
 
 LoRA improved primary category accuracy on this visible frozen test while preserving the experimental controls. It did not improve strict output validity, sampled factual-claim rate or measured inference speed. Both arms failed the ambiguity abstention check. Phase 2 is closed with those tradeoffs and protocol limitations explicit. Phase 3 quantization/combined-system experiments, broader independent scenarios and independent human review remain future work; they were not performed to improve this result.
 
-Presentation delivery inventory (31 entries), SHA256 of presentation/SHA256SUMS:
+Presentation delivery inventory (33 entries), SHA256 of presentation/SHA256SUMS:
 
-`9ac10dd3cffe2eecac2f6a60bb198748be2ae87b12d1f1cfca69607edea12ff2`
+`873cad173129e76c905d62c0bf53cd0f95bd2c2e6c420d938ae1c8d682e31bce`
 
-Presentation handoff updated 2026-11-15 for the interactive epoch-2 adapter and
-read-only cluster showcase. Slide artifacts and measured results are unchanged;
-the delivery inventory reflects the updated README and FAQ.
+Presentation refined 2026-11-16: 12 slides now distinguish this original study
+from the separately measured abstention-v2 study and the unscored staging replay.
+The delivery includes revised charts, speaker notes, a timed demo/fallback guide,
+and both evidence JSON files. Original measured results and sealed archives remain
+unchanged; the delivery inventory covers the regenerated presentation artifacts.

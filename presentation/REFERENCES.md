@@ -1,12 +1,29 @@
 # Method references and project evidence
 
-- Hu et al. (2021), [LoRA: Low-Rank Adaptation of Large Language Models](https://arxiv.org/abs/2106.09685). Original adaptation method; this project measured an unmerged FP32 adapter on a BF16 base.
-- Qwen, [Qwen3-1.7B official model card](https://huggingface.co/Qwen/Qwen3-1.7B). Tested model/tokenizer revision: `70d244cc86ccca08cf5af4e1e306ecf908b1ad5e`; the experiment did not track a mutable latest revision.
-- Hugging Face, [PEFT quicktour](https://huggingface.co/docs/peft/en/quicktour). Implementation used PEFT 0.17.1 with the exact runtime lock captured in the archives.
-- [Final results and limitations](../experiments/PHASE2_FINAL_REPORT.md), [training and validation](../experiments/PHASE2_TRAINING_REPORT.md), [context reduction](../experiments/PHASE1_REPORT.md), [original baselines](../experiments/PHASE0_REPORT.md).
-- [Dataset and evaluation policy](../DATA_AND_EVALUATION.md), [factual-review rubric](../experiments/REVIEW_PROTOCOL.md), [final execution amendment](../experiments/PHASE2_FINAL_EXECUTION.md), [exact presentation evidence](evidence.json).
+External references explain the model/method; all reported outcomes come from
+this repository's raw experiment artifacts. Charts preserve full denominators.
 
-External references describe methods/models. All reported LogMind outcomes come
-from this repository's raw experiment artifacts, not from those papers or model
-cards. Presentation charts use the exact evidence JSON; all invalid outputs stay
-in the full denominator.
+- Hu et al. (2021), [LoRA: Low-Rank Adaptation of Large Language Models](https://arxiv.org/abs/2106.09685).
+- Qwen, [Qwen3-1.7B official model card](https://huggingface.co/Qwen/Qwen3-1.7B).
+  Tested model/tokenizer revision: `70d244cc86ccca08cf5af4e1e306ecf908b1ad5e`.
+- Hugging Face, [PEFT quicktour](https://huggingface.co/docs/peft/en/quicktour).
+  Experiment runtime: PEFT 0.17.1; actual dependency/source locks are archived.
+
+## Slide-to-evidence map
+
+| Slides | Evidence |
+| --- | --- |
+| 1–2 | [Code flow](../CODE_FLOW.md), [web boundary and serving](../docs/WEB_UI.md), strict schemas/prompts/worker source |
+| 3 | [Original data/evaluation](../DATA_AND_EVALUATION.md), [Phase 0](../experiments/PHASE0_REPORT.md), [Phase 1](../experiments/PHASE1_REPORT.md) |
+| 4–5 | [Study A report](../experiments/PHASE2_FINAL_REPORT.md), [original evidence JSON](evidence.json), [sealed original archive](../experiments/reports/phase2-final-v1/) |
+| 6–7 | [Observed live failure and application checks](../docs/WEB_UI.md), [demo guide](DEMO.md); unscored, sanitized illustration |
+| 8 | [V2 dataset](../data/abstention/README.md), [training protocol](../experiments/ABSTENTION_V2_TRAINING_PROTOCOL.md), [selected checkpoint](../experiments/configs/abstention-lora-v2-selected.json) |
+| 9–10 | [Study B report](../experiments/ABSTENTION_V2_REPORT.md), [v2 evidence copy](abstention-v2-evidence.json), [sealed archive](../experiments/reports/abstention-lora-v2/), [attributed review](../experiments/reports/abstention-lora-v2/manual-baseline-review.json) |
+| 11 | [Saved-replay walkthrough](DEMO.md), [v2 serving details](../docs/WEB_UI.md#abstention-trained-v2-backend); unscored |
+| 12 | Both study reports and their limitations; [roadmap](../ROADMAP.md) for uncompleted work |
+
+Study A: 50 original synthetic test records, prior visibility, original same-agent
+14-case stratified review. Study B: 36 related views of 12 new scenarios,
+shared families and same-author gold visibility, supplementary same-agent review
+of 12 baseline outputs per arm. Neither is independent production validation.
+The staging replay is a separate application demonstration, not another test score.
