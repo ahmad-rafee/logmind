@@ -24,9 +24,9 @@ specification, with Liberation Sans metrics matching native Arial closely.
 | Act | Slides | Purpose |
 | --- | --- | --- |
 | I — The problem | 1–3 | Research question, unsupported crash example, evidence-to-diagnosis flow |
-| II — The initial experiment | 4–6 | Experimental controls, adaptation versus factual reliability, inference cost |
-| III — The correction | 7–10 | Supported diagnosis, abstention training, matched results, residual errors |
-| IV — Demonstration and conclusions | 11–12 | Same-input replay, bounded lessons and next experiments |
+| II — The initial experiment | 4–5 | Experimental controls, adaptation versus observed factual reliability |
+| III — The correction | 6–9 | Supported diagnosis, abstention training, matched results, residual errors |
+| IV — Demonstration and conclusions | 10–12 | Same-input replay, inference-cost limitations, bounded lessons and next experiments |
 
 | Research question | Evidence |
 | --- | --- |
@@ -43,6 +43,10 @@ the application's evidence screen remains a separate safeguard.
 
 Presenter's through-line: “We initially emphasized recognizing failures. We learned
 that a diagnostic model must also learn when not to diagnose.”
+
+Slide 5 qualifies factual reliability as an observation from a small review. Slide 8
+foregrounds correct abstention alongside retained failure detection on the matched
+new test. The original latency benchmark is now slide 11, beside the conclusions.
 
 ## Two studies, clearly separated
 

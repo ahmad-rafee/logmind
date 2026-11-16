@@ -15,11 +15,11 @@ this repository's raw experiment artifacts. Charts preserve full denominators.
 | --- | --- |
 | 1, 3 | [Code flow](../CODE_FLOW.md), [web boundary and serving](../docs/WEB_UI.md), strict schemas/prompts/worker source |
 | 4 | [Original data/evaluation](../DATA_AND_EVALUATION.md), [Phase 0](../experiments/PHASE0_REPORT.md), [Phase 1](../experiments/PHASE1_REPORT.md) |
-| 5–6 | [Study A report](../experiments/PHASE2_FINAL_REPORT.md), [original evidence JSON](evidence.json), [sealed original archive](../experiments/reports/phase2-final-v1/) |
-| 2, 7 | [Observed live failure and application checks](../docs/WEB_UI.md), [demo guide](DEMO.md); unscored, sanitized illustration |
-| 8 | [V2 dataset](../data/abstention/README.md), [training protocol](../experiments/ABSTENTION_V2_TRAINING_PROTOCOL.md), [selected checkpoint](../experiments/configs/abstention-lora-v2-selected.json) |
-| 9–10 | [Study B report](../experiments/ABSTENTION_V2_REPORT.md), [v2 evidence copy](abstention-v2-evidence.json), [sealed archive](../experiments/reports/abstention-lora-v2/), [attributed review](../experiments/reports/abstention-lora-v2/manual-baseline-review.json) |
-| 11 | [Saved-replay walkthrough](DEMO.md), [v2 serving details](../docs/WEB_UI.md#abstention-trained-v2-backend); unscored |
+| 5, 11 | [Study A report](../experiments/PHASE2_FINAL_REPORT.md), [original evidence JSON](evidence.json), [sealed original archive](../experiments/reports/phase2-final-v1/) |
+| 2, 6 | [Observed live failure and application checks](../docs/WEB_UI.md), [demo guide](DEMO.md); unscored, sanitized illustration |
+| 7 | [V2 dataset](../data/abstention/README.md), [training protocol](../experiments/ABSTENTION_V2_TRAINING_PROTOCOL.md), [selected checkpoint](../experiments/configs/abstention-lora-v2-selected.json) |
+| 8–9 | [Study B report](../experiments/ABSTENTION_V2_REPORT.md), [v2 evidence copy](abstention-v2-evidence.json), [sealed archive](../experiments/reports/abstention-lora-v2/), [attributed review](../experiments/reports/abstention-lora-v2/manual-baseline-review.json) |
+| 10 | [Saved-replay walkthrough](DEMO.md), [v2 serving details](../docs/WEB_UI.md#abstention-trained-v2-backend); unscored |
 | 12 | Both study reports and their limitations; [roadmap](../ROADMAP.md) for uncompleted work |
 
 Study A: 50 original synthetic test records, prior visibility, original same-agent

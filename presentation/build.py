@@ -345,9 +345,9 @@ txt(
 
 e = slide(
     "Act II / RQ1: adaptation / RQ2: factual reliability",
-    "LoRA improved accuracy: 50% → 82%. Factual reliability did not.",
+    "LoRA improved classification accuracy, but not observed factual reliability.",
     sources_a
-    + "65 seconds. The original selected epoch-2 adapter scored 41/50 categories versus the fresh base's 25/50. All invalid outputs remain incorrect. LoRA trains low-rank A and B while the base W stays frozen: W' = W + (alpha/r)BA. This run used rank 8, alpha 16, dropout .05, a BF16 base and FP32 adapters. The 8.72M adapter parameters trained for a three-epoch budget, and epoch two won on validation before final confirmation. Validity actually fell from 45/50 to 44/50. Both arms missed both ambiguity abstentions. A same-agent, stratified 14-output review flagged unsupported factual claims in 8/14 for each arm. This is not a population hallucination rate.",
+    + "65 seconds. The factual-reliability finding is limited to the observed 14-output same-agent sample in each arm; do not infer a general absence of improvement. The original selected epoch-2 adapter scored 41/50 categories versus the fresh base's 25/50. All invalid outputs remain incorrect. LoRA trains low-rank A and B while the base W stays frozen: W' = W + (alpha/r)BA. This run used rank 8, alpha 16, dropout .05, a BF16 base and FP32 adapters. The 8.72M adapter parameters trained for a three-epoch budget, and epoch two won on validation before final confirmation. Validity actually fell from 45/50 to 44/50. Both arms missed both ambiguity abstentions. A same-agent, stratified 14-output review flagged unsupported factual claims in 8/14 for each arm. This is not a population hallucination rate.",
     scope_a,
 )
 image(e, 0.65, 2.22, 7.4, 4.1, quality)
@@ -371,26 +371,6 @@ txt(
     18,
     True,
     TEAL,
-)
-
-e = slide(
-    "Act II / RQ4: inference cost",
-    "Better accuracy came with an inference cost",
-    sources_a
-    + "45 seconds. The original benchmark had eight fixed inputs and three repetitions per arm and mode: 24 cold and 24 warm observations per arm. Warm median latency was 10.96 seconds for base and 21.41 for LoRA; p95 was 14.96 versus 46.66 seconds. The diamond is a tail percentile, not a confidence interval. Peak allocated warm GPU memory was approximately 3.83 and 4.02 GiB. Cold order alternated, but warm models ran in separate base-then-adapter blocks under a documented amendment. Host, cache, temperature and output length remain confounds. Do not call this a causal adapter speed comparison, and do not transfer these measurements to v2. Quantization has not been evaluated.",
-    scope_a,
-)
-image(e, 0.75, 2.25, 11.8, 4.05, perf)
-txt(
-    e,
-    0.9,
-    6.48,
-    11.5,
-    0.43,
-    "24 observations per arm/mode · Warm blocked order · V2 has no matched speed benchmark",
-    16,
-    True,
-    RUST,
 )
 
 e = slide(
@@ -454,9 +434,9 @@ txt(
 
 e = slide(
     "Act III / RQ3: abstention and failure detection / Study B",
-    "V2: 35/36 correct on the new evaluation",
+    "V2 learned when to abstain—without sacrificing failure detection",
     sources_b
-    + "70 seconds. All three controls used the same raw-model prompt and 512-token budget, with no JSON filter, repair or application override. Category-correct counts were 14/36 for base, 18/36 for original LoRA and 35/36 for v2. Original LoRA detected 14/18 genuine failures and correctly abstained on 4/18; v2 reached 17/18 and 18/18. On the 12 normal/recovered/unrelated-target views, valid failure claims fell from six to zero; old had two invalid outputs, new none in that subset. The one invalid v2 response copied an incident ID incorrectly on a scheduling case and still counts wrong. All 36 v2 responses parsed as JSON. Baseline-only accuracy was 7/12 original versus 12/12 v2. The 36 views are correlated; these are separate data from Study A, not an 82%-to-97% progression on one test set. V2 regression performance on original v1 was not measured.",
+    + "70 seconds. Emphasize abstention without a detection tradeoff on this matched synthetic test: 4/18 to 18/18 correct abstentions, with failures improving 14/18 to 17/18. This is an observed result, not a general guarantee of no sacrifice. All three controls used the same raw-model prompt and 512-token budget, with no JSON filter, repair or application override. Category-correct counts were 14/36 for base, 18/36 for original LoRA and 35/36 for v2. Original LoRA detected 14/18 genuine failures and correctly abstained on 4/18; v2 reached 17/18 and 18/18. On the 12 normal/recovered/unrelated-target views, valid failure claims fell from six to zero; old had two invalid outputs, new none in that subset. The one invalid v2 response copied an incident ID incorrectly on a scheduling case and still counts wrong. All 36 v2 responses parsed as JSON. Baseline-only accuracy was 7/12 original versus 12/12 v2. The 36 views are correlated; these are separate data from Study A, not an 82%-to-97% progression on one test set. V2 regression performance on original v1 was not measured.",
     scope_b,
 )
 image(e, 0.65, 2.22, 7.4, 4.1, v2quality)
@@ -523,6 +503,26 @@ txt(
     "Preview → select v2 → follow citations. Saved replay is the fallback.",
     20,
     True,
+)
+
+e = slide(
+    "Act IV / Limitations / RQ4: inference cost",
+    "Better accuracy came with an inference cost",
+    sources_a
+    + "45 seconds. After the demo, briefly separate the reliability result from deployment cost. These are the original Study A measurements; v2 speed remains unmeasured. The original benchmark had eight fixed inputs and three repetitions per arm and mode: 24 cold and 24 warm observations per arm. Warm median latency was 10.96 seconds for base and 21.41 for LoRA; p95 was 14.96 versus 46.66 seconds. The diamond is a tail percentile, not a confidence interval. Peak allocated warm GPU memory was approximately 3.83 and 4.02 GiB. Cold order alternated, but warm models ran in separate base-then-adapter blocks under a documented amendment. Host, cache, temperature and output length remain confounds. Do not call this a causal adapter speed comparison, and do not transfer these measurements to v2. Quantization has not been evaluated.",
+    scope_a,
+)
+image(e, 0.75, 2.25, 11.8, 4.05, perf)
+txt(
+    e,
+    0.9,
+    6.48,
+    11.5,
+    0.43,
+    "24 observations per arm/mode · Warm blocked order · V2 has no matched speed benchmark",
+    16,
+    True,
+    RUST,
 )
 
 e = slide(

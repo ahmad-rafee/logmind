@@ -119,11 +119,14 @@ LoRA improved primary category accuracy on this visible frozen test while preser
 
 Presentation delivery inventory (33 entries), SHA256 of presentation/SHA256SUMS:
 
-`dcbcd9adcb14edead9fac8b9ecd23e1d56ca58b4c6336e30117627dace91b12c`
+`5d86cd375aa44ff732e9c0a02d5b1b06bd83b9472dacf6b52f71df4fdb15cb6d`
 
 Presentation reframed 2026-11-16 around teaching small models when not to
 diagnose. Its 12 slides introduce the unscored staging failure on slide 2, then
 separate this original study from abstention-v2 in a four-act research narrative.
-The delivery includes revised charts, speaker notes, a timed demo/fallback guide,
+The final delivery qualifies factual reliability as observed in the small review,
+foregrounds abstention with retained failure detection on slide 8, and moves the
+original inference-cost benchmark to slide 11. It includes revised charts,
+speaker notes, a timed demo/fallback guide,
 and both evidence JSON files. Original measured results and sealed archives remain
 unchanged; the delivery inventory covers the regenerated presentation artifacts.

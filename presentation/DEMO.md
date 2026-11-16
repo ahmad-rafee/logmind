@@ -1,6 +1,6 @@
 # Short demo: evidence before diagnosis
 
-Use during slide 11. Target: **60–75 seconds**. The main presentation remains
+Use during slide 10. Target: **60–75 seconds**. The main presentation remains
 usable offline through its sanitized before/after illustration.
 
 ## Preferred: saved replay
@@ -42,7 +42,7 @@ adapter weights; restore the documented artifacts before planning fresh inferenc
 
 ## Fallback and wording
 
-If the UI, GPU, or cluster is unavailable, stay on slide 11 and explain the
+If the UI, GPU, or cluster is unavailable, stay on slide 10 and explain the
 sanitized replay. Do not fabricate a successful live run or present the illustrated
 response as a fresh result. This replay is **one unscored example**, not part of
 Study A's 50 cases or Study B's 36 views. Study B used raw 512-token decoding;
