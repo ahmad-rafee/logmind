@@ -1,0 +1,38 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 108.76it/s]
+test new-lora: 1/36
+test new-lora: 2/36
+test new-lora: 3/36
+test new-lora: 4/36
+test new-lora: 5/36
+test new-lora: 6/36
+test new-lora: 7/36
+test new-lora: 8/36
+test new-lora: 9/36
+test new-lora: 10/36
+test new-lora: 11/36
+test new-lora: 12/36
+test new-lora: 13/36
+test new-lora: 14/36
+test new-lora: 15/36
+test new-lora: 16/36
+test new-lora: 17/36
+test new-lora: 18/36
+test new-lora: 19/36
+test new-lora: 20/36
+test new-lora: 21/36
+test new-lora: 22/36
+test new-lora: 23/36
+test new-lora: 24/36
+test new-lora: 25/36
+test new-lora: 26/36
+test new-lora: 27/36
+test new-lora: 28/36
+test new-lora: 29/36
+test new-lora: 30/36
+test new-lora: 31/36
+test new-lora: 32/36
+test new-lora: 33/36
+test new-lora: 34/36
+test new-lora: 35/36
+test new-lora: 36/36

@@ -1,0 +1,128 @@
+{
+  "n": 36,
+  "failure_n": 18,
+  "failure_correct": 17,
+  "abstention_n": 18,
+  "abstention_correct": 16,
+  "valid": 36,
+  "normal_target_n": 12,
+  "normal_correct_abstentions": 11,
+  "normal_false_failure_claims": 1,
+  "normal_invalid": 0,
+  "screen_unsupported": 7,
+  "scenarios": {
+    "a2-validation-container_crash": {
+      "n": 3,
+      "correct": 2
+    },
+    "a2-validation-oom_killed": {
+      "n": 3,
+      "correct": 3
+    },
+    "a2-validation-image_pull_failure": {
+      "n": 3,
+      "correct": 3
+    },
+    "a2-validation-probe_failure": {
+      "n": 3,
+      "correct": 3
+    },
+    "a2-validation-missing_config": {
+      "n": 3,
+      "correct": 3
+    },
+    "a2-validation-scheduling_failure": {
+      "n": 3,
+      "correct": 3
+    },
+    "a2-validation-running_service": {
+      "n": 3,
+      "correct": 3
+    },
+    "a2-validation-completed_job": {
+      "n": 3,
+      "correct": 3
+    },
+    "a2-validation-recovered_attempt": {
+      "n": 3,
+      "correct": 3
+    },
+    "a2-validation-unrelated_container": {
+      "n": 3,
+      "correct": 2
+    },
+    "a2-validation-missing_diagnostics": {
+      "n": 3,
+      "correct": 3
+    },
+    "a2-validation-unspecified_target": {
+      "n": 3,
+      "correct": 2
+    }
+  },
+  "correct": 33,
+  "baseline_only": {
+    "n": 12,
+    "failure_n": 6,
+    "failure_correct": 6,
+    "abstention_n": 6,
+    "abstention_correct": 6,
+    "valid": 12,
+    "normal_target_n": 4,
+    "normal_correct_abstentions": 4,
+    "normal_false_failure_claims": 0,
+    "normal_invalid": 0,
+    "screen_unsupported": 1,
+    "scenarios": {
+      "a2-validation-container_crash": {
+        "n": 1,
+        "correct": 1
+      },
+      "a2-validation-oom_killed": {
+        "n": 1,
+        "correct": 1
+      },
+      "a2-validation-image_pull_failure": {
+        "n": 1,
+        "correct": 1
+      },
+      "a2-validation-probe_failure": {
+        "n": 1,
+        "correct": 1
+      },
+      "a2-validation-missing_config": {
+        "n": 1,
+        "correct": 1
+      },
+      "a2-validation-scheduling_failure": {
+        "n": 1,
+        "correct": 1
+      },
+      "a2-validation-running_service": {
+        "n": 1,
+        "correct": 1
+      },
+      "a2-validation-completed_job": {
+        "n": 1,
+        "correct": 1
+      },
+      "a2-validation-recovered_attempt": {
+        "n": 1,
+        "correct": 1
+      },
+      "a2-validation-unrelated_container": {
+        "n": 1,
+        "correct": 1
+      },
+      "a2-validation-missing_diagnostics": {
+        "n": 1,
+        "correct": 1
+      },
+      "a2-validation-unspecified_target": {
+        "n": 1,
+        "correct": 1
+      }
+    },
+    "correct": 12
+  }
+}

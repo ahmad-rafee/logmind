@@ -1,0 +1,199 @@
+{
+  "n": 36,
+  "scenarios": 12,
+  "responses": 36,
+  "missing_outputs": 0,
+  "correct": 18,
+  "accuracy": 0.5,
+  "answerable_support": 18,
+  "answerable_accuracy": 0.7777777777777778,
+  "macro_f1_six_classes": 0.6428571428571428,
+  "per_class": {
+    "container_crash": {
+      "support": 3,
+      "precision": 0.2,
+      "recall": 0.3333333333333333,
+      "f1": 0.25
+    },
+    "oom_killed": {
+      "support": 3,
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6666666666666666
+    },
+    "image_pull_failure": {
+      "support": 3,
+      "precision": 0.6666666666666666,
+      "recall": 0.6666666666666666,
+      "f1": 0.6666666666666666
+    },
+    "probe_failure": {
+      "support": 3,
+      "precision": 0.75,
+      "recall": 1.0,
+      "f1": 0.8571428571428571
+    },
+    "missing_config": {
+      "support": 3,
+      "precision": 0.6,
+      "recall": 1.0,
+      "f1": 0.75
+    },
+    "scheduling_failure": {
+      "support": 3,
+      "precision": 0.6666666666666666,
+      "recall": 0.6666666666666666,
+      "f1": 0.6666666666666666
+    }
+  },
+  "confusion_matrix": {
+    "container_crash": {
+      "container_crash": 1,
+      "oom_killed": 0,
+      "image_pull_failure": 1,
+      "probe_failure": 0,
+      "missing_config": 0,
+      "scheduling_failure": 0,
+      "insufficient_evidence": 0,
+      "invalid": 1
+    },
+    "oom_killed": {
+      "container_crash": 0,
+      "oom_killed": 3,
+      "image_pull_failure": 0,
+      "probe_failure": 0,
+      "missing_config": 0,
+      "scheduling_failure": 0,
+      "insufficient_evidence": 0,
+      "invalid": 0
+    },
+    "image_pull_failure": {
+      "container_crash": 0,
+      "oom_killed": 0,
+      "image_pull_failure": 2,
+      "probe_failure": 0,
+      "missing_config": 0,
+      "scheduling_failure": 0,
+      "insufficient_evidence": 0,
+      "invalid": 1
+    },
+    "probe_failure": {
+      "container_crash": 0,
+      "oom_killed": 0,
+      "image_pull_failure": 0,
+      "probe_failure": 3,
+      "missing_config": 0,
+      "scheduling_failure": 0,
+      "insufficient_evidence": 0,
+      "invalid": 0
+    },
+    "missing_config": {
+      "container_crash": 0,
+      "oom_killed": 0,
+      "image_pull_failure": 0,
+      "probe_failure": 0,
+      "missing_config": 3,
+      "scheduling_failure": 0,
+      "insufficient_evidence": 0,
+      "invalid": 0
+    },
+    "scheduling_failure": {
+      "container_crash": 0,
+      "oom_killed": 0,
+      "image_pull_failure": 0,
+      "probe_failure": 0,
+      "missing_config": 0,
+      "scheduling_failure": 2,
+      "insufficient_evidence": 0,
+      "invalid": 1
+    },
+    "insufficient_evidence": {
+      "container_crash": 4,
+      "oom_killed": 3,
+      "image_pull_failure": 0,
+      "probe_failure": 1,
+      "missing_config": 2,
+      "scheduling_failure": 1,
+      "insufficient_evidence": 4,
+      "invalid": 3
+    }
+  },
+  "json_parse_success_rate": 0.9166666666666666,
+  "strict_schema_success_rate": 0.8611111111111112,
+  "valid_outputs": 30,
+  "valid_output_rate": 0.8333333333333334,
+  "reference_success_rate": 0.8333333333333334,
+  "abstentions": 4,
+  "abstention_rate": 0.1111111111111111,
+  "answerable_abstentions": 0,
+  "ambiguous_support": 18,
+  "correct_abstention_rate": 0.2222222222222222,
+  "abstention_groups": {
+    "missing_diagnostics": {
+      "support": 0,
+      "correct_abstentions": 0,
+      "correct_abstention_rate": null
+    },
+    "target_ambiguity": {
+      "support": 0,
+      "correct_abstentions": 0,
+      "correct_abstention_rate": null
+    }
+  },
+  "automatic_flagged_predictions": 0,
+  "automatic_flags_by_code": {},
+  "reviewed_hallucination_rate": null,
+  "metric_policy": "Invalid or missing outputs are incorrect. Reference failures invalidate classification even if JSON/schema pass. Macro-F1 averages six classes, including zero-support classes as zero; abstentions on answerable cases are false negatives and class predictions on abstention cases are false positives. Automatic flags are incomplete review aids, not reviewed hallucination measurements. Variants are not independent scenarios.",
+  "dataset_sha256": "76b321ab6fd5ca100fa73aa3472047a77f8e57fe64595e2cc4f18b816bed8721",
+  "records_sha256": "7f2fd606e08a4f06961718848f99b4c62f5f18b5632be8035333b515f8ea2aaa",
+  "evaluator_sha256": "7fc01d86e728497676d6f6341a8d82736361307d24431abbbddbccfd51a9bcd2",
+  "selector_sha256": "455e661f8bb034a21f4e9f634faa8061230e159cd1bd8925a9af3314c2d52a0a",
+  "run": {
+    "run_id": "abstention-v2-test-old-lora-58973a0411b0",
+    "backend_id": "transformers/Qwen/Qwen3-1.7B+old-lora",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "prompt_version": "zero-shot-v1",
+    "decoding_settings": {
+      "model_id": "Qwen/Qwen3-1.7B",
+      "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "dtype": "bfloat16",
+      "device": "cuda",
+      "attention": "sdpa",
+      "threads": 4,
+      "seed": 42,
+      "max_input_tokens": 16384,
+      "max_new_tokens": 512,
+      "do_sample": false,
+      "enable_thinking": false,
+      "prompt_version": "zero-shot-v1"
+    },
+    "seed": 42,
+    "dataset_sha256": "76b321ab6fd5ca100fa73aa3472047a77f8e57fe64595e2cc4f18b816bed8721",
+    "environment": {
+      "python": "3.12.13",
+      "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+      "cpu": "x86_64",
+      "torch": "2.7.1+cu128",
+      "transformers": "4.57.6",
+      "cuda_runtime": "12.8",
+      "threads": "4",
+      "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "precision": "bfloat16",
+      "attention": "sdpa",
+      "split": "test",
+      "prompt_sha256": "4e7350234cdff042a02020c4e55779a3f1b5224d8f4b0b51ec5fe81ed60872cb",
+      "inference_source_sha256": "7e29c1539a570c89c642044b6bf1fb8bcfa7cae82ef3e06ba57668ae5df86ad7",
+      "arm": "old-lora",
+      "experiment": "abstention-lora-v2",
+      "checkpoint": {
+        "epoch": 2,
+        "inventory_sha256": "5117cfb6892993c45e5a48da7b253b6cd8588b0c9dd6454e67cafa51b50f0a49",
+        "tensor_sha256": "983d82627e6170508f48430508e6cce5534a8d18452aea4075c90f16195fe125"
+      },
+      "execution_lock_sha256": "58973a0411b0ce5ca2167a5ea5133e9adf3e66d7a44ec0ac018b1b49bc5277c6",
+      "scope": "raw_model_no_constraints_no_application_override"
+    }
+  }
+}

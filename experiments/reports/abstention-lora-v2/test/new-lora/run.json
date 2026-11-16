@@ -1,0 +1,52 @@
+{
+  "run_id": "abstention-v2-test-new-lora-58973a0411b0",
+  "backend_id": "transformers/Qwen/Qwen3-1.7B+new-lora",
+  "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "prompt_version": "zero-shot-v1",
+  "decoding_settings": {
+    "model_id": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "dtype": "bfloat16",
+    "device": "cuda",
+    "attention": "sdpa",
+    "threads": 4,
+    "seed": 42,
+    "max_input_tokens": 16384,
+    "max_new_tokens": 512,
+    "do_sample": false,
+    "enable_thinking": false,
+    "prompt_version": "zero-shot-v1"
+  },
+  "seed": 42,
+  "dataset_sha256": "76b321ab6fd5ca100fa73aa3472047a77f8e57fe64595e2cc4f18b816bed8721",
+  "environment": {
+    "python": "3.12.13",
+    "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "cpu": "x86_64",
+    "torch": "2.7.1+cu128",
+    "transformers": "4.57.6",
+    "cuda_runtime": "12.8",
+    "threads": "4",
+    "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "precision": "bfloat16",
+    "attention": "sdpa",
+    "split": "test",
+    "prompt_sha256": "4e7350234cdff042a02020c4e55779a3f1b5224d8f4b0b51ec5fe81ed60872cb",
+    "inference_source_sha256": "7e29c1539a570c89c642044b6bf1fb8bcfa7cae82ef3e06ba57668ae5df86ad7",
+    "arm": "new-lora",
+    "experiment": "abstention-lora-v2",
+    "checkpoint": {
+      "epoch": 3,
+      "optimizer_steps": 39,
+      "execution_lock_sha256": "58973a0411b0ce5ca2167a5ea5133e9adf3e66d7a44ec0ac018b1b49bc5277c6",
+      "training_tokens_sha256": "3c67f961e732a91a0cc5f8a944cd980d0e5621427dc6fefde7fcf123d61aefb2",
+      "dataset_manifest_sha256": "845ca768633402dca615a866d2148c620da75687d2260100cbab5e5773768b27",
+      "base_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "inventory_sha256": "df5d5ab48bca85d4f41bf17890154baefce9abb971057369ecebcd59328201d2"
+    },
+    "execution_lock_sha256": "58973a0411b0ce5ca2167a5ea5133e9adf3e66d7a44ec0ac018b1b49bc5277c6",
+    "scope": "raw_model_no_constraints_no_application_override"
+  }
+}

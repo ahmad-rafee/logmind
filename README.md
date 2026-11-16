@@ -317,4 +317,8 @@ A separate [abstention v2 candidate](data/abstention/README.md) now prepares hea
 recovered, unrelated-target, and ambiguous snapshots alongside genuine failures.
 It contains 50 train and 36 validation/test records per split, with train-only
 supervision and an offline token audit. See the [data review report](experiments/ABSTENTION_V2_DATA_REPORT.md).
-The adapter has not yet been retrained; v1 data and results stay fixed.
+V2 training and matched confirmation are complete; v1 data and results stay fixed.
+See the [v2 results and limitations](experiments/ABSTENTION_V2_REPORT.md): 35/36
+correct categories versus 18/36 for the original adapter on the new synthetic set,
+with 17/18 genuine failures and 18/18 correct abstentions. This is 12 related
+scenario groups, not an independent production evaluation.

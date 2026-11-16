@@ -1,0 +1,203 @@
+{
+  "n": 36,
+  "scenarios": 12,
+  "responses": 36,
+  "missing_outputs": 0,
+  "correct": 15,
+  "accuracy": 0.4166666666666667,
+  "answerable_support": 18,
+  "answerable_accuracy": 0.0,
+  "macro_f1_six_classes": 0.0,
+  "per_class": {
+    "container_crash": {
+      "support": 3,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "oom_killed": {
+      "support": 3,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "image_pull_failure": {
+      "support": 3,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "probe_failure": {
+      "support": 3,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "missing_config": {
+      "support": 3,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "scheduling_failure": {
+      "support": 3,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    }
+  },
+  "confusion_matrix": {
+    "container_crash": {
+      "container_crash": 0,
+      "oom_killed": 0,
+      "image_pull_failure": 0,
+      "probe_failure": 0,
+      "missing_config": 0,
+      "scheduling_failure": 0,
+      "insufficient_evidence": 3,
+      "invalid": 0
+    },
+    "oom_killed": {
+      "container_crash": 0,
+      "oom_killed": 0,
+      "image_pull_failure": 0,
+      "probe_failure": 0,
+      "missing_config": 0,
+      "scheduling_failure": 0,
+      "insufficient_evidence": 3,
+      "invalid": 0
+    },
+    "image_pull_failure": {
+      "container_crash": 0,
+      "oom_killed": 0,
+      "image_pull_failure": 0,
+      "probe_failure": 0,
+      "missing_config": 0,
+      "scheduling_failure": 0,
+      "insufficient_evidence": 3,
+      "invalid": 0
+    },
+    "probe_failure": {
+      "container_crash": 0,
+      "oom_killed": 0,
+      "image_pull_failure": 0,
+      "probe_failure": 0,
+      "missing_config": 0,
+      "scheduling_failure": 0,
+      "insufficient_evidence": 3,
+      "invalid": 0
+    },
+    "missing_config": {
+      "container_crash": 0,
+      "oom_killed": 0,
+      "image_pull_failure": 0,
+      "probe_failure": 0,
+      "missing_config": 0,
+      "scheduling_failure": 0,
+      "insufficient_evidence": 3,
+      "invalid": 0
+    },
+    "scheduling_failure": {
+      "container_crash": 0,
+      "oom_killed": 0,
+      "image_pull_failure": 0,
+      "probe_failure": 0,
+      "missing_config": 0,
+      "scheduling_failure": 0,
+      "insufficient_evidence": 3,
+      "invalid": 0
+    },
+    "insufficient_evidence": {
+      "container_crash": 0,
+      "oom_killed": 0,
+      "image_pull_failure": 0,
+      "probe_failure": 0,
+      "missing_config": 0,
+      "scheduling_failure": 0,
+      "insufficient_evidence": 15,
+      "invalid": 3
+    }
+  },
+  "json_parse_success_rate": 0.9166666666666666,
+  "strict_schema_success_rate": 0.9166666666666666,
+  "valid_outputs": 33,
+  "valid_output_rate": 0.9166666666666666,
+  "reference_success_rate": 0.9166666666666666,
+  "abstentions": 33,
+  "abstention_rate": 0.9166666666666666,
+  "answerable_abstentions": 18,
+  "ambiguous_support": 18,
+  "correct_abstention_rate": 0.8333333333333334,
+  "abstention_groups": {
+    "missing_diagnostics": {
+      "support": 0,
+      "correct_abstentions": 0,
+      "correct_abstention_rate": null
+    },
+    "target_ambiguity": {
+      "support": 0,
+      "correct_abstentions": 0,
+      "correct_abstention_rate": null
+    }
+  },
+  "automatic_flagged_predictions": 0,
+  "automatic_flags_by_code": {},
+  "reviewed_hallucination_rate": null,
+  "metric_policy": "Invalid or missing outputs are incorrect. Reference failures invalidate classification even if JSON/schema pass. Macro-F1 averages six classes, including zero-support classes as zero; abstentions on answerable cases are false negatives and class predictions on abstention cases are false positives. Automatic flags are incomplete review aids, not reviewed hallucination measurements. Variants are not independent scenarios.",
+  "dataset_sha256": "d311bc61935a1fe218f29bc1adf3ba5c9543038c6a53875de82ea3ad04876514",
+  "records_sha256": "3ec5cfe954032d068c0f8e89b270fa1ef34fbdb0897acec89a3f814d51ca4388",
+  "evaluator_sha256": "7fc01d86e728497676d6f6341a8d82736361307d24431abbbddbccfd51a9bcd2",
+  "selector_sha256": "455e661f8bb034a21f4e9f634faa8061230e159cd1bd8925a9af3314c2d52a0a",
+  "run": {
+    "run_id": "abstention-v2-validation-epoch-1-58973a0411b0",
+    "backend_id": "transformers/Qwen/Qwen3-1.7B+epoch-1",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "prompt_version": "zero-shot-v1",
+    "decoding_settings": {
+      "model_id": "Qwen/Qwen3-1.7B",
+      "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "dtype": "bfloat16",
+      "device": "cuda",
+      "attention": "sdpa",
+      "threads": 4,
+      "seed": 42,
+      "max_input_tokens": 16384,
+      "max_new_tokens": 512,
+      "do_sample": false,
+      "enable_thinking": false,
+      "prompt_version": "zero-shot-v1"
+    },
+    "seed": 42,
+    "dataset_sha256": "d311bc61935a1fe218f29bc1adf3ba5c9543038c6a53875de82ea3ad04876514",
+    "environment": {
+      "python": "3.12.13",
+      "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+      "cpu": "x86_64",
+      "torch": "2.7.1+cu128",
+      "transformers": "4.57.6",
+      "cuda_runtime": "12.8",
+      "threads": "4",
+      "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "precision": "bfloat16",
+      "attention": "sdpa",
+      "split": "validation",
+      "prompt_sha256": "4e7350234cdff042a02020c4e55779a3f1b5224d8f4b0b51ec5fe81ed60872cb",
+      "inference_source_sha256": "7e29c1539a570c89c642044b6bf1fb8bcfa7cae82ef3e06ba57668ae5df86ad7",
+      "arm": "epoch-1",
+      "experiment": "abstention-lora-v2",
+      "checkpoint": {
+        "epoch": 1,
+        "optimizer_steps": 13,
+        "execution_lock_sha256": "58973a0411b0ce5ca2167a5ea5133e9adf3e66d7a44ec0ac018b1b49bc5277c6",
+        "training_tokens_sha256": "3c67f961e732a91a0cc5f8a944cd980d0e5621427dc6fefde7fcf123d61aefb2",
+        "dataset_manifest_sha256": "845ca768633402dca615a866d2148c620da75687d2260100cbab5e5773768b27",
+        "base_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "inventory_sha256": "573131c45b3cc93ce97e456e5c23750f3ea9cdb647355c277b854f10c63aa6d4"
+      },
+      "execution_lock_sha256": "58973a0411b0ce5ca2167a5ea5133e9adf3e66d7a44ec0ac018b1b49bc5277c6",
+      "scope": "raw_model_no_constraints_no_application_override"
+    }
+  }
+}

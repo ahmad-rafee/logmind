@@ -1,0 +1,38 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 111.07it/s]
+test base: 1/36
+test base: 2/36
+test base: 3/36
+test base: 4/36
+test base: 5/36
+test base: 6/36
+test base: 7/36
+test base: 8/36
+test base: 9/36
+test base: 10/36
+test base: 11/36
+test base: 12/36
+test base: 13/36
+test base: 14/36
+test base: 15/36
+test base: 16/36
+test base: 17/36
+test base: 18/36
+test base: 19/36
+test base: 20/36
+test base: 21/36
+test base: 22/36
+test base: 23/36
+test base: 24/36
+test base: 25/36
+test base: 26/36
+test base: 27/36
+test base: 28/36
+test base: 29/36
+test base: 30/36
+test base: 31/36
+test base: 32/36
+test base: 33/36
+test base: 34/36
+test base: 35/36
+test base: 36/36

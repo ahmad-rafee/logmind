@@ -1,0 +1,15 @@
+{
+  "selection_sha256": "246ce069c02031ac0f10dccc13a7be05937354ad869df9f67996cc51b3ad0e4e",
+  "test_sha256": "76b321ab6fd5ca100fa73aa3472047a77f8e57fe64595e2cc4f18b816bed8721",
+  "checkpoint": {
+    "epoch": 3,
+    "optimizer_steps": 39,
+    "execution_lock_sha256": "58973a0411b0ce5ca2167a5ea5133e9adf3e66d7a44ec0ac018b1b49bc5277c6",
+    "training_tokens_sha256": "3c67f961e732a91a0cc5f8a944cd980d0e5621427dc6fefde7fcf123d61aefb2",
+    "dataset_manifest_sha256": "845ca768633402dca615a866d2148c620da75687d2260100cbab5e5773768b27",
+    "base_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "inventory_sha256": "df5d5ab48bca85d4f41bf17890154baefce9abb971057369ecebcd59328201d2"
+  },
+  "tensor_sha256": "e6654f577dc7568450beff73b4d537306ff718cf0ad398fdd3324481255e53a1",
+  "lock_sha256": "58973a0411b0ce5ca2167a5ea5133e9adf3e66d7a44ec0ac018b1b49bc5277c6"
+}

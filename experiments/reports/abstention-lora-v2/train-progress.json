@@ -1,0 +1,1542 @@
+{
+  "status": "complete",
+  "optimizer_steps": 39,
+  "microbatches": [
+    {
+      "epoch": 1,
+      "step": 1,
+      "incident_id": "case-a362e893fe002a45884e3429",
+      "loss": 2.806236505508423
+    },
+    {
+      "epoch": 1,
+      "step": 1,
+      "incident_id": "case-7a7ab18b1cd60ea53996bba1",
+      "loss": 2.804084300994873
+    },
+    {
+      "epoch": 1,
+      "step": 1,
+      "incident_id": "case-dad157fca62432d56c498088",
+      "loss": 3.2482082843780518
+    },
+    {
+      "epoch": 1,
+      "step": 1,
+      "incident_id": "case-c7c5606d9992243c1a2cabeb",
+      "loss": 3.8847057819366455
+    },
+    {
+      "epoch": 1,
+      "step": 2,
+      "incident_id": "case-53d6ba60487a2b744034c1c7",
+      "loss": 3.089888334274292
+    },
+    {
+      "epoch": 1,
+      "step": 2,
+      "incident_id": "case-ceaa532f75c7275d32460770",
+      "loss": 2.965292453765869
+    },
+    {
+      "epoch": 1,
+      "step": 2,
+      "incident_id": "case-063334d62232ae3af70391b3",
+      "loss": 2.7816762924194336
+    },
+    {
+      "epoch": 1,
+      "step": 2,
+      "incident_id": "case-9ef769cd0551b1211147eca5",
+      "loss": 2.8190979957580566
+    },
+    {
+      "epoch": 1,
+      "step": 3,
+      "incident_id": "case-86072a44949180ba24ad3712",
+      "loss": 1.7049764394760132
+    },
+    {
+      "epoch": 1,
+      "step": 3,
+      "incident_id": "case-5bfa29ef856ea17b71afcb16",
+      "loss": 1.6047008037567139
+    },
+    {
+      "epoch": 1,
+      "step": 3,
+      "incident_id": "case-702e96e193ba94673dd25589",
+      "loss": 1.8153510093688965
+    },
+    {
+      "epoch": 1,
+      "step": 3,
+      "incident_id": "case-b67b948ac8f4e8cd4efeecf3",
+      "loss": 1.7703787088394165
+    },
+    {
+      "epoch": 1,
+      "step": 4,
+      "incident_id": "case-c8a9a482cf0b6248b918da18",
+      "loss": 1.710723876953125
+    },
+    {
+      "epoch": 1,
+      "step": 4,
+      "incident_id": "case-4925490ceee90d880d85f189",
+      "loss": 1.7845436334609985
+    },
+    {
+      "epoch": 1,
+      "step": 4,
+      "incident_id": "case-471fbac24e9102e1f4a66803",
+      "loss": 1.7485514879226685
+    },
+    {
+      "epoch": 1,
+      "step": 4,
+      "incident_id": "case-00d1486cc97ea804de68422e",
+      "loss": 1.731735110282898
+    },
+    {
+      "epoch": 1,
+      "step": 5,
+      "incident_id": "case-a74631a24757f19f19da564a",
+      "loss": 1.687180757522583
+    },
+    {
+      "epoch": 1,
+      "step": 5,
+      "incident_id": "case-20916340825c141007f996f1",
+      "loss": 1.0044058561325073
+    },
+    {
+      "epoch": 1,
+      "step": 5,
+      "incident_id": "case-aeb896724ca416448846f56e",
+      "loss": 1.459052324295044
+    },
+    {
+      "epoch": 1,
+      "step": 5,
+      "incident_id": "case-1f7651709eb630b2d6c28965",
+      "loss": 1.3885027170181274
+    },
+    {
+      "epoch": 1,
+      "step": 6,
+      "incident_id": "case-512966c5e9f7113bada0e82d",
+      "loss": 1.4278113842010498
+    },
+    {
+      "epoch": 1,
+      "step": 6,
+      "incident_id": "case-88bd4b67f04bf37defe673a2",
+      "loss": 1.3714468479156494
+    },
+    {
+      "epoch": 1,
+      "step": 6,
+      "incident_id": "case-5d904075a2d3a5b93dc6e70d",
+      "loss": 1.2909728288650513
+    },
+    {
+      "epoch": 1,
+      "step": 6,
+      "incident_id": "case-2125fc44a03312dbb8f3011e",
+      "loss": 1.3475878238677979
+    },
+    {
+      "epoch": 1,
+      "step": 7,
+      "incident_id": "case-abec54e80abb3000dd44bbe0",
+      "loss": 1.3232684135437012
+    },
+    {
+      "epoch": 1,
+      "step": 7,
+      "incident_id": "case-836e3060af81c4dbd4e329b7",
+      "loss": 1.0640499591827393
+    },
+    {
+      "epoch": 1,
+      "step": 7,
+      "incident_id": "case-022ed253037fffa15411d678",
+      "loss": 1.2878234386444092
+    },
+    {
+      "epoch": 1,
+      "step": 7,
+      "incident_id": "case-1e313f2160120aa97ab79967",
+      "loss": 1.121029019355774
+    },
+    {
+      "epoch": 1,
+      "step": 8,
+      "incident_id": "case-3fe317732af67c251e3a9ccd",
+      "loss": 1.0537230968475342
+    },
+    {
+      "epoch": 1,
+      "step": 8,
+      "incident_id": "case-4b1d76d020a180fe0b0b8e88",
+      "loss": 1.1061465740203857
+    },
+    {
+      "epoch": 1,
+      "step": 8,
+      "incident_id": "case-8350599462b9f51ff87919e4",
+      "loss": 1.3569778203964233
+    },
+    {
+      "epoch": 1,
+      "step": 8,
+      "incident_id": "case-2228a22b2d526a7edf8a085c",
+      "loss": 1.1804364919662476
+    },
+    {
+      "epoch": 1,
+      "step": 9,
+      "incident_id": "case-515a20a8991e8d7c1a7c892e",
+      "loss": 0.9909343123435974
+    },
+    {
+      "epoch": 1,
+      "step": 9,
+      "incident_id": "case-a453c01884336aea85afd376",
+      "loss": 1.3178460597991943
+    },
+    {
+      "epoch": 1,
+      "step": 9,
+      "incident_id": "case-fc4f9257aaa6f04c0f85b4fa",
+      "loss": 1.0650461912155151
+    },
+    {
+      "epoch": 1,
+      "step": 9,
+      "incident_id": "case-8f3287a02eab421d1900ec60",
+      "loss": 1.013636589050293
+    },
+    {
+      "epoch": 1,
+      "step": 10,
+      "incident_id": "case-f9130d784355d0710eb78270",
+      "loss": 0.8926195502281189
+    },
+    {
+      "epoch": 1,
+      "step": 10,
+      "incident_id": "case-39db090f51c7a6f02b2f9284",
+      "loss": 1.1887240409851074
+    },
+    {
+      "epoch": 1,
+      "step": 10,
+      "incident_id": "case-bfc2d2a855581b0a26bc1652",
+      "loss": 1.0986474752426147
+    },
+    {
+      "epoch": 1,
+      "step": 10,
+      "incident_id": "case-e70b63e42450e93753ea8b54",
+      "loss": 1.006070613861084
+    },
+    {
+      "epoch": 1,
+      "step": 11,
+      "incident_id": "case-5808412f807de226882be0e2",
+      "loss": 0.8923044204711914
+    },
+    {
+      "epoch": 1,
+      "step": 11,
+      "incident_id": "case-79e416bb845c13c23a399fb0",
+      "loss": 0.9103297591209412
+    },
+    {
+      "epoch": 1,
+      "step": 11,
+      "incident_id": "case-66bd9e9edb6445707d0fb65b",
+      "loss": 1.3095688819885254
+    },
+    {
+      "epoch": 1,
+      "step": 11,
+      "incident_id": "case-7ce98d3977aa8f2153ec37c1",
+      "loss": 1.0363123416900635
+    },
+    {
+      "epoch": 1,
+      "step": 12,
+      "incident_id": "case-ba8e37ebbe86ee1a388d7ee4",
+      "loss": 0.7311721444129944
+    },
+    {
+      "epoch": 1,
+      "step": 12,
+      "incident_id": "case-b3e30fe68da42d54edf23818",
+      "loss": 0.7240728139877319
+    },
+    {
+      "epoch": 1,
+      "step": 12,
+      "incident_id": "case-27b64e86be870b01e6db9c88",
+      "loss": 0.9489778876304626
+    },
+    {
+      "epoch": 1,
+      "step": 12,
+      "incident_id": "case-303a16d147ef286a3e33f275",
+      "loss": 1.3391114473342896
+    },
+    {
+      "epoch": 1,
+      "step": 13,
+      "incident_id": "case-76fb05cea4019919caaf44cd",
+      "loss": 1.1057616472244263
+    },
+    {
+      "epoch": 1,
+      "step": 13,
+      "incident_id": "case-f1fee654c9ffab1047a6fff7",
+      "loss": 0.715731143951416
+    },
+    {
+      "epoch": 2,
+      "step": 14,
+      "incident_id": "case-fc4f9257aaa6f04c0f85b4fa",
+      "loss": 0.8609558939933777
+    },
+    {
+      "epoch": 2,
+      "step": 14,
+      "incident_id": "case-79e416bb845c13c23a399fb0",
+      "loss": 0.7310292720794678
+    },
+    {
+      "epoch": 2,
+      "step": 14,
+      "incident_id": "case-1e313f2160120aa97ab79967",
+      "loss": 0.6953657865524292
+    },
+    {
+      "epoch": 2,
+      "step": 14,
+      "incident_id": "case-dad157fca62432d56c498088",
+      "loss": 0.8258699774742126
+    },
+    {
+      "epoch": 2,
+      "step": 15,
+      "incident_id": "case-27b64e86be870b01e6db9c88",
+      "loss": 0.7396594882011414
+    },
+    {
+      "epoch": 2,
+      "step": 15,
+      "incident_id": "case-ba8e37ebbe86ee1a388d7ee4",
+      "loss": 0.5459335446357727
+    },
+    {
+      "epoch": 2,
+      "step": 15,
+      "incident_id": "case-76fb05cea4019919caaf44cd",
+      "loss": 1.0188220739364624
+    },
+    {
+      "epoch": 2,
+      "step": 15,
+      "incident_id": "case-471fbac24e9102e1f4a66803",
+      "loss": 0.5167301893234253
+    },
+    {
+      "epoch": 2,
+      "step": 16,
+      "incident_id": "case-a74631a24757f19f19da564a",
+      "loss": 1.0884253978729248
+    },
+    {
+      "epoch": 2,
+      "step": 16,
+      "incident_id": "case-8f3287a02eab421d1900ec60",
+      "loss": 0.5524649620056152
+    },
+    {
+      "epoch": 2,
+      "step": 16,
+      "incident_id": "case-2125fc44a03312dbb8f3011e",
+      "loss": 0.5115077495574951
+    },
+    {
+      "epoch": 2,
+      "step": 16,
+      "incident_id": "case-8350599462b9f51ff87919e4",
+      "loss": 0.820477306842804
+    },
+    {
+      "epoch": 2,
+      "step": 17,
+      "incident_id": "case-1f7651709eb630b2d6c28965",
+      "loss": 1.0197559595108032
+    },
+    {
+      "epoch": 2,
+      "step": 17,
+      "incident_id": "case-836e3060af81c4dbd4e329b7",
+      "loss": 0.534664511680603
+    },
+    {
+      "epoch": 2,
+      "step": 17,
+      "incident_id": "case-512966c5e9f7113bada0e82d",
+      "loss": 0.4792990982532501
+    },
+    {
+      "epoch": 2,
+      "step": 17,
+      "incident_id": "case-3fe317732af67c251e3a9ccd",
+      "loss": 0.5629994869232178
+    },
+    {
+      "epoch": 2,
+      "step": 18,
+      "incident_id": "case-7ce98d3977aa8f2153ec37c1",
+      "loss": 0.8612945079803467
+    },
+    {
+      "epoch": 2,
+      "step": 18,
+      "incident_id": "case-b67b948ac8f4e8cd4efeecf3",
+      "loss": 0.5148206949234009
+    },
+    {
+      "epoch": 2,
+      "step": 18,
+      "incident_id": "case-2228a22b2d526a7edf8a085c",
+      "loss": 0.5311245322227478
+    },
+    {
+      "epoch": 2,
+      "step": 18,
+      "incident_id": "case-20916340825c141007f996f1",
+      "loss": 0.36373165249824524
+    },
+    {
+      "epoch": 2,
+      "step": 19,
+      "incident_id": "case-b3e30fe68da42d54edf23818",
+      "loss": 0.3861458897590637
+    },
+    {
+      "epoch": 2,
+      "step": 19,
+      "incident_id": "case-5bfa29ef856ea17b71afcb16",
+      "loss": 0.3737536668777466
+    },
+    {
+      "epoch": 2,
+      "step": 19,
+      "incident_id": "case-5808412f807de226882be0e2",
+      "loss": 0.7087427973747253
+    },
+    {
+      "epoch": 2,
+      "step": 19,
+      "incident_id": "case-abec54e80abb3000dd44bbe0",
+      "loss": 0.38930052518844604
+    },
+    {
+      "epoch": 2,
+      "step": 20,
+      "incident_id": "case-53d6ba60487a2b744034c1c7",
+      "loss": 1.273154854774475
+    },
+    {
+      "epoch": 2,
+      "step": 20,
+      "incident_id": "case-c8a9a482cf0b6248b918da18",
+      "loss": 1.0261911153793335
+    },
+    {
+      "epoch": 2,
+      "step": 20,
+      "incident_id": "case-022ed253037fffa15411d678",
+      "loss": 0.6693689823150635
+    },
+    {
+      "epoch": 2,
+      "step": 20,
+      "incident_id": "case-063334d62232ae3af70391b3",
+      "loss": 0.646862268447876
+    },
+    {
+      "epoch": 2,
+      "step": 21,
+      "incident_id": "case-4925490ceee90d880d85f189",
+      "loss": 0.9693956971168518
+    },
+    {
+      "epoch": 2,
+      "step": 21,
+      "incident_id": "case-5d904075a2d3a5b93dc6e70d",
+      "loss": 0.4525110423564911
+    },
+    {
+      "epoch": 2,
+      "step": 21,
+      "incident_id": "case-e70b63e42450e93753ea8b54",
+      "loss": 0.40187641978263855
+    },
+    {
+      "epoch": 2,
+      "step": 21,
+      "incident_id": "case-c7c5606d9992243c1a2cabeb",
+      "loss": 1.2437164783477783
+    },
+    {
+      "epoch": 2,
+      "step": 22,
+      "incident_id": "case-a362e893fe002a45884e3429",
+      "loss": 0.28609415888786316
+    },
+    {
+      "epoch": 2,
+      "step": 22,
+      "incident_id": "case-aeb896724ca416448846f56e",
+      "loss": 0.36783674359321594
+    },
+    {
+      "epoch": 2,
+      "step": 22,
+      "incident_id": "case-f9130d784355d0710eb78270",
+      "loss": 0.3426671326160431
+    },
+    {
+      "epoch": 2,
+      "step": 22,
+      "incident_id": "case-bfc2d2a855581b0a26bc1652",
+      "loss": 0.623569905757904
+    },
+    {
+      "epoch": 2,
+      "step": 23,
+      "incident_id": "case-515a20a8991e8d7c1a7c892e",
+      "loss": 0.39401736855506897
+    },
+    {
+      "epoch": 2,
+      "step": 23,
+      "incident_id": "case-303a16d147ef286a3e33f275",
+      "loss": 1.1640710830688477
+    },
+    {
+      "epoch": 2,
+      "step": 23,
+      "incident_id": "case-f1fee654c9ffab1047a6fff7",
+      "loss": 0.3254023790359497
+    },
+    {
+      "epoch": 2,
+      "step": 23,
+      "incident_id": "case-702e96e193ba94673dd25589",
+      "loss": 0.3896697759628296
+    },
+    {
+      "epoch": 2,
+      "step": 24,
+      "incident_id": "case-00d1486cc97ea804de68422e",
+      "loss": 0.29112687706947327
+    },
+    {
+      "epoch": 2,
+      "step": 24,
+      "incident_id": "case-ceaa532f75c7275d32460770",
+      "loss": 0.573914647102356
+    },
+    {
+      "epoch": 2,
+      "step": 24,
+      "incident_id": "case-66bd9e9edb6445707d0fb65b",
+      "loss": 0.9099622368812561
+    },
+    {
+      "epoch": 2,
+      "step": 24,
+      "incident_id": "case-4b1d76d020a180fe0b0b8e88",
+      "loss": 0.2462407499551773
+    },
+    {
+      "epoch": 2,
+      "step": 25,
+      "incident_id": "case-7a7ab18b1cd60ea53996bba1",
+      "loss": 0.20204098522663116
+    },
+    {
+      "epoch": 2,
+      "step": 25,
+      "incident_id": "case-86072a44949180ba24ad3712",
+      "loss": 0.3091052174568176
+    },
+    {
+      "epoch": 2,
+      "step": 25,
+      "incident_id": "case-9ef769cd0551b1211147eca5",
+      "loss": 1.2857271432876587
+    },
+    {
+      "epoch": 2,
+      "step": 25,
+      "incident_id": "case-a453c01884336aea85afd376",
+      "loss": 0.5212662816047668
+    },
+    {
+      "epoch": 2,
+      "step": 26,
+      "incident_id": "case-88bd4b67f04bf37defe673a2",
+      "loss": 0.39692914485931396
+    },
+    {
+      "epoch": 2,
+      "step": 26,
+      "incident_id": "case-39db090f51c7a6f02b2f9284",
+      "loss": 1.026349663734436
+    },
+    {
+      "epoch": 3,
+      "step": 27,
+      "incident_id": "case-022ed253037fffa15411d678",
+      "loss": 0.46166104078292847
+    },
+    {
+      "epoch": 3,
+      "step": 27,
+      "incident_id": "case-27b64e86be870b01e6db9c88",
+      "loss": 0.3569575846195221
+    },
+    {
+      "epoch": 3,
+      "step": 27,
+      "incident_id": "case-00d1486cc97ea804de68422e",
+      "loss": 0.23261690139770508
+    },
+    {
+      "epoch": 3,
+      "step": 27,
+      "incident_id": "case-86072a44949180ba24ad3712",
+      "loss": 0.2623690664768219
+    },
+    {
+      "epoch": 3,
+      "step": 28,
+      "incident_id": "case-7ce98d3977aa8f2153ec37c1",
+      "loss": 0.6028469800949097
+    },
+    {
+      "epoch": 3,
+      "step": 28,
+      "incident_id": "case-b3e30fe68da42d54edf23818",
+      "loss": 0.20166964828968048
+    },
+    {
+      "epoch": 3,
+      "step": 28,
+      "incident_id": "case-8f3287a02eab421d1900ec60",
+      "loss": 0.26709094643592834
+    },
+    {
+      "epoch": 3,
+      "step": 28,
+      "incident_id": "case-aeb896724ca416448846f56e",
+      "loss": 0.2022736370563507
+    },
+    {
+      "epoch": 3,
+      "step": 29,
+      "incident_id": "case-fc4f9257aaa6f04c0f85b4fa",
+      "loss": 0.7117111086845398
+    },
+    {
+      "epoch": 3,
+      "step": 29,
+      "incident_id": "case-e70b63e42450e93753ea8b54",
+      "loss": 0.18918617069721222
+    },
+    {
+      "epoch": 3,
+      "step": 29,
+      "incident_id": "case-471fbac24e9102e1f4a66803",
+      "loss": 0.20267607271671295
+    },
+    {
+      "epoch": 3,
+      "step": 29,
+      "incident_id": "case-bfc2d2a855581b0a26bc1652",
+      "loss": 0.41094326972961426
+    },
+    {
+      "epoch": 3,
+      "step": 30,
+      "incident_id": "case-f1fee654c9ffab1047a6fff7",
+      "loss": 0.17300871014595032
+    },
+    {
+      "epoch": 3,
+      "step": 30,
+      "incident_id": "case-1e313f2160120aa97ab79967",
+      "loss": 0.24799053370952606
+    },
+    {
+      "epoch": 3,
+      "step": 30,
+      "incident_id": "case-53d6ba60487a2b744034c1c7",
+      "loss": 0.7978264689445496
+    },
+    {
+      "epoch": 3,
+      "step": 30,
+      "incident_id": "case-836e3060af81c4dbd4e329b7",
+      "loss": 0.2094307690858841
+    },
+    {
+      "epoch": 3,
+      "step": 31,
+      "incident_id": "case-7a7ab18b1cd60ea53996bba1",
+      "loss": 0.11524952948093414
+    },
+    {
+      "epoch": 3,
+      "step": 31,
+      "incident_id": "case-5bfa29ef856ea17b71afcb16",
+      "loss": 0.16120319068431854
+    },
+    {
+      "epoch": 3,
+      "step": 31,
+      "incident_id": "case-4925490ceee90d880d85f189",
+      "loss": 0.6548829674720764
+    },
+    {
+      "epoch": 3,
+      "step": 31,
+      "incident_id": "case-5808412f807de226882be0e2",
+      "loss": 0.4899289608001709
+    },
+    {
+      "epoch": 3,
+      "step": 32,
+      "incident_id": "case-2125fc44a03312dbb8f3011e",
+      "loss": 0.17352084815502167
+    },
+    {
+      "epoch": 3,
+      "step": 32,
+      "incident_id": "case-9ef769cd0551b1211147eca5",
+      "loss": 0.9151855111122131
+    },
+    {
+      "epoch": 3,
+      "step": 32,
+      "incident_id": "case-a362e893fe002a45884e3429",
+      "loss": 0.10514288395643234
+    },
+    {
+      "epoch": 3,
+      "step": 32,
+      "incident_id": "case-39db090f51c7a6f02b2f9284",
+      "loss": 0.7332459688186646
+    },
+    {
+      "epoch": 3,
+      "step": 33,
+      "incident_id": "case-8350599462b9f51ff87919e4",
+      "loss": 0.29775288701057434
+    },
+    {
+      "epoch": 3,
+      "step": 33,
+      "incident_id": "case-f9130d784355d0710eb78270",
+      "loss": 0.1625244915485382
+    },
+    {
+      "epoch": 3,
+      "step": 33,
+      "incident_id": "case-b67b948ac8f4e8cd4efeecf3",
+      "loss": 0.19312895834445953
+    },
+    {
+      "epoch": 3,
+      "step": 33,
+      "incident_id": "case-3fe317732af67c251e3a9ccd",
+      "loss": 0.1926802098751068
+    },
+    {
+      "epoch": 3,
+      "step": 34,
+      "incident_id": "case-702e96e193ba94673dd25589",
+      "loss": 0.1442442387342453
+    },
+    {
+      "epoch": 3,
+      "step": 34,
+      "incident_id": "case-c8a9a482cf0b6248b918da18",
+      "loss": 0.7551547884941101
+    },
+    {
+      "epoch": 3,
+      "step": 34,
+      "incident_id": "case-abec54e80abb3000dd44bbe0",
+      "loss": 0.16148671507835388
+    },
+    {
+      "epoch": 3,
+      "step": 34,
+      "incident_id": "case-512966c5e9f7113bada0e82d",
+      "loss": 0.17811493575572968
+    },
+    {
+      "epoch": 3,
+      "step": 35,
+      "incident_id": "case-dad157fca62432d56c498088",
+      "loss": 0.1758543848991394
+    },
+    {
+      "epoch": 3,
+      "step": 35,
+      "incident_id": "case-515a20a8991e8d7c1a7c892e",
+      "loss": 0.23793509602546692
+    },
+    {
+      "epoch": 3,
+      "step": 35,
+      "incident_id": "case-a74631a24757f19f19da564a",
+      "loss": 0.6939695477485657
+    },
+    {
+      "epoch": 3,
+      "step": 35,
+      "incident_id": "case-66bd9e9edb6445707d0fb65b",
+      "loss": 0.7236394286155701
+    },
+    {
+      "epoch": 3,
+      "step": 36,
+      "incident_id": "case-1f7651709eb630b2d6c28965",
+      "loss": 0.8239690661430359
+    },
+    {
+      "epoch": 3,
+      "step": 36,
+      "incident_id": "case-2228a22b2d526a7edf8a085c",
+      "loss": 0.07527676969766617
+    },
+    {
+      "epoch": 3,
+      "step": 36,
+      "incident_id": "case-ceaa532f75c7275d32460770",
+      "loss": 0.1976974904537201
+    },
+    {
+      "epoch": 3,
+      "step": 36,
+      "incident_id": "case-4b1d76d020a180fe0b0b8e88",
+      "loss": 0.12163568288087845
+    },
+    {
+      "epoch": 3,
+      "step": 37,
+      "incident_id": "case-303a16d147ef286a3e33f275",
+      "loss": 0.5961778163909912
+    },
+    {
+      "epoch": 3,
+      "step": 37,
+      "incident_id": "case-88bd4b67f04bf37defe673a2",
+      "loss": 0.13271494209766388
+    },
+    {
+      "epoch": 3,
+      "step": 37,
+      "incident_id": "case-ba8e37ebbe86ee1a388d7ee4",
+      "loss": 0.09475715458393097
+    },
+    {
+      "epoch": 3,
+      "step": 37,
+      "incident_id": "case-20916340825c141007f996f1",
+      "loss": 0.04915059357881546
+    },
+    {
+      "epoch": 3,
+      "step": 38,
+      "incident_id": "case-c7c5606d9992243c1a2cabeb",
+      "loss": 0.8361235857009888
+    },
+    {
+      "epoch": 3,
+      "step": 38,
+      "incident_id": "case-76fb05cea4019919caaf44cd",
+      "loss": 0.562434732913971
+    },
+    {
+      "epoch": 3,
+      "step": 38,
+      "incident_id": "case-a453c01884336aea85afd376",
+      "loss": 0.11959157139062881
+    },
+    {
+      "epoch": 3,
+      "step": 38,
+      "incident_id": "case-79e416bb845c13c23a399fb0",
+      "loss": 0.17144326865673065
+    },
+    {
+      "epoch": 3,
+      "step": 39,
+      "incident_id": "case-5d904075a2d3a5b93dc6e70d",
+      "loss": 0.1319342702627182
+    },
+    {
+      "epoch": 3,
+      "step": 39,
+      "incident_id": "case-063334d62232ae3af70391b3",
+      "loss": 0.225680872797966
+    }
+  ],
+  "steps": [
+    {
+      "microbatch_losses": [
+        2.806236505508423,
+        2.804084300994873,
+        3.2482082843780518,
+        3.8847057819366455
+      ],
+      "gradient_norm_before_clip": 9.406572341918945,
+      "epoch": 1,
+      "step": 1,
+      "group_size": 4,
+      "elapsed_seconds": 7.623533110992867,
+      "gpu_peak_allocated_bytes": 3929370112,
+      "gpu_peak_reserved_bytes": 4399824896
+    },
+    {
+      "microbatch_losses": [
+        3.089888334274292,
+        2.965292453765869,
+        2.7816762924194336,
+        2.8190979957580566
+      ],
+      "gradient_norm_before_clip": 9.293732643127441,
+      "epoch": 1,
+      "step": 2,
+      "group_size": 4,
+      "elapsed_seconds": 3.2714392179914284,
+      "gpu_peak_allocated_bytes": 4136091648,
+      "gpu_peak_reserved_bytes": 4404019200
+    },
+    {
+      "microbatch_losses": [
+        1.7049764394760132,
+        1.6047008037567139,
+        1.8153510093688965,
+        1.7703787088394165
+      ],
+      "gradient_norm_before_clip": 3.9448916912078857,
+      "epoch": 1,
+      "step": 3,
+      "group_size": 4,
+      "elapsed_seconds": 3.111273690010421,
+      "gpu_peak_allocated_bytes": 4005997056,
+      "gpu_peak_reserved_bytes": 4706009088
+    },
+    {
+      "microbatch_losses": [
+        1.710723876953125,
+        1.7845436334609985,
+        1.7485514879226685,
+        1.731735110282898
+      ],
+      "gradient_norm_before_clip": 2.8580739498138428,
+      "epoch": 1,
+      "step": 4,
+      "group_size": 4,
+      "elapsed_seconds": 3.552703763009049,
+      "gpu_peak_allocated_bytes": 4034948608,
+      "gpu_peak_reserved_bytes": 5026873344
+    },
+    {
+      "microbatch_losses": [
+        1.687180757522583,
+        1.0044058561325073,
+        1.459052324295044,
+        1.3885027170181274
+      ],
+      "gradient_norm_before_clip": 1.629854440689087,
+      "epoch": 1,
+      "step": 5,
+      "group_size": 4,
+      "elapsed_seconds": 3.8932803490024526,
+      "gpu_peak_allocated_bytes": 4207613440,
+      "gpu_peak_reserved_bytes": 5026873344
+    },
+    {
+      "microbatch_losses": [
+        1.4278113842010498,
+        1.3714468479156494,
+        1.2909728288650513,
+        1.3475878238677979
+      ],
+      "gradient_norm_before_clip": 1.6779489517211914,
+      "epoch": 1,
+      "step": 6,
+      "group_size": 4,
+      "elapsed_seconds": 2.473810091993073,
+      "gpu_peak_allocated_bytes": 3970497024,
+      "gpu_peak_reserved_bytes": 5026873344
+    },
+    {
+      "microbatch_losses": [
+        1.3232684135437012,
+        1.0640499591827393,
+        1.2878234386444092,
+        1.121029019355774
+      ],
+      "gradient_norm_before_clip": 1.0675164461135864,
+      "epoch": 1,
+      "step": 7,
+      "group_size": 4,
+      "elapsed_seconds": 2.716271130993846,
+      "gpu_peak_allocated_bytes": 4010786304,
+      "gpu_peak_reserved_bytes": 5026873344
+    },
+    {
+      "microbatch_losses": [
+        1.0537230968475342,
+        1.1061465740203857,
+        1.3569778203964233,
+        1.1804364919662476
+      ],
+      "gradient_norm_before_clip": 0.923901379108429,
+      "epoch": 1,
+      "step": 8,
+      "group_size": 4,
+      "elapsed_seconds": 2.547595445008483,
+      "gpu_peak_allocated_bytes": 3981460992,
+      "gpu_peak_reserved_bytes": 5026873344
+    },
+    {
+      "microbatch_losses": [
+        0.9909343123435974,
+        1.3178460597991943,
+        1.0650461912155151,
+        1.013636589050293
+      ],
+      "gradient_norm_before_clip": 0.8106105923652649,
+      "epoch": 1,
+      "step": 9,
+      "group_size": 4,
+      "elapsed_seconds": 3.1932933619973483,
+      "gpu_peak_allocated_bytes": 4219076608,
+      "gpu_peak_reserved_bytes": 5354029056
+    },
+    {
+      "microbatch_losses": [
+        0.8926195502281189,
+        1.1887240409851074,
+        1.0986474752426147,
+        1.006070613861084
+      ],
+      "gradient_norm_before_clip": 0.8660438060760498,
+      "epoch": 1,
+      "step": 10,
+      "group_size": 4,
+      "elapsed_seconds": 3.133044255009736,
+      "gpu_peak_allocated_bytes": 4068661248,
+      "gpu_peak_reserved_bytes": 5354029056
+    },
+    {
+      "microbatch_losses": [
+        0.8923044204711914,
+        0.9103297591209412,
+        1.3095688819885254,
+        1.0363123416900635
+      ],
+      "gradient_norm_before_clip": 0.8968501687049866,
+      "epoch": 1,
+      "step": 11,
+      "group_size": 4,
+      "elapsed_seconds": 3.483658616998582,
+      "gpu_peak_allocated_bytes": 4115263488,
+      "gpu_peak_reserved_bytes": 5354029056
+    },
+    {
+      "microbatch_losses": [
+        0.7311721444129944,
+        0.7240728139877319,
+        0.9489778876304626,
+        1.3391114473342896
+      ],
+      "gradient_norm_before_clip": 0.9214521050453186,
+      "epoch": 1,
+      "step": 12,
+      "group_size": 4,
+      "elapsed_seconds": 2.8175886969984276,
+      "gpu_peak_allocated_bytes": 3999055360,
+      "gpu_peak_reserved_bytes": 5354029056
+    },
+    {
+      "microbatch_losses": [
+        1.1057616472244263,
+        0.715731143951416
+      ],
+      "gradient_norm_before_clip": 1.0923047065734863,
+      "epoch": 1,
+      "step": 13,
+      "group_size": 2,
+      "elapsed_seconds": 2.1408990359923337,
+      "gpu_peak_allocated_bytes": 4067407360,
+      "gpu_peak_reserved_bytes": 5354029056
+    },
+    {
+      "microbatch_losses": [
+        0.8609558939933777,
+        0.7310292720794678,
+        0.6953657865524292,
+        0.8258699774742126
+      ],
+      "gradient_norm_before_clip": 0.817041277885437,
+      "epoch": 2,
+      "step": 14,
+      "group_size": 4,
+      "elapsed_seconds": 4.150022067988175,
+      "gpu_peak_allocated_bytes": 4184211456,
+      "gpu_peak_reserved_bytes": 5377097728
+    },
+    {
+      "microbatch_losses": [
+        0.7396594882011414,
+        0.5459335446357727,
+        1.0188220739364624,
+        0.5167301893234253
+      ],
+      "gradient_norm_before_clip": 0.7106444835662842,
+      "epoch": 2,
+      "step": 15,
+      "group_size": 4,
+      "elapsed_seconds": 3.72964446998958,
+      "gpu_peak_allocated_bytes": 4102272512,
+      "gpu_peak_reserved_bytes": 5377097728
+    },
+    {
+      "microbatch_losses": [
+        1.0884253978729248,
+        0.5524649620056152,
+        0.5115077495574951,
+        0.820477306842804
+      ],
+      "gradient_norm_before_clip": 0.8635668158531189,
+      "epoch": 2,
+      "step": 16,
+      "group_size": 4,
+      "elapsed_seconds": 3.423584193995339,
+      "gpu_peak_allocated_bytes": 4083429376,
+      "gpu_peak_reserved_bytes": 5377097728
+    },
+    {
+      "microbatch_losses": [
+        1.0197559595108032,
+        0.534664511680603,
+        0.4792990982532501,
+        0.5629994869232178
+      ],
+      "gradient_norm_before_clip": 0.8543716669082642,
+      "epoch": 2,
+      "step": 17,
+      "group_size": 4,
+      "elapsed_seconds": 4.095864970004186,
+      "gpu_peak_allocated_bytes": 4172748288,
+      "gpu_peak_reserved_bytes": 5377097728
+    },
+    {
+      "microbatch_losses": [
+        0.8612945079803467,
+        0.5148206949234009,
+        0.5311245322227478,
+        0.36373165249824524
+      ],
+      "gradient_norm_before_clip": 0.761247992515564,
+      "epoch": 2,
+      "step": 18,
+      "group_size": 4,
+      "elapsed_seconds": 3.07797238000785,
+      "gpu_peak_allocated_bytes": 4005997056,
+      "gpu_peak_reserved_bytes": 5377097728
+    },
+    {
+      "microbatch_losses": [
+        0.3861458897590637,
+        0.3737536668777466,
+        0.7087427973747253,
+        0.38930052518844604
+      ],
+      "gradient_norm_before_clip": 0.8045840859413147,
+      "epoch": 2,
+      "step": 19,
+      "group_size": 4,
+      "elapsed_seconds": 3.7393702490080614,
+      "gpu_peak_allocated_bytes": 4075503616,
+      "gpu_peak_reserved_bytes": 5377097728
+    },
+    {
+      "microbatch_losses": [
+        1.273154854774475,
+        1.0261911153793335,
+        0.6693689823150635,
+        0.646862268447876
+      ],
+      "gradient_norm_before_clip": 1.231810450553894,
+      "epoch": 2,
+      "step": 20,
+      "group_size": 4,
+      "elapsed_seconds": 3.810492949996842,
+      "gpu_peak_allocated_bytes": 4069813760,
+      "gpu_peak_reserved_bytes": 5377097728
+    },
+    {
+      "microbatch_losses": [
+        0.9693956971168518,
+        0.4525110423564911,
+        0.40187641978263855,
+        1.2437164783477783
+      ],
+      "gradient_norm_before_clip": 1.0067824125289917,
+      "epoch": 2,
+      "step": 21,
+      "group_size": 4,
+      "elapsed_seconds": 3.0692762690014206,
+      "gpu_peak_allocated_bytes": 3999100416,
+      "gpu_peak_reserved_bytes": 5377097728
+    },
+    {
+      "microbatch_losses": [
+        0.28609415888786316,
+        0.36783674359321594,
+        0.3426671326160431,
+        0.623569905757904
+      ],
+      "gradient_norm_before_clip": 0.6798930168151855,
+      "epoch": 2,
+      "step": 22,
+      "group_size": 4,
+      "elapsed_seconds": 3.1544503980112495,
+      "gpu_peak_allocated_bytes": 3958594048,
+      "gpu_peak_reserved_bytes": 5377097728
+    },
+    {
+      "microbatch_losses": [
+        0.39401736855506897,
+        1.1640710830688477,
+        0.3254023790359497,
+        0.3896697759628296
+      ],
+      "gradient_norm_before_clip": 0.9068539142608643,
+      "epoch": 2,
+      "step": 23,
+      "group_size": 4,
+      "elapsed_seconds": 3.349265204000403,
+      "gpu_peak_allocated_bytes": 3996039168,
+      "gpu_peak_reserved_bytes": 5377097728
+    },
+    {
+      "microbatch_losses": [
+        0.29112687706947327,
+        0.573914647102356,
+        0.9099622368812561,
+        0.2462407499551773
+      ],
+      "gradient_norm_before_clip": 2.2086689472198486,
+      "epoch": 2,
+      "step": 24,
+      "group_size": 4,
+      "elapsed_seconds": 3.583514510988607,
+      "gpu_peak_allocated_bytes": 4115263488,
+      "gpu_peak_reserved_bytes": 5377097728
+    },
+    {
+      "microbatch_losses": [
+        0.20204098522663116,
+        0.3091052174568176,
+        1.2857271432876587,
+        0.5212662816047668
+      ],
+      "gradient_norm_before_clip": 0.9009312391281128,
+      "epoch": 2,
+      "step": 25,
+      "group_size": 4,
+      "elapsed_seconds": 3.7330453939939616,
+      "gpu_peak_allocated_bytes": 4136091648,
+      "gpu_peak_reserved_bytes": 5377097728
+    },
+    {
+      "microbatch_losses": [
+        0.39692914485931396,
+        1.026349663734436
+      ],
+      "gradient_norm_before_clip": 1.4429478645324707,
+      "epoch": 2,
+      "step": 26,
+      "group_size": 2,
+      "elapsed_seconds": 2.0443605790060246,
+      "gpu_peak_allocated_bytes": 4068661248,
+      "gpu_peak_reserved_bytes": 5377097728
+    },
+    {
+      "microbatch_losses": [
+        0.46166104078292847,
+        0.3569575846195221,
+        0.23261690139770508,
+        0.2623690664768219
+      ],
+      "gradient_norm_before_clip": 0.7137855291366577,
+      "epoch": 3,
+      "step": 27,
+      "group_size": 4,
+      "elapsed_seconds": 3.135345729999244,
+      "gpu_peak_allocated_bytes": 3986644992,
+      "gpu_peak_reserved_bytes": 5377097728
+    },
+    {
+      "microbatch_losses": [
+        0.6028469800949097,
+        0.20166964828968048,
+        0.26709094643592834,
+        0.2022736370563507
+      ],
+      "gradient_norm_before_clip": 0.7824357748031616,
+      "epoch": 3,
+      "step": 28,
+      "group_size": 4,
+      "elapsed_seconds": 2.8604801039909944,
+      "gpu_peak_allocated_bytes": 3999055360,
+      "gpu_peak_reserved_bytes": 5377097728
+    },
+    {
+      "microbatch_losses": [
+        0.7117111086845398,
+        0.18918617069721222,
+        0.20267607271671295,
+        0.41094326972961426
+      ],
+      "gradient_norm_before_clip": 0.8648108839988708,
+      "epoch": 3,
+      "step": 29,
+      "group_size": 4,
+      "elapsed_seconds": 4.163645823995466,
+      "gpu_peak_allocated_bytes": 4184211456,
+      "gpu_peak_reserved_bytes": 5377097728
+    },
+    {
+      "microbatch_losses": [
+        0.17300871014595032,
+        0.24799053370952606,
+        0.7978264689445496,
+        0.2094307690858841
+      ],
+      "gradient_norm_before_clip": 0.7731999754905701,
+      "epoch": 3,
+      "step": 30,
+      "group_size": 4,
+      "elapsed_seconds": 3.5376238460012246,
+      "gpu_peak_allocated_bytes": 4010786304,
+      "gpu_peak_reserved_bytes": 5377097728
+    },
+    {
+      "microbatch_losses": [
+        0.11524952948093414,
+        0.16120319068431854,
+        0.6548829674720764,
+        0.4899289608001709
+      ],
+      "gradient_norm_before_clip": 0.8488322496414185,
+      "epoch": 3,
+      "step": 31,
+      "group_size": 4,
+      "elapsed_seconds": 3.511570231989026,
+      "gpu_peak_allocated_bytes": 4075503616,
+      "gpu_peak_reserved_bytes": 5377097728
+    },
+    {
+      "microbatch_losses": [
+        0.17352084815502167,
+        0.9151855111122131,
+        0.10514288395643234,
+        0.7332459688186646
+      ],
+      "gradient_norm_before_clip": 0.9885467886924744,
+      "epoch": 3,
+      "step": 32,
+      "group_size": 4,
+      "elapsed_seconds": 4.3567102609958965,
+      "gpu_peak_allocated_bytes": 4136091648,
+      "gpu_peak_reserved_bytes": 5377097728
+    },
+    {
+      "microbatch_losses": [
+        0.29775288701057434,
+        0.1625244915485382,
+        0.19312895834445953,
+        0.1926802098751068
+      ],
+      "gradient_norm_before_clip": 0.8048619031906128,
+      "epoch": 3,
+      "step": 33,
+      "group_size": 4,
+      "elapsed_seconds": 2.9129292049910873,
+      "gpu_peak_allocated_bytes": 4016326144,
+      "gpu_peak_reserved_bytes": 5377097728
+    },
+    {
+      "microbatch_losses": [
+        0.1442442387342453,
+        0.7551547884941101,
+        0.16148671507835388,
+        0.17811493575572968
+      ],
+      "gradient_norm_before_clip": 0.9367889165878296,
+      "epoch": 3,
+      "step": 34,
+      "group_size": 4,
+      "elapsed_seconds": 3.5236993850121507,
+      "gpu_peak_allocated_bytes": 4069813760,
+      "gpu_peak_reserved_bytes": 5377097728
+    },
+    {
+      "microbatch_losses": [
+        0.1758543848991394,
+        0.23793509602546692,
+        0.6939695477485657,
+        0.7236394286155701
+      ],
+      "gradient_norm_before_clip": 1.353646159172058,
+      "epoch": 3,
+      "step": 35,
+      "group_size": 4,
+      "elapsed_seconds": 4.0777887260046555,
+      "gpu_peak_allocated_bytes": 4118294528,
+      "gpu_peak_reserved_bytes": 5377097728
+    },
+    {
+      "microbatch_losses": [
+        0.8239690661430359,
+        0.07527676969766617,
+        0.1976974904537201,
+        0.12163568288087845
+      ],
+      "gradient_norm_before_clip": 1.0271344184875488,
+      "epoch": 3,
+      "step": 36,
+      "group_size": 4,
+      "elapsed_seconds": 3.7833740659989417,
+      "gpu_peak_allocated_bytes": 4172748288,
+      "gpu_peak_reserved_bytes": 5377097728
+    },
+    {
+      "microbatch_losses": [
+        0.5961778163909912,
+        0.13271494209766388,
+        0.09475715458393097,
+        0.04915059357881546
+      ],
+      "gradient_norm_before_clip": 0.7601673007011414,
+      "epoch": 3,
+      "step": 37,
+      "group_size": 4,
+      "elapsed_seconds": 3.0808778920036275,
+      "gpu_peak_allocated_bytes": 3993710080,
+      "gpu_peak_reserved_bytes": 5377097728
+    },
+    {
+      "microbatch_losses": [
+        0.8361235857009888,
+        0.562434732913971,
+        0.11959157139062881,
+        0.17144326865673065
+      ],
+      "gradient_norm_before_clip": 1.1769835948944092,
+      "epoch": 3,
+      "step": 38,
+      "group_size": 4,
+      "elapsed_seconds": 3.5163517860055435,
+      "gpu_peak_allocated_bytes": 4102272512,
+      "gpu_peak_reserved_bytes": 5377097728
+    },
+    {
+      "microbatch_losses": [
+        0.1319342702627182,
+        0.225680872797966
+      ],
+      "gradient_norm_before_clip": 2.9167520999908447,
+      "epoch": 3,
+      "step": 39,
+      "group_size": 2,
+      "elapsed_seconds": 1.6864616300008493,
+      "gpu_peak_allocated_bytes": 3960484864,
+      "gpu_peak_reserved_bytes": 5377097728
+    }
+  ],
+  "trainable_parameters": 8716288,
+  "epoch": 3,
+  "epoch_order": [
+    "case-022ed253037fffa15411d678",
+    "case-27b64e86be870b01e6db9c88",
+    "case-00d1486cc97ea804de68422e",
+    "case-86072a44949180ba24ad3712",
+    "case-7ce98d3977aa8f2153ec37c1",
+    "case-b3e30fe68da42d54edf23818",
+    "case-8f3287a02eab421d1900ec60",
+    "case-aeb896724ca416448846f56e",
+    "case-fc4f9257aaa6f04c0f85b4fa",
+    "case-e70b63e42450e93753ea8b54",
+    "case-471fbac24e9102e1f4a66803",
+    "case-bfc2d2a855581b0a26bc1652",
+    "case-f1fee654c9ffab1047a6fff7",
+    "case-1e313f2160120aa97ab79967",
+    "case-53d6ba60487a2b744034c1c7",
+    "case-836e3060af81c4dbd4e329b7",
+    "case-7a7ab18b1cd60ea53996bba1",
+    "case-5bfa29ef856ea17b71afcb16",
+    "case-4925490ceee90d880d85f189",
+    "case-5808412f807de226882be0e2",
+    "case-2125fc44a03312dbb8f3011e",
+    "case-9ef769cd0551b1211147eca5",
+    "case-a362e893fe002a45884e3429",
+    "case-39db090f51c7a6f02b2f9284",
+    "case-8350599462b9f51ff87919e4",
+    "case-f9130d784355d0710eb78270",
+    "case-b67b948ac8f4e8cd4efeecf3",
+    "case-3fe317732af67c251e3a9ccd",
+    "case-702e96e193ba94673dd25589",
+    "case-c8a9a482cf0b6248b918da18",
+    "case-abec54e80abb3000dd44bbe0",
+    "case-512966c5e9f7113bada0e82d",
+    "case-dad157fca62432d56c498088",
+    "case-515a20a8991e8d7c1a7c892e",
+    "case-a74631a24757f19f19da564a",
+    "case-66bd9e9edb6445707d0fb65b",
+    "case-1f7651709eb630b2d6c28965",
+    "case-2228a22b2d526a7edf8a085c",
+    "case-ceaa532f75c7275d32460770",
+    "case-4b1d76d020a180fe0b0b8e88",
+    "case-303a16d147ef286a3e33f275",
+    "case-88bd4b67f04bf37defe673a2",
+    "case-ba8e37ebbe86ee1a388d7ee4",
+    "case-20916340825c141007f996f1",
+    "case-c7c5606d9992243c1a2cabeb",
+    "case-76fb05cea4019919caaf44cd",
+    "case-a453c01884336aea85afd376",
+    "case-79e416bb845c13c23a399fb0",
+    "case-5d904075a2d3a5b93dc6e70d",
+    "case-063334d62232ae3af70391b3"
+  ],
+  "adapter_delta_squared": 51.15221631526947
+}

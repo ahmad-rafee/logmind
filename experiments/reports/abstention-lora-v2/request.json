@@ -1,0 +1,10 @@
+{
+  "project": "/home/ahmad/projects/logmind",
+  "lock_sha256": "58973a0411b0ce5ca2167a5ea5133e9adf3e66d7a44ec0ac018b1b49bc5277c6",
+  "inputs": {
+    "train.jsonl": "820a986a8ac5f24c677ae04c5f2b725be27f83e7511f962bda36bb87c14929f8",
+    "validation.jsonl": "d311bc61935a1fe218f29bc1adf3ba5c9543038c6a53875de82ea3ad04876514",
+    "model-config.json": "63f3140f1dfdff742c21abd2baa2b304d3dc9259140953372284a9c63dd50040",
+    "train-tokens.jsonl": "3c67f961e732a91a0cc5f8a944cd980d0e5621427dc6fefde7fcf123d61aefb2"
+  }
+}

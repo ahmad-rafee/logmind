@@ -2,7 +2,9 @@
 
 This is a separate, fictional supplement for correcting unsupported failure claims.
 Frozen v1, its split assignments, and its published results are unchanged.
-Nothing here is a production-log export. No new adapter has been trained.
+Nothing here is a production-log export. These candidate bytes were subsequently
+locked for the completed [v2 training experiment](../../experiments/ABSTENTION_V2_REPORT.md);
+the manifest retains its original candidate status as preparation provenance.
 
 | Split | Records | Failure examples | Abstention examples | Scenarios |
 | --- | ---: | ---: | ---: | ---: |
@@ -64,8 +66,8 @@ are shared across splits; this is not mechanism-disjoint generalization. Codex
 has inspected evaluation gold during authoring/review. The target model has not
 run inference on this candidate's validation or test set. Do not call it blinded.
 
-The next step is to lock the new training protocol and executable sources before
-any gradients. Select checkpoints using validation only. Test once after selection
+The v2 experiment locked its training protocol and executable sources before
+gradients and selected its checkpoint using validation only. For future experiments, Test once after selection
 and adapter hashing; do not tune on its failures. Report raw-model false alarms,
 abstentions, genuine-failure accuracy, validity, and scenario-level results.
 Report the application evidence screen separately so it cannot conceal model errors.

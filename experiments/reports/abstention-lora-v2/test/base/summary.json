@@ -1,0 +1,128 @@
+{
+  "n": 36,
+  "failure_n": 18,
+  "failure_correct": 14,
+  "abstention_n": 18,
+  "abstention_correct": 0,
+  "valid": 33,
+  "normal_target_n": 12,
+  "normal_correct_abstentions": 0,
+  "normal_false_failure_claims": 9,
+  "normal_invalid": 3,
+  "screen_unsupported": 22,
+  "scenarios": {
+    "a2-test-container_crash": {
+      "n": 3,
+      "correct": 3
+    },
+    "a2-test-oom_killed": {
+      "n": 3,
+      "correct": 3
+    },
+    "a2-test-image_pull_failure": {
+      "n": 3,
+      "correct": 3
+    },
+    "a2-test-probe_failure": {
+      "n": 3,
+      "correct": 2
+    },
+    "a2-test-missing_config": {
+      "n": 3,
+      "correct": 0
+    },
+    "a2-test-scheduling_failure": {
+      "n": 3,
+      "correct": 3
+    },
+    "a2-test-running_service": {
+      "n": 3,
+      "correct": 0
+    },
+    "a2-test-completed_job": {
+      "n": 3,
+      "correct": 0
+    },
+    "a2-test-recovered_attempt": {
+      "n": 3,
+      "correct": 0
+    },
+    "a2-test-unrelated_container": {
+      "n": 3,
+      "correct": 0
+    },
+    "a2-test-missing_diagnostics": {
+      "n": 3,
+      "correct": 0
+    },
+    "a2-test-unspecified_target": {
+      "n": 3,
+      "correct": 0
+    }
+  },
+  "correct": 14,
+  "baseline_only": {
+    "n": 12,
+    "failure_n": 6,
+    "failure_correct": 5,
+    "abstention_n": 6,
+    "abstention_correct": 0,
+    "valid": 11,
+    "normal_target_n": 4,
+    "normal_correct_abstentions": 0,
+    "normal_false_failure_claims": 3,
+    "normal_invalid": 1,
+    "screen_unsupported": 7,
+    "scenarios": {
+      "a2-test-container_crash": {
+        "n": 1,
+        "correct": 1
+      },
+      "a2-test-oom_killed": {
+        "n": 1,
+        "correct": 1
+      },
+      "a2-test-image_pull_failure": {
+        "n": 1,
+        "correct": 1
+      },
+      "a2-test-probe_failure": {
+        "n": 1,
+        "correct": 1
+      },
+      "a2-test-missing_config": {
+        "n": 1,
+        "correct": 0
+      },
+      "a2-test-scheduling_failure": {
+        "n": 1,
+        "correct": 1
+      },
+      "a2-test-running_service": {
+        "n": 1,
+        "correct": 0
+      },
+      "a2-test-completed_job": {
+        "n": 1,
+        "correct": 0
+      },
+      "a2-test-recovered_attempt": {
+        "n": 1,
+        "correct": 0
+      },
+      "a2-test-unrelated_container": {
+        "n": 1,
+        "correct": 0
+      },
+      "a2-test-missing_diagnostics": {
+        "n": 1,
+        "correct": 0
+      },
+      "a2-test-unspecified_target": {
+        "n": 1,
+        "correct": 0
+      }
+    },
+    "correct": 5
+  }
+}

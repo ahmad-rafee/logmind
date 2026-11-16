@@ -1,0 +1,13 @@
+{
+  "python": "3.12.13",
+  "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "cpu": "x86_64",
+  "torch": "2.7.1+cu128",
+  "transformers": "4.57.6",
+  "cuda_runtime": "12.8",
+  "threads": "4",
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "precision": "bfloat16",
+  "attention": "sdpa",
+  "model_load_seconds": 4.3689190709992545
+}

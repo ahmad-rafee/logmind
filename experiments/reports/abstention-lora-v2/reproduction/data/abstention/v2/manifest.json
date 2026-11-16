@@ -1,0 +1,72 @@
+{
+  "categories_by_split": {
+    "test": {
+      "container_crash": 3,
+      "image_pull_failure": 3,
+      "insufficient_evidence": 18,
+      "missing_config": 3,
+      "oom_killed": 3,
+      "probe_failure": 3,
+      "scheduling_failure": 3
+    },
+    "train": {
+      "container_crash": 5,
+      "image_pull_failure": 5,
+      "insufficient_evidence": 20,
+      "missing_config": 5,
+      "oom_killed": 5,
+      "probe_failure": 5,
+      "scheduling_failure": 5
+    },
+    "validation": {
+      "container_crash": 3,
+      "image_pull_failure": 3,
+      "insufficient_evidence": 18,
+      "missing_config": 3,
+      "oom_killed": 3,
+      "probe_failure": 3,
+      "scheduling_failure": 3
+    }
+  },
+  "dataset_version": "abstention-v2-candidate",
+  "files": {
+    "baselines.jsonl": "104635fb9d0455078fb5c1f843bfd11416389b91fc5c9906698cdc8e5b43732a",
+    "incidents.jsonl": "ec04b679a19e90061971d43c2edeba5669d436c4045a39c4f70e351a1cd24503",
+    "reproduction/abstention_data.py": "25519796ed3be506ba73390fd011fa8f6ab7f961ae25b1181f61502fbe1b8572",
+    "reproduction/jsonl.py": "23a0434a3f2b4ffc2b62b2914a5e38173ea47b3ee1e60ba4f87dc0085a620859",
+    "reproduction/schemas.py": "c72927f7953f4c68f9c44f42b8507b4d95cf756ad992d6f7d69cab1a5032cd78",
+    "test.jsonl": "76b321ab6fd5ca100fa73aa3472047a77f8e57fe64595e2cc4f18b816bed8721",
+    "train-targets.jsonl": "cec92148a8c71064dfafca7a01805a214d6b3f0412e44f72d9b9e9f27f02a9c9",
+    "train.jsonl": "820a986a8ac5f24c677ae04c5f2b725be27f83e7511f962bda36bb87c14929f8",
+    "validation.jsonl": "d311bc61935a1fe218f29bc1adf3ba5c9543038c6a53875de82ea3ad04876514"
+  },
+  "frozen_v1_manifest_sha256": "c60c7ebcdbcee390c571627dc1e2b444eb380e6197f64304eb42bc3d17b04d87",
+  "new_scenarios": 36,
+  "records": 122,
+  "records_by_split": {
+    "test": 36,
+    "train": 50,
+    "validation": 36
+  },
+  "replay_ids": [
+    "case-1f7651709eb630b2d6c28965",
+    "case-303a16d147ef286a3e33f275",
+    "case-39db090f51c7a6f02b2f9284",
+    "case-4925490ceee90d880d85f189",
+    "case-53d6ba60487a2b744034c1c7",
+    "case-5808412f807de226882be0e2",
+    "case-66bd9e9edb6445707d0fb65b",
+    "case-76fb05cea4019919caaf44cd",
+    "case-7ce98d3977aa8f2153ec37c1",
+    "case-9ef769cd0551b1211147eca5",
+    "case-a74631a24757f19f19da564a",
+    "case-c7c5606d9992243c1a2cabeb",
+    "case-c8a9a482cf0b6248b918da18",
+    "case-fc4f9257aaa6f04c0f85b4fa"
+  ],
+  "replay_train_sha256": "3b52220554477992a3919c1c9e8dea771fe42a9ba862f156a2e826f51afdfa32",
+  "seed": 42,
+  "source": "fictional_synthetic_plus_v1_train_baseline_replay",
+  "status": "candidate",
+  "views_per_new_scenario": 3
+}

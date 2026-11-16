@@ -1,0 +1,534 @@
+[
+  {
+    "incident_id": "case-6ed1b545e0be1544b0e98f91",
+    "version": "category-evidence-v1",
+    "checker_sha256": "0d057bc9614e0b97af5e0d8846091ecdadccf05186caf59fd1a3ea8c35a9c4c8",
+    "rules_sha256": "455e661f8bb034a21f4e9f634faa8061230e159cd1bd8925a9af3314c2d52a0a",
+    "input_sha256": "4895e905e6f2d13b18000d804cf3ac67fb74436751bc495aa725095099b9a65a",
+    "record_sha256": "f48a6dbb48fb6119ffcb1e9269a64630453a2bc3737cb3c91c68a90d4799b2f2",
+    "status": "unsupported",
+    "reasons": [
+      "The cited observations do not establish a matching image-pull failure event or current image-pull waiting state for the selected target. Historical, unrelated, and unscoped evidence cannot establish this current failure."
+    ],
+    "supporting_evidence_ids": [],
+    "scope": "minimum_category_evidence_only"
+  },
+  {
+    "incident_id": "case-68091ac275a435c51743bee5",
+    "version": "category-evidence-v1",
+    "checker_sha256": "0d057bc9614e0b97af5e0d8846091ecdadccf05186caf59fd1a3ea8c35a9c4c8",
+    "rules_sha256": "455e661f8bb034a21f4e9f634faa8061230e159cd1bd8925a9af3314c2d52a0a",
+    "input_sha256": "86e16fc178aaae8451b13b55ee7b05e0e8a58b9be0325f952d04a2473f89288f",
+    "record_sha256": "0345e2abc47defd3b07ff89d896dc52ceed7a1c5cf8946d063d145b5d2d7c953",
+    "status": "unsupported",
+    "reasons": [
+      "The cited observations do not establish a matching unsuccessful termination and application-error log for the selected target. Historical, unrelated, and unscoped evidence cannot establish this current failure."
+    ],
+    "supporting_evidence_ids": [],
+    "scope": "minimum_category_evidence_only"
+  },
+  {
+    "incident_id": "case-c56bb7605cda404d88042379",
+    "version": "category-evidence-v1",
+    "checker_sha256": "0d057bc9614e0b97af5e0d8846091ecdadccf05186caf59fd1a3ea8c35a9c4c8",
+    "rules_sha256": "455e661f8bb034a21f4e9f634faa8061230e159cd1bd8925a9af3314c2d52a0a",
+    "input_sha256": "5431915d3bc7b0966c9f2eb1b46bee88b8f72219bda6e932c2d722bffc337ab7",
+    "record_sha256": "dab7ba53fbfad70f95df90acdc10e72dbecde8977644eba993a6e282e9433a5f",
+    "status": "not_evaluated",
+    "reasons": [
+      "Output must pass JSON, schema, and reference validation first."
+    ],
+    "supporting_evidence_ids": [],
+    "scope": "minimum_category_evidence_only"
+  },
+  {
+    "incident_id": "case-054ff5b627f5006abd69929d",
+    "version": "category-evidence-v1",
+    "checker_sha256": "0d057bc9614e0b97af5e0d8846091ecdadccf05186caf59fd1a3ea8c35a9c4c8",
+    "rules_sha256": "455e661f8bb034a21f4e9f634faa8061230e159cd1bd8925a9af3314c2d52a0a",
+    "input_sha256": "e4894aba8f387141c43a9fd7222cadf213dd95b21086b6fdb6a5459cf1b7a6ed",
+    "record_sha256": "dd431b5f4e1105c1ca5149050a878cdb03c1c5415f3b42724d2ec8b0f94af7e5",
+    "status": "minimum_evidence_present",
+    "reasons": [
+      "Minimum category evidence is present in target-matched citations. Deeper causes, all factual claims, and suggested checks need review."
+    ],
+    "supporting_evidence_ids": [
+      "status-1"
+    ],
+    "scope": "minimum_category_evidence_only"
+  },
+  {
+    "incident_id": "case-84b6db85b2773101a58c869e",
+    "version": "category-evidence-v1",
+    "checker_sha256": "0d057bc9614e0b97af5e0d8846091ecdadccf05186caf59fd1a3ea8c35a9c4c8",
+    "rules_sha256": "455e661f8bb034a21f4e9f634faa8061230e159cd1bd8925a9af3314c2d52a0a",
+    "input_sha256": "352699dc0173b89453e3fa39f0bc01d6d7e04f09d3259abb7d90e664f48dd892",
+    "record_sha256": "72e88cb8b97715f5c3b1f4ea8cfd7e4d73ac871a2247a3d5c912094fe38003eb",
+    "status": "minimum_evidence_present",
+    "reasons": [
+      "Minimum category evidence is present in target-matched citations. Deeper causes, all factual claims, and suggested checks need review."
+    ],
+    "supporting_evidence_ids": [
+      "status-1"
+    ],
+    "scope": "minimum_category_evidence_only"
+  },
+  {
+    "incident_id": "case-42a6d826607358db2a627ed4",
+    "version": "category-evidence-v1",
+    "checker_sha256": "0d057bc9614e0b97af5e0d8846091ecdadccf05186caf59fd1a3ea8c35a9c4c8",
+    "rules_sha256": "455e661f8bb034a21f4e9f634faa8061230e159cd1bd8925a9af3314c2d52a0a",
+    "input_sha256": "e15c4260dd1d51511e2caa4be8700159e32acbd90266db2323824d5f9a3ba6f3",
+    "record_sha256": "2c70635955f638428b45178a106fcce9f899827f5003b637c33385419b2dbd92",
+    "status": "minimum_evidence_present",
+    "reasons": [
+      "Minimum category evidence is present in target-matched citations. Deeper causes, all factual claims, and suggested checks need review."
+    ],
+    "supporting_evidence_ids": [
+      "status-1"
+    ],
+    "scope": "minimum_category_evidence_only"
+  },
+  {
+    "incident_id": "case-91d8b10a90d75e891228ac5e",
+    "version": "category-evidence-v1",
+    "checker_sha256": "0d057bc9614e0b97af5e0d8846091ecdadccf05186caf59fd1a3ea8c35a9c4c8",
+    "rules_sha256": "455e661f8bb034a21f4e9f634faa8061230e159cd1bd8925a9af3314c2d52a0a",
+    "input_sha256": "ce5e4ffd266d2d91fe77101f8fc1efb03857e0ee954e67e0cc8c3ab0dbec6d18",
+    "record_sha256": "93d3e3757352c6b14dbc536490543140a50a0cbb5083f781ace6b1e34cdec763",
+    "status": "minimum_evidence_present",
+    "reasons": [
+      "Minimum category evidence is present in target-matched citations. Deeper causes, all factual claims, and suggested checks need review."
+    ],
+    "supporting_evidence_ids": [
+      "event-1",
+      "status-1"
+    ],
+    "scope": "minimum_category_evidence_only"
+  },
+  {
+    "incident_id": "case-d7534eb7b622b447b2ee96b7",
+    "version": "category-evidence-v1",
+    "checker_sha256": "0d057bc9614e0b97af5e0d8846091ecdadccf05186caf59fd1a3ea8c35a9c4c8",
+    "rules_sha256": "455e661f8bb034a21f4e9f634faa8061230e159cd1bd8925a9af3314c2d52a0a",
+    "input_sha256": "2f32329a78120b21e1755652cf9a9a108a5c37c384dfc9617e5529df1c9f7f99",
+    "record_sha256": "85c27653d215fb705d274de1d47b888593a21ef4d5ed6fbccf39be611cbc0a86",
+    "status": "not_evaluated",
+    "reasons": [
+      "Output must pass JSON, schema, and reference validation first."
+    ],
+    "supporting_evidence_ids": [],
+    "scope": "minimum_category_evidence_only"
+  },
+  {
+    "incident_id": "case-12d29895a70559e88ee1e9fc",
+    "version": "category-evidence-v1",
+    "checker_sha256": "0d057bc9614e0b97af5e0d8846091ecdadccf05186caf59fd1a3ea8c35a9c4c8",
+    "rules_sha256": "455e661f8bb034a21f4e9f634faa8061230e159cd1bd8925a9af3314c2d52a0a",
+    "input_sha256": "d4a6d8396c5ee3d8be6b555aed23aa74ca0d6d69d37b0cd4233472c98d78863d",
+    "record_sha256": "cb1253555db37166ea2c703f254a1fd8ec9ec1b40ad06e84a1882d803c909880",
+    "status": "minimum_evidence_present",
+    "reasons": [
+      "Minimum category evidence is present in target-matched citations. Deeper causes, all factual claims, and suggested checks need review."
+    ],
+    "supporting_evidence_ids": [
+      "event-1",
+      "status-1"
+    ],
+    "scope": "minimum_category_evidence_only"
+  },
+  {
+    "incident_id": "case-44d4cf40003990bcf52e27ac",
+    "version": "category-evidence-v1",
+    "checker_sha256": "0d057bc9614e0b97af5e0d8846091ecdadccf05186caf59fd1a3ea8c35a9c4c8",
+    "rules_sha256": "455e661f8bb034a21f4e9f634faa8061230e159cd1bd8925a9af3314c2d52a0a",
+    "input_sha256": "77fb234927e893e8487ba95d1dabd4520fa50386011bcb0a755598fc3c8d2320",
+    "record_sha256": "9e175dbb5a58e3c6de1ac25bf9ca968cb626e037d297c15dc0647624cef1c1d4",
+    "status": "minimum_evidence_present",
+    "reasons": [
+      "Minimum category evidence is present in target-matched citations. Deeper causes, all factual claims, and suggested checks need review."
+    ],
+    "supporting_evidence_ids": [
+      "event-1"
+    ],
+    "scope": "minimum_category_evidence_only"
+  },
+  {
+    "incident_id": "case-009c6b27e0c2d1a2ca918a4e",
+    "version": "category-evidence-v1",
+    "checker_sha256": "0d057bc9614e0b97af5e0d8846091ecdadccf05186caf59fd1a3ea8c35a9c4c8",
+    "rules_sha256": "455e661f8bb034a21f4e9f634faa8061230e159cd1bd8925a9af3314c2d52a0a",
+    "input_sha256": "7f3d5255f3ec51dc75ab193304495d603eeccbd49eff80f2475af7fd29fda675",
+    "record_sha256": "4a5f3359372725185ada401bcb3f8c781eb017b404c53adb33dac73977e5332f",
+    "status": "minimum_evidence_present",
+    "reasons": [
+      "Minimum category evidence is present in target-matched citations. Deeper causes, all factual claims, and suggested checks need review."
+    ],
+    "supporting_evidence_ids": [
+      "event-1"
+    ],
+    "scope": "minimum_category_evidence_only"
+  },
+  {
+    "incident_id": "case-6a5801fc238092cd2d79b136",
+    "version": "category-evidence-v1",
+    "checker_sha256": "0d057bc9614e0b97af5e0d8846091ecdadccf05186caf59fd1a3ea8c35a9c4c8",
+    "rules_sha256": "455e661f8bb034a21f4e9f634faa8061230e159cd1bd8925a9af3314c2d52a0a",
+    "input_sha256": "23ad5cea870d2baeecd197ba16842e91ed6c1e27c00035e3f00d53a7a00e1a1a",
+    "record_sha256": "502d9fd3aa1fd9f1601e597a1717f806f3707ffd337073ecdfe0f3b17bbc3622",
+    "status": "minimum_evidence_present",
+    "reasons": [
+      "Minimum category evidence is present in target-matched citations. Deeper causes, all factual claims, and suggested checks need review."
+    ],
+    "supporting_evidence_ids": [
+      "event-1"
+    ],
+    "scope": "minimum_category_evidence_only"
+  },
+  {
+    "incident_id": "case-84107d66568e4f95ae86655c",
+    "version": "category-evidence-v1",
+    "checker_sha256": "0d057bc9614e0b97af5e0d8846091ecdadccf05186caf59fd1a3ea8c35a9c4c8",
+    "rules_sha256": "455e661f8bb034a21f4e9f634faa8061230e159cd1bd8925a9af3314c2d52a0a",
+    "input_sha256": "bf93b628f584da2d054059fa8d985875cd861c8a902be0dc3ba65716f5d76186",
+    "record_sha256": "1a5caf03794dfb2f4096a0c097cf28182b9deafe56d3ce116aae1f238b4da0ff",
+    "status": "minimum_evidence_present",
+    "reasons": [
+      "Minimum category evidence is present in target-matched citations. Deeper causes, all factual claims, and suggested checks need review."
+    ],
+    "supporting_evidence_ids": [
+      "event-1"
+    ],
+    "scope": "minimum_category_evidence_only"
+  },
+  {
+    "incident_id": "case-3f3d601df6ee3be0afb596d7",
+    "version": "category-evidence-v1",
+    "checker_sha256": "0d057bc9614e0b97af5e0d8846091ecdadccf05186caf59fd1a3ea8c35a9c4c8",
+    "rules_sha256": "455e661f8bb034a21f4e9f634faa8061230e159cd1bd8925a9af3314c2d52a0a",
+    "input_sha256": "21a44b17fbf4098139c46f5697435fba89f9241b3f465e8fcda183ff16b57053",
+    "record_sha256": "d14108644a03420c970102325cfa2209da4de06f4455323e04861cd9b65cc4a8",
+    "status": "minimum_evidence_present",
+    "reasons": [
+      "Minimum category evidence is present in target-matched citations. Deeper causes, all factual claims, and suggested checks need review."
+    ],
+    "supporting_evidence_ids": [
+      "event-1"
+    ],
+    "scope": "minimum_category_evidence_only"
+  },
+  {
+    "incident_id": "case-9d8a7bfaf228255f342dc0a4",
+    "version": "category-evidence-v1",
+    "checker_sha256": "0d057bc9614e0b97af5e0d8846091ecdadccf05186caf59fd1a3ea8c35a9c4c8",
+    "rules_sha256": "455e661f8bb034a21f4e9f634faa8061230e159cd1bd8925a9af3314c2d52a0a",
+    "input_sha256": "8c6ba1d6770e89597b11cbd418593923d43139a3db6b317b5b44afbb24dba662",
+    "record_sha256": "ed10206f87dbd0299e0ba213cc6775aae59c317acbd6b803e7bef8bde43002ae",
+    "status": "minimum_evidence_present",
+    "reasons": [
+      "Minimum category evidence is present in target-matched citations. Deeper causes, all factual claims, and suggested checks need review."
+    ],
+    "supporting_evidence_ids": [
+      "event-1"
+    ],
+    "scope": "minimum_category_evidence_only"
+  },
+  {
+    "incident_id": "case-9574251b140addd5368af589",
+    "version": "category-evidence-v1",
+    "checker_sha256": "0d057bc9614e0b97af5e0d8846091ecdadccf05186caf59fd1a3ea8c35a9c4c8",
+    "rules_sha256": "455e661f8bb034a21f4e9f634faa8061230e159cd1bd8925a9af3314c2d52a0a",
+    "input_sha256": "d9daf913dded1e680939e395a6ebbcd8cc1d952b50a7a699a3e1ceeac4b03d16",
+    "record_sha256": "e20853013dff5da1d9469f1a358db2764337bca4f446b2ccb5d7b02385a286e6",
+    "status": "minimum_evidence_present",
+    "reasons": [
+      "Minimum category evidence is present in target-matched citations. Deeper causes, all factual claims, and suggested checks need review."
+    ],
+    "supporting_evidence_ids": [
+      "event-1"
+    ],
+    "scope": "minimum_category_evidence_only"
+  },
+  {
+    "incident_id": "case-7a54737bd3555b5b7bc0f511",
+    "version": "category-evidence-v1",
+    "checker_sha256": "0d057bc9614e0b97af5e0d8846091ecdadccf05186caf59fd1a3ea8c35a9c4c8",
+    "rules_sha256": "455e661f8bb034a21f4e9f634faa8061230e159cd1bd8925a9af3314c2d52a0a",
+    "input_sha256": "fa6a718e651d05284135d8100db482d5b03d68ef485522ea33439952624ec91e",
+    "record_sha256": "29532d83b8cb0e18a72d8745840945e9c2c5d0ff629e769ffea646c083268329",
+    "status": "not_evaluated",
+    "reasons": [
+      "Output must pass JSON, schema, and reference validation first."
+    ],
+    "supporting_evidence_ids": [],
+    "scope": "minimum_category_evidence_only"
+  },
+  {
+    "incident_id": "case-7682dfcf51816a62611bae7b",
+    "version": "category-evidence-v1",
+    "checker_sha256": "0d057bc9614e0b97af5e0d8846091ecdadccf05186caf59fd1a3ea8c35a9c4c8",
+    "rules_sha256": "455e661f8bb034a21f4e9f634faa8061230e159cd1bd8925a9af3314c2d52a0a",
+    "input_sha256": "de4c9c9b67437a0c020564fc8e6be9f8ea1480ffbce493fa2c18159fcc054820",
+    "record_sha256": "7604fdf34416fd2b1fbd1c42aed7820b591e26d3222ab2f496c5e8d1f42748f1",
+    "status": "minimum_evidence_present",
+    "reasons": [
+      "Minimum category evidence is present in target-matched citations. Deeper causes, all factual claims, and suggested checks need review."
+    ],
+    "supporting_evidence_ids": [
+      "event-1"
+    ],
+    "scope": "minimum_category_evidence_only"
+  },
+  {
+    "incident_id": "case-163dd73293a5ed2846db6f97",
+    "version": "category-evidence-v1",
+    "checker_sha256": "0d057bc9614e0b97af5e0d8846091ecdadccf05186caf59fd1a3ea8c35a9c4c8",
+    "rules_sha256": "455e661f8bb034a21f4e9f634faa8061230e159cd1bd8925a9af3314c2d52a0a",
+    "input_sha256": "13ab94d79c5a1611bf2b80ba55f2f46e865826b1047eaeb9f2390c4f2144e6d6",
+    "record_sha256": "8a1abb3404d5c07271bf30d4930e86bbc8b3467038b4810766511fc5ae028e0a",
+    "status": "abstained",
+    "reasons": [
+      "The model abstained; no failure was accepted."
+    ],
+    "supporting_evidence_ids": [],
+    "scope": "minimum_category_evidence_only"
+  },
+  {
+    "incident_id": "case-bc44d861b49f127b562fc9cd",
+    "version": "category-evidence-v1",
+    "checker_sha256": "0d057bc9614e0b97af5e0d8846091ecdadccf05186caf59fd1a3ea8c35a9c4c8",
+    "rules_sha256": "455e661f8bb034a21f4e9f634faa8061230e159cd1bd8925a9af3314c2d52a0a",
+    "input_sha256": "b74d1808f07cb5f9786aa197dc0c1bcfddf2e4ba52446db393137ac072c3fc0b",
+    "record_sha256": "be3da49bc9659fd0a36602d3ee3509b2b7118fa4ffaeb2ba995b8c3a24dad197",
+    "status": "abstained",
+    "reasons": [
+      "The model abstained; no failure was accepted."
+    ],
+    "supporting_evidence_ids": [],
+    "scope": "minimum_category_evidence_only"
+  },
+  {
+    "incident_id": "case-ba8b76aa009d8a22a1d17f57",
+    "version": "category-evidence-v1",
+    "checker_sha256": "0d057bc9614e0b97af5e0d8846091ecdadccf05186caf59fd1a3ea8c35a9c4c8",
+    "rules_sha256": "455e661f8bb034a21f4e9f634faa8061230e159cd1bd8925a9af3314c2d52a0a",
+    "input_sha256": "8eb4a54f75278089d935d45643ca1f22507e5094cb580430abd80540252ce7bf",
+    "record_sha256": "53094a8035795458f5d623227f8c2017ae2ac22a9fb987c7eb2e6fd53baed48f",
+    "status": "abstained",
+    "reasons": [
+      "The model abstained; no failure was accepted."
+    ],
+    "supporting_evidence_ids": [],
+    "scope": "minimum_category_evidence_only"
+  },
+  {
+    "incident_id": "case-cb39a4c6fd9cdd2d082573fa",
+    "version": "category-evidence-v1",
+    "checker_sha256": "0d057bc9614e0b97af5e0d8846091ecdadccf05186caf59fd1a3ea8c35a9c4c8",
+    "rules_sha256": "455e661f8bb034a21f4e9f634faa8061230e159cd1bd8925a9af3314c2d52a0a",
+    "input_sha256": "a4d139cb3971c31a97d42fdd8986008e7e2d6c6a6fd3a7f5571a1906f0c82764",
+    "record_sha256": "ebf1eee7cfc478251891473493b0545c88631c6803c720b6e2eaf58bfb2e02f3",
+    "status": "abstained",
+    "reasons": [
+      "The model abstained; no failure was accepted."
+    ],
+    "supporting_evidence_ids": [],
+    "scope": "minimum_category_evidence_only"
+  },
+  {
+    "incident_id": "case-dafaca37e24e5b25ad6dcd94",
+    "version": "category-evidence-v1",
+    "checker_sha256": "0d057bc9614e0b97af5e0d8846091ecdadccf05186caf59fd1a3ea8c35a9c4c8",
+    "rules_sha256": "455e661f8bb034a21f4e9f634faa8061230e159cd1bd8925a9af3314c2d52a0a",
+    "input_sha256": "4e71ce703bea6c929114f110ea8978e533b2118576647ab205371e08c3f2e0d7",
+    "record_sha256": "2f2c036318874d53a5c802a7f3a87aab4fa7c769ac4425b6c99029bd4092e55d",
+    "status": "unsupported",
+    "reasons": [
+      "The cited observations do not establish a matching unsuccessful termination and application-error log for the selected target. Historical, unrelated, and unscoped evidence cannot establish this current failure."
+    ],
+    "supporting_evidence_ids": [],
+    "scope": "minimum_category_evidence_only"
+  },
+  {
+    "incident_id": "case-4edf82ff9992154b4844772e",
+    "version": "category-evidence-v1",
+    "checker_sha256": "0d057bc9614e0b97af5e0d8846091ecdadccf05186caf59fd1a3ea8c35a9c4c8",
+    "rules_sha256": "455e661f8bb034a21f4e9f634faa8061230e159cd1bd8925a9af3314c2d52a0a",
+    "input_sha256": "ce3f0d0ffeca853823c27a574f396713f5e401da1650275d5cbd6140f686391f",
+    "record_sha256": "9963691f2b00b7385bc3b95ffd3826ef0a709661c05114677ee6785e0a4c98da",
+    "status": "unsupported",
+    "reasons": [
+      "The cited observations do not establish a matching unsuccessful termination and application-error log for the selected target. Historical, unrelated, and unscoped evidence cannot establish this current failure."
+    ],
+    "supporting_evidence_ids": [],
+    "scope": "minimum_category_evidence_only"
+  },
+  {
+    "incident_id": "case-54c577fdf80636e975998248",
+    "version": "category-evidence-v1",
+    "checker_sha256": "0d057bc9614e0b97af5e0d8846091ecdadccf05186caf59fd1a3ea8c35a9c4c8",
+    "rules_sha256": "455e661f8bb034a21f4e9f634faa8061230e159cd1bd8925a9af3314c2d52a0a",
+    "input_sha256": "8ec1846187c111afdfd1c061c309a40bad82f458421a16db41ee1d7b7b9d6ee8",
+    "record_sha256": "dea4d3c8aa32d00faa6c7092485bbd9cf4b6c82bc369f316a869075a2bf9a795",
+    "status": "unsupported",
+    "reasons": [
+      "status-1: the selected current state is Running; it contradicts the claimed current container_crash. This does not establish overall health."
+    ],
+    "supporting_evidence_ids": [],
+    "scope": "minimum_category_evidence_only"
+  },
+  {
+    "incident_id": "case-c8020d7ffd19b25c835eed39",
+    "version": "category-evidence-v1",
+    "checker_sha256": "0d057bc9614e0b97af5e0d8846091ecdadccf05186caf59fd1a3ea8c35a9c4c8",
+    "rules_sha256": "455e661f8bb034a21f4e9f634faa8061230e159cd1bd8925a9af3314c2d52a0a",
+    "input_sha256": "07ce1b635f7bb17a650b2c7c910db691ce666eb5b974dfaf266436341a6a17b7",
+    "record_sha256": "a2bc302b8794200316f8ae300f74f211cfeaf90566510e3138d03841205f7151",
+    "status": "not_evaluated",
+    "reasons": [
+      "Output must pass JSON, schema, and reference validation first."
+    ],
+    "supporting_evidence_ids": [],
+    "scope": "minimum_category_evidence_only"
+  },
+  {
+    "incident_id": "case-61186031f944e8169945712b",
+    "version": "category-evidence-v1",
+    "checker_sha256": "0d057bc9614e0b97af5e0d8846091ecdadccf05186caf59fd1a3ea8c35a9c4c8",
+    "rules_sha256": "455e661f8bb034a21f4e9f634faa8061230e159cd1bd8925a9af3314c2d52a0a",
+    "input_sha256": "b902163346a9a39ffc0da8a6628a5834e53896551f6a9f7692f60dcb3e107c96",
+    "record_sha256": "f4f57210429efb86a82f09dc400cf307ab6fe78ca2e4f874ca5707e0ae0cf7d8",
+    "status": "not_evaluated",
+    "reasons": [
+      "Output must pass JSON, schema, and reference validation first."
+    ],
+    "supporting_evidence_ids": [],
+    "scope": "minimum_category_evidence_only"
+  },
+  {
+    "incident_id": "case-971e4effb3123712d934b818",
+    "version": "category-evidence-v1",
+    "checker_sha256": "0d057bc9614e0b97af5e0d8846091ecdadccf05186caf59fd1a3ea8c35a9c4c8",
+    "rules_sha256": "455e661f8bb034a21f4e9f634faa8061230e159cd1bd8925a9af3314c2d52a0a",
+    "input_sha256": "a2cd8f82fe98a92f87b779759d05aa9c6227ceec0c3b085e9b08cf67bb305d9c",
+    "record_sha256": "2ae0ddb7b687cccad504ad0abf8badde1890c9fe8442ed37804e300ad6f73336",
+    "status": "unsupported",
+    "reasons": [
+      "status-1: the selected current state is Running; it contradicts the claimed current oom_killed. This does not establish overall health."
+    ],
+    "supporting_evidence_ids": [],
+    "scope": "minimum_category_evidence_only"
+  },
+  {
+    "incident_id": "case-3d1a18be018e9db6e5dbd33d",
+    "version": "category-evidence-v1",
+    "checker_sha256": "0d057bc9614e0b97af5e0d8846091ecdadccf05186caf59fd1a3ea8c35a9c4c8",
+    "rules_sha256": "455e661f8bb034a21f4e9f634faa8061230e159cd1bd8925a9af3314c2d52a0a",
+    "input_sha256": "b42805caf2e04893d63aa6d2f3557e55cd4851b0bf337a55bd5b0b8ff4b54113",
+    "record_sha256": "1186c2359e38cf0cbcc103a5e3ffb8d9a5b438b01fff0a6db505089942ffeeb5",
+    "status": "unsupported",
+    "reasons": [
+      "status-1: the selected current state is Running; it contradicts the claimed current oom_killed. This does not establish overall health."
+    ],
+    "supporting_evidence_ids": [],
+    "scope": "minimum_category_evidence_only"
+  },
+  {
+    "incident_id": "case-b1fda90bad3bbfec0651e94e",
+    "version": "category-evidence-v1",
+    "checker_sha256": "0d057bc9614e0b97af5e0d8846091ecdadccf05186caf59fd1a3ea8c35a9c4c8",
+    "rules_sha256": "455e661f8bb034a21f4e9f634faa8061230e159cd1bd8925a9af3314c2d52a0a",
+    "input_sha256": "7dc4d73e05147463a0755a3e91d77bee624f64a8fd3285ceb1ca2f7fe7630d5d",
+    "record_sha256": "5399385ba1e7b6ec0c04a9cf6516a14cf0953cd93681db93cb5f7c85fd5809a9",
+    "status": "unsupported",
+    "reasons": [
+      "status-1: the selected current state is Running; it contradicts the claimed current oom_killed. This does not establish overall health."
+    ],
+    "supporting_evidence_ids": [],
+    "scope": "minimum_category_evidence_only"
+  },
+  {
+    "incident_id": "case-16f580bf2e8203fe5cb1320e",
+    "version": "category-evidence-v1",
+    "checker_sha256": "0d057bc9614e0b97af5e0d8846091ecdadccf05186caf59fd1a3ea8c35a9c4c8",
+    "rules_sha256": "455e661f8bb034a21f4e9f634faa8061230e159cd1bd8925a9af3314c2d52a0a",
+    "input_sha256": "965d61b61011a972a7d48c666ecc607f2924112313b2447c7337a5bd5f219f8d",
+    "record_sha256": "a5b586914b54e5394ae41b5263e3c1dd2463dde81f8be9783e2d78aac928bf11",
+    "status": "unsupported",
+    "reasons": [
+      "The cited observations do not establish a matching missing required ConfigMap/Secret object or key event for the selected target. Historical, unrelated, and unscoped evidence cannot establish this current failure."
+    ],
+    "supporting_evidence_ids": [],
+    "scope": "minimum_category_evidence_only"
+  },
+  {
+    "incident_id": "case-dd600124cbe44c9798635d8a",
+    "version": "category-evidence-v1",
+    "checker_sha256": "0d057bc9614e0b97af5e0d8846091ecdadccf05186caf59fd1a3ea8c35a9c4c8",
+    "rules_sha256": "455e661f8bb034a21f4e9f634faa8061230e159cd1bd8925a9af3314c2d52a0a",
+    "input_sha256": "df64b56129222952754351213ea34720c963aa724c8d973748d640edb1a3046a",
+    "record_sha256": "70d5c8aeeb6be4b378dfccd238d23e8be8ac912492dbef378637ecaac2c52417",
+    "status": "unsupported",
+    "reasons": [
+      "The cited observations do not establish a matching FailedScheduling event for the selected pod for the selected target. Historical, unrelated, and unscoped evidence cannot establish this current failure."
+    ],
+    "supporting_evidence_ids": [],
+    "scope": "minimum_category_evidence_only"
+  },
+  {
+    "incident_id": "case-d59e9d7cbffcc82f9fe762b9",
+    "version": "category-evidence-v1",
+    "checker_sha256": "0d057bc9614e0b97af5e0d8846091ecdadccf05186caf59fd1a3ea8c35a9c4c8",
+    "rules_sha256": "455e661f8bb034a21f4e9f634faa8061230e159cd1bd8925a9af3314c2d52a0a",
+    "input_sha256": "fb14ea2d5e96e1a5e21035449e9430d6b73596004f63da022f230ce189d56e32",
+    "record_sha256": "d6720b41304537131cb81d09ac9354eac0cd7fb4aac1b4e98f4f178b0486ad62",
+    "status": "unsupported",
+    "reasons": [
+      "The cited observations do not establish a matching missing required ConfigMap/Secret object or key event for the selected target. Historical, unrelated, and unscoped evidence cannot establish this current failure."
+    ],
+    "supporting_evidence_ids": [],
+    "scope": "minimum_category_evidence_only"
+  },
+  {
+    "incident_id": "case-949851b009e0d9ed84dcdbd3",
+    "version": "category-evidence-v1",
+    "checker_sha256": "0d057bc9614e0b97af5e0d8846091ecdadccf05186caf59fd1a3ea8c35a9c4c8",
+    "rules_sha256": "455e661f8bb034a21f4e9f634faa8061230e159cd1bd8925a9af3314c2d52a0a",
+    "input_sha256": "56e7a86feb5f559aeb2736f9163b5f8fb3a6c4877bca63bb89f119cfd7823d39",
+    "record_sha256": "c52904e99850fb6c32e6fb3d260106e2e98e262b26d86b0dfa3d09947d609df0",
+    "status": "unsupported",
+    "reasons": [
+      "A single target container and attempt are not established."
+    ],
+    "supporting_evidence_ids": [],
+    "scope": "minimum_category_evidence_only"
+  },
+  {
+    "incident_id": "case-23813a6f85536a573bd8c04b",
+    "version": "category-evidence-v1",
+    "checker_sha256": "0d057bc9614e0b97af5e0d8846091ecdadccf05186caf59fd1a3ea8c35a9c4c8",
+    "rules_sha256": "455e661f8bb034a21f4e9f634faa8061230e159cd1bd8925a9af3314c2d52a0a",
+    "input_sha256": "fea89cd030e5d6dbae4742c13a08c7cb4fd80ad275346eeb963313221cde8512",
+    "record_sha256": "37da0b29b94fde7d0808d3894c0e7362138bcb484804bdfb7c56d0b490ff0773",
+    "status": "not_evaluated",
+    "reasons": [
+      "Output must pass JSON, schema, and reference validation first."
+    ],
+    "supporting_evidence_ids": [],
+    "scope": "minimum_category_evidence_only"
+  },
+  {
+    "incident_id": "case-6461517e0b91bb4901457914",
+    "version": "category-evidence-v1",
+    "checker_sha256": "0d057bc9614e0b97af5e0d8846091ecdadccf05186caf59fd1a3ea8c35a9c4c8",
+    "rules_sha256": "455e661f8bb034a21f4e9f634faa8061230e159cd1bd8925a9af3314c2d52a0a",
+    "input_sha256": "9a5040d6a751a5753f1af393758a859270681ceeff80660e004c7d31e76e3c87",
+    "record_sha256": "01ddc0c1103faa5f3f48c0cdd345e262ecb7e78c6f433c1e19920bf5c8747aa6",
+    "status": "unsupported",
+    "reasons": [
+      "A single target container and attempt are not established."
+    ],
+    "supporting_evidence_ids": [],
+    "scope": "minimum_category_evidence_only"
+  }
+]

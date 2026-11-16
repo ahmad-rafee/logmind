@@ -1,0 +1,8 @@
+{
+  "epoch": 2,
+  "optimizer_steps": 26,
+  "execution_lock_sha256": "58973a0411b0ce5ca2167a5ea5133e9adf3e66d7a44ec0ac018b1b49bc5277c6",
+  "training_tokens_sha256": "3c67f961e732a91a0cc5f8a944cd980d0e5621427dc6fefde7fcf123d61aefb2",
+  "dataset_manifest_sha256": "845ca768633402dca615a866d2148c620da75687d2260100cbab5e5773768b27",
+  "base_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"
+}

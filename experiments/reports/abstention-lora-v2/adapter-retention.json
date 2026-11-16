@@ -1,0 +1,28 @@
+{
+  "new_checkpoint_tensors": [
+    {
+      "path": "experiments/runs/abstention-lora-v2/checkpoints/epoch-1/adapter_model.safetensors",
+      "bytes": 34916720,
+      "sha256": "7cce0553e2ee9ae34efed7c6caf69ca50452dab661d65c8dd07e7f46028768fa",
+      "selected": false
+    },
+    {
+      "path": "experiments/runs/abstention-lora-v2/checkpoints/epoch-2/adapter_model.safetensors",
+      "bytes": 34916720,
+      "sha256": "30a8943973bfae7a404a15caf27cbbcbf1ea4fa53c79fe27ab274a1209df170d",
+      "selected": false
+    },
+    {
+      "path": "experiments/runs/abstention-lora-v2/checkpoints/epoch-3/adapter_model.safetensors",
+      "bytes": 34916720,
+      "sha256": "e6654f577dc7568450beff73b4d537306ff718cf0ad398fdd3324481255e53a1",
+      "selected": true
+    }
+  ],
+  "original_adapter_tensor": {
+    "path": "experiments/runs/phase2-final-v1/adapter/adapter_model.safetensors",
+    "sha256": "983d82627e6170508f48430508e6cce5534a8d18452aea4075c90f16195fe125",
+    "bytes": 34916720
+  },
+  "note": "Tensors are retained locally outside Git, not bundled in this archive."
+}

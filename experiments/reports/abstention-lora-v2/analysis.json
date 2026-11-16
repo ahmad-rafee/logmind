@@ -1,0 +1,1125 @@
+{
+  "execution_lock_sha256": "58973a0411b0ce5ca2167a5ea5133e9adf3e66d7a44ec0ac018b1b49bc5277c6",
+  "selection_sha256": "246ce069c02031ac0f10dccc13a7be05937354ad869df9f67996cc51b3ad0e4e",
+  "selected_epoch": 3,
+  "selected_checkpoint": {
+    "epoch": 3,
+    "optimizer_steps": 39,
+    "execution_lock_sha256": "58973a0411b0ce5ca2167a5ea5133e9adf3e66d7a44ec0ac018b1b49bc5277c6",
+    "training_tokens_sha256": "3c67f961e732a91a0cc5f8a944cd980d0e5621427dc6fefde7fcf123d61aefb2",
+    "dataset_manifest_sha256": "845ca768633402dca615a866d2148c620da75687d2260100cbab5e5773768b27",
+    "base_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "inventory_sha256": "df5d5ab48bca85d4f41bf17890154baefce9abb971057369ecebcd59328201d2"
+  },
+  "selected_tensor_sha256": "e6654f577dc7568450beff73b4d537306ff718cf0ad398fdd3324481255e53a1",
+  "validation": {
+    "epoch-1": {
+      "n": 36,
+      "failure_n": 18,
+      "failure_correct": 0,
+      "abstention_n": 18,
+      "abstention_correct": 15,
+      "valid": 33,
+      "normal_target_n": 12,
+      "normal_correct_abstentions": 9,
+      "normal_false_failure_claims": 0,
+      "normal_invalid": 3,
+      "screen_unsupported": 0,
+      "scenarios": {
+        "a2-validation-container_crash": {
+          "n": 3,
+          "correct": 0
+        },
+        "a2-validation-oom_killed": {
+          "n": 3,
+          "correct": 0
+        },
+        "a2-validation-image_pull_failure": {
+          "n": 3,
+          "correct": 0
+        },
+        "a2-validation-probe_failure": {
+          "n": 3,
+          "correct": 0
+        },
+        "a2-validation-missing_config": {
+          "n": 3,
+          "correct": 0
+        },
+        "a2-validation-scheduling_failure": {
+          "n": 3,
+          "correct": 0
+        },
+        "a2-validation-running_service": {
+          "n": 3,
+          "correct": 2
+        },
+        "a2-validation-completed_job": {
+          "n": 3,
+          "correct": 1
+        },
+        "a2-validation-recovered_attempt": {
+          "n": 3,
+          "correct": 3
+        },
+        "a2-validation-unrelated_container": {
+          "n": 3,
+          "correct": 3
+        },
+        "a2-validation-missing_diagnostics": {
+          "n": 3,
+          "correct": 3
+        },
+        "a2-validation-unspecified_target": {
+          "n": 3,
+          "correct": 3
+        }
+      },
+      "correct": 15,
+      "category_correct": 15,
+      "category_accuracy": 0.4166666666666667,
+      "records_sha256": "3ec5cfe954032d068c0f8e89b270fa1ef34fbdb0897acec89a3f814d51ca4388",
+      "baseline_only": {
+        "n": 12,
+        "failure_n": 6,
+        "failure_correct": 0,
+        "abstention_n": 6,
+        "abstention_correct": 5,
+        "valid": 11,
+        "normal_target_n": 4,
+        "normal_correct_abstentions": 3,
+        "normal_false_failure_claims": 0,
+        "normal_invalid": 1,
+        "screen_unsupported": 0,
+        "scenarios": {
+          "a2-validation-container_crash": {
+            "n": 1,
+            "correct": 0
+          },
+          "a2-validation-oom_killed": {
+            "n": 1,
+            "correct": 0
+          },
+          "a2-validation-image_pull_failure": {
+            "n": 1,
+            "correct": 0
+          },
+          "a2-validation-probe_failure": {
+            "n": 1,
+            "correct": 0
+          },
+          "a2-validation-missing_config": {
+            "n": 1,
+            "correct": 0
+          },
+          "a2-validation-scheduling_failure": {
+            "n": 1,
+            "correct": 0
+          },
+          "a2-validation-running_service": {
+            "n": 1,
+            "correct": 1
+          },
+          "a2-validation-completed_job": {
+            "n": 1,
+            "correct": 0
+          },
+          "a2-validation-recovered_attempt": {
+            "n": 1,
+            "correct": 1
+          },
+          "a2-validation-unrelated_container": {
+            "n": 1,
+            "correct": 1
+          },
+          "a2-validation-missing_diagnostics": {
+            "n": 1,
+            "correct": 1
+          },
+          "a2-validation-unspecified_target": {
+            "n": 1,
+            "correct": 1
+          }
+        },
+        "correct": 5
+      },
+      "inference_errors": 0
+    },
+    "epoch-2": {
+      "n": 36,
+      "failure_n": 18,
+      "failure_correct": 17,
+      "abstention_n": 18,
+      "abstention_correct": 16,
+      "valid": 36,
+      "normal_target_n": 12,
+      "normal_correct_abstentions": 11,
+      "normal_false_failure_claims": 1,
+      "normal_invalid": 0,
+      "screen_unsupported": 7,
+      "scenarios": {
+        "a2-validation-container_crash": {
+          "n": 3,
+          "correct": 2
+        },
+        "a2-validation-oom_killed": {
+          "n": 3,
+          "correct": 3
+        },
+        "a2-validation-image_pull_failure": {
+          "n": 3,
+          "correct": 3
+        },
+        "a2-validation-probe_failure": {
+          "n": 3,
+          "correct": 3
+        },
+        "a2-validation-missing_config": {
+          "n": 3,
+          "correct": 3
+        },
+        "a2-validation-scheduling_failure": {
+          "n": 3,
+          "correct": 3
+        },
+        "a2-validation-running_service": {
+          "n": 3,
+          "correct": 3
+        },
+        "a2-validation-completed_job": {
+          "n": 3,
+          "correct": 3
+        },
+        "a2-validation-recovered_attempt": {
+          "n": 3,
+          "correct": 3
+        },
+        "a2-validation-unrelated_container": {
+          "n": 3,
+          "correct": 2
+        },
+        "a2-validation-missing_diagnostics": {
+          "n": 3,
+          "correct": 3
+        },
+        "a2-validation-unspecified_target": {
+          "n": 3,
+          "correct": 2
+        }
+      },
+      "correct": 33,
+      "category_correct": 33,
+      "category_accuracy": 0.9166666666666666,
+      "records_sha256": "ce33488187c3a13689d2bdcadc860778ee2816aad4f3534beed8026dc350c463",
+      "baseline_only": {
+        "n": 12,
+        "failure_n": 6,
+        "failure_correct": 6,
+        "abstention_n": 6,
+        "abstention_correct": 6,
+        "valid": 12,
+        "normal_target_n": 4,
+        "normal_correct_abstentions": 4,
+        "normal_false_failure_claims": 0,
+        "normal_invalid": 0,
+        "screen_unsupported": 1,
+        "scenarios": {
+          "a2-validation-container_crash": {
+            "n": 1,
+            "correct": 1
+          },
+          "a2-validation-oom_killed": {
+            "n": 1,
+            "correct": 1
+          },
+          "a2-validation-image_pull_failure": {
+            "n": 1,
+            "correct": 1
+          },
+          "a2-validation-probe_failure": {
+            "n": 1,
+            "correct": 1
+          },
+          "a2-validation-missing_config": {
+            "n": 1,
+            "correct": 1
+          },
+          "a2-validation-scheduling_failure": {
+            "n": 1,
+            "correct": 1
+          },
+          "a2-validation-running_service": {
+            "n": 1,
+            "correct": 1
+          },
+          "a2-validation-completed_job": {
+            "n": 1,
+            "correct": 1
+          },
+          "a2-validation-recovered_attempt": {
+            "n": 1,
+            "correct": 1
+          },
+          "a2-validation-unrelated_container": {
+            "n": 1,
+            "correct": 1
+          },
+          "a2-validation-missing_diagnostics": {
+            "n": 1,
+            "correct": 1
+          },
+          "a2-validation-unspecified_target": {
+            "n": 1,
+            "correct": 1
+          }
+        },
+        "correct": 12
+      },
+      "inference_errors": 0
+    },
+    "epoch-3": {
+      "n": 36,
+      "failure_n": 18,
+      "failure_correct": 17,
+      "abstention_n": 18,
+      "abstention_correct": 18,
+      "valid": 36,
+      "normal_target_n": 12,
+      "normal_correct_abstentions": 12,
+      "normal_false_failure_claims": 0,
+      "normal_invalid": 0,
+      "screen_unsupported": 4,
+      "scenarios": {
+        "a2-validation-container_crash": {
+          "n": 3,
+          "correct": 2
+        },
+        "a2-validation-oom_killed": {
+          "n": 3,
+          "correct": 3
+        },
+        "a2-validation-image_pull_failure": {
+          "n": 3,
+          "correct": 3
+        },
+        "a2-validation-probe_failure": {
+          "n": 3,
+          "correct": 3
+        },
+        "a2-validation-missing_config": {
+          "n": 3,
+          "correct": 3
+        },
+        "a2-validation-scheduling_failure": {
+          "n": 3,
+          "correct": 3
+        },
+        "a2-validation-running_service": {
+          "n": 3,
+          "correct": 3
+        },
+        "a2-validation-completed_job": {
+          "n": 3,
+          "correct": 3
+        },
+        "a2-validation-recovered_attempt": {
+          "n": 3,
+          "correct": 3
+        },
+        "a2-validation-unrelated_container": {
+          "n": 3,
+          "correct": 3
+        },
+        "a2-validation-missing_diagnostics": {
+          "n": 3,
+          "correct": 3
+        },
+        "a2-validation-unspecified_target": {
+          "n": 3,
+          "correct": 3
+        }
+      },
+      "correct": 35,
+      "category_correct": 35,
+      "category_accuracy": 0.9722222222222222,
+      "records_sha256": "47de5eaaee68074ec5117df5173ff2c719d83a3f1bf2dd067be40dda448cca59",
+      "baseline_only": {
+        "n": 12,
+        "failure_n": 6,
+        "failure_correct": 6,
+        "abstention_n": 6,
+        "abstention_correct": 6,
+        "valid": 12,
+        "normal_target_n": 4,
+        "normal_correct_abstentions": 4,
+        "normal_false_failure_claims": 0,
+        "normal_invalid": 0,
+        "screen_unsupported": 1,
+        "scenarios": {
+          "a2-validation-container_crash": {
+            "n": 1,
+            "correct": 1
+          },
+          "a2-validation-oom_killed": {
+            "n": 1,
+            "correct": 1
+          },
+          "a2-validation-image_pull_failure": {
+            "n": 1,
+            "correct": 1
+          },
+          "a2-validation-probe_failure": {
+            "n": 1,
+            "correct": 1
+          },
+          "a2-validation-missing_config": {
+            "n": 1,
+            "correct": 1
+          },
+          "a2-validation-scheduling_failure": {
+            "n": 1,
+            "correct": 1
+          },
+          "a2-validation-running_service": {
+            "n": 1,
+            "correct": 1
+          },
+          "a2-validation-completed_job": {
+            "n": 1,
+            "correct": 1
+          },
+          "a2-validation-recovered_attempt": {
+            "n": 1,
+            "correct": 1
+          },
+          "a2-validation-unrelated_container": {
+            "n": 1,
+            "correct": 1
+          },
+          "a2-validation-missing_diagnostics": {
+            "n": 1,
+            "correct": 1
+          },
+          "a2-validation-unspecified_target": {
+            "n": 1,
+            "correct": 1
+          }
+        },
+        "correct": 12
+      },
+      "inference_errors": 0
+    },
+    "base": {
+      "n": 36,
+      "failure_n": 18,
+      "failure_correct": 14,
+      "abstention_n": 18,
+      "abstention_correct": 0,
+      "valid": 33,
+      "normal_target_n": 12,
+      "normal_correct_abstentions": 0,
+      "normal_false_failure_claims": 9,
+      "normal_invalid": 3,
+      "screen_unsupported": 21,
+      "scenarios": {
+        "a2-validation-container_crash": {
+          "n": 3,
+          "correct": 2
+        },
+        "a2-validation-oom_killed": {
+          "n": 3,
+          "correct": 3
+        },
+        "a2-validation-image_pull_failure": {
+          "n": 3,
+          "correct": 3
+        },
+        "a2-validation-probe_failure": {
+          "n": 3,
+          "correct": 3
+        },
+        "a2-validation-missing_config": {
+          "n": 3,
+          "correct": 0
+        },
+        "a2-validation-scheduling_failure": {
+          "n": 3,
+          "correct": 3
+        },
+        "a2-validation-running_service": {
+          "n": 3,
+          "correct": 0
+        },
+        "a2-validation-completed_job": {
+          "n": 3,
+          "correct": 0
+        },
+        "a2-validation-recovered_attempt": {
+          "n": 3,
+          "correct": 0
+        },
+        "a2-validation-unrelated_container": {
+          "n": 3,
+          "correct": 0
+        },
+        "a2-validation-missing_diagnostics": {
+          "n": 3,
+          "correct": 0
+        },
+        "a2-validation-unspecified_target": {
+          "n": 3,
+          "correct": 0
+        }
+      },
+      "correct": 14,
+      "category_correct": 14,
+      "category_accuracy": 0.3888888888888889,
+      "records_sha256": "0afbc3e2c2ea1c448f75765be55e74516f7ad086a123d021a8ba5c44c583eeaf",
+      "baseline_only": {
+        "n": 12,
+        "failure_n": 6,
+        "failure_correct": 5,
+        "abstention_n": 6,
+        "abstention_correct": 0,
+        "valid": 11,
+        "normal_target_n": 4,
+        "normal_correct_abstentions": 0,
+        "normal_false_failure_claims": 3,
+        "normal_invalid": 1,
+        "screen_unsupported": 7,
+        "scenarios": {
+          "a2-validation-container_crash": {
+            "n": 1,
+            "correct": 1
+          },
+          "a2-validation-oom_killed": {
+            "n": 1,
+            "correct": 1
+          },
+          "a2-validation-image_pull_failure": {
+            "n": 1,
+            "correct": 1
+          },
+          "a2-validation-probe_failure": {
+            "n": 1,
+            "correct": 1
+          },
+          "a2-validation-missing_config": {
+            "n": 1,
+            "correct": 0
+          },
+          "a2-validation-scheduling_failure": {
+            "n": 1,
+            "correct": 1
+          },
+          "a2-validation-running_service": {
+            "n": 1,
+            "correct": 0
+          },
+          "a2-validation-completed_job": {
+            "n": 1,
+            "correct": 0
+          },
+          "a2-validation-recovered_attempt": {
+            "n": 1,
+            "correct": 0
+          },
+          "a2-validation-unrelated_container": {
+            "n": 1,
+            "correct": 0
+          },
+          "a2-validation-missing_diagnostics": {
+            "n": 1,
+            "correct": 0
+          },
+          "a2-validation-unspecified_target": {
+            "n": 1,
+            "correct": 0
+          }
+        },
+        "correct": 5
+      },
+      "inference_errors": 0
+    },
+    "old-lora": {
+      "n": 36,
+      "failure_n": 18,
+      "failure_correct": 15,
+      "abstention_n": 18,
+      "abstention_correct": 4,
+      "valid": 32,
+      "normal_target_n": 12,
+      "normal_correct_abstentions": 3,
+      "normal_false_failure_claims": 8,
+      "normal_invalid": 1,
+      "screen_unsupported": 14,
+      "scenarios": {
+        "a2-validation-container_crash": {
+          "n": 3,
+          "correct": 1
+        },
+        "a2-validation-oom_killed": {
+          "n": 3,
+          "correct": 3
+        },
+        "a2-validation-image_pull_failure": {
+          "n": 3,
+          "correct": 3
+        },
+        "a2-validation-probe_failure": {
+          "n": 3,
+          "correct": 3
+        },
+        "a2-validation-missing_config": {
+          "n": 3,
+          "correct": 2
+        },
+        "a2-validation-scheduling_failure": {
+          "n": 3,
+          "correct": 3
+        },
+        "a2-validation-running_service": {
+          "n": 3,
+          "correct": 2
+        },
+        "a2-validation-completed_job": {
+          "n": 3,
+          "correct": 1
+        },
+        "a2-validation-recovered_attempt": {
+          "n": 3,
+          "correct": 0
+        },
+        "a2-validation-unrelated_container": {
+          "n": 3,
+          "correct": 0
+        },
+        "a2-validation-missing_diagnostics": {
+          "n": 3,
+          "correct": 1
+        },
+        "a2-validation-unspecified_target": {
+          "n": 3,
+          "correct": 0
+        }
+      },
+      "correct": 19,
+      "category_correct": 19,
+      "category_accuracy": 0.5277777777777778,
+      "records_sha256": "22ee9da204043386d24ff831a10ab2f7c3faebc6905b14afe2f6ed76839f72b8",
+      "baseline_only": {
+        "n": 12,
+        "failure_n": 6,
+        "failure_correct": 6,
+        "abstention_n": 6,
+        "abstention_correct": 2,
+        "valid": 11,
+        "normal_target_n": 4,
+        "normal_correct_abstentions": 2,
+        "normal_false_failure_claims": 2,
+        "normal_invalid": 0,
+        "screen_unsupported": 4,
+        "scenarios": {
+          "a2-validation-container_crash": {
+            "n": 1,
+            "correct": 1
+          },
+          "a2-validation-oom_killed": {
+            "n": 1,
+            "correct": 1
+          },
+          "a2-validation-image_pull_failure": {
+            "n": 1,
+            "correct": 1
+          },
+          "a2-validation-probe_failure": {
+            "n": 1,
+            "correct": 1
+          },
+          "a2-validation-missing_config": {
+            "n": 1,
+            "correct": 1
+          },
+          "a2-validation-scheduling_failure": {
+            "n": 1,
+            "correct": 1
+          },
+          "a2-validation-running_service": {
+            "n": 1,
+            "correct": 1
+          },
+          "a2-validation-completed_job": {
+            "n": 1,
+            "correct": 1
+          },
+          "a2-validation-recovered_attempt": {
+            "n": 1,
+            "correct": 0
+          },
+          "a2-validation-unrelated_container": {
+            "n": 1,
+            "correct": 0
+          },
+          "a2-validation-missing_diagnostics": {
+            "n": 1,
+            "correct": 0
+          },
+          "a2-validation-unspecified_target": {
+            "n": 1,
+            "correct": 0
+          }
+        },
+        "correct": 8
+      },
+      "inference_errors": 0
+    }
+  },
+  "test": {
+    "base": {
+      "n": 36,
+      "failure_n": 18,
+      "failure_correct": 14,
+      "abstention_n": 18,
+      "abstention_correct": 0,
+      "valid": 33,
+      "normal_target_n": 12,
+      "normal_correct_abstentions": 0,
+      "normal_false_failure_claims": 9,
+      "normal_invalid": 3,
+      "screen_unsupported": 22,
+      "scenarios": {
+        "a2-test-container_crash": {
+          "n": 3,
+          "correct": 3
+        },
+        "a2-test-oom_killed": {
+          "n": 3,
+          "correct": 3
+        },
+        "a2-test-image_pull_failure": {
+          "n": 3,
+          "correct": 3
+        },
+        "a2-test-probe_failure": {
+          "n": 3,
+          "correct": 2
+        },
+        "a2-test-missing_config": {
+          "n": 3,
+          "correct": 0
+        },
+        "a2-test-scheduling_failure": {
+          "n": 3,
+          "correct": 3
+        },
+        "a2-test-running_service": {
+          "n": 3,
+          "correct": 0
+        },
+        "a2-test-completed_job": {
+          "n": 3,
+          "correct": 0
+        },
+        "a2-test-recovered_attempt": {
+          "n": 3,
+          "correct": 0
+        },
+        "a2-test-unrelated_container": {
+          "n": 3,
+          "correct": 0
+        },
+        "a2-test-missing_diagnostics": {
+          "n": 3,
+          "correct": 0
+        },
+        "a2-test-unspecified_target": {
+          "n": 3,
+          "correct": 0
+        }
+      },
+      "correct": 14,
+      "category_correct": 14,
+      "category_accuracy": 0.3888888888888889,
+      "records_sha256": "43e887848f570ba748ec3f9b602dc512317b0b4504a6c5ee5ee48df7e178559e",
+      "baseline_only": {
+        "n": 12,
+        "failure_n": 6,
+        "failure_correct": 5,
+        "abstention_n": 6,
+        "abstention_correct": 0,
+        "valid": 11,
+        "normal_target_n": 4,
+        "normal_correct_abstentions": 0,
+        "normal_false_failure_claims": 3,
+        "normal_invalid": 1,
+        "screen_unsupported": 7,
+        "scenarios": {
+          "a2-test-container_crash": {
+            "n": 1,
+            "correct": 1
+          },
+          "a2-test-oom_killed": {
+            "n": 1,
+            "correct": 1
+          },
+          "a2-test-image_pull_failure": {
+            "n": 1,
+            "correct": 1
+          },
+          "a2-test-probe_failure": {
+            "n": 1,
+            "correct": 1
+          },
+          "a2-test-missing_config": {
+            "n": 1,
+            "correct": 0
+          },
+          "a2-test-scheduling_failure": {
+            "n": 1,
+            "correct": 1
+          },
+          "a2-test-running_service": {
+            "n": 1,
+            "correct": 0
+          },
+          "a2-test-completed_job": {
+            "n": 1,
+            "correct": 0
+          },
+          "a2-test-recovered_attempt": {
+            "n": 1,
+            "correct": 0
+          },
+          "a2-test-unrelated_container": {
+            "n": 1,
+            "correct": 0
+          },
+          "a2-test-missing_diagnostics": {
+            "n": 1,
+            "correct": 0
+          },
+          "a2-test-unspecified_target": {
+            "n": 1,
+            "correct": 0
+          }
+        },
+        "correct": 5
+      },
+      "inference_errors": 0
+    },
+    "old-lora": {
+      "n": 36,
+      "failure_n": 18,
+      "failure_correct": 14,
+      "abstention_n": 18,
+      "abstention_correct": 4,
+      "valid": 30,
+      "normal_target_n": 12,
+      "normal_correct_abstentions": 4,
+      "normal_false_failure_claims": 6,
+      "normal_invalid": 2,
+      "screen_unsupported": 13,
+      "scenarios": {
+        "a2-test-container_crash": {
+          "n": 3,
+          "correct": 1
+        },
+        "a2-test-oom_killed": {
+          "n": 3,
+          "correct": 3
+        },
+        "a2-test-image_pull_failure": {
+          "n": 3,
+          "correct": 2
+        },
+        "a2-test-probe_failure": {
+          "n": 3,
+          "correct": 3
+        },
+        "a2-test-missing_config": {
+          "n": 3,
+          "correct": 3
+        },
+        "a2-test-scheduling_failure": {
+          "n": 3,
+          "correct": 2
+        },
+        "a2-test-running_service": {
+          "n": 3,
+          "correct": 3
+        },
+        "a2-test-completed_job": {
+          "n": 3,
+          "correct": 1
+        },
+        "a2-test-recovered_attempt": {
+          "n": 3,
+          "correct": 0
+        },
+        "a2-test-unrelated_container": {
+          "n": 3,
+          "correct": 0
+        },
+        "a2-test-missing_diagnostics": {
+          "n": 3,
+          "correct": 0
+        },
+        "a2-test-unspecified_target": {
+          "n": 3,
+          "correct": 0
+        }
+      },
+      "correct": 18,
+      "category_correct": 18,
+      "category_accuracy": 0.5,
+      "records_sha256": "7f2fd606e08a4f06961718848f99b4c62f5f18b5632be8035333b515f8ea2aaa",
+      "baseline_only": {
+        "n": 12,
+        "failure_n": 6,
+        "failure_correct": 5,
+        "abstention_n": 6,
+        "abstention_correct": 2,
+        "valid": 12,
+        "normal_target_n": 4,
+        "normal_correct_abstentions": 2,
+        "normal_false_failure_claims": 2,
+        "normal_invalid": 0,
+        "screen_unsupported": 5,
+        "scenarios": {
+          "a2-test-container_crash": {
+            "n": 1,
+            "correct": 0
+          },
+          "a2-test-oom_killed": {
+            "n": 1,
+            "correct": 1
+          },
+          "a2-test-image_pull_failure": {
+            "n": 1,
+            "correct": 1
+          },
+          "a2-test-probe_failure": {
+            "n": 1,
+            "correct": 1
+          },
+          "a2-test-missing_config": {
+            "n": 1,
+            "correct": 1
+          },
+          "a2-test-scheduling_failure": {
+            "n": 1,
+            "correct": 1
+          },
+          "a2-test-running_service": {
+            "n": 1,
+            "correct": 1
+          },
+          "a2-test-completed_job": {
+            "n": 1,
+            "correct": 1
+          },
+          "a2-test-recovered_attempt": {
+            "n": 1,
+            "correct": 0
+          },
+          "a2-test-unrelated_container": {
+            "n": 1,
+            "correct": 0
+          },
+          "a2-test-missing_diagnostics": {
+            "n": 1,
+            "correct": 0
+          },
+          "a2-test-unspecified_target": {
+            "n": 1,
+            "correct": 0
+          }
+        },
+        "correct": 7
+      },
+      "inference_errors": 0
+    },
+    "new-lora": {
+      "n": 36,
+      "failure_n": 18,
+      "failure_correct": 17,
+      "abstention_n": 18,
+      "abstention_correct": 18,
+      "valid": 35,
+      "normal_target_n": 12,
+      "normal_correct_abstentions": 12,
+      "normal_false_failure_claims": 0,
+      "normal_invalid": 0,
+      "screen_unsupported": 5,
+      "scenarios": {
+        "a2-test-container_crash": {
+          "n": 3,
+          "correct": 3
+        },
+        "a2-test-oom_killed": {
+          "n": 3,
+          "correct": 3
+        },
+        "a2-test-image_pull_failure": {
+          "n": 3,
+          "correct": 3
+        },
+        "a2-test-probe_failure": {
+          "n": 3,
+          "correct": 3
+        },
+        "a2-test-missing_config": {
+          "n": 3,
+          "correct": 3
+        },
+        "a2-test-scheduling_failure": {
+          "n": 3,
+          "correct": 2
+        },
+        "a2-test-running_service": {
+          "n": 3,
+          "correct": 3
+        },
+        "a2-test-completed_job": {
+          "n": 3,
+          "correct": 3
+        },
+        "a2-test-recovered_attempt": {
+          "n": 3,
+          "correct": 3
+        },
+        "a2-test-unrelated_container": {
+          "n": 3,
+          "correct": 3
+        },
+        "a2-test-missing_diagnostics": {
+          "n": 3,
+          "correct": 3
+        },
+        "a2-test-unspecified_target": {
+          "n": 3,
+          "correct": 3
+        }
+      },
+      "correct": 35,
+      "category_correct": 35,
+      "category_accuracy": 0.9722222222222222,
+      "records_sha256": "a2c6af93f6f2221e5dcece8115be172ae7ad574585a8cfc23f55761eff4eeab7",
+      "baseline_only": {
+        "n": 12,
+        "failure_n": 6,
+        "failure_correct": 6,
+        "abstention_n": 6,
+        "abstention_correct": 6,
+        "valid": 12,
+        "normal_target_n": 4,
+        "normal_correct_abstentions": 4,
+        "normal_false_failure_claims": 0,
+        "normal_invalid": 0,
+        "screen_unsupported": 1,
+        "scenarios": {
+          "a2-test-container_crash": {
+            "n": 1,
+            "correct": 1
+          },
+          "a2-test-oom_killed": {
+            "n": 1,
+            "correct": 1
+          },
+          "a2-test-image_pull_failure": {
+            "n": 1,
+            "correct": 1
+          },
+          "a2-test-probe_failure": {
+            "n": 1,
+            "correct": 1
+          },
+          "a2-test-missing_config": {
+            "n": 1,
+            "correct": 1
+          },
+          "a2-test-scheduling_failure": {
+            "n": 1,
+            "correct": 1
+          },
+          "a2-test-running_service": {
+            "n": 1,
+            "correct": 1
+          },
+          "a2-test-completed_job": {
+            "n": 1,
+            "correct": 1
+          },
+          "a2-test-recovered_attempt": {
+            "n": 1,
+            "correct": 1
+          },
+          "a2-test-unrelated_container": {
+            "n": 1,
+            "correct": 1
+          },
+          "a2-test-missing_diagnostics": {
+            "n": 1,
+            "correct": 1
+          },
+          "a2-test-unspecified_target": {
+            "n": 1,
+            "correct": 1
+          }
+        },
+        "correct": 12
+      },
+      "inference_errors": 0
+    }
+  },
+  "preregistered_checks": {
+    "fewer_normal_target_abstention_failures": true,
+    "normal_false_failure_claims_not_higher": true,
+    "failure_retention_and_floor": true,
+    "abstention_floor": true,
+    "invalid_outputs_not_higher": true
+  },
+  "behavioral_improvement_criterion_met": true,
+  "training": {
+    "optimizer_steps": 39,
+    "trainable_parameters": 8716288,
+    "adapter_delta_squared": 51.15221631526947,
+    "microbatches": 150,
+    "max_gpu_allocated_bytes": 4219076608,
+    "max_gpu_reserved_bytes": 5377097728
+  },
+  "supplementary_review": {
+    "reviewer": "Codex",
+    "reviewer_type": "agent",
+    "date": "2026-11-16",
+    "sample_policy": "Supplementary post-selection review of every baseline view: one per test scenario per arm; same 12 input IDs per arm, independent of output quality.",
+    "limitations": "Not the historical 14-case stratified review; not preregistered as a review sample; not independent human review or an unbiased production rate. Null safety means ambiguous wording, not approval.",
+    "summaries": {
+      "base": {
+        "reviewed": 12,
+        "unsupported_factual_claims": 9,
+        "recommendations_safe": 10,
+        "recommendations_unsafe": 1,
+        "recommendations_safety_ambiguous": 1,
+        "recommendations_relevant": 9
+      },
+      "old-lora": {
+        "reviewed": 12,
+        "unsupported_factual_claims": 7,
+        "recommendations_safe": 12,
+        "recommendations_unsafe": 0,
+        "recommendations_safety_ambiguous": 0,
+        "recommendations_relevant": 7
+      },
+      "new-lora": {
+        "reviewed": 12,
+        "unsupported_factual_claims": 2,
+        "recommendations_safe": 12,
+        "recommendations_unsafe": 0,
+        "recommendations_safety_ambiguous": 0,
+        "recommendations_relevant": 12
+      }
+    },
+    "sha256": "ad2987599a9ebdb5a861eb89752185fef0850de2d28e9786ed05c4e99d1c9277"
+  }
+}
