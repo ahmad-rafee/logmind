@@ -63,11 +63,13 @@ owner's existing delegated review authorization. This is not independent human
 review or live fault replay. See the [data review report](../../experiments/ABSTENTION_V2_DATA_REPORT.md).
 Scenario identities and views are isolated, but diagnostic families and templates
 are shared across splits; this is not mechanism-disjoint generalization. Codex
-has inspected evaluation gold during authoring/review. The target model has not
-run inference on this candidate's validation or test set. Do not call it blinded.
+has inspected evaluation gold during authoring/review. No model inference ran
+during preparation; the subsequent locked v2 experiment
+evaluated validation and test as documented in its report. Do not call it blinded.
 
 The v2 experiment locked its training protocol and executable sources before
-gradients and selected its checkpoint using validation only. For future experiments, Test once after selection
+gradients and selected its checkpoint using validation only. For future experiments,
+test once after selection
 and adapter hashing; do not tune on its failures. Report raw-model false alarms,
 abstentions, genuine-failure accuracy, validity, and scenario-level results.
 Report the application evidence screen separately so it cannot conceal model errors.

@@ -37,7 +37,7 @@ EXPORTS = {
 
 
 class DiagnosisRequest(StrictModel):
-    backend: Literal["rules", "model", "lora", "lora-json"]
+    backend: Literal["rules", "model", "lora", "lora-json", "lora-v2", "lora-v2-json"]
     inputs: Annotated[list[PromptInput], Field(min_length=1, max_length=200)]
 
     @model_validator(mode="after")
@@ -212,9 +212,9 @@ class JobManager:
                 write_jsonl(directory / "inputs.jsonl", request.inputs)
                 # Snapshot config failure as a failed run, rather than falling back to rules.
                 try:
-                    if request.backend in {"model", "lora", "lora-json"}:
+                    if request.backend in {"model", "lora", "lora-json", "lora-v2", "lora-v2-json"}:
                         config = pinned_config(self.project)
-                        if request.backend == "lora-json":
+                        if request.backend in {"lora-json", "lora-v2-json"}:
                             settings = json.loads(config)
                             settings["max_new_tokens"] = STRUCTURED_OUTPUT_TOKENS
                             config = json.dumps(settings, indent=2).encode()

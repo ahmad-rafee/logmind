@@ -1,5 +1,10 @@
 # Local web workbench
 
+Current default: **LoRA v2 · structured JSON · abstention trained**. The original
+epoch-2 adapter and its raw/structured modes remain available. See
+[abstention-trained v2](#abstention-trained-v2-backend) for the latest model and
+[matched research results](../experiments/ABSTENTION_V2_REPORT.md) for its limits.
+
 Phase pre-1 adds a local browser interface around LogMind. The workspace overview
 and incident browser are implemented, including JSON/JSONL import, grouped evidence,
 and a separate gold-label view. The diagnosis workspace runs independent rules or
@@ -473,10 +478,11 @@ accepted prediction automatically.
 
 ### Structured JSON showcase mode
 
-For new live demonstrations, choose **Trained LoRA · structured JSON (showcase)**
-and click **Run selected incident**. Opening a historical unconstrained LoRA run
-preselects this mode for the next run, while preserving the saved result exactly.
-The original decoder remains available as **Trained LoRA · original research decoding**.
+For the original adapter, choose **Original LoRA · structured JSON** and click
+**Run selected incident**. The current default is abstention-trained v2, documented
+below. Opening a historical LoRA run recommends v2 for the next run while
+preserving the saved result exactly. The original decoder remains available as
+**Original LoRA · raw research decoding**.
 The CPU rules and original base model remain available too.
 
 This is a separate interactive backend (`lora-json`), not the measured Phase 2 arm.
@@ -559,3 +565,50 @@ crash is rejected while the supported image-platform case retains its minimum
 category evidence. Raw record bytes remain unchanged. Lint/format and package
 builds pass; screenshots and browser evidence remain local under
 `experiments/runs/web-showcase-check` and `experiments/runs/evidence-screen-browser-v1`.
+
+
+### Abstention-trained v2 backend
+
+Refresh the page and choose **LoRA v2 · structured JSON · abstention trained** for
+new showcase runs. **LoRA v2 · raw research decoding** uses the original 512-token
+inference configuration. Original LoRA and base/rules options stay separate.
+Opening an old LoRA saved run recommends v2 for the next run; the old answer and
+its version/provenance remain unchanged. The selector controls the next run.
+
+V2 is a freshly trained epoch-3 adapter, selected on validation before a one-time
+matched test. Its raw-model research result is 35/36 correct categories versus
+18/36 for the original adapter on the *new* 36-view synthetic dataset. It correctly
+abstained on 18/18 abstention views and detected 17/18 genuine failures. The one
+invalid result copied an incident ID incorrectly and remains incorrect in the
+score. Shared families, related views, and same-author review limit generalization;
+these are not the original Phase 2 50-case scores or production metrics.
+
+Serving requires the local checked mirror at
+`experiments/runs/abstention-lora-v2/selected-adapter`. Its published inventory,
+training provenance, and tensor hashes are verified before loading. Tensor SHA256:
+`e6654f577dc7568450beff73b4d537306ff718cf0ad398fdd3324481255e53a1`.
+Weights are not bundled in Git. Restore the retained epoch-3 checkpoint, then copy
+its complete directory to selected-adapter; do not add files inside the inventory.
+The selected scientific checkpoint and the serving mirror have identical bytes.
+
+The live snapshot replay `d98125af-700a-4c5f-aea5-e63940b8c947` used byte-identical
+inputs from the original unsupported crash run. V2 returned insufficient_evidence,
+uncertain=true, and citations to current status/startup logs, with no parse/schema/
+reference errors. This was an unscored interactive check after scientific testing,
+not an additional test-set score or new live collection. Structured mode uses the
+same previously documented decoder settings; it is distinct from the raw research
+condition. The replay reached the 240-character root-cause bound and ended with a
+fragment; the UI labels that observed generation limit and preserves the response.
+
+The application screen remains active. The model still made two unsupported
+absence claims in the 12-baseline supplementary review (denying supplied restart/
+time-aligned diagnostics). No claim of universal factual correctness is made.
+The [results report](../experiments/ABSTENTION_V2_REPORT.md) and sealed archive retain
+raw outputs, attributed review, and reproducible CPU analysis. Serving integration
+changes current source hashes; reproduce the scientific run from the captured
+source tree rather than editing its execution lock.
+
+V2 serving verification: 359 tests pass; the complete browser acceptance suite and
+selected-backend replay/citation/provenance checks pass without JavaScript errors.
+Wheel/sdist builds and lint/format pass. The replay input bytes match the original
+failed run; original model records and the sealed research archive remain intact.

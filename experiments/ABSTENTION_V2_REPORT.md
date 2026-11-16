@@ -70,3 +70,21 @@ Before gradients, 356 tests and lint/format passed; the focused v2 tests were re
 ## Limits and next work
 
 Test identities/views are held out, but families and synthetic templates are shared across splits. Codex inspected gold during data authoring and review; this test is not blinded or independent production evidence. The application still needs broader independently collected scenarios and independent factual review. No quantization, context-selection combination, fault injection, production rollout, or controlled latency benchmark was performed. The original Phase 2 50-case results remain separate historical results; do not compare their percentages directly with this 36-view dataset.
+
+## Post-experiment interactive replay
+
+After sealing scientific evidence, the selected tensor was mirrored to the local
+workbench as a separately identified v2 backend. On the exact saved staging
+snapshot previously misdiagnosed as a crash, v2 structured mode returned
+insufficient_evidence and uncertain=true, citing running status and startup logs.
+The input bytes match the original run. There were no parse/schema/reference
+errors; the application assessment is abstained, not an override of a failure.
+This is one unscored snapshot replay, not an additional scientific test result.
+The generated root cause reached its 240-character serving bound and ends with a
+fragment; the UI exposes that limitation instead of rewriting the model record.
+Local replay job: `d98125af-700a-4c5f-aea5-e63940b8c947`.
+
+Serving integration verification: all 359 tests, full browser acceptance, pinned
+adapter integrity checks, lint/format, and wheel/sdist builds passed. The original
+snapshot and replay inputs are byte-identical; frozen v1 and the sealed study
+inventory still verify after integration. No study was rerun or lock rewritten.

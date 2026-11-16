@@ -60,7 +60,7 @@ metrics, reviews and aggregates. Adapter/base tensors are not in Git; exact loca
 retained adapter paths and hashes are published and needed for inference.
 
 **Can we demo the new model in the UI?**
-Yes. Select **Trained LoRA · structured JSON (showcase)** in the diagnosis workspace.
+Yes. Select **LoRA v2 · structured JSON · abstention trained** in the diagnosis workspace.
 This mode adds constrained decoding and differs from the original research decoder.
 The selected adapter is verified before loading. A read-only live Kubernetes
 collector can supply previewed pod evidence; see the [showcase guide](../docs/WEB_UI.md).
@@ -69,5 +69,15 @@ Live demonstrations are unscored and do not extend the published evaluation.
 **Does the live application now catch the healthy-pod false alarm?**
 The separate application evidence check rejects the observed unsupported current
 crash and scheduling claims and preserves the original model proposal. A passing
-category screen still requires factual review. The adapter itself has not been
-retrained, and these application checks do not change the published model scores.
+category screen still requires factual review. The original adapter remains unchanged; a fresh v2 adapter was subsequently
+trained and evaluated separately. Application checks do not change published
+model scores.
+
+**What changed with abstention v2?**
+The new raw adapter correctly classified 35/36 new synthetic test views versus
+18/36 for the original adapter, with 18/18 correct abstentions and 17/18 genuine
+failures. The 36 views cover 12 shared-family scenarios, not independent live
+incidents. A same-agent review still found unsupported factual claims in 2/12
+baseline outputs. The current UI uses this selected adapter with separate JSON
+constraints and application checks. See the v2 report; the deck retains the
+original experiment rather than substituting these new scores.

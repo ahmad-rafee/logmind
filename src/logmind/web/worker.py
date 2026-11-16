@@ -38,25 +38,36 @@ def run(directory: Path) -> None:
         content = (Path(rules.__file__).parent / name).read_bytes()
         (sources / name).write_bytes(content)
         hashes[name] = hashlib.sha256(content).hexdigest()
-    for name in ("jobs.py", "worker.py", "adapter.py", "structured.py", "evidence_check.py"):
+    for name in (
+        "jobs.py",
+        "worker.py",
+        "adapter.py",
+        "abstention_adapter.py",
+        "structured.py",
+        "evidence_check.py",
+    ):
         content = Path(__file__).with_name(name).read_bytes()
         (sources / name).write_bytes(content)
         hashes[f"web/{name}"] = hashlib.sha256(content).hexdigest()
     atomic_json(directory / "source-sha256.json", hashes)
     model = None
-    if job["backend"] in {"model", "lora", "lora-json"}:
+    if job["backend"] in {"model", "lora", "lora-json", "lora-v2", "lora-v2-json"}:
         from logmind.local_model import LocalModel, read_config
         from logmind.model_pipeline import model_run_manifest
 
         start = perf_counter()
         adapter = None
-        if job["backend"] in {"lora", "lora-json"}:
+        if job["backend"] in {"lora-v2", "lora-v2-json"}:
+            from logmind.web.abstention_adapter import load
+
+            model, adapter = load(read_config(directory / "config.json"), directory.parents[3])
+        elif job["backend"] in {"lora", "lora-json"}:
             from logmind.web.adapter import load
 
             model, adapter = load(read_config(directory / "config.json"), directory.parents[3])
         else:
             model = LocalModel(read_config(directory / "config.json"))
-        if job["backend"] == "lora-json":
+        if job["backend"] in {"lora-json", "lora-v2-json"}:
             from logmind.web.structured import StructuredRuntime
 
             model = StructuredRuntime(model)
@@ -64,9 +75,13 @@ def run(directory: Path) -> None:
         manifest = model_run_manifest(model.config, model, checksum, "interactive")
         manifest.run_id = job["id"]
         if adapter:
-            manifest.backend_id += "+lora-epoch-2"
+            manifest.backend_id += (
+                f"+abstention-lora-v2-epoch-{adapter['epoch']}"
+                if adapter.get("experiment") == "abstention-lora-v2"
+                else "+lora-epoch-2"
+            )
             manifest.environment["selected_adapter"] = adapter
-        if job["backend"] == "lora-json":
+        if job["backend"] in {"lora-json", "lora-v2-json"}:
             manifest.backend_id += "+structured-json-v1"
             manifest.decoding_settings["structured_output"] = model.environment[
                 "structured_decoder"

@@ -299,7 +299,7 @@ The tool should never change a cluster or execute repairs. Use fictional names a
 
 For the trained epoch-2 adapter in the workbench, start
 `uv run --locked --extra web --extra model --extra training logmind-web`, then
-select **Trained LoRA · structured JSON (showcase)** in the diagnosis workspace. The selected local
+select **LoRA v2 · structured JSON · abstention trained** in the diagnosis workspace. The selected local
 adapter artifacts must be present. See [the web guide](docs/WEB_UI.md).
 
 A live cluster showcase is also available with explicit read-only collection:
@@ -322,3 +322,8 @@ See the [v2 results and limitations](experiments/ABSTENTION_V2_REPORT.md): 35/36
 correct categories versus 18/36 for the original adapter on the new synthetic set,
 with 17/18 genuine failures and 18/18 correct abstentions. This is 12 related
 scenario groups, not an independent production evaluation.
+
+The current showcase defaults to **LoRA v2 · structured JSON · abstention trained**.
+It correctly abstained on the saved staging snapshot that the original adapter
+misdiagnosed. Original/raw backends remain selectable; interactive snapshots are
+unscored and the separate application evidence check remains active.

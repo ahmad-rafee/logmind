@@ -79,6 +79,11 @@
       if (record.prediction) {
         const prediction = record.prediction;
         answer.append(node("h3", `Model proposal: ${prediction.category}${unsupported ? " · not accepted" : ""}`), node("p", prediction.root_cause), node("p", `Model uncertainty: ${prediction.uncertain ? "yes" : "no"}`), node("p", prediction.explanation));
+        const bounds = record.run.environment.structured_bounds;
+        if (bounds && ["root_cause", "explanation"].some(field =>
+          Array.from(prediction[field]).length >= bounds[field])) {
+          answer.append(node("p", "Generation note: a text field reached its configured character bound; its ending may be incomplete. The original model response is retained.", "fine-print"));
+        }
         answer.append(node("h4", "Evidence citations"));
         const citations = node("div", "", "evidence-citations");
         for (const id of prediction.evidence_ids) {
@@ -128,7 +133,7 @@
   }
   function setViewed(job, reveal = false) {
     const oldId = byId("diagnosis-record").value;
-    if (viewed?.id !== job.id) byId("diagnosis-backend").value = job.backend === "lora" ? "lora-json" : job.backend;
+    if (viewed?.id !== job.id) byId("diagnosis-backend").value = ["lora", "lora-json"].includes(job.backend) ? "lora-v2-json" : job.backend;
     viewed = job;
     const select = byId("diagnosis-record");
     select.replaceChildren(...job.inputs.map(input => new Option(input.incident_id, input.incident_id)));
@@ -154,7 +159,7 @@
     try {
       const status = await api("status");
       active = status.active_id;
-      show("model-availability", `Model: ${status.model.state} · ${status.model.message} | Trained LoRA: ${status.lora.state} · ${status.lora.message}`);
+      show("model-availability", `Model: ${status.model.state} · ${status.model.message} | Trained LoRA: ${status.lora.state} · ${status.lora.message} | Abstention v2: ${status.lora_v2.state} · ${status.lora_v2.message}`);
       controls();
       if (!viewed && active && active !== "another-server") setViewed(await api(`jobs/${active}`));
       if (viewed && !terminal.has(viewed.status)) setViewed(await api(`jobs/${viewed.id}`));

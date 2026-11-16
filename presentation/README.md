@@ -51,3 +51,10 @@ The live workbench also applies a separate minimum-category evidence check. It
 rejects the observed unsupported crash/scheduling claims on running containers
 and preserves original model outputs. This application screen is not retraining
 or a new measured accuracy result; see the web guide for limits and provenance.
+
+The current live workbench defaults to the new **LoRA v2 · structured JSON ·
+abstention trained** backend. Its separate [v2 result report](../experiments/ABSTENTION_V2_REPORT.md)
+compares 35/36 with the original adapter's 18/36 on the new synthetic dataset.
+The deck's original Phase 2 50-case results are unchanged; do not mix these sets.
+The saved real staging replay now produces an abstention, with an exposed text
+length limit. V2 still has factual-support limitations in its explanations.

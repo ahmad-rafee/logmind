@@ -12,6 +12,7 @@ from starlette.concurrency import run_in_threadpool
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from logmind.schemas import Category
+from logmind.web.abstention_adapter import availability as v2_availability
 from logmind.web.adapter import availability as adapter_availability
 from logmind.web.cluster import Cluster, SnapshotRequest
 from logmind.web.comparison import (
@@ -279,6 +280,7 @@ def create_app(
             "active_id": jobs.busy(),
             "model": model_availability(workspace.project),
             "lora": adapter_availability(workspace.project),
+            "lora_v2": v2_availability(workspace.project),
         }
 
     @app.post("/api/diagnosis/jobs", status_code=202)
