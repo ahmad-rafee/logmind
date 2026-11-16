@@ -1,8 +1,10 @@
-# LogMind presentation
+# LogMind: Teaching Small Language Models When Not to Diagnose
 
 Refined 16 November 2026: **12 slides, approximately 11 minutes including a short
-demo**, plus questions. The deck now follows the problem, original experiment,
-live-showcase failure, and separately measured abstention-v2 correction.
+demo**, plus questions. The deck centers on one question: **Can a small language model diagnose Kubernetes
+failures without inventing problems when evidence is insufficient?** The unscored
+staging failure appears on slide 2 to motivate the experiments, although it was
+observed after Study A.
 
 - [Editable PowerPoint](logmind-phase2.pptx)
 - [Matching PDF](logmind-phase2.pdf)
@@ -16,6 +18,31 @@ The original filenames remain stable. Slide text and diagrams are editable nativ
 PowerPoint objects; measured charts are embedded images with PNG/SVG originals
 in assets/. Each slide has notes. The PDF/previews use the same content and layout
 specification, with Liberation Sans metrics matching native Arial closely.
+
+## Four-act presentation
+
+| Act | Slides | Purpose |
+| --- | --- | --- |
+| I — The problem | 1–3 | Research question, unsupported crash example, evidence-to-diagnosis flow |
+| II — The initial experiment | 4–6 | Experimental controls, adaptation versus factual reliability, inference cost |
+| III — The correction | 7–10 | Supported diagnosis, abstention training, matched results, residual errors |
+| IV — Demonstration and conclusions | 11–12 | Same-input replay, bounded lessons and next experiments |
+
+| Research question | Evidence |
+| --- | --- |
+| Does parameter-efficient adaptation improve task performance? | Study A: 25/50 → 41/50 correct categories |
+| Does classification accuracy imply factual reliability? | Study A: unsupported claims flagged in 8/14 sampled outputs in each arm |
+| Can the revised training improve appropriate abstention? | Study B: original/v2 4/18 → 18/18 correct abstentions; failure detection 14/18 → 17/18 |
+| What are the costs and remaining limitations? | Original adapter latency, residual explanation errors, synthetic/generalization limits |
+
+Data composition, target explanations and selected checkpoints all changed in v2;
+the study does not isolate the causal effect of abstention examples alone.
+Abstention here means declining an unsupported diagnosis. No calibrated confidence
+or risk-coverage curve is claimed. Model improvement is scored on raw outputs;
+the application's evidence screen remains a separate safeguard.
+
+Presenter's through-line: “We initially emphasized recognizing failures. We learned
+that a diagnostic model must also learn when not to diagnose.”
 
 ## Two studies, clearly separated
 

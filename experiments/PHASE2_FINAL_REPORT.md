@@ -119,10 +119,11 @@ LoRA improved primary category accuracy on this visible frozen test while preser
 
 Presentation delivery inventory (33 entries), SHA256 of presentation/SHA256SUMS:
 
-`873cad173129e76c905d62c0bf53cd0f95bd2c2e6c420d938ae1c8d682e31bce`
+`dcbcd9adcb14edead9fac8b9ecd23e1d56ca58b4c6336e30117627dace91b12c`
 
-Presentation refined 2026-11-16: 12 slides now distinguish this original study
-from the separately measured abstention-v2 study and the unscored staging replay.
+Presentation reframed 2026-11-16 around teaching small models when not to
+diagnose. Its 12 slides introduce the unscored staging failure on slide 2, then
+separate this original study from abstention-v2 in a four-act research narrative.
 The delivery includes revised charts, speaker notes, a timed demo/fallback guide,
 and both evidence JSON files. Original measured results and sealed archives remain
 unchanged; the delivery inventory covers the regenerated presentation artifacts.

@@ -1,5 +1,17 @@
 # Presenter Q&A
 
+**What is the central research question?**
+Can a small language model diagnose Kubernetes failures without inventing problems
+when evidence is insufficient? The four questions concern adaptation, factual
+reliability, appropriate abstention, and costs/remaining limitations. The staging
+failure motivates the talk, but was observed after Study A; slide order is thematic.
+
+**Is this a formal selective-prediction or calibration study?**
+Abstention is an explicit output category with uncertainty, evaluated alongside
+failure detection. No calibrated probabilities, risk-coverage curve, or formal
+selective-risk guarantee was measured. Use “supported selective diagnosis” as
+the objective, not a claim of demonstrated calibration.
+
 **What is the contribution?**
 A local, read-only snapshot-to-diagnosis workflow with scoped observations,
 strict raw-output records, versioned experiments, and an explicit abstention path.

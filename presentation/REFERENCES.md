@@ -13,10 +13,10 @@ this repository's raw experiment artifacts. Charts preserve full denominators.
 
 | Slides | Evidence |
 | --- | --- |
-| 1–2 | [Code flow](../CODE_FLOW.md), [web boundary and serving](../docs/WEB_UI.md), strict schemas/prompts/worker source |
-| 3 | [Original data/evaluation](../DATA_AND_EVALUATION.md), [Phase 0](../experiments/PHASE0_REPORT.md), [Phase 1](../experiments/PHASE1_REPORT.md) |
-| 4–5 | [Study A report](../experiments/PHASE2_FINAL_REPORT.md), [original evidence JSON](evidence.json), [sealed original archive](../experiments/reports/phase2-final-v1/) |
-| 6–7 | [Observed live failure and application checks](../docs/WEB_UI.md), [demo guide](DEMO.md); unscored, sanitized illustration |
+| 1, 3 | [Code flow](../CODE_FLOW.md), [web boundary and serving](../docs/WEB_UI.md), strict schemas/prompts/worker source |
+| 4 | [Original data/evaluation](../DATA_AND_EVALUATION.md), [Phase 0](../experiments/PHASE0_REPORT.md), [Phase 1](../experiments/PHASE1_REPORT.md) |
+| 5–6 | [Study A report](../experiments/PHASE2_FINAL_REPORT.md), [original evidence JSON](evidence.json), [sealed original archive](../experiments/reports/phase2-final-v1/) |
+| 2, 7 | [Observed live failure and application checks](../docs/WEB_UI.md), [demo guide](DEMO.md); unscored, sanitized illustration |
 | 8 | [V2 dataset](../data/abstention/README.md), [training protocol](../experiments/ABSTENTION_V2_TRAINING_PROTOCOL.md), [selected checkpoint](../experiments/configs/abstention-lora-v2-selected.json) |
 | 9–10 | [Study B report](../experiments/ABSTENTION_V2_REPORT.md), [v2 evidence copy](abstention-v2-evidence.json), [sealed archive](../experiments/reports/abstention-lora-v2/), [attributed review](../experiments/reports/abstention-lora-v2/manual-baseline-review.json) |
 | 11 | [Saved-replay walkthrough](DEMO.md), [v2 serving details](../docs/WEB_UI.md#abstention-trained-v2-backend); unscored |

@@ -231,9 +231,9 @@ scope_a = "STUDY A / Original v1 test: 50 synthetic records / Previously visible
 scope_b = "STUDY B / New v2 test: 36 related views of 12 scenarios / Raw model outputs"
 
 e = slide(
-    "MSGAI / Research prototype",
-    "LogMind: diagnose from evidence—and abstain",
-    "Opening, 30 seconds. LogMind grew from ZadAlkhier operational needs: make a Kubernetes snapshot easier to understand without changing a cluster. The question is whether a small local model can identify a supported cause, cite evidence, and decline a diagnosis when the snapshot does not establish one. We will follow two distinct experiments and a live-showcase failure. Study A used the original synthetic v1 test. Study B introduced normal-operation and abstention examples. Their scores must not be treated as one continuous leaderboard. Sources: both results reports and docs/WEB_UI.md.",
+    "Act I / The research question",
+    "LogMind: Teaching Small Language Models When Not to Diagnose",
+    "Opening, 30 seconds. State the central question: can we teach a small language model to diagnose Kubernetes failures without inventing problems when evidence is insufficient? Define abstention as declining an unsupported diagnosis, not a calibrated confidence estimate. LogMind grew from ZadAlkhier operational needs: make a Kubernetes snapshot easier to understand without changing a cluster. The question is whether a small local model can identify a supported cause, cite evidence, and decline a diagnosis when the snapshot does not establish one. Begin with the real showcase failure on slide 2, then use two distinct experiments to investigate adaptation, factual reliability, abstention, and cost. The presentation is thematic rather than a claim that the staging example preceded Study A. Study A used the original synthetic v1 test. Study B introduced normal-operation and abstention examples. Their scores must not be treated as one continuous leaderboard. Sources: both results reports and docs/WEB_UI.md.",
 )
 txt(
     e,
@@ -241,7 +241,7 @@ txt(
     2.48,
     11.7,
     1.05,
-    "A local Kubernetes assistant with\nread-only inputs and inspectable answers.",
+    "Can a small language model diagnose Kubernetes failures\nwithout inventing problems when evidence is insufficient?",
     29,
 )
 box(e, 0.8, 4.25, 3.65, 1.9, "Observe", "selected container + attempt")
@@ -249,8 +249,40 @@ box(e, 4.8, 4.25, 3.65, 1.9, "Diagnose", "cite the supplied evidence")
 box(e, 8.8, 4.25, 3.65, 1.9, "Abstain", "when no cause is established")
 
 e = slide(
-    "System boundary",
-    "From a selected snapshot to a reviewable proposal",
+    "Act I / A diagnostic failure / Unscored",
+    "The container looked healthy. The model diagnosed a crash.",
+    "45 seconds. This motivating example was observed after the original study; it appears early here to establish the research problem. A running and ready snapshot does not prove end-to-end health, but it supplied no support for the claimed crash. After the original study, the local UI was connected to an authorized staging cluster through explicit read-only collection. The selected container was Running and ready, restart count zero, with successful startup logs. The original LoRA still asserted a container crash, even with a valid structured response and real citation IDs. That is a factual and target-evidence failure, not just malformed JSON. The example here is sanitized and shortened; no production logs or identifiers are embedded in the deck. The replay is unscored and separate from both synthetic studies. Source: docs/WEB_UI.md and local saved run a3061821-aba3-49ff-b380-f70884ad58b2.",
+    "SHOWCASE / Sanitized illustration of an observed snapshot / Unscored",
+)
+e.append(("rect", 0.8, 2.45, 5.7, 3.55, "#E7EEEA"))
+e.append(("rect", 6.85, 2.45, 5.65, 3.55, "#F4E8DF"))
+txt(e, 1.05, 2.72, 5.2, 0.5, "Supplied evidence", 24, True, TEAL)
+bullets(
+    e,
+    1.05,
+    3.55,
+    5.1,
+    ["State: Running; ready: true", "Restart count: 0", "Logs: successful startup"],
+    22,
+    0.62,
+)
+txt(e, 7.12, 2.72, 5.05, 0.5, "Original model proposal", 24, True, RUST)
+txt(e, 7.12, 3.55, 5.05, 0.55, "container_crash", 28, True, RUST)
+txt(e, 7.12, 4.35, 5.05, 1, "The container exited\nwithout restarting.", 24)
+txt(
+    e,
+    0.95,
+    6.38,
+    11.4,
+    0.45,
+    "An existing citation can still be used incorrectly. JSON validity is not truth.",
+    21,
+    True,
+)
+
+e = slide(
+    "Act I / Evidence and system boundary",
+    "From Kubernetes evidence to a diagnosis",
     "50 seconds. Collection and diagnosis are separate. A user selects a namespace, pod and regular container, previews the read-only snapshot, and submits only incident ID and observations. Status, events and optional logs retain observation IDs. Gold labels and scenario identities stay outside the prompt. Qwen3-1.7B or a LoRA adapter generates a proposal. JSON/schema/reference checks establish structural validity; the application evidence screen tests minimum category signals. Neither verifies every sentence. A reviewer compares the answer with the input. Recommended checks are informational and are never executed. Sources: schemas.py, prompts.py, web/worker.py, web/evidence_check.py, docs/WEB_UI.md.",
 )
 for i, (label, detail) in enumerate(
@@ -258,7 +290,7 @@ for i, (label, detail) in enumerate(
         ("Snapshot", "status / events / logs"),
         ("Local model", "Qwen3-1.7B + LoRA"),
         ("Validate", "JSON + references"),
-        ("Evidence check", "accept or abstain"),
+        ("Evidence check", "support or reject"),
     ]
 ):
     x = 0.8 + i * 3.1
@@ -279,8 +311,8 @@ txt(
 )
 
 e = slide(
-    "Study A / Baselines",
-    "Reproducible snapshots gave us a useful starting point",
+    "Act II / Study A / Experimental design",
+    "Can a small model recognize Kubernetes failures?",
     "50 seconds. Original v1 contains 150 synthetic records from 42 authored scenarios: 50 records and 14 scenarios in each split. Variants of a scenario stay together, but families and diagnostic signatures are related. The deterministic rules achieved 100% on this small authored test; the local base model achieved 50%. Keep that strong rules comparator visible without claiming universal coverage. Phase 1 context reduction saved 34.75% of input tokens and retained supplied gold excerpts, but test accuracy fell from 50% to 46%. Smaller inputs did not establish better diagnosis. Source: data/frozen/v1/manifest.json, PHASE0_REPORT.md, PHASE1_REPORT.md.",
     scope_a,
 )
@@ -312,8 +344,8 @@ txt(
 )
 
 e = slide(
-    "Study A / Adaptation",
-    "LoRA improved labels; factual reliability did not follow",
+    "Act II / RQ1: adaptation / RQ2: factual reliability",
+    "LoRA improved accuracy: 50% → 82%. Factual reliability did not.",
     sources_a
     + "65 seconds. The original selected epoch-2 adapter scored 41/50 categories versus the fresh base's 25/50. All invalid outputs remain incorrect. LoRA trains low-rank A and B while the base W stays frozen: W' = W + (alpha/r)BA. This run used rank 8, alpha 16, dropout .05, a BF16 base and FP32 adapters. The 8.72M adapter parameters trained for a three-epoch budget, and epoch two won on validation before final confirmation. Validity actually fell from 45/50 to 44/50. Both arms missed both ambiguity abstentions. A same-agent, stratified 14-output review flagged unsupported factual claims in 8/14 for each arm. This is not a population hallucination rate.",
     scope_a,
@@ -326,8 +358,8 @@ txt(
     4.73,
     3.65,
     1.15,
-    "Validity: 45/50 → 44/50\nAmbiguity: 0/2 in both arms\nSingle-agent review",
-    20,
+    "Validity: 45/50 → 44/50\nAmbiguity: 0/2 in both arms\n14 sampled outputs; same-agent review",
+    18,
 )
 txt(
     e,
@@ -342,8 +374,8 @@ txt(
 )
 
 e = slide(
-    "Study A / Inference cost",
-    "The unmerged adapter was slower in our measurements",
+    "Act II / RQ4: inference cost",
+    "Better accuracy came with an inference cost",
     sources_a
     + "45 seconds. The original benchmark had eight fixed inputs and three repetitions per arm and mode: 24 cold and 24 warm observations per arm. Warm median latency was 10.96 seconds for base and 21.41 for LoRA; p95 was 14.96 versus 46.66 seconds. The diamond is a tail percentile, not a confidence interval. Peak allocated warm GPU memory was approximately 3.83 and 4.02 GiB. Cold order alternated, but warm models ran in separate base-then-adapter blocks under a documented amendment. Host, cache, temperature and output length remain confounds. Do not call this a causal adapter speed comparison, and do not transfer these measurements to v2. Quantization has not been evaluated.",
     scope_a,
@@ -362,41 +394,9 @@ txt(
 )
 
 e = slide(
-    "Observed showcase failure",
-    "Running and ready—yet the model claimed a crash",
-    "45 seconds. After the original study, the local UI was connected to an authorized staging cluster through explicit read-only collection. The selected container was Running and ready, restart count zero, with successful startup logs. The original LoRA still asserted a container crash, even with a valid structured response and real citation IDs. That is a factual and target-evidence failure, not just malformed JSON. The example here is sanitized and shortened; no production logs or identifiers are embedded in the deck. The replay is unscored and separate from both synthetic studies. Source: docs/WEB_UI.md and local saved run a3061821-aba3-49ff-b380-f70884ad58b2.",
-    "SHOWCASE / Sanitized illustration of an observed snapshot / Unscored",
-)
-e.append(("rect", 0.8, 2.45, 5.7, 3.55, "#E7EEEA"))
-e.append(("rect", 6.85, 2.45, 5.65, 3.55, "#F4E8DF"))
-txt(e, 1.05, 2.72, 5.2, 0.5, "Supplied evidence", 24, True, TEAL)
-bullets(
-    e,
-    1.05,
-    3.55,
-    5.1,
-    ["State: Running; ready: true", "Restart count: 0", "Logs: successful startup"],
-    22,
-    0.62,
-)
-txt(e, 7.12, 2.72, 5.05, 0.5, "Original model proposal", 24, True, RUST)
-txt(e, 7.12, 3.55, 5.05, 0.55, "container_crash", 28, True, RUST)
-txt(e, 7.12, 4.35, 5.05, 1, "The container exited\nwithout restarting.", 24)
-txt(
-    e,
-    0.95,
-    6.38,
-    11.4,
-    0.45,
-    "An existing citation can still be used incorrectly. JSON validity is not truth.",
-    21,
-    True,
-)
-
-e = slide(
-    "Three distinct corrections",
-    "Three layers address format, support, and abstention",
-    "55 seconds. First, constrained decoding prevents many malformed JSON and invented-ID outputs; it does not decide whether a crash is supported. Second, a conservative application screen checks the selected target and attempt, minimum category signals and conflicting current state. It rejects unsupported proposals while keeping the model's raw answer unchanged. This is application protection, not a repaired model prediction or a full factual verifier. Third, a new dataset and fresh adapter teach normal-operation, recovered and ambiguous snapshots. The primary v2 research scores use raw decoding, so the application screen cannot conceal model errors. Sources: web/structured.py, web/evidence_check.py, abstention_data.py, ABSTENTION_V2_TRAINING_PROTOCOL.md.",
+    "Act III / The objective: supported selective diagnosis",
+    "Diagnose when supported; abstain otherwise",
+    "55 seconds. The revised objective is supported selective diagnosis: identify failures when evidence supports them, and abstain otherwise. We did not measure a calibrated risk-coverage curve. First, constrained decoding prevents many malformed JSON and invented-ID outputs; it does not decide whether a crash is supported. Second, a conservative application screen checks the selected target and attempt, minimum category signals and conflicting current state. It rejects unsupported proposals while keeping the model's raw answer unchanged. This is application protection, not a repaired model prediction or a full factual verifier. Third, a new dataset and fresh adapter teach normal-operation, recovered and ambiguous snapshots. The primary v2 research scores use raw decoding, so the application screen cannot conceal model errors. Sources: web/structured.py, web/evidence_check.py, abstention_data.py, ABSTENTION_V2_TRAINING_PROTOCOL.md.",
 )
 for y, number, title, detail in [
     (2.35, "01", "Constrain the format", "Valid JSON and supplied IDs; no factual guarantee."),
@@ -419,8 +419,8 @@ for y, number, title, detail in [
     txt(e, 6.25, y + 0.23, 5.9, 0.75, detail, 19)
 
 e = slide(
-    "Study B / V2 design",
-    "Train abstention alongside genuine failure detection",
+    "Act III / RQ3: teaching abstention / Study B design",
+    "Training v2: normal, recovered, and ambiguous cases",
     sources_b
     + "65 seconds. V2 has 50 train examples, of which 20 are abstentions, versus two of 50 in v1. Training replays only the 14 original train baselines; v1 validation and test never enter gradients. The new validation and test splits each have 36 related views from 12 scenarios. There are six genuine-failure categories and six abstention families. Use a fresh rank-8 adapter on the same pinned base, with the same three-epoch, 39-update budget. Data composition and shorter target explanations both changed; selected epochs differ too. After every epoch, score all validation views. Select by the minimum of correct failures and correct uncertain abstentions, then total correct, validity and earlier epoch. This prevents selecting by abstention alone. Epoch three won before test. Shared templates and same-author gold visibility limit the claim.",
     "STUDY B / Separate data and target format / No test-based tuning",
@@ -453,8 +453,8 @@ txt(
 )
 
 e = slide(
-    "Study B / Matched raw-model test",
-    "V2 improved both failure detection and abstention",
+    "Act III / RQ3: abstention and failure detection / Study B",
+    "V2: 35/36 correct on the new evaluation",
     sources_b
     + "70 seconds. All three controls used the same raw-model prompt and 512-token budget, with no JSON filter, repair or application override. Category-correct counts were 14/36 for base, 18/36 for original LoRA and 35/36 for v2. Original LoRA detected 14/18 genuine failures and correctly abstained on 4/18; v2 reached 17/18 and 18/18. On the 12 normal/recovered/unrelated-target views, valid failure claims fell from six to zero; old had two invalid outputs, new none in that subset. The one invalid v2 response copied an incident ID incorrectly on a scheduling case and still counts wrong. All 36 v2 responses parsed as JSON. Baseline-only accuracy was 7/12 original versus 12/12 v2. The 36 views are correlated; these are separate data from Study A, not an 82%-to-97% progression on one test set. V2 regression performance on original v1 was not measured.",
     scope_b,
@@ -473,15 +473,15 @@ txt(
     6.55,
     11.4,
     0.34,
-    "Original LoRA → V2; same new test. One reference-ID error remains incorrect.",
-    17,
+    "36 related synthetic views; shared scenario families. No production-reliability claim.",
+    18,
     True,
     RUST,
 )
 
 e = slide(
-    "Study B / Factual review",
-    "Better abstention still leaves explanation errors",
+    "Act III / RQ4: remaining factual errors / Study B",
+    "Better decisions do not guarantee perfect explanations",
     sources_b
     + "60 seconds. Supplementary same-agent review covered all 12 baseline test outputs per arm, the same input IDs across arms. Unsupported factual claims were flagged in 9/12 base, 7/12 original LoRA, and 2/12 v2 outputs. This post-selection review is not the original 14-case outcome-stratified policy, not independent human review and not a population hallucination rate. Two v2 answers correctly abstained yet denied supplied evidence: a recovered case had restart_count=1 and historical termination, and a completed Job had aligned timestamps and success logs. All 12 v2 recommendation lists were read-only under this review, but this small sample does not certify the system. The application screen verifies minimum category signals, not these entire sentences. Sources include manual-baseline-review.json.",
     "STUDY B / Supplementary review: 12 baseline outputs per arm / Same agent",
@@ -496,15 +496,15 @@ txt(
     6.52,
     11.4,
     0.35,
-    "Correct abstention is not proof that every explanatory clause is supported.",
-    18,
+    "12 baseline cases per arm; same-agent review. Explanation errors remain.",
+    19,
     True,
     RUST,
 )
 
 e = slide(
-    "60–75 second showcase",
-    "The same snapshot now produces an abstention",
+    "Act IV / 60–75 second showcase / Unscored",
+    "Same evidence, different decision: original LoRA vs. v2",
     "75 seconds, including the demo. Open the local workbench at /#incidents and choose the saved v2 replay d98125af-700a-4c5f-aea5-e63940b8c947. Its inputs are byte-identical to the original unsupported crash run a3061821-aba3-49ff-b380-f70884ad58b2. Show the Running/ready status and startup logs, the insufficient_evidence category, uncertain=true, and status/log citations. This time the model abstained; the application did not replace a failure proposal. The UI uses separately configured structured decoding, unlike Study B's raw scoring. A text field hit its 240-character bound and has a fragment; show the generation note rather than claiming a perfect explanation. If collection or GPU is unavailable, use this slide and saved evidence as the fallback. New live collection remains read-only with optional logs and preview. No repair is executed. Sources: docs/WEB_UI.md and presentation/DEMO.md.",
     "SHOWCASE / Saved staging replay / Unscored / Structured serving mode",
 )
@@ -526,9 +526,9 @@ txt(
 )
 
 e = slide(
-    "Takeaways and next work",
-    "Evidence, abstention, and review belong together",
-    "45 seconds. The original study showed that adaptation can improve labels without improving factual review or speed. The live failure exposed missing normal-operation coverage. V2 improved matched raw-model abstention and failure detection on a new synthetic test, while attributed review still found explanation errors. The contributions are a local read-only workflow, strict auditable records, versioned scenario groups and a reproducible correction cycle. Both studies remain small and synthetic with shared families and same-agent review; Study A also has prior test visibility and benchmark-order confounding. Next priorities are independent operational/controlled-cluster scenarios and human factual review, followed by separate quantization experiments. Phase 3 is not complete. End on a bounded claim: the model should explain what the supplied evidence supports, and decline what it does not.",
+    "Act IV / Lessons, limitations, and next work",
+    "Toward evidence-grounded small language models",
+    "45 seconds. Close the central research question with a bounded answer: this combination of data, targets and selection improved appropriate abstention in our controlled synthetic study; independent generalization is unproven. We initially emphasized recognizing failures, then learned to evaluate when not to diagnose. The original study showed that adaptation can improve labels without improving factual review or speed. The live failure exposed missing normal-operation coverage. V2 improved matched raw-model abstention and failure detection on a new synthetic test, while attributed review still found explanation errors. The contributions are a local read-only workflow, strict auditable records, versioned scenario groups and a reproducible correction cycle. Both studies remain small and synthetic with shared families and same-agent review; Study A also has prior test visibility and benchmark-order confounding. Next priorities are independent operational/controlled-cluster scenarios and human factual review, followed by separate quantization experiments. Phase 3 is not complete. End on a bounded claim: the model should explain what the supplied evidence supports, and decline what it does not.",
 )
 bullets(
     e,
@@ -536,8 +536,8 @@ bullets(
     2.38,
     11.5,
     [
-        "Data coverage changed the model's decision—not just its output format.",
-        "Keep raw answers, citations, rejected claims, and evaluation denominators.",
+        "Task accuracy alone does not establish factual reliability.",
+        "Train and evaluate both failure detection and appropriate abstention.",
         "Next: independent scenarios and human factual review.",
         "Quantization is future work; speed and reliability must be measured separately.",
     ],
@@ -550,7 +550,7 @@ txt(
     6.43,
     11.3,
     0.45,
-    "Abstain when the supplied evidence does not establish a cause.",
+    "A diagnostic model must also learn when not to diagnose.",
     21,
     True,
     TEAL,
@@ -576,7 +576,13 @@ def wrapped(value, width, size, bold):
     return "\n".join(lines)
 
 
-for item in slides:
+for index, item in enumerate(slides, 1):
+    item["elements"] = [
+        (*el[:5], f"{index:02d} / 12", *el[6:])
+        if el[0] == "text" and el[1] == 12 and el[2] == 7.08
+        else el
+        for el in item["elements"]
+    ]
     adjusted = []
     for el in item["elements"]:
         if el[0] == "text":
@@ -591,7 +597,7 @@ assert len(slides) == 12
 prs = Presentation()
 prs.slide_width = Inches(W)
 prs.slide_height = Inches(H)
-prs.core_properties.title = "LogMind — evidence, diagnosis, and abstention"
+prs.core_properties.title = "LogMind — Teaching Small Language Models When Not to Diagnose"
 prs.core_properties.subject = (
     "Original study and separate abstention-v2 experiment; read-only showcase"
 )
@@ -713,6 +719,8 @@ assert len(check.slides) == 12 and all(
             "study_b_test_views": 36,
             "study_b_test_scenarios": 12,
             "live_replay_unscored": True,
+            "narrative": "Four acts: problem, initial experiment, correction, demonstration and conclusions",
+            "central_question": "Can a small language model diagnose Kubernetes failures without inventing problems when evidence is insufficient?",
             "font_metrics": "Liberation Sans for PDF/measurement; metrically compatible Arial in PPTX",
             "pdf_and_preview_renderer": "same content/geometry as native PowerPoint; charts rasterized, slide text editable in PPTX",
         },
