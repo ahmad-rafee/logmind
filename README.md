@@ -9,6 +9,7 @@ and [presentation](presentation/README.md). The workbench now includes this
 adapter and an opt-in read-only live cluster showcase; live results are unscored.
 
 Read [Algorithm and code flow](CODE_FLOW.md) for the diagnosis logic, module responsibilities, and end-to-end execution path.
+For a plain-language tour with examples and a glossary, read the [system walkthrough](docs/SYSTEM_WALKTHROUGH.md).
 
 **Phase pre-1 is complete:** the optional local web workbench provides a workspace
 overview and an incident browser with verified frozen-data filters, JSON/JSONL
