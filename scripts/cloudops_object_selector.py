@@ -67,11 +67,14 @@ def main():
     parser.add_argument("--split", choices=["train", "val", "test"], required=True)
     parser.add_argument("--show-misses", type=int, default=0)
     args = parser.parse_args()
-    assignment = json.loads(args.assignment.read_bytes())["assignment"]
+    loaded = json.loads(args.assignment.read_bytes())
+    assignment, systems = loaded["assignment"], loaded["systems"]
     info = {t: i for c in assignment.values() for t, i in c.items()}
     hits = collections.defaultdict(lambda: [0, 0, 0])  # n, @1, @3
     misses = []
     for meta in sorted((args.repo / "benchmark").glob("*/*/*/metadata.json")):
+        if meta.relative_to(args.repo / "benchmark").parts[0] not in systems:
+            continue
         res = json.loads(meta.read_bytes())["result"]
         i = info[res["root_cause"]]
         if i["split"] != args.split or i["tier"] != "A":

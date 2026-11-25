@@ -76,10 +76,14 @@ def main():
     from transformers import AutoTokenizer
 
     tok = AutoTokenizer.from_pretrained("Qwen/Qwen3-1.7B", revision=args.revision, local_files_only=True)
-    info = {t: i for c in json.loads(args.assignment.read_bytes())["assignment"].values() for t, i in c.items()}
+    loaded = json.loads(args.assignment.read_bytes())
+    systems = loaded["systems"]
+    info = {t: i for c in loaded["assignment"].values() for t, i in c.items()}
     totals, comp = collections.defaultdict(list), collections.defaultdict(lambda: collections.defaultdict(list))
     rows = []
     for meta in sorted((args.repo / "benchmark").glob("*/*/*/metadata.json")):
+        if meta.relative_to(args.repo / "benchmark").parts[0] not in systems:
+            continue
         res = json.loads(meta.read_bytes())["result"]
         i = info[res["root_cause"]]
         if i["tier"] != "A" or i["split"] not in args.splits:

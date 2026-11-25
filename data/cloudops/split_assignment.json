@@ -113,7 +113,7 @@
         "tier": "B"
       },
       "pod_network_delay": {
-        "cases": 57,
+        "cases": 10,
         "split": "val",
         "tier": "B"
       }
@@ -121,22 +121,7 @@
     "Runtime_Fault": {
       "container_memory_limit_too_low": {
         "cases": 9,
-        "split": "train",
-        "tier": "A"
-      },
-      "db_connection_exhaustion": {
-        "cases": 5,
-        "split": "train",
-        "tier": "A"
-      },
-      "db_readonly_mode": {
-        "cases": 10,
         "split": "test",
-        "tier": "A"
-      },
-      "deployment_zero_replicas": {
-        "cases": 17,
-        "split": "train",
         "tier": "A"
       },
       "liveness_probe_incorrect_port": {
@@ -154,16 +139,6 @@
         "split": "train",
         "tier": "A"
       },
-      "mysql_invalid_credentials": {
-        "cases": 24,
-        "split": "test",
-        "tier": "A"
-      },
-      "mysql_invalid_port": {
-        "cases": 22,
-        "split": "val",
-        "tier": "A"
-      },
       "readiness_probe_incorrect_port": {
         "cases": 7,
         "split": "train",
@@ -173,22 +148,17 @@
         "cases": 8,
         "split": "train",
         "tier": "A"
-      },
-      "service_sidecar_port_conflict": {
-        "cases": 18,
-        "split": "train",
-        "tier": "A"
       }
     },
     "Scheduling_Fault": {
       "cpu_capacity_mismatch": {
         "cases": 18,
-        "split": "test",
+        "split": "train",
         "tier": "A"
       },
       "memory_capacity_mismatch": {
         "cases": 18,
-        "split": "train",
+        "split": "test",
         "tier": "A"
       },
       "node_affinity_mismatch": {
@@ -198,12 +168,12 @@
       },
       "node_cordon_mismatch": {
         "cases": 16,
-        "split": "train",
+        "split": "val",
         "tier": "A"
       },
       "node_selector_mismatch": {
         "cases": 32,
-        "split": "val",
+        "split": "train",
         "tier": "A"
       },
       "pod_anti_affinity_conflict": {
@@ -243,29 +213,19 @@
       }
     },
     "Service_Routing_Fault": {
-      "gateway_misrouted": {
-        "cases": 19,
-        "split": "train",
-        "tier": "A"
-      },
-      "service_dns_resolution_failure": {
-        "cases": 18,
-        "split": "test",
-        "tier": "A"
-      },
       "service_env_var_address_mismatch": {
         "cases": 8,
-        "split": "train",
+        "split": "val",
         "tier": "A"
       },
       "service_port_mapping_mismatch": {
         "cases": 14,
-        "split": "val",
+        "split": "train",
         "tier": "A"
       },
       "service_protocol_mismatch": {
         "cases": 8,
-        "split": "train",
+        "split": "test",
         "tier": "A"
       },
       "service_selector_mismatch": {
@@ -282,16 +242,11 @@
       },
       "incorrect_image_reference": {
         "cases": 28,
-        "split": "train",
+        "split": "test",
         "tier": "A"
       },
       "missing_image_pull_secret": {
         "cases": 18,
-        "split": "test",
-        "tier": "A"
-      },
-      "missing_secret_binding": {
-        "cases": 24,
         "split": "train",
         "tier": "A"
       },
@@ -308,33 +263,36 @@
       "Application_Code_Defect": 16,
       "Infrastructure_Fault": 11,
       "Performance_Fault": 11,
-      "Runtime_Fault": 30,
+      "Runtime_Fault": 9,
       "Scheduling_Fault": 34,
-      "Service_Routing_Fault": 18,
-      "Startup_Fault": 18
+      "Service_Routing_Fault": 8,
+      "Startup_Fault": 20
     },
     "train": {
       "Admission_Fault": 36,
       "Application_Code_Defect": 69,
       "Infrastructure_Fault": 18,
       "Performance_Fault": 8,
-      "Runtime_Fault": 77,
-      "Scheduling_Fault": 74,
-      "Service_Routing_Fault": 59,
-      "Startup_Fault": 55
+      "Runtime_Fault": 28,
+      "Scheduling_Fault": 90,
+      "Service_Routing_Fault": 38,
+      "Startup_Fault": 21
     },
     "val": {
       "Admission_Fault": 11,
       "Application_Code_Defect": 13,
       "Infrastructure_Fault": 11,
-      "Performance_Fault": 20,
-      "Runtime_Fault": 28,
-      "Scheduling_Fault": 40,
-      "Service_Routing_Fault": 14,
+      "Performance_Fault": 10,
+      "Runtime_Fault": 8,
+      "Scheduling_Fault": 36,
+      "Service_Routing_Fault": 8,
       "Startup_Fault": 13
     }
   },
   "heldout_cap": 20,
   "min_heldout_cases": 8,
-  "seed": 20261125
+  "seed": 20261125,
+  "systems": [
+    "boutique"
+  ]
 }

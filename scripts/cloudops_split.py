@@ -21,9 +21,11 @@ TIER_A = {
 }
 
 
-def collect(benchmark: Path):
+def collect(benchmark: Path, systems):
     counts = collections.defaultdict(collections.Counter)
     for path in sorted(benchmark.glob("*/*/*/metadata.json")):
+        if path.relative_to(benchmark).parts[0] not in systems:
+            continue
         result = json.loads(path.read_bytes())["result"]
         counts[result["fault_taxonomy"]][result["root_cause"]] += 1
     return counts
@@ -50,9 +52,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--benchmark", type=Path, required=True, help="Cloud-OpsBench benchmark/ directory")
     parser.add_argument("--seed", type=int, default=20261125)
+    parser.add_argument("--systems", nargs="+", default=["boutique"], choices=["boutique", "trainticket"])
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    counts = collect(args.benchmark)
+    counts = collect(args.benchmark, args.systems)
     split = assign(counts, args.seed)
     table = {
         category: {
@@ -66,7 +69,7 @@ def main():
         for info in types.values():
             n = info["cases"] if info["split"] == "train" else min(info["cases"], HELDOUT_CAP)
             totals[info["split"]][category] += n
-    out = {"seed": args.seed, "min_heldout_cases": MIN_HELDOUT_CASES, "heldout_cap": HELDOUT_CAP,
+    out = {"seed": args.seed, "systems": sorted(args.systems), "min_heldout_cases": MIN_HELDOUT_CASES, "heldout_cap": HELDOUT_CAP,
            "assignment": table, "case_totals": {s: dict(c) for s, c in totals.items()}}
     text = json.dumps(out, indent=2, sort_keys=True) + "\n"
     if args.output:
