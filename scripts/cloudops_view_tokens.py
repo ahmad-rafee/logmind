@@ -1,12 +1,7 @@
-"""Measure token size of the draft namespace-wide view per Cloud-OpsBench case (D3 consequence).
+"""Measure token size of the cloudops_view PromptInput (JSON form) per Boutique case.
 
-Draft view components, none using gold labels:
-  pods     `kubectl get pods -n <ns>`
-  events   `kubectl get events -n <ns>`
-  alerts   alert.json
-  describe `kubectl describe pods <pod>` for up to MAX_DESCRIBE abnormal pods
-  errlogs  cached GetErrorLogs summaries, non-empty, top MAX_LOGS services by error count
-Counts view tokens only (no system prompt/chat template). Development splits only.
+Counts view tokens only (no system prompt/chat template), Qwen3-1.7B pinned tokenizer.
+Development splits only.
 """
 
 import argparse
@@ -15,49 +10,9 @@ import json
 import statistics
 from pathlib import Path
 
-MAX_DESCRIBE = 5
-MAX_LOGS = 5
+from logmind.cloudops_view import build_view
+
 BUDGETS = (4096, 8192, 16384, 32768)
-
-
-def _loads(text):
-    try:
-        return json.loads(text)
-    except ValueError:
-        return None
-
-
-def build_view(case_dir: Path):
-    raw = case_dir / "raw_data"
-    states = json.loads((raw / "k8s_states.json").read_bytes())
-    ns = next(k for k in states if k.startswith("kubectl get pods -n ")).split()[4]
-    pods = states.get(f"kubectl get pods -n {ns}", "")
-    parts = {"pods": pods, "events": states.get(f"kubectl get events -n {ns}", "")}
-    alerts = json.loads((raw / "alert.json").read_bytes())
-    parts["alerts"] = json.dumps(alerts, indent=1) if alerts else ""
-    scored = []
-    for line in pods.splitlines()[1:]:
-        f = line.split()
-        if len(f) >= 4:
-            a, _, b = f[1].partition("/")
-            score = 3 * (f[2] != "Running" or a != b) + 2 * (f[3].isdigit() and int(f[3]) > 0)
-            if score:
-                scored.append((-score, f[0]))
-    abnormal = [name for _, name in sorted(scored)]
-    parts["describe"] = "\n\n".join(
-        states.get(f"kubectl describe pods {p} -n {ns}", "") for p in abnormal[:MAX_DESCRIBE]
-    )
-    cache = json.loads((case_dir / "tool_cache.json").read_bytes())
-    logs = []
-    for key, value in cache.items():
-        if not key.startswith("GetErrorLogs:") or not value:
-            continue
-        data = value if isinstance(value, dict) else _loads(value)
-        text = value if isinstance(value, str) else json.dumps(value, indent=1)
-        logs.append(((data or {}).get("total_errors", 0), key, text))
-    logs.sort(key=lambda x: (-x[0], x[1]))
-    parts["errlogs"] = "\n\n".join(v for _, _, v in logs[:MAX_LOGS])
-    return parts
 
 
 def pct(values, q):
@@ -88,8 +43,8 @@ def main():
         i = info[res["root_cause"]]
         if i["tier"] != "A" or i["split"] not in args.splits:
             continue
-        parts = build_view(meta.parent)
-        counts = {k: len(tok.encode(v)) if v else 0 for k, v in parts.items()}
+        view = build_view(meta.parent, str(meta.parent.relative_to(args.repo / "benchmark")))
+        counts = {"json": len(tok.encode(json.dumps(view.model_dump(), ensure_ascii=False)))}
         total = sum(counts.values())
         key = (res["fault_taxonomy"], meta.parts[-4])
         totals[key].append(total)

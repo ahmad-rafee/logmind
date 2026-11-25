@@ -1,0 +1,104 @@
+"""Check whether the draft view contains the evidence Cloud-OpsBench milestones call decisive.
+
+A milestone is covered when some admissible tool use maps to a view component that is present
+(and its evidence patterns, if any, match the view text). Tools the view does not carry are
+reported as unsupported. Milestone files are read here for validation only; build_view never
+opens them. Development splits only.
+"""
+
+import argparse
+import collections
+import json
+import re
+from pathlib import Path
+
+from logmind.cloudops_view import build_view
+
+
+TABLE_ALIASES = {"deployments": "deployments", "deployment": "deployments", "deploy": "deployments",
+                 "replicasets": "replicasets", "replicaset": "replicasets", "rs": "replicasets",
+                 "services": "services", "service": "services", "svc": "services",
+                 "endpoints": "endpoints", "node": "nodes", "nodes": "nodes"}
+
+
+def covered(use, view, text):
+    tool, args = use["tool_name"], use["arguments"]
+    ids = [o.id for o in view.observations]
+    kinds = {o.kind for o in view.observations}
+    rtype = args.get("resource_type")
+    rtype = rtype if isinstance(rtype, list) else [rtype]
+    if tool == "GetResources" and set(rtype) & {"pod", "pods"}:
+        ok = True
+    elif tool == "GetResources" and set(rtype) & {"event", "events"}:
+        ok = "event" in kinds
+    elif tool == "DescribeResource" and set(rtype) & {"pod", "pods"}:
+        name = args.get("name", "")
+        described = [o for o in view.observations if o.id.startswith("describe-")]
+        ok = bool(described) if not name else any(name in o.text for o in described)
+    elif tool == "GetResources" and set(rtype) & set(TABLE_ALIASES):
+        prefix = next(TABLE_ALIASES[t] for t in rtype if t in TABLE_ALIASES)
+        ok = any(i.startswith(prefix + "-") for i in ids)
+    elif tool == "GetErrorLogs":
+        ok = any(o.details.get("service") == args.get("service_name") for o in view.observations)
+    elif tool == "GetAlerts":
+        ok = True
+    else:
+        return False, f"{tool}:{','.join(map(str, rtype)) if tool in ('GetResources', 'DescribeResource') else ''}"
+    for p in use.get("evidence_patterns", []):
+        if p["kind"] == "literal" and p["value"] not in text:
+            return False, "pattern"
+        if p["kind"] == "regex" and not re.search(p["value"], text):
+            return False, "pattern"
+    return ok, "" if ok else f"{tool}:absent"
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--repo", type=Path, required=True)
+    parser.add_argument("--assignment", type=Path, default=Path("data/cloudops/split_assignment.json"))
+    parser.add_argument("--splits", nargs="+", default=["train", "val"], choices=["train", "val"])
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args()
+    loaded = json.loads(args.assignment.read_bytes())
+    info = {t: i for c in loaded["assignment"].values() for t, i in c.items()}
+    per_cat = collections.defaultdict(lambda: collections.Counter())
+    miss = collections.defaultdict(collections.Counter)
+    for mp in sorted((args.repo / "process-label").glob("*/*/*/milestone.json")):
+        rel = mp.parent.relative_to(args.repo / "process-label")
+        if rel.parts[0] not in loaded["systems"]:
+            continue
+        label = json.loads(mp.read_bytes())
+        i = info[label["result"]["root_cause"]]
+        if i["tier"] != "A" or i["split"] not in args.splits:
+            continue
+        case_dir = args.repo / "benchmark" / rel
+        view = build_view(case_dir, str(rel))
+        text = "\n".join(o.text for o in view.observations)
+        cat = label["result"]["fault_taxonomy"]
+        c = per_cat[cat]
+        c["cases"] += 1
+        all_ok = True
+        for m in label["milestones"]:
+            results = [covered(u, view, text) for u in m["admissible_tool_uses"]]
+            ok = any(r[0] for r in results)
+            c[f"covered:{m['id']}"] += ok
+            c[f"total:{m['id']}"] += 1
+            if not ok:
+                all_ok = False
+                for r in results:
+                    miss[cat][f"{m['id']}:{r[1]}"] += 1
+        c["all_milestones"] += all_ok
+    summary = {}
+    for cat, c in sorted(per_cat.items()):
+        n = c["cases"]
+        ms = {k.split(":")[1]: round(c[k] / c["total:" + k.split(":")[1]], 2) for k in sorted(c) if k.startswith("covered:")}
+        summary[cat] = {"cases": n, "all_milestones": round(c["all_milestones"] / n, 3), "per_milestone": ms,
+                        "top_gaps": dict(miss[cat].most_common(6))}
+        print(f"{cat:22s} n={n:3d} all={c['all_milestones']/n:.2f} per-milestone={ms}")
+        print("    gaps:", dict(miss[cat].most_common(5)))
+    if args.output:
+        args.output.write_text(json.dumps(summary, indent=1, sort_keys=True) + "\n")
+
+
+if __name__ == "__main__":
+    main()

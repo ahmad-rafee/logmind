@@ -1,0 +1,85 @@
+{
+ "Admission_Fault": {
+  "all_milestones": 0.0,
+  "cases": 47,
+  "per_milestone": {
+   "M0": 1.0,
+   "M1": 1.0,
+   "M2": 0.91,
+   "M3": 0.0
+  },
+  "top_gaps": {
+   "M2:GetResources:persistentvolumeclaims,persistentvolumeclaim,pvc": 16,
+   "M3:DescribeResource:resourcequota,resourcequotas,quota,quotas": 32,
+   "M3:GetAppYAML:": 11,
+   "M3:GetResources:resourcequota,resourcequotas": 16,
+   "M3:GetResources:resourcequota,resourcequotas,quota,quotas": 64,
+   "M3:GetResources:serviceaccounts,serviceaccount,sa": 11
+  }
+ },
+ "Runtime_Fault": {
+  "all_milestones": 0.0,
+  "cases": 36,
+  "per_milestone": {
+   "M1": 1.0,
+   "M2": 1.0,
+   "M3": 0.0
+  },
+  "top_gaps": {
+   "M3:DescribeResource:deploy,deployment,deployments": 36,
+   "M3:DescribeResource:rs,replicaset,replicasets": 36,
+   "M3:GetAppYAML:": 36
+  }
+ },
+ "Scheduling_Fault": {
+  "all_milestones": 0.123,
+  "cases": 130,
+  "per_milestone": {
+   "M1": 1.0,
+   "M2": 1.0,
+   "M3": 0.17,
+   "M4": 0.0
+  },
+  "top_gaps": {
+   "M3:DescribeResource:node,nodes": 44,
+   "M3:GetAppYAML:": 42,
+   "M3:GetClusterConfiguration:": 74,
+   "M3:pattern": 32,
+   "M4:GetResources:pv,persistentvolume,persistentvolumes": 25,
+   "M4:pattern": 24
+  }
+ },
+ "Service_Routing_Fault": {
+  "all_milestones": 0.0,
+  "cases": 46,
+  "per_milestone": {
+   "M1": 1.0,
+   "M2": 0.0,
+   "M2a": 0.0,
+   "M2b": 0.79,
+   "M2c": 0.63,
+   "M3": 0.62,
+   "M4": 1.0
+  },
+  "top_gaps": {
+   "M2:GetServiceDependencies:": 6,
+   "M2a:GetAppYAML:": 38,
+   "M2b:DescribeResource:services,service,svc": 8,
+   "M2c:DescribeResource:absent": 14,
+   "M2c:DescribeResource:deployments,deployment,deploy": 14,
+   "M2c:DescribeResource:replicasets,replicaset,rs": 14
+  }
+ },
+ "Startup_Fault": {
+  "all_milestones": 0.088,
+  "cases": 34,
+  "per_milestone": {
+   "M1": 1.0,
+   "M2": 1.0,
+   "M3": 0.09
+  },
+  "top_gaps": {
+   "M3:GetAppYAML:": 31
+  }
+ }
+}

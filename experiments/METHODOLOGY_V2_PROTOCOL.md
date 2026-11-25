@@ -83,13 +83,17 @@ Held-out types, Tier A:
 | Service_Routing | service_env_var_address_mismatch (8) | service_protocol_mismatch (8) |
 | Startup | image_registry_dns_failure (13) | incorrect_image_reference (20 after cap) |
 
-## Model input (to be fixed in the loader phase)
+## Model input (draft view v2, implemented)
 
-Planned, not yet implemented: namespace-wide `get pods` status, alerts, filtered events, and
-`describe`/log excerpts for abnormal pods and error-log services, split into line/event chunks
-that receive evidence IDs. Raw case data has a median of ~0.9 MB (p90 ~9.7 MB), so the full
-snapshot is never passed. The failing object is not pre-selected (see D3): the view is
-namespace-wide and bounded. Gold fields never enter prompts.
+`src/logmind/cloudops_view.py::build_view` returns a v1 `PromptInput` (chunked `Observation`s with
+evidence IDs). It reads only `raw_data/` and the cached tool outputs, never `metadata.json` or
+`process-label/`, and case IDs are opaque hashes (directory names carry the category).
+Components: pod table (one row per observation), bounded events (the snapshot's cached
+`tail -n 20/50` variant, else the 50 most recent rows of the full dump), alerts, namespace tables
+for deployments, replicasets, services (wide, with selectors), endpoints and nodes, `describe` for up
+to 5 abnormal pods (chunked by section, one observation per event row), and up to 5 services'
+cached error-log summaries. The failing object is not pre-selected (D3). Raw case data has a median of
+~0.9 MB, so the full snapshot is never passed. Covered by `tests/test_cloudops_view.py`.
 
 ## Metrics
 
@@ -169,3 +173,35 @@ Scheduling 1,744, Startup 1,716, Runtime 2,230.
 
 Superseded two-system measurement (git `be224e8`): Train-Ticket views had medians of 14.8k to
 25.1k tokens (describe of five pods about 14k), which motivated the Boutique-only scope.
+
+## Measurement: view v2 size and evidence coverage (Boutique, train + validation, Tier A, n=293)
+
+Size (`scripts/cloudops_view_tokens.py`, JSON form of the `PromptInput`, view only, no system prompt):
+median about 5.0k tokens per case (category medians: Routing 4.1k, Scheduling 4.9k, Startup 5.0k,
+Admission 5.6k, Runtime 5.6k), p90 about 8k, maximum 14.4k. Cases at or under 4,096 tokens: 7.8%;
+8,192: 89.4%; 16,384: 100%. An earlier representation that repeated column headers on every table
+row was about 6.6k median; removing redundant `details` cut it. Raw-text size of the earlier v1
+draft (1.7k median) is not comparable because it lacked the namespace tables.
+
+Coverage (`scripts/cloudops_view_coverage.py`): a Cloud-OpsBench milestone counts as covered when an
+admissible tool use maps to a component present in the view, and its evidence patterns match.
+Results are in `data/cloudops/view_coverage_draft3.json`.
+
+| Category | Symptom/reason milestones | Last (root-cause configuration) milestone |
+| --- | --- | --- |
+| Startup | M1 100%, M2 100% | M3 9% (needs the deployment manifest) |
+| Runtime | M1 100%, M2 100% | M3 0% (manifest, deployment/replicaset describe) |
+| Scheduling | M1 100%, M2 100% | M3 17%, M4 0% (node describe, cluster configuration, PV/PVC) |
+| Admission | M0 100%, M1 100%, M2 91% | M3 0% (resource-quota output; the cached output is empty) |
+| Service_Routing | M1 100%, M2b 79%, M2c 63%, M3 62%, M4 100% | M2 and M2a 0% (needs `GetAppYAML`) |
+
+All-milestones coverage is near 0 to 12% because the final milestone usually needs a manifest or
+node/cluster detail the view does not carry. Interpretation (not yet demonstrated): for the coarse
+category label the symptom and reason milestones are the relevant ones, and these are covered for
+Startup, Runtime, Scheduling and Admission; Service_Routing is the weak category (service reason
+evidence only partly covered, and its selector/port details depend on manifests). Fine-grained
+root cause will often need manifests and is exploratory only. Whether a model can actually diagnose
+from the view is untested; coverage shows evidence presence, not sufficiency.
+
+Next candidate additions, only if justified on train and validation: `GetAppYAML` (manifests),
+`describe` for services with empty endpoints, and PV/PVC tables. Each costs tokens.
