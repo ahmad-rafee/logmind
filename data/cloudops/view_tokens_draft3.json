@@ -3,7 +3,7 @@
  "rows": [
   {
    "case": "boutique/admission/1",
-   "split": "train",
+   "stratum": "S-val",
    "category": "Admission_Fault",
    "tokens": 4801,
    "parts": {
@@ -12,7 +12,7 @@
   },
   {
    "case": "boutique/admission/10",
-   "split": "train",
+   "stratum": "train",
    "category": "Admission_Fault",
    "tokens": 7771,
    "parts": {
@@ -21,7 +21,7 @@
   },
   {
    "case": "boutique/admission/11",
-   "split": "train",
+   "stratum": "train",
    "category": "Admission_Fault",
    "tokens": 5301,
    "parts": {
@@ -29,107 +29,8 @@
    }
   },
   {
-   "case": "boutique/admission/12",
-   "split": "train",
-   "category": "Admission_Fault",
-   "tokens": 5148,
-   "parts": {
-    "json": 5148
-   }
-  },
-  {
-   "case": "boutique/admission/13",
-   "split": "train",
-   "category": "Admission_Fault",
-   "tokens": 5700,
-   "parts": {
-    "json": 5700
-   }
-  },
-  {
-   "case": "boutique/admission/14",
-   "split": "train",
-   "category": "Admission_Fault",
-   "tokens": 5289,
-   "parts": {
-    "json": 5289
-   }
-  },
-  {
-   "case": "boutique/admission/15",
-   "split": "train",
-   "category": "Admission_Fault",
-   "tokens": 5709,
-   "parts": {
-    "json": 5709
-   }
-  },
-  {
-   "case": "boutique/admission/16",
-   "split": "train",
-   "category": "Admission_Fault",
-   "tokens": 6701,
-   "parts": {
-    "json": 6701
-   }
-  },
-  {
-   "case": "boutique/admission/17",
-   "split": "train",
-   "category": "Admission_Fault",
-   "tokens": 4721,
-   "parts": {
-    "json": 4721
-   }
-  },
-  {
-   "case": "boutique/admission/18",
-   "split": "train",
-   "category": "Admission_Fault",
-   "tokens": 5327,
-   "parts": {
-    "json": 5327
-   }
-  },
-  {
-   "case": "boutique/admission/19",
-   "split": "train",
-   "category": "Admission_Fault",
-   "tokens": 6247,
-   "parts": {
-    "json": 6247
-   }
-  },
-  {
-   "case": "boutique/admission/2",
-   "split": "train",
-   "category": "Admission_Fault",
-   "tokens": 5272,
-   "parts": {
-    "json": 5272
-   }
-  },
-  {
-   "case": "boutique/admission/20",
-   "split": "train",
-   "category": "Admission_Fault",
-   "tokens": 8820,
-   "parts": {
-    "json": 8820
-   }
-  },
-  {
-   "case": "boutique/admission/21",
-   "split": "train",
-   "category": "Admission_Fault",
-   "tokens": 5726,
-   "parts": {
-    "json": 5726
-   }
-  },
-  {
    "case": "boutique/admission/22",
-   "split": "train",
+   "stratum": "train",
    "category": "Admission_Fault",
    "tokens": 5206,
    "parts": {
@@ -138,7 +39,7 @@
   },
   {
    "case": "boutique/admission/23",
-   "split": "train",
+   "stratum": "train",
    "category": "Admission_Fault",
    "tokens": 5821,
    "parts": {
@@ -147,7 +48,7 @@
   },
   {
    "case": "boutique/admission/24",
-   "split": "train",
+   "stratum": "train",
    "category": "Admission_Fault",
    "tokens": 5546,
    "parts": {
@@ -156,7 +57,7 @@
   },
   {
    "case": "boutique/admission/25",
-   "split": "train",
+   "stratum": "train",
    "category": "Admission_Fault",
    "tokens": 5794,
    "parts": {
@@ -165,7 +66,7 @@
   },
   {
    "case": "boutique/admission/26",
-   "split": "train",
+   "stratum": "train",
    "category": "Admission_Fault",
    "tokens": 6993,
    "parts": {
@@ -174,7 +75,7 @@
   },
   {
    "case": "boutique/admission/27",
-   "split": "train",
+   "stratum": "train",
    "category": "Admission_Fault",
    "tokens": 4877,
    "parts": {
@@ -183,7 +84,7 @@
   },
   {
    "case": "boutique/admission/28",
-   "split": "train",
+   "stratum": "train",
    "category": "Admission_Fault",
    "tokens": 5355,
    "parts": {
@@ -192,7 +93,7 @@
   },
   {
    "case": "boutique/admission/29",
-   "split": "train",
+   "stratum": "train",
    "category": "Admission_Fault",
    "tokens": 6256,
    "parts": {
@@ -201,7 +102,7 @@
   },
   {
    "case": "boutique/admission/3",
-   "split": "train",
+   "stratum": "S-val",
    "category": "Admission_Fault",
    "tokens": 5200,
    "parts": {
@@ -210,7 +111,7 @@
   },
   {
    "case": "boutique/admission/30",
-   "split": "train",
+   "stratum": "train",
    "category": "Admission_Fault",
    "tokens": 5500,
    "parts": {
@@ -219,7 +120,7 @@
   },
   {
    "case": "boutique/admission/31",
-   "split": "train",
+   "stratum": "train",
    "category": "Admission_Fault",
    "tokens": 8918,
    "parts": {
@@ -228,7 +129,7 @@
   },
   {
    "case": "boutique/admission/32",
-   "split": "train",
+   "stratum": "train",
    "category": "Admission_Fault",
    "tokens": 5733,
    "parts": {
@@ -237,7 +138,7 @@
   },
   {
    "case": "boutique/admission/33",
-   "split": "val",
+   "stratum": "train",
    "category": "Admission_Fault",
    "tokens": 5237,
    "parts": {
@@ -246,7 +147,7 @@
   },
   {
    "case": "boutique/admission/34",
-   "split": "val",
+   "stratum": "train",
    "category": "Admission_Fault",
    "tokens": 5646,
    "parts": {
@@ -255,7 +156,7 @@
   },
   {
    "case": "boutique/admission/35",
-   "split": "val",
+   "stratum": "train",
    "category": "Admission_Fault",
    "tokens": 5361,
    "parts": {
@@ -264,7 +165,7 @@
   },
   {
    "case": "boutique/admission/36",
-   "split": "val",
+   "stratum": "train",
    "category": "Admission_Fault",
    "tokens": 5662,
    "parts": {
@@ -273,7 +174,7 @@
   },
   {
    "case": "boutique/admission/37",
-   "split": "val",
+   "stratum": "train",
    "category": "Admission_Fault",
    "tokens": 6179,
    "parts": {
@@ -282,7 +183,7 @@
   },
   {
    "case": "boutique/admission/38",
-   "split": "val",
+   "stratum": "train",
    "category": "Admission_Fault",
    "tokens": 4701,
    "parts": {
@@ -291,7 +192,7 @@
   },
   {
    "case": "boutique/admission/39",
-   "split": "val",
+   "stratum": "train",
    "category": "Admission_Fault",
    "tokens": 5284,
    "parts": {
@@ -300,7 +201,7 @@
   },
   {
    "case": "boutique/admission/4",
-   "split": "train",
+   "stratum": "train",
    "category": "Admission_Fault",
    "tokens": 5303,
    "parts": {
@@ -309,7 +210,7 @@
   },
   {
    "case": "boutique/admission/40",
-   "split": "val",
+   "stratum": "train",
    "category": "Admission_Fault",
    "tokens": 6318,
    "parts": {
@@ -318,7 +219,7 @@
   },
   {
    "case": "boutique/admission/41",
-   "split": "val",
+   "stratum": "train",
    "category": "Admission_Fault",
    "tokens": 5445,
    "parts": {
@@ -327,7 +228,7 @@
   },
   {
    "case": "boutique/admission/42",
-   "split": "val",
+   "stratum": "train",
    "category": "Admission_Fault",
    "tokens": 8296,
    "parts": {
@@ -336,7 +237,7 @@
   },
   {
    "case": "boutique/admission/43",
-   "split": "val",
+   "stratum": "train",
    "category": "Admission_Fault",
    "tokens": 5658,
    "parts": {
@@ -344,8 +245,62 @@
    }
   },
   {
+   "case": "boutique/admission/44",
+   "stratum": "train",
+   "category": "Admission_Fault",
+   "tokens": 4823,
+   "parts": {
+    "json": 4823
+   }
+  },
+  {
+   "case": "boutique/admission/45",
+   "stratum": "train",
+   "category": "Admission_Fault",
+   "tokens": 5477,
+   "parts": {
+    "json": 5477
+   }
+  },
+  {
+   "case": "boutique/admission/46",
+   "stratum": "train",
+   "category": "Admission_Fault",
+   "tokens": 4992,
+   "parts": {
+    "json": 4992
+   }
+  },
+  {
+   "case": "boutique/admission/47",
+   "stratum": "train",
+   "category": "Admission_Fault",
+   "tokens": 5232,
+   "parts": {
+    "json": 5232
+   }
+  },
+  {
+   "case": "boutique/admission/48",
+   "stratum": "train",
+   "category": "Admission_Fault",
+   "tokens": 5552,
+   "parts": {
+    "json": 5552
+   }
+  },
+  {
+   "case": "boutique/admission/49",
+   "stratum": "train",
+   "category": "Admission_Fault",
+   "tokens": 4551,
+   "parts": {
+    "json": 4551
+   }
+  },
+  {
    "case": "boutique/admission/5",
-   "split": "train",
+   "stratum": "train",
    "category": "Admission_Fault",
    "tokens": 6224,
    "parts": {
@@ -353,8 +308,53 @@
    }
   },
   {
+   "case": "boutique/admission/50",
+   "stratum": "train",
+   "category": "Admission_Fault",
+   "tokens": 4839,
+   "parts": {
+    "json": 4839
+   }
+  },
+  {
+   "case": "boutique/admission/51",
+   "stratum": "train",
+   "category": "Admission_Fault",
+   "tokens": 5668,
+   "parts": {
+    "json": 5668
+   }
+  },
+  {
+   "case": "boutique/admission/52",
+   "stratum": "train",
+   "category": "Admission_Fault",
+   "tokens": 4946,
+   "parts": {
+    "json": 4946
+   }
+  },
+  {
+   "case": "boutique/admission/53",
+   "stratum": "train",
+   "category": "Admission_Fault",
+   "tokens": 8290,
+   "parts": {
+    "json": 8290
+   }
+  },
+  {
+   "case": "boutique/admission/54",
+   "stratum": "train",
+   "category": "Admission_Fault",
+   "tokens": 5281,
+   "parts": {
+    "json": 5281
+   }
+  },
+  {
    "case": "boutique/admission/55",
-   "split": "train",
+   "stratum": "U-val",
    "category": "Admission_Fault",
    "tokens": 11828,
    "parts": {
@@ -363,7 +363,7 @@
   },
   {
    "case": "boutique/admission/56",
-   "split": "train",
+   "stratum": "U-val",
    "category": "Admission_Fault",
    "tokens": 11296,
    "parts": {
@@ -372,7 +372,7 @@
   },
   {
    "case": "boutique/admission/57",
-   "split": "train",
+   "stratum": "U-val",
    "category": "Admission_Fault",
    "tokens": 11321,
    "parts": {
@@ -381,7 +381,7 @@
   },
   {
    "case": "boutique/admission/58",
-   "split": "train",
+   "stratum": "U-val",
    "category": "Admission_Fault",
    "tokens": 8530,
    "parts": {
@@ -390,7 +390,7 @@
   },
   {
    "case": "boutique/admission/6",
-   "split": "train",
+   "stratum": "train",
    "category": "Admission_Fault",
    "tokens": 4372,
    "parts": {
@@ -398,17 +398,8 @@
    }
   },
   {
-   "case": "boutique/admission/7",
-   "split": "train",
-   "category": "Admission_Fault",
-   "tokens": 4821,
-   "parts": {
-    "json": 4821
-   }
-  },
-  {
    "case": "boutique/admission/8",
-   "split": "train",
+   "stratum": "train",
    "category": "Admission_Fault",
    "tokens": 5844,
    "parts": {
@@ -417,7 +408,7 @@
   },
   {
    "case": "boutique/admission/9",
-   "split": "train",
+   "stratum": "train",
    "category": "Admission_Fault",
    "tokens": 5000,
    "parts": {
@@ -425,17 +416,1160 @@
    }
   },
   {
-   "case": "boutique/runtime/1",
-   "split": "train",
-   "category": "Runtime_Fault",
-   "tokens": 5875,
+   "case": "boutique/codedefect/1",
+   "stratum": "U-val",
+   "category": "Application_Code_Defect",
+   "tokens": 8434,
    "parts": {
-    "json": 5875
+    "json": 8434
+   }
+  },
+  {
+   "case": "boutique/codedefect/10",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 3852,
+   "parts": {
+    "json": 3852
+   }
+  },
+  {
+   "case": "boutique/codedefect/11",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 8427,
+   "parts": {
+    "json": 8427
+   }
+  },
+  {
+   "case": "boutique/codedefect/12",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 3761,
+   "parts": {
+    "json": 3761
+   }
+  },
+  {
+   "case": "boutique/codedefect/13",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 4155,
+   "parts": {
+    "json": 4155
+   }
+  },
+  {
+   "case": "boutique/codedefect/14",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 8270,
+   "parts": {
+    "json": 8270
+   }
+  },
+  {
+   "case": "boutique/codedefect/15",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 3376,
+   "parts": {
+    "json": 3376
+   }
+  },
+  {
+   "case": "boutique/codedefect/16",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 3621,
+   "parts": {
+    "json": 3621
+   }
+  },
+  {
+   "case": "boutique/codedefect/17",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 3538,
+   "parts": {
+    "json": 3538
+   }
+  },
+  {
+   "case": "boutique/codedefect/18",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 3467,
+   "parts": {
+    "json": 3467
+   }
+  },
+  {
+   "case": "boutique/codedefect/19",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 9057,
+   "parts": {
+    "json": 9057
+   }
+  },
+  {
+   "case": "boutique/codedefect/2",
+   "stratum": "U-val",
+   "category": "Application_Code_Defect",
+   "tokens": 8378,
+   "parts": {
+    "json": 8378
+   }
+  },
+  {
+   "case": "boutique/codedefect/24",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 3639,
+   "parts": {
+    "json": 3639
+   }
+  },
+  {
+   "case": "boutique/codedefect/25",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 3860,
+   "parts": {
+    "json": 3860
+   }
+  },
+  {
+   "case": "boutique/codedefect/26",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 3893,
+   "parts": {
+    "json": 3893
+   }
+  },
+  {
+   "case": "boutique/codedefect/27",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 3645,
+   "parts": {
+    "json": 3645
+   }
+  },
+  {
+   "case": "boutique/codedefect/28",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 4338,
+   "parts": {
+    "json": 4338
+   }
+  },
+  {
+   "case": "boutique/codedefect/29",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 3866,
+   "parts": {
+    "json": 3866
+   }
+  },
+  {
+   "case": "boutique/codedefect/3",
+   "stratum": "U-val",
+   "category": "Application_Code_Defect",
+   "tokens": 8380,
+   "parts": {
+    "json": 8380
+   }
+  },
+  {
+   "case": "boutique/codedefect/30",
+   "stratum": "U-val",
+   "category": "Application_Code_Defect",
+   "tokens": 4055,
+   "parts": {
+    "json": 4055
+   }
+  },
+  {
+   "case": "boutique/codedefect/31",
+   "stratum": "U-val",
+   "category": "Application_Code_Defect",
+   "tokens": 3943,
+   "parts": {
+    "json": 3943
+   }
+  },
+  {
+   "case": "boutique/codedefect/32",
+   "stratum": "U-val",
+   "category": "Application_Code_Defect",
+   "tokens": 3618,
+   "parts": {
+    "json": 3618
+   }
+  },
+  {
+   "case": "boutique/codedefect/33",
+   "stratum": "U-val",
+   "category": "Application_Code_Defect",
+   "tokens": 3530,
+   "parts": {
+    "json": 3530
+   }
+  },
+  {
+   "case": "boutique/codedefect/34",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 5431,
+   "parts": {
+    "json": 5431
+   }
+  },
+  {
+   "case": "boutique/codedefect/35",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 5179,
+   "parts": {
+    "json": 5179
+   }
+  },
+  {
+   "case": "boutique/codedefect/36",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 4953,
+   "parts": {
+    "json": 4953
+   }
+  },
+  {
+   "case": "boutique/codedefect/37",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 5626,
+   "parts": {
+    "json": 5626
+   }
+  },
+  {
+   "case": "boutique/codedefect/38",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 3913,
+   "parts": {
+    "json": 3913
+   }
+  },
+  {
+   "case": "boutique/codedefect/39",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 8570,
+   "parts": {
+    "json": 8570
+   }
+  },
+  {
+   "case": "boutique/codedefect/4",
+   "stratum": "U-val",
+   "category": "Application_Code_Defect",
+   "tokens": 8550,
+   "parts": {
+    "json": 8550
+   }
+  },
+  {
+   "case": "boutique/codedefect/40",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 4243,
+   "parts": {
+    "json": 4243
+   }
+  },
+  {
+   "case": "boutique/codedefect/41",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 4107,
+   "parts": {
+    "json": 4107
+   }
+  },
+  {
+   "case": "boutique/codedefect/42",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 3962,
+   "parts": {
+    "json": 3962
+   }
+  },
+  {
+   "case": "boutique/codedefect/43",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 3714,
+   "parts": {
+    "json": 3714
+   }
+  },
+  {
+   "case": "boutique/codedefect/44",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 3478,
+   "parts": {
+    "json": 3478
+   }
+  },
+  {
+   "case": "boutique/codedefect/45",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 5323,
+   "parts": {
+    "json": 5323
+   }
+  },
+  {
+   "case": "boutique/codedefect/46",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 4122,
+   "parts": {
+    "json": 4122
+   }
+  },
+  {
+   "case": "boutique/codedefect/47",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 3972,
+   "parts": {
+    "json": 3972
+   }
+  },
+  {
+   "case": "boutique/codedefect/48",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 9982,
+   "parts": {
+    "json": 9982
+   }
+  },
+  {
+   "case": "boutique/codedefect/49",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 4216,
+   "parts": {
+    "json": 4216
+   }
+  },
+  {
+   "case": "boutique/codedefect/5",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 3429,
+   "parts": {
+    "json": 3429
+   }
+  },
+  {
+   "case": "boutique/codedefect/50",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 3835,
+   "parts": {
+    "json": 3835
+   }
+  },
+  {
+   "case": "boutique/codedefect/55",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 3972,
+   "parts": {
+    "json": 3972
+   }
+  },
+  {
+   "case": "boutique/codedefect/56",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 4046,
+   "parts": {
+    "json": 4046
+   }
+  },
+  {
+   "case": "boutique/codedefect/57",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 3823,
+   "parts": {
+    "json": 3823
+   }
+  },
+  {
+   "case": "boutique/codedefect/58",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 3811,
+   "parts": {
+    "json": 3811
+   }
+  },
+  {
+   "case": "boutique/codedefect/59",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 3822,
+   "parts": {
+    "json": 3822
+   }
+  },
+  {
+   "case": "boutique/codedefect/6",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 3658,
+   "parts": {
+    "json": 3658
+   }
+  },
+  {
+   "case": "boutique/codedefect/60",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 3572,
+   "parts": {
+    "json": 3572
+   }
+  },
+  {
+   "case": "boutique/codedefect/61",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 3577,
+   "parts": {
+    "json": 3577
+   }
+  },
+  {
+   "case": "boutique/codedefect/62",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 3569,
+   "parts": {
+    "json": 3569
+   }
+  },
+  {
+   "case": "boutique/codedefect/63",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 3586,
+   "parts": {
+    "json": 3586
+   }
+  },
+  {
+   "case": "boutique/codedefect/64",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 5077,
+   "parts": {
+    "json": 5077
+   }
+  },
+  {
+   "case": "boutique/codedefect/65",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 4622,
+   "parts": {
+    "json": 4622
+   }
+  },
+  {
+   "case": "boutique/codedefect/66",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 5097,
+   "parts": {
+    "json": 5097
+   }
+  },
+  {
+   "case": "boutique/codedefect/67",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 5504,
+   "parts": {
+    "json": 5504
+   }
+  },
+  {
+   "case": "boutique/codedefect/68",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 4586,
+   "parts": {
+    "json": 4586
+   }
+  },
+  {
+   "case": "boutique/codedefect/69",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 4706,
+   "parts": {
+    "json": 4706
+   }
+  },
+  {
+   "case": "boutique/codedefect/7",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 3627,
+   "parts": {
+    "json": 3627
+   }
+  },
+  {
+   "case": "boutique/codedefect/70",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 8343,
+   "parts": {
+    "json": 8343
+   }
+  },
+  {
+   "case": "boutique/codedefect/71",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 3801,
+   "parts": {
+    "json": 3801
+   }
+  },
+  {
+   "case": "boutique/codedefect/76",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 3788,
+   "parts": {
+    "json": 3788
+   }
+  },
+  {
+   "case": "boutique/codedefect/77",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 4093,
+   "parts": {
+    "json": 4093
+   }
+  },
+  {
+   "case": "boutique/codedefect/78",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 4373,
+   "parts": {
+    "json": 4373
+   }
+  },
+  {
+   "case": "boutique/codedefect/79",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 4120,
+   "parts": {
+    "json": 4120
+   }
+  },
+  {
+   "case": "boutique/codedefect/8",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 3435,
+   "parts": {
+    "json": 3435
+   }
+  },
+  {
+   "case": "boutique/codedefect/80",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 4504,
+   "parts": {
+    "json": 4504
+   }
+  },
+  {
+   "case": "boutique/codedefect/81",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 3405,
+   "parts": {
+    "json": 3405
+   }
+  },
+  {
+   "case": "boutique/codedefect/82",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 3631,
+   "parts": {
+    "json": 3631
+   }
+  },
+  {
+   "case": "boutique/codedefect/83",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 3611,
+   "parts": {
+    "json": 3611
+   }
+  },
+  {
+   "case": "boutique/codedefect/84",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 3638,
+   "parts": {
+    "json": 3638
+   }
+  },
+  {
+   "case": "boutique/codedefect/85",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 4321,
+   "parts": {
+    "json": 4321
+   }
+  },
+  {
+   "case": "boutique/codedefect/86",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 4317,
+   "parts": {
+    "json": 4317
+   }
+  },
+  {
+   "case": "boutique/codedefect/87",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 4543,
+   "parts": {
+    "json": 4543
+   }
+  },
+  {
+   "case": "boutique/codedefect/88",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 4256,
+   "parts": {
+    "json": 4256
+   }
+  },
+  {
+   "case": "boutique/codedefect/89",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 4053,
+   "parts": {
+    "json": 4053
+   }
+  },
+  {
+   "case": "boutique/codedefect/9",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 3409,
+   "parts": {
+    "json": 3409
+   }
+  },
+  {
+   "case": "boutique/codedefect/90",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 8751,
+   "parts": {
+    "json": 8751
+   }
+  },
+  {
+   "case": "boutique/codedefect/95",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 4111,
+   "parts": {
+    "json": 4111
+   }
+  },
+  {
+   "case": "boutique/codedefect/96",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 3834,
+   "parts": {
+    "json": 3834
+   }
+  },
+  {
+   "case": "boutique/codedefect/97",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 4108,
+   "parts": {
+    "json": 4108
+   }
+  },
+  {
+   "case": "boutique/codedefect/98",
+   "stratum": "train",
+   "category": "Application_Code_Defect",
+   "tokens": 3646,
+   "parts": {
+    "json": 3646
+   }
+  },
+  {
+   "case": "boutique/infrastructure/1",
+   "stratum": "train",
+   "category": "Infrastructure_Fault",
+   "tokens": 21155,
+   "parts": {
+    "json": 21155
+   }
+  },
+  {
+   "case": "boutique/infrastructure/10",
+   "stratum": "train",
+   "category": "Infrastructure_Fault",
+   "tokens": 10623,
+   "parts": {
+    "json": 10623
+   }
+  },
+  {
+   "case": "boutique/infrastructure/11",
+   "stratum": "U-val",
+   "category": "Infrastructure_Fault",
+   "tokens": 7811,
+   "parts": {
+    "json": 7811
+   }
+  },
+  {
+   "case": "boutique/infrastructure/12",
+   "stratum": "U-val",
+   "category": "Infrastructure_Fault",
+   "tokens": 9502,
+   "parts": {
+    "json": 9502
+   }
+  },
+  {
+   "case": "boutique/infrastructure/13",
+   "stratum": "U-val",
+   "category": "Infrastructure_Fault",
+   "tokens": 8093,
+   "parts": {
+    "json": 8093
+   }
+  },
+  {
+   "case": "boutique/infrastructure/14",
+   "stratum": "U-val",
+   "category": "Infrastructure_Fault",
+   "tokens": 7786,
+   "parts": {
+    "json": 7786
+   }
+  },
+  {
+   "case": "boutique/infrastructure/15",
+   "stratum": "U-val",
+   "category": "Infrastructure_Fault",
+   "tokens": 7811,
+   "parts": {
+    "json": 7811
+   }
+  },
+  {
+   "case": "boutique/infrastructure/16",
+   "stratum": "U-val",
+   "category": "Infrastructure_Fault",
+   "tokens": 9679,
+   "parts": {
+    "json": 9679
+   }
+  },
+  {
+   "case": "boutique/infrastructure/17",
+   "stratum": "U-val",
+   "category": "Infrastructure_Fault",
+   "tokens": 8099,
+   "parts": {
+    "json": 8099
+   }
+  },
+  {
+   "case": "boutique/infrastructure/18",
+   "stratum": "U-val",
+   "category": "Infrastructure_Fault",
+   "tokens": 7868,
+   "parts": {
+    "json": 7868
+   }
+  },
+  {
+   "case": "boutique/infrastructure/2",
+   "stratum": "train",
+   "category": "Infrastructure_Fault",
+   "tokens": 22265,
+   "parts": {
+    "json": 22265
+   }
+  },
+  {
+   "case": "boutique/infrastructure/3",
+   "stratum": "train",
+   "category": "Infrastructure_Fault",
+   "tokens": 19614,
+   "parts": {
+    "json": 19614
+   }
+  },
+  {
+   "case": "boutique/infrastructure/30",
+   "stratum": "train",
+   "category": "Infrastructure_Fault",
+   "tokens": 6498,
+   "parts": {
+    "json": 6498
+   }
+  },
+  {
+   "case": "boutique/infrastructure/31",
+   "stratum": "train",
+   "category": "Infrastructure_Fault",
+   "tokens": 5809,
+   "parts": {
+    "json": 5809
+   }
+  },
+  {
+   "case": "boutique/infrastructure/32",
+   "stratum": "train",
+   "category": "Infrastructure_Fault",
+   "tokens": 6281,
+   "parts": {
+    "json": 6281
+   }
+  },
+  {
+   "case": "boutique/infrastructure/33",
+   "stratum": "train",
+   "category": "Infrastructure_Fault",
+   "tokens": 6928,
+   "parts": {
+    "json": 6928
+   }
+  },
+  {
+   "case": "boutique/infrastructure/34",
+   "stratum": "train",
+   "category": "Infrastructure_Fault",
+   "tokens": 6198,
+   "parts": {
+    "json": 6198
+   }
+  },
+  {
+   "case": "boutique/infrastructure/35",
+   "stratum": "train",
+   "category": "Infrastructure_Fault",
+   "tokens": 6156,
+   "parts": {
+    "json": 6156
+   }
+  },
+  {
+   "case": "boutique/infrastructure/36",
+   "stratum": "train",
+   "category": "Infrastructure_Fault",
+   "tokens": 6065,
+   "parts": {
+    "json": 6065
+   }
+  },
+  {
+   "case": "boutique/infrastructure/37",
+   "stratum": "train",
+   "category": "Infrastructure_Fault",
+   "tokens": 5812,
+   "parts": {
+    "json": 5812
+   }
+  },
+  {
+   "case": "boutique/infrastructure/38",
+   "stratum": "train",
+   "category": "Infrastructure_Fault",
+   "tokens": 6045,
+   "parts": {
+    "json": 6045
+   }
+  },
+  {
+   "case": "boutique/infrastructure/39",
+   "stratum": "train",
+   "category": "Infrastructure_Fault",
+   "tokens": 9694,
+   "parts": {
+    "json": 9694
+   }
+  },
+  {
+   "case": "boutique/infrastructure/4",
+   "stratum": "train",
+   "category": "Infrastructure_Fault",
+   "tokens": 20775,
+   "parts": {
+    "json": 20775
+   }
+  },
+  {
+   "case": "boutique/infrastructure/40",
+   "stratum": "train",
+   "category": "Infrastructure_Fault",
+   "tokens": 9685,
+   "parts": {
+    "json": 9685
+   }
+  },
+  {
+   "case": "boutique/infrastructure/5",
+   "stratum": "train",
+   "category": "Infrastructure_Fault",
+   "tokens": 19634,
+   "parts": {
+    "json": 19634
+   }
+  },
+  {
+   "case": "boutique/infrastructure/6",
+   "stratum": "train",
+   "category": "Infrastructure_Fault",
+   "tokens": 20799,
+   "parts": {
+    "json": 20799
+   }
+  },
+  {
+   "case": "boutique/infrastructure/7",
+   "stratum": "train",
+   "category": "Infrastructure_Fault",
+   "tokens": 21957,
+   "parts": {
+    "json": 21957
+   }
+  },
+  {
+   "case": "boutique/infrastructure/8",
+   "stratum": "train",
+   "category": "Infrastructure_Fault",
+   "tokens": 20824,
+   "parts": {
+    "json": 20824
+   }
+  },
+  {
+   "case": "boutique/infrastructure/9",
+   "stratum": "train",
+   "category": "Infrastructure_Fault",
+   "tokens": 12455,
+   "parts": {
+    "json": 12455
+   }
+  },
+  {
+   "case": "boutique/performance/12",
+   "stratum": "train",
+   "category": "Performance_Fault",
+   "tokens": 7987,
+   "parts": {
+    "json": 7987
+   }
+  },
+  {
+   "case": "boutique/performance/13",
+   "stratum": "train",
+   "category": "Performance_Fault",
+   "tokens": 10195,
+   "parts": {
+    "json": 10195
+   }
+  },
+  {
+   "case": "boutique/performance/14",
+   "stratum": "train",
+   "category": "Performance_Fault",
+   "tokens": 6800,
+   "parts": {
+    "json": 6800
+   }
+  },
+  {
+   "case": "boutique/performance/16",
+   "stratum": "train",
+   "category": "Performance_Fault",
+   "tokens": 6860,
+   "parts": {
+    "json": 6860
+   }
+  },
+  {
+   "case": "boutique/performance/17",
+   "stratum": "train",
+   "category": "Performance_Fault",
+   "tokens": 10130,
+   "parts": {
+    "json": 10130
+   }
+  },
+  {
+   "case": "boutique/performance/18",
+   "stratum": "train",
+   "category": "Performance_Fault",
+   "tokens": 7134,
+   "parts": {
+    "json": 7134
+   }
+  },
+  {
+   "case": "boutique/performance/19",
+   "stratum": "S-val",
+   "category": "Performance_Fault",
+   "tokens": 8495,
+   "parts": {
+    "json": 8495
+   }
+  },
+  {
+   "case": "boutique/performance/20",
+   "stratum": "train",
+   "category": "Performance_Fault",
+   "tokens": 7354,
+   "parts": {
+    "json": 7354
+   }
+  },
+  {
+   "case": "boutique/performance/21",
+   "stratum": "train",
+   "category": "Performance_Fault",
+   "tokens": 7437,
+   "parts": {
+    "json": 7437
+   }
+  },
+  {
+   "case": "boutique/performance/22",
+   "stratum": "train",
+   "category": "Performance_Fault",
+   "tokens": 9449,
+   "parts": {
+    "json": 9449
+   }
+  },
+  {
+   "case": "boutique/performance/23",
+   "stratum": "train",
+   "category": "Performance_Fault",
+   "tokens": 8998,
+   "parts": {
+    "json": 8998
+   }
+  },
+  {
+   "case": "boutique/performance/24",
+   "stratum": "train",
+   "category": "Performance_Fault",
+   "tokens": 9250,
+   "parts": {
+    "json": 9250
+   }
+  },
+  {
+   "case": "boutique/performance/25",
+   "stratum": "train",
+   "category": "Performance_Fault",
+   "tokens": 8784,
+   "parts": {
+    "json": 8784
+   }
+  },
+  {
+   "case": "boutique/performance/26",
+   "stratum": "U-val",
+   "category": "Performance_Fault",
+   "tokens": 7753,
+   "parts": {
+    "json": 7753
+   }
+  },
+  {
+   "case": "boutique/performance/27",
+   "stratum": "U-val",
+   "category": "Performance_Fault",
+   "tokens": 8032,
+   "parts": {
+    "json": 8032
+   }
+  },
+  {
+   "case": "boutique/performance/28",
+   "stratum": "U-val",
+   "category": "Performance_Fault",
+   "tokens": 8192,
+   "parts": {
+    "json": 8192
+   }
+  },
+  {
+   "case": "boutique/performance/29",
+   "stratum": "U-val",
+   "category": "Performance_Fault",
+   "tokens": 8025,
+   "parts": {
+    "json": 8025
    }
   },
   {
    "case": "boutique/runtime/10",
-   "split": "val",
+   "stratum": "train",
    "category": "Runtime_Fault",
    "tokens": 5397,
    "parts": {
@@ -444,7 +1578,7 @@
   },
   {
    "case": "boutique/runtime/11",
-   "split": "val",
+   "stratum": "train",
    "category": "Runtime_Fault",
    "tokens": 5777,
    "parts": {
@@ -453,7 +1587,7 @@
   },
   {
    "case": "boutique/runtime/12",
-   "split": "val",
+   "stratum": "train",
    "category": "Runtime_Fault",
    "tokens": 6308,
    "parts": {
@@ -462,7 +1596,7 @@
   },
   {
    "case": "boutique/runtime/13",
-   "split": "val",
+   "stratum": "train",
    "category": "Runtime_Fault",
    "tokens": 5525,
    "parts": {
@@ -471,7 +1605,7 @@
   },
   {
    "case": "boutique/runtime/14",
-   "split": "val",
+   "stratum": "train",
    "category": "Runtime_Fault",
    "tokens": 5087,
    "parts": {
@@ -480,7 +1614,7 @@
   },
   {
    "case": "boutique/runtime/15",
-   "split": "val",
+   "stratum": "train",
    "category": "Runtime_Fault",
    "tokens": 5544,
    "parts": {
@@ -489,7 +1623,7 @@
   },
   {
    "case": "boutique/runtime/16",
-   "split": "val",
+   "stratum": "S-val",
    "category": "Runtime_Fault",
    "tokens": 5340,
    "parts": {
@@ -498,7 +1632,7 @@
   },
   {
    "case": "boutique/runtime/17",
-   "split": "train",
+   "stratum": "U-val",
    "category": "Runtime_Fault",
    "tokens": 9116,
    "parts": {
@@ -507,7 +1641,7 @@
   },
   {
    "case": "boutique/runtime/18",
-   "split": "train",
+   "stratum": "U-val",
    "category": "Runtime_Fault",
    "tokens": 9138,
    "parts": {
@@ -516,7 +1650,7 @@
   },
   {
    "case": "boutique/runtime/19",
-   "split": "train",
+   "stratum": "U-val",
    "category": "Runtime_Fault",
    "tokens": 14412,
    "parts": {
@@ -524,17 +1658,8 @@
    }
   },
   {
-   "case": "boutique/runtime/2",
-   "split": "train",
-   "category": "Runtime_Fault",
-   "tokens": 5456,
-   "parts": {
-    "json": 5456
-   }
-  },
-  {
    "case": "boutique/runtime/20",
-   "split": "train",
+   "stratum": "U-val",
    "category": "Runtime_Fault",
    "tokens": 9064,
    "parts": {
@@ -543,7 +1668,7 @@
   },
   {
    "case": "boutique/runtime/21",
-   "split": "train",
+   "stratum": "U-val",
    "category": "Runtime_Fault",
    "tokens": 9158,
    "parts": {
@@ -551,17 +1676,80 @@
    }
   },
   {
-   "case": "boutique/runtime/3",
-   "split": "train",
+   "case": "boutique/runtime/22",
+   "stratum": "train",
    "category": "Runtime_Fault",
-   "tokens": 5850,
+   "tokens": 7808,
    "parts": {
-    "json": 5850
+    "json": 7808
+   }
+  },
+  {
+   "case": "boutique/runtime/23",
+   "stratum": "train",
+   "category": "Runtime_Fault",
+   "tokens": 4549,
+   "parts": {
+    "json": 4549
+   }
+  },
+  {
+   "case": "boutique/runtime/24",
+   "stratum": "train",
+   "category": "Runtime_Fault",
+   "tokens": 4703,
+   "parts": {
+    "json": 4703
+   }
+  },
+  {
+   "case": "boutique/runtime/25",
+   "stratum": "S-val",
+   "category": "Runtime_Fault",
+   "tokens": 4600,
+   "parts": {
+    "json": 4600
+   }
+  },
+  {
+   "case": "boutique/runtime/26",
+   "stratum": "train",
+   "category": "Runtime_Fault",
+   "tokens": 4907,
+   "parts": {
+    "json": 4907
+   }
+  },
+  {
+   "case": "boutique/runtime/28",
+   "stratum": "train",
+   "category": "Runtime_Fault",
+   "tokens": 4616,
+   "parts": {
+    "json": 4616
+   }
+  },
+  {
+   "case": "boutique/runtime/29",
+   "stratum": "train",
+   "category": "Runtime_Fault",
+   "tokens": 4543,
+   "parts": {
+    "json": 4543
+   }
+  },
+  {
+   "case": "boutique/runtime/30",
+   "stratum": "train",
+   "category": "Runtime_Fault",
+   "tokens": 4642,
+   "parts": {
+    "json": 4642
    }
   },
   {
    "case": "boutique/runtime/31",
-   "split": "train",
+   "stratum": "train",
    "category": "Runtime_Fault",
    "tokens": 5360,
    "parts": {
@@ -570,7 +1758,7 @@
   },
   {
    "case": "boutique/runtime/32",
-   "split": "train",
+   "stratum": "train",
    "category": "Runtime_Fault",
    "tokens": 5273,
    "parts": {
@@ -579,7 +1767,7 @@
   },
   {
    "case": "boutique/runtime/33",
-   "split": "train",
+   "stratum": "train",
    "category": "Runtime_Fault",
    "tokens": 5687,
    "parts": {
@@ -587,17 +1775,8 @@
    }
   },
   {
-   "case": "boutique/runtime/34",
-   "split": "train",
-   "category": "Runtime_Fault",
-   "tokens": 6957,
-   "parts": {
-    "json": 6957
-   }
-  },
-  {
    "case": "boutique/runtime/35",
-   "split": "train",
+   "stratum": "S-val",
    "category": "Runtime_Fault",
    "tokens": 5585,
    "parts": {
@@ -606,7 +1785,7 @@
   },
   {
    "case": "boutique/runtime/36",
-   "split": "train",
+   "stratum": "train",
    "category": "Runtime_Fault",
    "tokens": 6159,
    "parts": {
@@ -615,7 +1794,7 @@
   },
   {
    "case": "boutique/runtime/37",
-   "split": "train",
+   "stratum": "train",
    "category": "Runtime_Fault",
    "tokens": 5548,
    "parts": {
@@ -624,7 +1803,7 @@
   },
   {
    "case": "boutique/runtime/38",
-   "split": "train",
+   "stratum": "train",
    "category": "Runtime_Fault",
    "tokens": 5612,
    "parts": {
@@ -633,7 +1812,7 @@
   },
   {
    "case": "boutique/runtime/39",
-   "split": "train",
+   "stratum": "train",
    "category": "Runtime_Fault",
    "tokens": 5119,
    "parts": {
@@ -641,17 +1820,8 @@
    }
   },
   {
-   "case": "boutique/runtime/4",
-   "split": "train",
-   "category": "Runtime_Fault",
-   "tokens": 5404,
-   "parts": {
-    "json": 5404
-   }
-  },
-  {
    "case": "boutique/runtime/40",
-   "split": "train",
+   "stratum": "train",
    "category": "Runtime_Fault",
    "tokens": 5406,
    "parts": {
@@ -660,7 +1830,7 @@
   },
   {
    "case": "boutique/runtime/41",
-   "split": "train",
+   "stratum": "train",
    "category": "Runtime_Fault",
    "tokens": 5554,
    "parts": {
@@ -669,7 +1839,7 @@
   },
   {
    "case": "boutique/runtime/42",
-   "split": "train",
+   "stratum": "train",
    "category": "Runtime_Fault",
    "tokens": 6035,
    "parts": {
@@ -678,7 +1848,7 @@
   },
   {
    "case": "boutique/runtime/43",
-   "split": "train",
+   "stratum": "train",
    "category": "Runtime_Fault",
    "tokens": 6103,
    "parts": {
@@ -687,7 +1857,7 @@
   },
   {
    "case": "boutique/runtime/44",
-   "split": "train",
+   "stratum": "train",
    "category": "Runtime_Fault",
    "tokens": 5327,
    "parts": {
@@ -696,7 +1866,7 @@
   },
   {
    "case": "boutique/runtime/45",
-   "split": "train",
+   "stratum": "train",
    "category": "Runtime_Fault",
    "tokens": 5367,
    "parts": {
@@ -704,53 +1874,8 @@
    }
   },
   {
-   "case": "boutique/runtime/5",
-   "split": "train",
-   "category": "Runtime_Fault",
-   "tokens": 5622,
-   "parts": {
-    "json": 5622
-   }
-  },
-  {
-   "case": "boutique/runtime/6",
-   "split": "train",
-   "category": "Runtime_Fault",
-   "tokens": 8349,
-   "parts": {
-    "json": 8349
-   }
-  },
-  {
-   "case": "boutique/runtime/7",
-   "split": "train",
-   "category": "Runtime_Fault",
-   "tokens": 5527,
-   "parts": {
-    "json": 5527
-   }
-  },
-  {
-   "case": "boutique/runtime/8",
-   "split": "train",
-   "category": "Runtime_Fault",
-   "tokens": 5793,
-   "parts": {
-    "json": 5793
-   }
-  },
-  {
-   "case": "boutique/runtime/9",
-   "split": "val",
-   "category": "Runtime_Fault",
-   "tokens": 5306,
-   "parts": {
-    "json": 5306
-   }
-  },
-  {
    "case": "boutique/scheduling/1",
-   "split": "val",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 4912,
    "parts": {
@@ -759,7 +1884,7 @@
   },
   {
    "case": "boutique/scheduling/10",
-   "split": "val",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 4646,
    "parts": {
@@ -768,7 +1893,7 @@
   },
   {
    "case": "boutique/scheduling/100",
-   "split": "train",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 5008,
    "parts": {
@@ -777,7 +1902,7 @@
   },
   {
    "case": "boutique/scheduling/101",
-   "split": "train",
+   "stratum": "S-val",
    "category": "Scheduling_Fault",
    "tokens": 4794,
    "parts": {
@@ -785,17 +1910,8 @@
    }
   },
   {
-   "case": "boutique/scheduling/102",
-   "split": "train",
-   "category": "Scheduling_Fault",
-   "tokens": 7041,
-   "parts": {
-    "json": 7041
-   }
-  },
-  {
    "case": "boutique/scheduling/103",
-   "split": "train",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 6211,
    "parts": {
@@ -804,7 +1920,7 @@
   },
   {
    "case": "boutique/scheduling/104",
-   "split": "train",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 4994,
    "parts": {
@@ -813,7 +1929,7 @@
   },
   {
    "case": "boutique/scheduling/105",
-   "split": "train",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 4688,
    "parts": {
@@ -822,7 +1938,7 @@
   },
   {
    "case": "boutique/scheduling/106",
-   "split": "train",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 4629,
    "parts": {
@@ -831,7 +1947,7 @@
   },
   {
    "case": "boutique/scheduling/107",
-   "split": "train",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 4149,
    "parts": {
@@ -840,7 +1956,7 @@
   },
   {
    "case": "boutique/scheduling/108",
-   "split": "train",
+   "stratum": "S-val",
    "category": "Scheduling_Fault",
    "tokens": 4793,
    "parts": {
@@ -849,7 +1965,7 @@
   },
   {
    "case": "boutique/scheduling/109",
-   "split": "train",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 4789,
    "parts": {
@@ -858,7 +1974,7 @@
   },
   {
    "case": "boutique/scheduling/11",
-   "split": "val",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 4983,
    "parts": {
@@ -866,17 +1982,8 @@
    }
   },
   {
-   "case": "boutique/scheduling/110",
-   "split": "train",
-   "category": "Scheduling_Fault",
-   "tokens": 7253,
-   "parts": {
-    "json": 7253
-   }
-  },
-  {
    "case": "boutique/scheduling/111",
-   "split": "train",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 6456,
    "parts": {
@@ -884,8 +1991,80 @@
    }
   },
   {
+   "case": "boutique/scheduling/112",
+   "stratum": "U-val",
+   "category": "Scheduling_Fault",
+   "tokens": 6107,
+   "parts": {
+    "json": 6107
+   }
+  },
+  {
+   "case": "boutique/scheduling/113",
+   "stratum": "U-val",
+   "category": "Scheduling_Fault",
+   "tokens": 5782,
+   "parts": {
+    "json": 5782
+   }
+  },
+  {
+   "case": "boutique/scheduling/114",
+   "stratum": "U-val",
+   "category": "Scheduling_Fault",
+   "tokens": 5878,
+   "parts": {
+    "json": 5878
+   }
+  },
+  {
+   "case": "boutique/scheduling/115",
+   "stratum": "U-val",
+   "category": "Scheduling_Fault",
+   "tokens": 6073,
+   "parts": {
+    "json": 6073
+   }
+  },
+  {
+   "case": "boutique/scheduling/116",
+   "stratum": "U-val",
+   "category": "Scheduling_Fault",
+   "tokens": 5759,
+   "parts": {
+    "json": 5759
+   }
+  },
+  {
+   "case": "boutique/scheduling/117",
+   "stratum": "U-val",
+   "category": "Scheduling_Fault",
+   "tokens": 5963,
+   "parts": {
+    "json": 5963
+   }
+  },
+  {
+   "case": "boutique/scheduling/118",
+   "stratum": "U-val",
+   "category": "Scheduling_Fault",
+   "tokens": 6463,
+   "parts": {
+    "json": 6463
+   }
+  },
+  {
+   "case": "boutique/scheduling/119",
+   "stratum": "U-val",
+   "category": "Scheduling_Fault",
+   "tokens": 7351,
+   "parts": {
+    "json": 7351
+   }
+  },
+  {
    "case": "boutique/scheduling/12",
-   "split": "val",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 5982,
    "parts": {
@@ -893,8 +2072,80 @@
    }
   },
   {
+   "case": "boutique/scheduling/120",
+   "stratum": "U-val",
+   "category": "Scheduling_Fault",
+   "tokens": 5383,
+   "parts": {
+    "json": 5383
+   }
+  },
+  {
+   "case": "boutique/scheduling/121",
+   "stratum": "U-val",
+   "category": "Scheduling_Fault",
+   "tokens": 5277,
+   "parts": {
+    "json": 5277
+   }
+  },
+  {
+   "case": "boutique/scheduling/122",
+   "stratum": "U-val",
+   "category": "Scheduling_Fault",
+   "tokens": 4810,
+   "parts": {
+    "json": 4810
+   }
+  },
+  {
+   "case": "boutique/scheduling/123",
+   "stratum": "U-val",
+   "category": "Scheduling_Fault",
+   "tokens": 4971,
+   "parts": {
+    "json": 4971
+   }
+  },
+  {
+   "case": "boutique/scheduling/124",
+   "stratum": "U-val",
+   "category": "Scheduling_Fault",
+   "tokens": 4506,
+   "parts": {
+    "json": 4506
+   }
+  },
+  {
+   "case": "boutique/scheduling/125",
+   "stratum": "U-val",
+   "category": "Scheduling_Fault",
+   "tokens": 4330,
+   "parts": {
+    "json": 4330
+   }
+  },
+  {
+   "case": "boutique/scheduling/126",
+   "stratum": "U-val",
+   "category": "Scheduling_Fault",
+   "tokens": 4766,
+   "parts": {
+    "json": 4766
+   }
+  },
+  {
+   "case": "boutique/scheduling/127",
+   "stratum": "U-val",
+   "category": "Scheduling_Fault",
+   "tokens": 7052,
+   "parts": {
+    "json": 7052
+   }
+  },
+  {
    "case": "boutique/scheduling/128",
-   "split": "train",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 11652,
    "parts": {
@@ -903,7 +2154,7 @@
   },
   {
    "case": "boutique/scheduling/129",
-   "split": "train",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 4315,
    "parts": {
@@ -912,7 +2163,7 @@
   },
   {
    "case": "boutique/scheduling/13",
-   "split": "val",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 4173,
    "parts": {
@@ -921,7 +2172,7 @@
   },
   {
    "case": "boutique/scheduling/130",
-   "split": "train",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 4309,
    "parts": {
@@ -930,7 +2181,7 @@
   },
   {
    "case": "boutique/scheduling/131",
-   "split": "train",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 11469,
    "parts": {
@@ -939,7 +2190,7 @@
   },
   {
    "case": "boutique/scheduling/132",
-   "split": "train",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 11643,
    "parts": {
@@ -948,7 +2199,7 @@
   },
   {
    "case": "boutique/scheduling/133",
-   "split": "train",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 4317,
    "parts": {
@@ -957,7 +2208,7 @@
   },
   {
    "case": "boutique/scheduling/134",
-   "split": "train",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 11682,
    "parts": {
@@ -966,7 +2217,7 @@
   },
   {
    "case": "boutique/scheduling/135",
-   "split": "train",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 10966,
    "parts": {
@@ -975,7 +2226,7 @@
   },
   {
    "case": "boutique/scheduling/136",
-   "split": "train",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 4326,
    "parts": {
@@ -984,7 +2235,7 @@
   },
   {
    "case": "boutique/scheduling/137",
-   "split": "train",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 11217,
    "parts": {
@@ -993,7 +2244,7 @@
   },
   {
    "case": "boutique/scheduling/138",
-   "split": "train",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 11385,
    "parts": {
@@ -1002,7 +2253,7 @@
   },
   {
    "case": "boutique/scheduling/139",
-   "split": "train",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 11679,
    "parts": {
@@ -1011,7 +2262,7 @@
   },
   {
    "case": "boutique/scheduling/14",
-   "split": "val",
+   "stratum": "S-val",
    "category": "Scheduling_Fault",
    "tokens": 5013,
    "parts": {
@@ -1020,7 +2271,7 @@
   },
   {
    "case": "boutique/scheduling/140",
-   "split": "train",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 4313,
    "parts": {
@@ -1029,7 +2280,7 @@
   },
   {
    "case": "boutique/scheduling/141",
-   "split": "val",
+   "stratum": "U-val",
    "category": "Scheduling_Fault",
    "tokens": 4997,
    "parts": {
@@ -1038,7 +2289,7 @@
   },
   {
    "case": "boutique/scheduling/142",
-   "split": "val",
+   "stratum": "U-val",
    "category": "Scheduling_Fault",
    "tokens": 5103,
    "parts": {
@@ -1047,7 +2298,7 @@
   },
   {
    "case": "boutique/scheduling/143",
-   "split": "val",
+   "stratum": "U-val",
    "category": "Scheduling_Fault",
    "tokens": 4983,
    "parts": {
@@ -1056,7 +2307,7 @@
   },
   {
    "case": "boutique/scheduling/144",
-   "split": "val",
+   "stratum": "U-val",
    "category": "Scheduling_Fault",
    "tokens": 4521,
    "parts": {
@@ -1065,7 +2316,7 @@
   },
   {
    "case": "boutique/scheduling/145",
-   "split": "val",
+   "stratum": "U-val",
    "category": "Scheduling_Fault",
    "tokens": 4582,
    "parts": {
@@ -1074,7 +2325,7 @@
   },
   {
    "case": "boutique/scheduling/146",
-   "split": "val",
+   "stratum": "U-val",
    "category": "Scheduling_Fault",
    "tokens": 4769,
    "parts": {
@@ -1083,7 +2334,7 @@
   },
   {
    "case": "boutique/scheduling/147",
-   "split": "val",
+   "stratum": "U-val",
    "category": "Scheduling_Fault",
    "tokens": 7246,
    "parts": {
@@ -1092,7 +2343,7 @@
   },
   {
    "case": "boutique/scheduling/148",
-   "split": "val",
+   "stratum": "U-val",
    "category": "Scheduling_Fault",
    "tokens": 6448,
    "parts": {
@@ -1101,7 +2352,7 @@
   },
   {
    "case": "boutique/scheduling/149",
-   "split": "val",
+   "stratum": "U-val",
    "category": "Scheduling_Fault",
    "tokens": 4584,
    "parts": {
@@ -1110,7 +2361,7 @@
   },
   {
    "case": "boutique/scheduling/15",
-   "split": "val",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 4788,
    "parts": {
@@ -1119,7 +2370,7 @@
   },
   {
    "case": "boutique/scheduling/150",
-   "split": "val",
+   "stratum": "U-val",
    "category": "Scheduling_Fault",
    "tokens": 4671,
    "parts": {
@@ -1128,7 +2379,7 @@
   },
   {
    "case": "boutique/scheduling/151",
-   "split": "val",
+   "stratum": "U-val",
    "category": "Scheduling_Fault",
    "tokens": 6486,
    "parts": {
@@ -1137,7 +2388,7 @@
   },
   {
    "case": "boutique/scheduling/152",
-   "split": "val",
+   "stratum": "U-val",
    "category": "Scheduling_Fault",
    "tokens": 4829,
    "parts": {
@@ -1146,7 +2397,7 @@
   },
   {
    "case": "boutique/scheduling/153",
-   "split": "val",
+   "stratum": "U-val",
    "category": "Scheduling_Fault",
    "tokens": 4776,
    "parts": {
@@ -1155,7 +2406,7 @@
   },
   {
    "case": "boutique/scheduling/154",
-   "split": "val",
+   "stratum": "U-val",
    "category": "Scheduling_Fault",
    "tokens": 5268,
    "parts": {
@@ -1164,7 +2415,7 @@
   },
   {
    "case": "boutique/scheduling/155",
-   "split": "val",
+   "stratum": "U-val",
    "category": "Scheduling_Fault",
    "tokens": 6893,
    "parts": {
@@ -1173,7 +2424,7 @@
   },
   {
    "case": "boutique/scheduling/156",
-   "split": "val",
+   "stratum": "U-val",
    "category": "Scheduling_Fault",
    "tokens": 4576,
    "parts": {
@@ -1182,7 +2433,7 @@
   },
   {
    "case": "boutique/scheduling/157",
-   "split": "val",
+   "stratum": "U-val",
    "category": "Scheduling_Fault",
    "tokens": 5021,
    "parts": {
@@ -1191,7 +2442,7 @@
   },
   {
    "case": "boutique/scheduling/158",
-   "split": "val",
+   "stratum": "U-val",
    "category": "Scheduling_Fault",
    "tokens": 4918,
    "parts": {
@@ -1200,7 +2451,7 @@
   },
   {
    "case": "boutique/scheduling/159",
-   "split": "val",
+   "stratum": "U-val",
    "category": "Scheduling_Fault",
    "tokens": 4802,
    "parts": {
@@ -1209,7 +2460,7 @@
   },
   {
    "case": "boutique/scheduling/16",
-   "split": "val",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 7271,
    "parts": {
@@ -1218,7 +2469,7 @@
   },
   {
    "case": "boutique/scheduling/160",
-   "split": "val",
+   "stratum": "U-val",
    "category": "Scheduling_Fault",
    "tokens": 6426,
    "parts": {
@@ -1227,7 +2478,7 @@
   },
   {
    "case": "boutique/scheduling/161",
-   "split": "val",
+   "stratum": "U-val",
    "category": "Scheduling_Fault",
    "tokens": 4172,
    "parts": {
@@ -1236,7 +2487,7 @@
   },
   {
    "case": "boutique/scheduling/162",
-   "split": "val",
+   "stratum": "U-val",
    "category": "Scheduling_Fault",
    "tokens": 4576,
    "parts": {
@@ -1245,7 +2496,7 @@
   },
   {
    "case": "boutique/scheduling/163",
-   "split": "val",
+   "stratum": "U-val",
    "category": "Scheduling_Fault",
    "tokens": 6476,
    "parts": {
@@ -1254,7 +2505,7 @@
   },
   {
    "case": "boutique/scheduling/164",
-   "split": "val",
+   "stratum": "U-val",
    "category": "Scheduling_Fault",
    "tokens": 7247,
    "parts": {
@@ -1263,7 +2514,7 @@
   },
   {
    "case": "boutique/scheduling/17",
-   "split": "train",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 7532,
    "parts": {
@@ -1272,7 +2523,7 @@
   },
   {
    "case": "boutique/scheduling/18",
-   "split": "train",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 4400,
    "parts": {
@@ -1281,7 +2532,7 @@
   },
   {
    "case": "boutique/scheduling/19",
-   "split": "train",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 4316,
    "parts": {
@@ -1290,7 +2541,7 @@
   },
   {
    "case": "boutique/scheduling/2",
-   "split": "val",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 7966,
    "parts": {
@@ -1298,17 +2549,8 @@
    }
   },
   {
-   "case": "boutique/scheduling/20",
-   "split": "train",
-   "category": "Scheduling_Fault",
-   "tokens": 4143,
-   "parts": {
-    "json": 4143
-   }
-  },
-  {
    "case": "boutique/scheduling/21",
-   "split": "train",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 4322,
    "parts": {
@@ -1316,17 +2558,8 @@
    }
   },
   {
-   "case": "boutique/scheduling/22",
-   "split": "train",
-   "category": "Scheduling_Fault",
-   "tokens": 4330,
-   "parts": {
-    "json": 4330
-   }
-  },
-  {
    "case": "boutique/scheduling/23",
-   "split": "train",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 4321,
    "parts": {
@@ -1335,7 +2568,7 @@
   },
   {
    "case": "boutique/scheduling/24",
-   "split": "train",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 4327,
    "parts": {
@@ -1344,7 +2577,7 @@
   },
   {
    "case": "boutique/scheduling/25",
-   "split": "train",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 4323,
    "parts": {
@@ -1353,7 +2586,7 @@
   },
   {
    "case": "boutique/scheduling/26",
-   "split": "train",
+   "stratum": "S-val",
    "category": "Scheduling_Fault",
    "tokens": 7307,
    "parts": {
@@ -1362,7 +2595,7 @@
   },
   {
    "case": "boutique/scheduling/27",
-   "split": "train",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 7366,
    "parts": {
@@ -1371,7 +2604,7 @@
   },
   {
    "case": "boutique/scheduling/28",
-   "split": "train",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 4576,
    "parts": {
@@ -1380,7 +2613,7 @@
   },
   {
    "case": "boutique/scheduling/29",
-   "split": "train",
+   "stratum": "S-val",
    "category": "Scheduling_Fault",
    "tokens": 4485,
    "parts": {
@@ -1389,7 +2622,7 @@
   },
   {
    "case": "boutique/scheduling/3",
-   "split": "val",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 5711,
    "parts": {
@@ -1398,7 +2631,7 @@
   },
   {
    "case": "boutique/scheduling/30",
-   "split": "train",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 4476,
    "parts": {
@@ -1406,17 +2639,8 @@
    }
   },
   {
-   "case": "boutique/scheduling/31",
-   "split": "train",
-   "category": "Scheduling_Fault",
-   "tokens": 4308,
-   "parts": {
-    "json": 4308
-   }
-  },
-  {
    "case": "boutique/scheduling/32",
-   "split": "train",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 4488,
    "parts": {
@@ -1425,7 +2649,7 @@
   },
   {
    "case": "boutique/scheduling/33",
-   "split": "train",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 4505,
    "parts": {
@@ -1434,7 +2658,7 @@
   },
   {
    "case": "boutique/scheduling/34",
-   "split": "train",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 4508,
    "parts": {
@@ -1443,7 +2667,7 @@
   },
   {
    "case": "boutique/scheduling/4",
-   "split": "val",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 7831,
    "parts": {
@@ -1452,7 +2676,7 @@
   },
   {
    "case": "boutique/scheduling/5",
-   "split": "val",
+   "stratum": "S-val",
    "category": "Scheduling_Fault",
    "tokens": 7183,
    "parts": {
@@ -1461,7 +2685,7 @@
   },
   {
    "case": "boutique/scheduling/53",
-   "split": "train",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 11657,
    "parts": {
@@ -1470,7 +2694,7 @@
   },
   {
    "case": "boutique/scheduling/54",
-   "split": "train",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 11147,
    "parts": {
@@ -1479,7 +2703,7 @@
   },
   {
    "case": "boutique/scheduling/55",
-   "split": "train",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 11313,
    "parts": {
@@ -1487,44 +2711,8 @@
    }
   },
   {
-   "case": "boutique/scheduling/56",
-   "split": "train",
-   "category": "Scheduling_Fault",
-   "tokens": 5188,
-   "parts": {
-    "json": 5188
-   }
-  },
-  {
-   "case": "boutique/scheduling/57",
-   "split": "train",
-   "category": "Scheduling_Fault",
-   "tokens": 4695,
-   "parts": {
-    "json": 4695
-   }
-  },
-  {
-   "case": "boutique/scheduling/58",
-   "split": "train",
-   "category": "Scheduling_Fault",
-   "tokens": 4566,
-   "parts": {
-    "json": 4566
-   }
-  },
-  {
-   "case": "boutique/scheduling/59",
-   "split": "train",
-   "category": "Scheduling_Fault",
-   "tokens": 5964,
-   "parts": {
-    "json": 5964
-   }
-  },
-  {
    "case": "boutique/scheduling/6",
-   "split": "val",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 6599,
    "parts": {
@@ -1532,98 +2720,8 @@
    }
   },
   {
-   "case": "boutique/scheduling/60",
-   "split": "train",
-   "category": "Scheduling_Fault",
-   "tokens": 4151,
-   "parts": {
-    "json": 4151
-   }
-  },
-  {
-   "case": "boutique/scheduling/61",
-   "split": "train",
-   "category": "Scheduling_Fault",
-   "tokens": 4773,
-   "parts": {
-    "json": 4773
-   }
-  },
-  {
-   "case": "boutique/scheduling/62",
-   "split": "train",
-   "category": "Scheduling_Fault",
-   "tokens": 5020,
-   "parts": {
-    "json": 5020
-   }
-  },
-  {
-   "case": "boutique/scheduling/63",
-   "split": "train",
-   "category": "Scheduling_Fault",
-   "tokens": 7248,
-   "parts": {
-    "json": 7248
-   }
-  },
-  {
-   "case": "boutique/scheduling/64",
-   "split": "train",
-   "category": "Scheduling_Fault",
-   "tokens": 4897,
-   "parts": {
-    "json": 4897
-   }
-  },
-  {
-   "case": "boutique/scheduling/65",
-   "split": "train",
-   "category": "Scheduling_Fault",
-   "tokens": 4789,
-   "parts": {
-    "json": 4789
-   }
-  },
-  {
-   "case": "boutique/scheduling/66",
-   "split": "train",
-   "category": "Scheduling_Fault",
-   "tokens": 4529,
-   "parts": {
-    "json": 4529
-   }
-  },
-  {
-   "case": "boutique/scheduling/67",
-   "split": "train",
-   "category": "Scheduling_Fault",
-   "tokens": 4153,
-   "parts": {
-    "json": 4153
-   }
-  },
-  {
-   "case": "boutique/scheduling/68",
-   "split": "train",
-   "category": "Scheduling_Fault",
-   "tokens": 4790,
-   "parts": {
-    "json": 4790
-   }
-  },
-  {
-   "case": "boutique/scheduling/69",
-   "split": "train",
-   "category": "Scheduling_Fault",
-   "tokens": 5046,
-   "parts": {
-    "json": 5046
-   }
-  },
-  {
    "case": "boutique/scheduling/7",
-   "split": "val",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 7212,
    "parts": {
@@ -1631,107 +2729,8 @@
    }
   },
   {
-   "case": "boutique/scheduling/70",
-   "split": "train",
-   "category": "Scheduling_Fault",
-   "tokens": 7265,
-   "parts": {
-    "json": 7265
-   }
-  },
-  {
-   "case": "boutique/scheduling/71",
-   "split": "train",
-   "category": "Scheduling_Fault",
-   "tokens": 6452,
-   "parts": {
-    "json": 6452
-   }
-  },
-  {
-   "case": "boutique/scheduling/72",
-   "split": "train",
-   "category": "Scheduling_Fault",
-   "tokens": 4986,
-   "parts": {
-    "json": 4986
-   }
-  },
-  {
-   "case": "boutique/scheduling/73",
-   "split": "train",
-   "category": "Scheduling_Fault",
-   "tokens": 4912,
-   "parts": {
-    "json": 4912
-   }
-  },
-  {
-   "case": "boutique/scheduling/74",
-   "split": "train",
-   "category": "Scheduling_Fault",
-   "tokens": 4554,
-   "parts": {
-    "json": 4554
-   }
-  },
-  {
-   "case": "boutique/scheduling/75",
-   "split": "train",
-   "category": "Scheduling_Fault",
-   "tokens": 4511,
-   "parts": {
-    "json": 4511
-   }
-  },
-  {
-   "case": "boutique/scheduling/76",
-   "split": "train",
-   "category": "Scheduling_Fault",
-   "tokens": 4556,
-   "parts": {
-    "json": 4556
-   }
-  },
-  {
-   "case": "boutique/scheduling/77",
-   "split": "train",
-   "category": "Scheduling_Fault",
-   "tokens": 4783,
-   "parts": {
-    "json": 4783
-   }
-  },
-  {
-   "case": "boutique/scheduling/78",
-   "split": "train",
-   "category": "Scheduling_Fault",
-   "tokens": 7407,
-   "parts": {
-    "json": 7407
-   }
-  },
-  {
-   "case": "boutique/scheduling/79",
-   "split": "train",
-   "category": "Scheduling_Fault",
-   "tokens": 6390,
-   "parts": {
-    "json": 6390
-   }
-  },
-  {
-   "case": "boutique/scheduling/8",
-   "split": "val",
-   "category": "Scheduling_Fault",
-   "tokens": 6779,
-   "parts": {
-    "json": 6779
-   }
-  },
-  {
    "case": "boutique/scheduling/80",
-   "split": "train",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 5024,
    "parts": {
@@ -1740,7 +2739,7 @@
   },
   {
    "case": "boutique/scheduling/81",
-   "split": "train",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 4934,
    "parts": {
@@ -1749,7 +2748,7 @@
   },
   {
    "case": "boutique/scheduling/82",
-   "split": "train",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 4643,
    "parts": {
@@ -1758,7 +2757,7 @@
   },
   {
    "case": "boutique/scheduling/83",
-   "split": "train",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 4326,
    "parts": {
@@ -1767,7 +2766,7 @@
   },
   {
    "case": "boutique/scheduling/84",
-   "split": "train",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 4819,
    "parts": {
@@ -1776,7 +2775,7 @@
   },
   {
    "case": "boutique/scheduling/85",
-   "split": "train",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 5031,
    "parts": {
@@ -1784,17 +2783,8 @@
    }
   },
   {
-   "case": "boutique/scheduling/86",
-   "split": "train",
-   "category": "Scheduling_Fault",
-   "tokens": 7235,
-   "parts": {
-    "json": 7235
-   }
-  },
-  {
    "case": "boutique/scheduling/87",
-   "split": "train",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 4787,
    "parts": {
@@ -1803,7 +2793,7 @@
   },
   {
    "case": "boutique/scheduling/88",
-   "split": "train",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 5192,
    "parts": {
@@ -1812,7 +2802,7 @@
   },
   {
    "case": "boutique/scheduling/89",
-   "split": "train",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 4911,
    "parts": {
@@ -1821,7 +2811,7 @@
   },
   {
    "case": "boutique/scheduling/9",
-   "split": "val",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 4716,
    "parts": {
@@ -1830,7 +2820,7 @@
   },
   {
    "case": "boutique/scheduling/90",
-   "split": "train",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 4792,
    "parts": {
@@ -1839,7 +2829,7 @@
   },
   {
    "case": "boutique/scheduling/91",
-   "split": "train",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 4993,
    "parts": {
@@ -1848,7 +2838,7 @@
   },
   {
    "case": "boutique/scheduling/92",
-   "split": "train",
+   "stratum": "S-val",
    "category": "Scheduling_Fault",
    "tokens": 4761,
    "parts": {
@@ -1857,7 +2847,7 @@
   },
   {
    "case": "boutique/scheduling/93",
-   "split": "train",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 5206,
    "parts": {
@@ -1865,17 +2855,8 @@
    }
   },
   {
-   "case": "boutique/scheduling/94",
-   "split": "train",
-   "category": "Scheduling_Fault",
-   "tokens": 7204,
-   "parts": {
-    "json": 7204
-   }
-  },
-  {
    "case": "boutique/scheduling/95",
-   "split": "train",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 6194,
    "parts": {
@@ -1884,7 +2865,7 @@
   },
   {
    "case": "boutique/scheduling/96",
-   "split": "train",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 4693,
    "parts": {
@@ -1893,7 +2874,7 @@
   },
   {
    "case": "boutique/scheduling/97",
-   "split": "train",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 4647,
    "parts": {
@@ -1902,7 +2883,7 @@
   },
   {
    "case": "boutique/scheduling/98",
-   "split": "train",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 4559,
    "parts": {
@@ -1911,7 +2892,7 @@
   },
   {
    "case": "boutique/scheduling/99",
-   "split": "train",
+   "stratum": "train",
    "category": "Scheduling_Fault",
    "tokens": 5354,
    "parts": {
@@ -1919,26 +2900,8 @@
    }
   },
   {
-   "case": "boutique/service/1",
-   "split": "val",
-   "category": "Service_Routing_Fault",
-   "tokens": 6812,
-   "parts": {
-    "json": 6812
-   }
-  },
-  {
-   "case": "boutique/service/10",
-   "split": "train",
-   "category": "Service_Routing_Fault",
-   "tokens": 3676,
-   "parts": {
-    "json": 3676
-   }
-  },
-  {
    "case": "boutique/service/11",
-   "split": "train",
+   "stratum": "train",
    "category": "Service_Routing_Fault",
    "tokens": 3890,
    "parts": {
@@ -1947,7 +2910,7 @@
   },
   {
    "case": "boutique/service/12",
-   "split": "train",
+   "stratum": "train",
    "category": "Service_Routing_Fault",
    "tokens": 3940,
    "parts": {
@@ -1956,7 +2919,7 @@
   },
   {
    "case": "boutique/service/13",
-   "split": "train",
+   "stratum": "train",
    "category": "Service_Routing_Fault",
    "tokens": 4066,
    "parts": {
@@ -1965,7 +2928,7 @@
   },
   {
    "case": "boutique/service/14",
-   "split": "train",
+   "stratum": "train",
    "category": "Service_Routing_Fault",
    "tokens": 6328,
    "parts": {
@@ -1974,7 +2937,7 @@
   },
   {
    "case": "boutique/service/15",
-   "split": "train",
+   "stratum": "S-val",
    "category": "Service_Routing_Fault",
    "tokens": 4113,
    "parts": {
@@ -1983,7 +2946,7 @@
   },
   {
    "case": "boutique/service/16",
-   "split": "train",
+   "stratum": "train",
    "category": "Service_Routing_Fault",
    "tokens": 4103,
    "parts": {
@@ -1991,17 +2954,8 @@
    }
   },
   {
-   "case": "boutique/service/17",
-   "split": "train",
-   "category": "Service_Routing_Fault",
-   "tokens": 3647,
-   "parts": {
-    "json": 3647
-   }
-  },
-  {
    "case": "boutique/service/18",
-   "split": "train",
+   "stratum": "train",
    "category": "Service_Routing_Fault",
    "tokens": 3887,
    "parts": {
@@ -2010,7 +2964,7 @@
   },
   {
    "case": "boutique/service/19",
-   "split": "train",
+   "stratum": "train",
    "category": "Service_Routing_Fault",
    "tokens": 3927,
    "parts": {
@@ -2018,17 +2972,8 @@
    }
   },
   {
-   "case": "boutique/service/2",
-   "split": "val",
-   "category": "Service_Routing_Fault",
-   "tokens": 3863,
-   "parts": {
-    "json": 3863
-   }
-  },
-  {
    "case": "boutique/service/20",
-   "split": "train",
+   "stratum": "train",
    "category": "Service_Routing_Fault",
    "tokens": 3896,
    "parts": {
@@ -2037,7 +2982,7 @@
   },
   {
    "case": "boutique/service/21",
-   "split": "train",
+   "stratum": "train",
    "category": "Service_Routing_Fault",
    "tokens": 4122,
    "parts": {
@@ -2046,7 +2991,7 @@
   },
   {
    "case": "boutique/service/22",
-   "split": "train",
+   "stratum": "train",
    "category": "Service_Routing_Fault",
    "tokens": 6350,
    "parts": {
@@ -2054,17 +2999,80 @@
    }
   },
   {
-   "case": "boutique/service/3",
-   "split": "val",
+   "case": "boutique/service/23",
+   "stratum": "U-val",
    "category": "Service_Routing_Fault",
-   "tokens": 3891,
+   "tokens": 4317,
    "parts": {
-    "json": 3891
+    "json": 4317
+   }
+  },
+  {
+   "case": "boutique/service/24",
+   "stratum": "U-val",
+   "category": "Service_Routing_Fault",
+   "tokens": 3896,
+   "parts": {
+    "json": 3896
+   }
+  },
+  {
+   "case": "boutique/service/25",
+   "stratum": "U-val",
+   "category": "Service_Routing_Fault",
+   "tokens": 3692,
+   "parts": {
+    "json": 3692
+   }
+  },
+  {
+   "case": "boutique/service/26",
+   "stratum": "U-val",
+   "category": "Service_Routing_Fault",
+   "tokens": 3902,
+   "parts": {
+    "json": 3902
+   }
+  },
+  {
+   "case": "boutique/service/27",
+   "stratum": "U-val",
+   "category": "Service_Routing_Fault",
+   "tokens": 4138,
+   "parts": {
+    "json": 4138
+   }
+  },
+  {
+   "case": "boutique/service/28",
+   "stratum": "U-val",
+   "category": "Service_Routing_Fault",
+   "tokens": 3886,
+   "parts": {
+    "json": 3886
+   }
+  },
+  {
+   "case": "boutique/service/29",
+   "stratum": "U-val",
+   "category": "Service_Routing_Fault",
+   "tokens": 4508,
+   "parts": {
+    "json": 4508
+   }
+  },
+  {
+   "case": "boutique/service/30",
+   "stratum": "U-val",
+   "category": "Service_Routing_Fault",
+   "tokens": 6315,
+   "parts": {
+    "json": 6315
    }
   },
   {
    "case": "boutique/service/31",
-   "split": "train",
+   "stratum": "train",
    "category": "Service_Routing_Fault",
    "tokens": 4122,
    "parts": {
@@ -2072,17 +3080,8 @@
    }
   },
   {
-   "case": "boutique/service/32",
-   "split": "train",
-   "category": "Service_Routing_Fault",
-   "tokens": 4102,
-   "parts": {
-    "json": 4102
-   }
-  },
-  {
    "case": "boutique/service/33",
-   "split": "train",
+   "stratum": "train",
    "category": "Service_Routing_Fault",
    "tokens": 3661,
    "parts": {
@@ -2091,7 +3090,7 @@
   },
   {
    "case": "boutique/service/34",
-   "split": "train",
+   "stratum": "train",
    "category": "Service_Routing_Fault",
    "tokens": 4102,
    "parts": {
@@ -2099,17 +3098,8 @@
    }
   },
   {
-   "case": "boutique/service/35",
-   "split": "train",
-   "category": "Service_Routing_Fault",
-   "tokens": 3436,
-   "parts": {
-    "json": 3436
-   }
-  },
-  {
    "case": "boutique/service/36",
-   "split": "train",
+   "stratum": "train",
    "category": "Service_Routing_Fault",
    "tokens": 3890,
    "parts": {
@@ -2118,7 +3108,7 @@
   },
   {
    "case": "boutique/service/37",
-   "split": "train",
+   "stratum": "train",
    "category": "Service_Routing_Fault",
    "tokens": 5965,
    "parts": {
@@ -2127,7 +3117,7 @@
   },
   {
    "case": "boutique/service/38",
-   "split": "train",
+   "stratum": "S-val",
    "category": "Service_Routing_Fault",
    "tokens": 5788,
    "parts": {
@@ -2136,7 +3126,7 @@
   },
   {
    "case": "boutique/service/39",
-   "split": "train",
+   "stratum": "train",
    "category": "Service_Routing_Fault",
    "tokens": 3768,
    "parts": {
@@ -2144,26 +3134,8 @@
    }
   },
   {
-   "case": "boutique/service/4",
-   "split": "val",
-   "category": "Service_Routing_Fault",
-   "tokens": 4559,
-   "parts": {
-    "json": 4559
-   }
-  },
-  {
-   "case": "boutique/service/40",
-   "split": "train",
-   "category": "Service_Routing_Fault",
-   "tokens": 4120,
-   "parts": {
-    "json": 4120
-   }
-  },
-  {
    "case": "boutique/service/41",
-   "split": "train",
+   "stratum": "train",
    "category": "Service_Routing_Fault",
    "tokens": 3663,
    "parts": {
@@ -2172,7 +3144,7 @@
   },
   {
    "case": "boutique/service/42",
-   "split": "train",
+   "stratum": "train",
    "category": "Service_Routing_Fault",
    "tokens": 4091,
    "parts": {
@@ -2181,7 +3153,7 @@
   },
   {
    "case": "boutique/service/43",
-   "split": "train",
+   "stratum": "S-val",
    "category": "Service_Routing_Fault",
    "tokens": 3916,
    "parts": {
@@ -2190,7 +3162,7 @@
   },
   {
    "case": "boutique/service/44",
-   "split": "train",
+   "stratum": "train",
    "category": "Service_Routing_Fault",
    "tokens": 4056,
    "parts": {
@@ -2199,7 +3171,7 @@
   },
   {
    "case": "boutique/service/45",
-   "split": "train",
+   "stratum": "train",
    "category": "Service_Routing_Fault",
    "tokens": 4109,
    "parts": {
@@ -2208,7 +3180,7 @@
   },
   {
    "case": "boutique/service/46",
-   "split": "train",
+   "stratum": "train",
    "category": "Service_Routing_Fault",
    "tokens": 6535,
    "parts": {
@@ -2217,7 +3189,7 @@
   },
   {
    "case": "boutique/service/47",
-   "split": "train",
+   "stratum": "S-val",
    "category": "Service_Routing_Fault",
    "tokens": 5780,
    "parts": {
@@ -2225,17 +3197,8 @@
    }
   },
   {
-   "case": "boutique/service/48",
-   "split": "train",
-   "category": "Service_Routing_Fault",
-   "tokens": 4099,
-   "parts": {
-    "json": 4099
-   }
-  },
-  {
    "case": "boutique/service/49",
-   "split": "train",
+   "stratum": "train",
    "category": "Service_Routing_Fault",
    "tokens": 3655,
    "parts": {
@@ -2243,17 +3206,8 @@
    }
   },
   {
-   "case": "boutique/service/5",
-   "split": "val",
-   "category": "Service_Routing_Fault",
-   "tokens": 6583,
-   "parts": {
-    "json": 6583
-   }
-  },
-  {
    "case": "boutique/service/50",
-   "split": "train",
+   "stratum": "train",
    "category": "Service_Routing_Fault",
    "tokens": 3887,
    "parts": {
@@ -2262,7 +3216,7 @@
   },
   {
    "case": "boutique/service/51",
-   "split": "train",
+   "stratum": "S-val",
    "category": "Service_Routing_Fault",
    "tokens": 3930,
    "parts": {
@@ -2271,7 +3225,7 @@
   },
   {
    "case": "boutique/service/52",
-   "split": "train",
+   "stratum": "train",
    "category": "Service_Routing_Fault",
    "tokens": 4320,
    "parts": {
@@ -2280,7 +3234,7 @@
   },
   {
    "case": "boutique/service/53",
-   "split": "train",
+   "stratum": "train",
    "category": "Service_Routing_Fault",
    "tokens": 6358,
    "parts": {
@@ -2289,7 +3243,7 @@
   },
   {
    "case": "boutique/service/54",
-   "split": "train",
+   "stratum": "S-val",
    "category": "Service_Routing_Fault",
    "tokens": 5557,
    "parts": {
@@ -2297,35 +3251,8 @@
    }
   },
   {
-   "case": "boutique/service/6",
-   "split": "val",
-   "category": "Service_Routing_Fault",
-   "tokens": 3675,
-   "parts": {
-    "json": 3675
-   }
-  },
-  {
-   "case": "boutique/service/7",
-   "split": "val",
-   "category": "Service_Routing_Fault",
-   "tokens": 3909,
-   "parts": {
-    "json": 3909
-   }
-  },
-  {
-   "case": "boutique/service/8",
-   "split": "val",
-   "category": "Service_Routing_Fault",
-   "tokens": 4868,
-   "parts": {
-    "json": 4868
-   }
-  },
-  {
    "case": "boutique/service/9",
-   "split": "train",
+   "stratum": "S-val",
    "category": "Service_Routing_Fault",
    "tokens": 4148,
    "parts": {
@@ -2334,7 +3261,7 @@
   },
   {
    "case": "boutique/startup/1",
-   "split": "val",
+   "stratum": "train",
    "category": "Startup_Fault",
    "tokens": 8235,
    "parts": {
@@ -2343,7 +3270,7 @@
   },
   {
    "case": "boutique/startup/10",
-   "split": "val",
+   "stratum": "train",
    "category": "Startup_Fault",
    "tokens": 4814,
    "parts": {
@@ -2352,7 +3279,7 @@
   },
   {
    "case": "boutique/startup/11",
-   "split": "val",
+   "stratum": "train",
    "category": "Startup_Fault",
    "tokens": 4995,
    "parts": {
@@ -2361,7 +3288,7 @@
   },
   {
    "case": "boutique/startup/12",
-   "split": "val",
+   "stratum": "S-val",
    "category": "Startup_Fault",
    "tokens": 4959,
    "parts": {
@@ -2369,17 +3296,8 @@
    }
   },
   {
-   "case": "boutique/startup/13",
-   "split": "val",
-   "category": "Startup_Fault",
-   "tokens": 5018,
-   "parts": {
-    "json": 5018
-   }
-  },
-  {
    "case": "boutique/startup/2",
-   "split": "val",
+   "stratum": "train",
    "category": "Startup_Fault",
    "tokens": 8289,
    "parts": {
@@ -2387,17 +3305,8 @@
    }
   },
   {
-   "case": "boutique/startup/3",
-   "split": "val",
-   "category": "Startup_Fault",
-   "tokens": 5074,
-   "parts": {
-    "json": 5074
-   }
-  },
-  {
    "case": "boutique/startup/4",
-   "split": "val",
+   "stratum": "train",
    "category": "Startup_Fault",
    "tokens": 4802,
    "parts": {
@@ -2406,7 +3315,7 @@
   },
   {
    "case": "boutique/startup/42",
-   "split": "train",
+   "stratum": "train",
    "category": "Startup_Fault",
    "tokens": 8245,
    "parts": {
@@ -2415,7 +3324,7 @@
   },
   {
    "case": "boutique/startup/43",
-   "split": "train",
+   "stratum": "train",
    "category": "Startup_Fault",
    "tokens": 5052,
    "parts": {
@@ -2424,7 +3333,7 @@
   },
   {
    "case": "boutique/startup/44",
-   "split": "train",
+   "stratum": "train",
    "category": "Startup_Fault",
    "tokens": 4976,
    "parts": {
@@ -2433,7 +3342,7 @@
   },
   {
    "case": "boutique/startup/45",
-   "split": "train",
+   "stratum": "train",
    "category": "Startup_Fault",
    "tokens": 4963,
    "parts": {
@@ -2441,17 +3350,8 @@
    }
   },
   {
-   "case": "boutique/startup/46",
-   "split": "train",
-   "category": "Startup_Fault",
-   "tokens": 4779,
-   "parts": {
-    "json": 4779
-   }
-  },
-  {
    "case": "boutique/startup/47",
-   "split": "train",
+   "stratum": "train",
    "category": "Startup_Fault",
    "tokens": 4962,
    "parts": {
@@ -2460,7 +3360,7 @@
   },
   {
    "case": "boutique/startup/48",
-   "split": "train",
+   "stratum": "train",
    "category": "Startup_Fault",
    "tokens": 5005,
    "parts": {
@@ -2469,7 +3369,7 @@
   },
   {
    "case": "boutique/startup/49",
-   "split": "train",
+   "stratum": "train",
    "category": "Startup_Fault",
    "tokens": 4883,
    "parts": {
@@ -2478,7 +3378,7 @@
   },
   {
    "case": "boutique/startup/5",
-   "split": "val",
+   "stratum": "S-val",
    "category": "Startup_Fault",
    "tokens": 5014,
    "parts": {
@@ -2487,7 +3387,7 @@
   },
   {
    "case": "boutique/startup/50",
-   "split": "train",
+   "stratum": "S-val",
    "category": "Startup_Fault",
    "tokens": 5008,
    "parts": {
@@ -2496,7 +3396,7 @@
   },
   {
    "case": "boutique/startup/51",
-   "split": "train",
+   "stratum": "train",
    "category": "Startup_Fault",
    "tokens": 8277,
    "parts": {
@@ -2505,7 +3405,7 @@
   },
   {
    "case": "boutique/startup/52",
-   "split": "train",
+   "stratum": "train",
    "category": "Startup_Fault",
    "tokens": 4936,
    "parts": {
@@ -2514,7 +3414,7 @@
   },
   {
    "case": "boutique/startup/53",
-   "split": "train",
+   "stratum": "train",
    "category": "Startup_Fault",
    "tokens": 5082,
    "parts": {
@@ -2523,7 +3423,7 @@
   },
   {
    "case": "boutique/startup/54",
-   "split": "train",
+   "stratum": "train",
    "category": "Startup_Fault",
    "tokens": 5061,
    "parts": {
@@ -2531,17 +3431,8 @@
    }
   },
   {
-   "case": "boutique/startup/55",
-   "split": "train",
-   "category": "Startup_Fault",
-   "tokens": 4834,
-   "parts": {
-    "json": 4834
-   }
-  },
-  {
    "case": "boutique/startup/56",
-   "split": "train",
+   "stratum": "train",
    "category": "Startup_Fault",
    "tokens": 5001,
    "parts": {
@@ -2550,7 +3441,7 @@
   },
   {
    "case": "boutique/startup/57",
-   "split": "train",
+   "stratum": "train",
    "category": "Startup_Fault",
    "tokens": 4998,
    "parts": {
@@ -2559,7 +3450,7 @@
   },
   {
    "case": "boutique/startup/58",
-   "split": "train",
+   "stratum": "train",
    "category": "Startup_Fault",
    "tokens": 5031,
    "parts": {
@@ -2568,7 +3459,7 @@
   },
   {
    "case": "boutique/startup/59",
-   "split": "train",
+   "stratum": "train",
    "category": "Startup_Fault",
    "tokens": 4953,
    "parts": {
@@ -2577,7 +3468,7 @@
   },
   {
    "case": "boutique/startup/6",
-   "split": "val",
+   "stratum": "train",
    "category": "Startup_Fault",
    "tokens": 4861,
    "parts": {
@@ -2586,7 +3477,7 @@
   },
   {
    "case": "boutique/startup/60",
-   "split": "train",
+   "stratum": "train",
    "category": "Startup_Fault",
    "tokens": 12394,
    "parts": {
@@ -2595,7 +3486,7 @@
   },
   {
    "case": "boutique/startup/61",
-   "split": "train",
+   "stratum": "train",
    "category": "Startup_Fault",
    "tokens": 12988,
    "parts": {
@@ -2604,7 +3495,7 @@
   },
   {
    "case": "boutique/startup/62",
-   "split": "train",
+   "stratum": "train",
    "category": "Startup_Fault",
    "tokens": 13080,
    "parts": {
@@ -2612,17 +3503,8 @@
    }
   },
   {
-   "case": "boutique/startup/7",
-   "split": "val",
-   "category": "Startup_Fault",
-   "tokens": 5064,
-   "parts": {
-    "json": 5064
-   }
-  },
-  {
    "case": "boutique/startup/8",
-   "split": "val",
+   "stratum": "train",
    "category": "Startup_Fault",
    "tokens": 5000,
    "parts": {
@@ -2631,7 +3513,7 @@
   },
   {
    "case": "boutique/startup/9",
-   "split": "val",
+   "stratum": "S-val",
    "category": "Startup_Fault",
    "tokens": 4959,
    "parts": {

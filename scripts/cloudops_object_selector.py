@@ -10,6 +10,8 @@ import json
 import re
 from pathlib import Path
 
+from logmind.cloudops_split import Assignment
+
 ERRORISH = re.compile(r"error|exception|fail|refused|timeout|unavailable|denied", re.I)
 POD_RS = re.compile(r"^(.*)-[a-z0-9]{8,10}-[a-z0-9]{5}$")
 POD_STS = re.compile(r"^(.*)-\d+$")
@@ -64,20 +66,19 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", type=Path, required=True)
     parser.add_argument("--assignment", type=Path, default=Path("data/cloudops/split_assignment.json"))
-    parser.add_argument("--split", choices=["train", "val", "test"], required=True)
+    parser.add_argument("--split", choices=["train", "val"], required=True, help="dev strata only; val = U-val + S-val")
     parser.add_argument("--show-misses", type=int, default=0)
     args = parser.parse_args()
-    loaded = json.loads(args.assignment.read_bytes())
-    assignment, systems = loaded["assignment"], loaded["systems"]
-    info = {t: i for c in assignment.values() for t, i in c.items()}
+    assignment = Assignment.load(args.assignment)
+    systems = assignment.systems
+    wanted = {"train": {"train"}, "val": {"U-val", "S-val"}}[args.split]
     hits = collections.defaultdict(lambda: [0, 0, 0])  # n, @1, @3
     misses = []
     for meta in sorted((args.repo / "benchmark").glob("*/*/*/metadata.json")):
         if meta.relative_to(args.repo / "benchmark").parts[0] not in systems:
             continue
         res = json.loads(meta.read_bytes())["result"]
-        i = info[res["root_cause"]]
-        if i["split"] != args.split or i["tier"] != "A":
+        if assignment.stratum(res["root_cause"], res["fault_object"]) not in wanted or assignment.tier(res["root_cause"]) != "A":
             continue
         gold_kind, _, gold_name = res["fault_object"].partition("/")
         gold = "namespace" if gold_kind == "namespace" else gold_name

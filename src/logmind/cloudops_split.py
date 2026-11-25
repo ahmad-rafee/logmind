@@ -1,0 +1,37 @@
+"""Stratum lookup for the Cloud-OpsBench split assignment (revision r2).
+
+Strata: train; U-val/U-test (unseen root-cause types); S-val/S-test (seen types, unseen targets).
+Development tooling may only read DEV_STRATA; test strata are reserved for the locked final run.
+"""
+
+import json
+from pathlib import Path
+
+DEV_STRATA = ("train", "U-val", "S-val")
+TEST_STRATA = ("U-test", "S-test")
+
+
+class Assignment:
+    def __init__(self, data: dict):
+        self.systems = data["systems"]
+        self.revision = data["revision"]
+        self.types = {t: i for c in data["assignment"].values() for t, i in c.items()}
+        self.seen = data["seen_targets"]
+
+    @classmethod
+    def load(cls, path: Path) -> "Assignment":
+        return cls(json.loads(Path(path).read_bytes()))
+
+    def stratum(self, root_cause: str, fault_object: str) -> str:
+        split = self.types[root_cause]["split"]
+        if split != "train":
+            return "U-" + split
+        held = self.seen.get(root_cause, {})
+        if fault_object in held.get("val", []):
+            return "S-val"
+        if fault_object in held.get("test", []):
+            return "S-test"
+        return "train"
+
+    def tier(self, root_cause: str) -> str:
+        return self.types[root_cause]["tier"]

@@ -10,6 +10,7 @@ import json
 import statistics
 from pathlib import Path
 
+from logmind.cloudops_split import DEV_STRATA, Assignment
 from logmind.cloudops_view import build_view
 
 BUDGETS = (4096, 8192, 16384, 32768)
@@ -25,23 +26,22 @@ def main():
     parser.add_argument("--repo", type=Path, required=True)
     parser.add_argument("--assignment", type=Path, default=Path("data/cloudops/split_assignment.json"))
     parser.add_argument("--revision", required=True, help="pinned tokenizer snapshot revision")
-    parser.add_argument("--splits", nargs="+", default=["train", "val"], choices=["train", "val"])
+    parser.add_argument("--strata", nargs="+", default=list(DEV_STRATA), choices=list(DEV_STRATA))
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     from transformers import AutoTokenizer
 
     tok = AutoTokenizer.from_pretrained("Qwen/Qwen3-1.7B", revision=args.revision, local_files_only=True)
-    loaded = json.loads(args.assignment.read_bytes())
-    systems = loaded["systems"]
-    info = {t: i for c in loaded["assignment"].values() for t, i in c.items()}
+    assignment = Assignment.load(args.assignment)
+    systems = assignment.systems
     totals, comp = collections.defaultdict(list), collections.defaultdict(lambda: collections.defaultdict(list))
     rows = []
     for meta in sorted((args.repo / "benchmark").glob("*/*/*/metadata.json")):
         if meta.relative_to(args.repo / "benchmark").parts[0] not in systems:
             continue
         res = json.loads(meta.read_bytes())["result"]
-        i = info[res["root_cause"]]
-        if i["tier"] != "A" or i["split"] not in args.splits:
+        stratum = assignment.stratum(res["root_cause"], res["fault_object"])
+        if stratum not in args.strata:
             continue
         view = build_view(meta.parent, str(meta.parent.relative_to(args.repo / "benchmark")))
         counts = {"json": len(tok.encode(json.dumps(view.model_dump(), ensure_ascii=False)))}
@@ -53,7 +53,7 @@ def main():
         if max(counts.values()) > 20000:
             print("  LARGE", meta.parent.relative_to(args.repo / "benchmark"), counts)
         rows.append({"case": str(meta.parent.relative_to(args.repo / "benchmark")),
-                     "split": i["split"], "category": res["fault_taxonomy"], "tokens": total, "parts": counts})
+                     "stratum": stratum, "category": res["fault_taxonomy"], "tokens": total, "parts": counts})
     allv = [r["tokens"] for r in rows]
     print(f"cases={len(rows)} median={statistics.median(allv):.0f} p90={pct(allv, .9)} max={max(allv)}")
     for b in BUDGETS:

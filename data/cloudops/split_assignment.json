@@ -3,295 +3,519 @@
     "Admission_Fault": {
       "missing_service_account": {
         "cases": 11,
+        "family": "service_account",
         "split": "train",
+        "targets": 11,
         "tier": "A"
       },
       "namespace_cpu_quota_exceeded": {
         "cases": 10,
-        "split": "train",
+        "family": "quota",
+        "split": "test",
+        "targets": 1,
         "tier": "A"
       },
       "namespace_memory_quota_exceeded": {
         "cases": 11,
+        "family": "quota",
         "split": "train",
+        "targets": 1,
         "tier": "A"
       },
       "namespace_pod_quota_exceeded": {
         "cases": 11,
-        "split": "val",
+        "family": "quota",
+        "split": "train",
+        "targets": 1,
         "tier": "A"
       },
       "namespace_service_quota_exceeded": {
         "cases": 11,
-        "split": "test",
+        "family": "quota",
+        "split": "train",
+        "targets": 1,
         "tier": "A"
       },
       "namespace_storage_quota_exceeded": {
         "cases": 4,
-        "split": "train",
+        "family": "quota",
+        "split": "val",
+        "targets": 1,
         "tier": "A"
       }
     },
     "Application_Code_Defect": {
       "code_artificial_delay": {
         "cases": 6,
+        "family": "code",
         "split": "train",
+        "targets": 4,
         "tier": "B"
       },
       "code_busy_loop": {
         "cases": 16,
+        "family": "code",
         "split": "train",
+        "targets": 4,
         "tier": "B"
       },
       "code_excessive_file_reads": {
         "cases": 16,
+        "family": "code",
         "split": "test",
+        "targets": 4,
         "tier": "B"
       },
       "code_excessive_file_writes": {
         "cases": 13,
-        "split": "val",
+        "family": "code",
+        "split": "train",
+        "targets": 4,
         "tier": "B"
       },
       "code_memory_leak": {
         "cases": 4,
+        "family": "code",
         "split": "train",
+        "targets": 4,
         "tier": "B"
       },
       "code_missing_parameter": {
         "cases": 20,
+        "family": "code",
         "split": "train",
+        "targets": 3,
         "tier": "B"
       },
       "code_wrong_argument_order": {
         "cases": 8,
-        "split": "train",
+        "family": "code",
+        "split": "val",
+        "targets": 2,
         "tier": "B"
       },
       "code_wrong_return": {
         "cases": 15,
+        "family": "code",
         "split": "train",
+        "targets": 3,
         "tier": "B"
       }
     },
     "Infrastructure_Fault": {
       "containerd_unavailable": {
         "cases": 10,
+        "family": "infra",
         "split": "train",
+        "targets": 2,
         "tier": "B"
       },
       "kube_proxy_unavailable": {
         "cases": 8,
-        "split": "train",
+        "family": "infra",
+        "split": "val",
+        "targets": 2,
         "tier": "B"
       },
       "kube_scheduler_unavailable": {
         "cases": 11,
+        "family": "infra",
         "split": "test",
+        "targets": 1,
         "tier": "B"
       },
       "kubelet_unavailable": {
         "cases": 11,
-        "split": "val",
+        "family": "infra",
+        "split": "train",
+        "targets": 2,
         "tier": "B"
       }
     },
     "Performance_Fault": {
       "node_network_delay": {
         "cases": 4,
+        "family": "perf_node",
         "split": "train",
+        "targets": 1,
         "tier": "B"
       },
       "node_network_packet_loss": {
         "cases": 4,
-        "split": "train",
+        "family": "perf_node",
+        "split": "val",
+        "targets": 2,
         "tier": "B"
       },
       "pod_cpu_overload": {
         "cases": 11,
+        "family": "perf_pod",
         "split": "test",
+        "targets": 11,
         "tier": "B"
       },
       "pod_network_delay": {
         "cases": 10,
-        "split": "val",
+        "family": "perf_pod",
+        "split": "train",
+        "targets": 10,
         "tier": "B"
       }
     },
     "Runtime_Fault": {
       "container_memory_limit_too_low": {
         "cases": 9,
-        "split": "test",
+        "family": "oom",
+        "split": "train",
+        "targets": 9,
         "tier": "A"
       },
       "liveness_probe_incorrect_port": {
         "cases": 8,
-        "split": "val",
+        "family": "probe",
+        "split": "train",
+        "targets": 8,
         "tier": "A"
       },
       "liveness_probe_incorrect_protocol": {
         "cases": 8,
-        "split": "train",
+        "family": "probe",
+        "split": "test",
+        "targets": 8,
         "tier": "A"
       },
       "liveness_probe_incorrect_timing": {
         "cases": 5,
-        "split": "train",
+        "family": "probe",
+        "split": "val",
+        "targets": 5,
         "tier": "A"
       },
       "readiness_probe_incorrect_port": {
         "cases": 7,
+        "family": "probe",
         "split": "train",
+        "targets": 7,
         "tier": "A"
       },
       "readiness_probe_incorrect_protocol": {
         "cases": 8,
+        "family": "probe",
         "split": "train",
+        "targets": 8,
         "tier": "A"
       }
     },
     "Scheduling_Fault": {
       "cpu_capacity_mismatch": {
         "cases": 18,
+        "family": "capacity",
         "split": "train",
+        "targets": 11,
         "tier": "A"
       },
       "memory_capacity_mismatch": {
         "cases": 18,
+        "family": "capacity",
         "split": "test",
+        "targets": 10,
         "tier": "A"
       },
       "node_affinity_mismatch": {
         "cases": 24,
-        "split": "train",
+        "family": "placement",
+        "split": "test",
+        "targets": 10,
         "tier": "A"
       },
       "node_cordon_mismatch": {
         "cases": 16,
-        "split": "val",
+        "family": "placement",
+        "split": "train",
+        "targets": 9,
         "tier": "A"
       },
       "node_selector_mismatch": {
         "cases": 32,
+        "family": "placement",
         "split": "train",
+        "targets": 11,
         "tier": "A"
       },
       "pod_anti_affinity_conflict": {
         "cases": 16,
-        "split": "test",
+        "family": "placement",
+        "split": "val",
+        "targets": 10,
         "tier": "A"
       },
       "pv_binding_occupied": {
         "cases": 4,
+        "family": "storage",
         "split": "train",
+        "targets": 1,
         "tier": "A"
       },
       "pvc_access_mode_mismatch": {
         "cases": 3,
+        "family": "storage",
         "split": "train",
+        "targets": 1,
         "tier": "A"
       },
       "pvc_capacity_mismatch": {
         "cases": 3,
+        "family": "storage",
         "split": "train",
+        "targets": 1,
         "tier": "A"
       },
       "pvc_selector_mismatch": {
         "cases": 3,
+        "family": "storage",
         "split": "train",
+        "targets": 1,
         "tier": "A"
       },
       "pvc_storage_class_mismatch": {
         "cases": 3,
+        "family": "storage",
         "split": "train",
+        "targets": 1,
         "tier": "A"
       },
       "taint_toleration_mismatch": {
         "cases": 24,
+        "family": "placement",
         "split": "val",
+        "targets": 11,
         "tier": "A"
       }
     },
     "Service_Routing_Fault": {
       "service_env_var_address_mismatch": {
         "cases": 8,
-        "split": "val",
+        "family": "service_config",
+        "split": "test",
+        "targets": 4,
         "tier": "A"
       },
       "service_port_mapping_mismatch": {
         "cases": 14,
+        "family": "service_config",
         "split": "train",
+        "targets": 8,
         "tier": "A"
       },
       "service_protocol_mismatch": {
         "cases": 8,
-        "split": "test",
+        "family": "service_config",
+        "split": "val",
+        "targets": 8,
         "tier": "A"
       },
       "service_selector_mismatch": {
         "cases": 24,
+        "family": "service_config",
         "split": "train",
+        "targets": 10,
         "tier": "A"
       }
     },
     "Startup_Fault": {
       "image_registry_dns_failure": {
         "cases": 13,
-        "split": "val",
+        "family": "image",
+        "split": "train",
+        "targets": 10,
         "tier": "A"
       },
       "incorrect_image_reference": {
         "cases": 28,
+        "family": "image",
         "split": "test",
+        "targets": 11,
         "tier": "A"
       },
       "missing_image_pull_secret": {
         "cases": 18,
+        "family": "image",
         "split": "train",
+        "targets": 11,
         "tier": "A"
       },
       "volume_mount_permission_denied": {
         "cases": 3,
+        "family": "volume_mount",
         "split": "train",
+        "targets": 1,
         "tier": "A"
       }
     }
   },
   "case_totals": {
-    "test": {
-      "Admission_Fault": 11,
+    "S-test": {
+      "Admission_Fault": 2,
+      "Performance_Fault": 1,
+      "Runtime_Fault": 3,
+      "Scheduling_Fault": 8,
+      "Service_Routing_Fault": 6,
+      "Startup_Fault": 5
+    },
+    "S-val": {
+      "Admission_Fault": 2,
+      "Performance_Fault": 1,
+      "Runtime_Fault": 3,
+      "Scheduling_Fault": 7,
+      "Service_Routing_Fault": 7,
+      "Startup_Fault": 4
+    },
+    "U-test": {
+      "Admission_Fault": 10,
       "Application_Code_Defect": 16,
       "Infrastructure_Fault": 11,
       "Performance_Fault": 11,
-      "Runtime_Fault": 9,
-      "Scheduling_Fault": 34,
+      "Runtime_Fault": 8,
+      "Scheduling_Fault": 38,
       "Service_Routing_Fault": 8,
       "Startup_Fault": 20
     },
-    "train": {
-      "Admission_Fault": 36,
-      "Application_Code_Defect": 69,
-      "Infrastructure_Fault": 18,
-      "Performance_Fault": 8,
-      "Runtime_Fault": 28,
-      "Scheduling_Fault": 90,
-      "Service_Routing_Fault": 38,
-      "Startup_Fault": 21
-    },
-    "val": {
-      "Admission_Fault": 11,
-      "Application_Code_Defect": 13,
-      "Infrastructure_Fault": 11,
-      "Performance_Fault": 10,
-      "Runtime_Fault": 8,
+    "U-val": {
+      "Admission_Fault": 4,
+      "Application_Code_Defect": 8,
+      "Infrastructure_Fault": 8,
+      "Performance_Fault": 4,
+      "Runtime_Fault": 5,
       "Scheduling_Fault": 36,
-      "Service_Routing_Fault": 8,
-      "Startup_Fault": 13
+      "Service_Routing_Fault": 8
+    },
+    "train": {
+      "Admission_Fault": 40,
+      "Application_Code_Defect": 74,
+      "Infrastructure_Fault": 21,
+      "Performance_Fault": 12,
+      "Runtime_Fault": 26,
+      "Scheduling_Fault": 67,
+      "Service_Routing_Fault": 25,
+      "Startup_Fault": 25
     }
   },
-  "heldout_cap": 20,
-  "min_heldout_cases": 8,
+  "limits": {
+    "heldout_cap": 20,
+    "min_targets": 8,
+    "min_targets_for_two": 10,
+    "min_test_cases": 8,
+    "min_train_share": 0.4,
+    "min_val_cases": 4
+  },
+  "revision": "r2",
   "seed": 20261125,
+  "seen_targets": {
+    "container_memory_limit_too_low": {
+      "test": [
+        "app/paymentservice"
+      ],
+      "val": [
+        "app/emailservice"
+      ]
+    },
+    "cpu_capacity_mismatch": {
+      "test": [
+        "app/productcatalogservice",
+        "app/frontend"
+      ],
+      "val": [
+        "app/adservice",
+        "app/currencyservice"
+      ]
+    },
+    "image_registry_dns_failure": {
+      "test": [
+        "app/checkoutservice",
+        "app/shippingservice"
+      ],
+      "val": [
+        "app/productcatalogservice",
+        "app/emailservice"
+      ]
+    },
+    "liveness_probe_incorrect_port": {
+      "test": [
+        "app/adservice"
+      ],
+      "val": [
+        "app/shippingservice"
+      ]
+    },
+    "missing_image_pull_secret": {
+      "test": [
+        "app/frontend"
+      ],
+      "val": [
+        "app/shippingservice"
+      ]
+    },
+    "missing_service_account": {
+      "test": [
+        "app/cartservice",
+        "app/paymentservice"
+      ],
+      "val": [
+        "app/checkoutservice",
+        "app/adservice"
+      ]
+    },
+    "node_cordon_mismatch": {
+      "test": [
+        "app/shippingservice"
+      ],
+      "val": [
+        "app/paymentservice"
+      ]
+    },
+    "node_selector_mismatch": {
+      "test": [
+        "app/redis-cart"
+      ],
+      "val": [
+        "app/productcatalogservice"
+      ]
+    },
+    "pod_network_delay": {
+      "test": [
+        "app/currencyservice"
+      ],
+      "val": [
+        "app/productcatalogservice"
+      ]
+    },
+    "readiness_probe_incorrect_protocol": {
+      "test": [
+        "app/emailservice"
+      ],
+      "val": [
+        "app/paymentservice"
+      ]
+    },
+    "service_port_mapping_mismatch": {
+      "test": [
+        "app/checkoutservice"
+      ],
+      "val": [
+        "app/adservice"
+      ]
+    },
+    "service_selector_mismatch": {
+      "test": [
+        "app/cartservice",
+        "app/frontend"
+      ],
+      "val": [
+        "app/paymentservice",
+        "app/shippingservice"
+      ]
+    }
+  },
   "systems": [
     "boutique"
   ]

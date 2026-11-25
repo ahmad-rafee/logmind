@@ -9,6 +9,7 @@ import collections
 import json
 from pathlib import Path
 
+from logmind.cloudops_split import DEV_STRATA, Assignment
 from logmind.cloudops_view import build_view
 
 TIER_A = ["Admission_Fault", "Runtime_Fault", "Scheduling_Fault", "Service_Routing_Fault", "Startup_Fault"]
@@ -51,18 +52,17 @@ def main():
     parser.add_argument("--assignment", type=Path, default=Path("data/cloudops/split_assignment.json"))
     parser.add_argument("--all-categories", action="store_true")
     parser.add_argument("--extended", action="store_true")
-    parser.add_argument("--splits", nargs="+", default=["train", "val"], choices=["train", "val"])
+    parser.add_argument("--strata", nargs="+", default=list(DEV_STRATA), choices=list(DEV_STRATA))
     args = parser.parse_args()
-    loaded = json.loads(args.assignment.read_bytes())
-    info = {t: i for c in loaded["assignment"].values() for t, i in c.items()}
+    assignment = Assignment.load(args.assignment)
     conf = collections.defaultdict(collections.Counter)
     for meta in sorted((args.repo / "benchmark").glob("*/*/*/metadata.json")):
         rel = meta.parent.relative_to(args.repo / "benchmark")
-        if rel.parts[0] not in loaded["systems"]:
+        if rel.parts[0] not in assignment.systems:
             continue
         res = json.loads(meta.read_bytes())["result"]  # label read here only, for scoring
-        i = info[res["root_cause"]]
-        if (i["tier"] != "A" and not args.all_categories) or i["split"] not in args.splits:
+        if (assignment.tier(res["root_cause"]) != "A" and not args.all_categories) or \
+                assignment.stratum(res["root_cause"], res["fault_object"]) not in args.strata:
             continue
         view = build_view(meta.parent, str(rel))
         conf[res["fault_taxonomy"]][(predict_extended if args.extended else predict)(view)] += 1

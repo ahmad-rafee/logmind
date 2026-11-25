@@ -12,6 +12,7 @@ import math
 import re
 from pathlib import Path
 
+from logmind.cloudops_split import DEV_STRATA, Assignment
 from logmind.cloudops_view import build_view
 
 
@@ -47,20 +48,19 @@ def main():
     parser.add_argument("--repo", type=Path, required=True)
     parser.add_argument("--assignment", type=Path, default=Path("data/cloudops/split_assignment.json"))
     parser.add_argument("--menu", type=Path, default=Path("data/cloudops/root_cause_menu.json"))
-    parser.add_argument("--splits", nargs="+", default=["train", "val"], choices=["train", "val"])
+    parser.add_argument("--strata", nargs="+", default=list(DEV_STRATA), choices=list(DEV_STRATA))
     args = parser.parse_args()
-    loaded = json.loads(args.assignment.read_bytes())
-    info = {t: i for c in loaded["assignment"].values() for t, i in c.items()}
+    assignment = Assignment.load(args.assignment)
     menu = json.loads(args.menu.read_bytes())
     names = sorted(menu)
     docs = [t.replace("_", " ") + ". " + menu[t]["description"] for t in names]
     rows = []
     for meta in sorted((args.repo / "benchmark").glob("*/*/*/metadata.json")):
         rel = meta.parent.relative_to(args.repo / "benchmark")
-        if rel.parts[0] not in loaded["systems"]:
+        if rel.parts[0] not in assignment.systems:
             continue
         res = json.loads(meta.read_bytes())["result"]
-        if info[res["root_cause"]]["split"] not in args.splits:
+        if assignment.stratum(res["root_cause"], res["fault_object"]) not in args.strata:
             continue
         view = build_view(meta.parent, str(rel))
         rows.append((res["fault_taxonomy"], res["root_cause"], "\n".join(o.text for o in view.observations)))

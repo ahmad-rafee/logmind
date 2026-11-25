@@ -12,6 +12,7 @@ import json
 import re
 from pathlib import Path
 
+from logmind.cloudops_split import DEV_STRATA, Assignment
 from logmind.cloudops_view import build_view
 
 
@@ -78,20 +79,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", type=Path, required=True)
     parser.add_argument("--assignment", type=Path, default=Path("data/cloudops/split_assignment.json"))
-    parser.add_argument("--splits", nargs="+", default=["train", "val"], choices=["train", "val"])
+    parser.add_argument("--strata", nargs="+", default=list(DEV_STRATA), choices=list(DEV_STRATA))
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    loaded = json.loads(args.assignment.read_bytes())
-    info = {t: i for c in loaded["assignment"].values() for t, i in c.items()}
+    assignment = Assignment.load(args.assignment)
     per_cat = collections.defaultdict(lambda: collections.Counter())
     miss = collections.defaultdict(collections.Counter)
     for mp in sorted((args.repo / "process-label").glob("*/*/*/milestone.json")):
         rel = mp.parent.relative_to(args.repo / "process-label")
-        if rel.parts[0] not in loaded["systems"]:
+        if rel.parts[0] not in assignment.systems:
             continue
         label = json.loads(mp.read_bytes())
-        i = info[label["result"]["root_cause"]]
-        if i["tier"] != "A" or i["split"] not in args.splits:
+        if assignment.stratum(label["result"]["root_cause"], label["result"]["fault_object"]) not in args.strata:
             continue
         case_dir = args.repo / "benchmark" / rel
         view = build_view(case_dir, str(rel))
