@@ -36,15 +36,14 @@ Service_Routing excludes the gateway and DNS faults. Reports must state this res
   accuracy is **exploratory only** and is never the headline.
 - `insufficient_evidence` abstention is in scope (see D4).
 
-## Scope tiers (PROPOSED, open decision D1)
+## Scope (decision D1: all 8 Boutique categories)
 
-- **Tier A (in the headline):** Admission, Scheduling, Startup, Runtime, Service_Routing.
-  Faults visible in pod-level Kubernetes objects, events and logs. 383 Boutique cases
-  (Admission 58, Scheduling 164, Startup 62, Runtime 45, Service_Routing 54).
-- **Tier B (excluded from the headline until an evidence-availability audit):**
-  Infrastructure, Performance, Application_Code_Defect. These may need node/cluster state,
-  metrics, or source code that a pod-level text input does not carry. They remain in the
-  assignment file and may be reported separately after the audit.
+Decided after the trivial-baseline finding below: the headline covers all 8 Boutique categories
+(Admission, Scheduling, Startup, Runtime, Service_Routing, Application_Code_Defect, Performance,
+Infrastructure; 550 cases). The earlier Tier A (five pod-level categories, 383 cases) remains a
+reportable subset because the split assignment keeps the `tier` field. The evidence-availability
+audit for the three added categories is still outstanding: the view carries alerts, node and
+pod state but not metrics or source code, so Code and Performance rest on alert text.
 
 ## Split rule
 
@@ -97,7 +96,7 @@ cached error-log summaries. The failing object is not pre-selected (D3). Raw cas
 
 ## Metrics
 
-Macro-F1 over the in-scope coarse categories as the headline, with accuracy, per-class
+Macro-F1 over the 8 coarse categories as one headline (with the trivial baseline beside it), with accuracy, per-class
 support, confusion matrix, and **per-held-out-type** results. Strict-schema validity and
 evidence-ID checks carry over from v1 unchanged. Report case counts and root-cause counts
 together. The Tier A test set has 82 cases from 8 held-out types, with Runtime (9 cases) and
@@ -117,7 +116,7 @@ confidence intervals must be clustered by root cause.
 
 ## Decisions
 
-- **D1 (open)** Tier A/B scope above.
+- **D1 (resolved)** All 8 Boutique categories in the headline; Tier A reported as a subset.
 - **D2 (resolved by measurement)** Use Cloud-OpsBench categories, not the v1 six classes. Rule
   fixed beforehand: keep the v1 classes only if the mapping retains at least 70% of Tier A cases
   and every class has at least 2 held-out types (`scripts/cloudops_label_mapping.py`,
@@ -234,3 +233,41 @@ uninformative. The coarse label cannot be the sole headline. Options, not yet de
 Other open items: the view does not yet filter stale events (the `startup/1` case contained
 FailedScheduling events for pods not in the case; the protocol requirement stands but is not
 implemented); the quota-evidence gap was a case-specific misreading and is closed.
+
+## Finding: scope extended to all 8 categories; baseline still high, abstention pool absent
+
+Train and validation, Boutique, all 8 categories (n=422), `scripts/cloudops_trivial_baseline.py
+--all-categories`:
+
+- The original five pod-table rules fall to accuracy 0.678 and macro-F1 0.502, because they have no
+  rule for the new categories (Code 0.00, Performance 0.00, Infrastructure 0.00).
+- A natural, untuned extension (a not-Ready node means Infrastructure; alert evidence with
+  network/latency/delay/packet keywords means Performance, other alerts mean Code defect) reaches
+  **accuracy 0.900 and macro-F1 0.874**: Code 0.67 (27 of 82 labeled Performance), Infrastructure
+  0.72 (8 of 29, kube-proxy cases, look like Routing), the five earlier categories as before.
+- This is only a train/validation figure with a keyword rule fitted to nothing in particular; the
+  validation Performance type (`pod_network_delay`) has "network" in its alerts, whereas the test
+  Performance type (`pod_cpu_overload`) does not match that keyword rule, so the baseline is
+  expected to degrade on test. Not run.
+- So adding Tier B makes the coarse label harder (macro-F1 0.971 to 0.874) but not hard.
+
+Abstention pool: counting cases whose pod, deployment and node tables all look healthy, only
+Application_Code_Defect qualifies (71 of 82, every one with alerts present); all other categories
+have 0 such cases. Each category has a distinct cluster-state signature in this dataset, so there is
+no natural cross-category ambiguity. A model (or rule) that sees fully healthy tables can only
+answer Code defect; the Running-pod Runtime/Routing overlap of the two-system data does not occur
+in Boutique. Abstention would have to be constructed from evidence withholding (for example, removing
+alerts and error logs from the Code cases, or withholding decisive reason evidence within a category),
+with the matched-control and review safeguards in D4. The label would be a constructed property of
+the withheld evidence, not an observed ambiguity.
+
+Open consequences:
+
+- The coarse label does not discriminate rules from models. The informative task is likely the
+  fine-grained root cause within a category (for example, which of 12 scheduling causes), where
+  events, describes and manifests matter. That changes held-out semantics (unseen labels) and the
+  model formulation (generative or retrieval, not classification). Not decided.
+- Performance training data is 8 cases from two node-level types, because both pod-level types
+  (`pod_network_delay`, `pod_cpu_overload`) are held out. Training cannot see a pod-level
+  performance fault before testing on one. The split rule's 8-case eligibility floor caused this;
+  changing it is a split revision that must be disclosed (no model output has been seen).

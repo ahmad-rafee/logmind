@@ -1,4 +1,4 @@
-"""Trivial status-only baseline over build_view output: how easy is the coarse 5-class label?
+"""Trivial baseline over build_view output: how easy is the coarse category label?
 
 Uses only pod-* and deployments-* observations (no labels, no events/logs). If this scores high,
 the coarse headline recreates the v1 "too easy" artifact. Development splits only.
@@ -12,7 +12,21 @@ from pathlib import Path
 from logmind.cloudops_view import build_view
 
 TIER_A = ["Admission_Fault", "Runtime_Fault", "Scheduling_Fault", "Service_Routing_Fault", "Startup_Fault"]
+ALL = TIER_A + ["Application_Code_Defect", "Performance_Fault", "Infrastructure_Fault"]
 STARTUP = {"ErrImagePull", "ImagePullBackOff", "CreateContainerConfigError", "ContainerCreating", "InvalidImageName"}
+
+
+def predict_extended(view):
+    """Untuned natural extension: not-Ready node -> Infrastructure; alerts -> Performance if the
+    evidence mentions network/latency/cpu saturation... else Code defect; then the base rules."""
+    nodes = [o.text.split() for o in view.observations if o.id.startswith("nodes-") and o.id != "nodes-0"]
+    if any(len(n) > 1 and n[1].startswith("NotReady") for n in nodes):
+        return "Infrastructure_Fault"
+    alerts = " ".join(o.text for o in view.observations if o.id.startswith("alert-"))
+    if alerts:
+        return "Performance_Fault" if any(w in alerts.upper() for w in ("NETWORK", "LATENCY", "DELAY", "PACKET")) \
+            else "Application_Code_Defect"
+    return predict(view)
 
 
 def predict(view):
@@ -35,6 +49,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", type=Path, required=True)
     parser.add_argument("--assignment", type=Path, default=Path("data/cloudops/split_assignment.json"))
+    parser.add_argument("--all-categories", action="store_true")
+    parser.add_argument("--extended", action="store_true")
     parser.add_argument("--splits", nargs="+", default=["train", "val"], choices=["train", "val"])
     args = parser.parse_args()
     loaded = json.loads(args.assignment.read_bytes())
@@ -46,13 +62,15 @@ def main():
             continue
         res = json.loads(meta.read_bytes())["result"]  # label read here only, for scoring
         i = info[res["root_cause"]]
-        if i["tier"] != "A" or i["split"] not in args.splits:
+        if (i["tier"] != "A" and not args.all_categories) or i["split"] not in args.splits:
             continue
-        conf[res["fault_taxonomy"]][predict(build_view(meta.parent, str(rel)))] += 1
+        view = build_view(meta.parent, str(rel))
+        conf[res["fault_taxonomy"]][(predict_extended if args.extended else predict)(view)] += 1
     total = sum(sum(c.values()) for c in conf.values())
     correct = sum(conf[c][c] for c in conf)
     f1 = []
-    for c in TIER_A:
+    classes = ALL if args.all_categories else TIER_A
+    for c in classes:
         tp = conf[c][c]
         fp = sum(conf[o][c] for o in conf if o != c)
         fn = sum(conf[c].values()) - tp
