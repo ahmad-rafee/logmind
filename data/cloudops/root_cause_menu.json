@@ -1,0 +1,242 @@
+{
+ "code_artificial_delay": {
+  "category": "Application_Code_Defect",
+  "description": "Application code adds an artificial delay to a request path, increasing latency.",
+  "source": "authored"
+ },
+ "code_busy_loop": {
+  "category": "Application_Code_Defect",
+  "description": "Application code contains a busy loop that saturates CPU.",
+  "source": "authored"
+ },
+ "code_excessive_file_reads": {
+  "category": "Application_Code_Defect",
+  "description": "Application code performs excessive file reads, causing heavy disk read activity.",
+  "source": "authored"
+ },
+ "code_excessive_file_writes": {
+  "category": "Application_Code_Defect",
+  "description": "Application code performs excessive file writes, causing heavy disk write activity.",
+  "source": "authored"
+ },
+ "code_memory_leak": {
+  "category": "Application_Code_Defect",
+  "description": "Application code leaks memory so usage grows over time.",
+  "source": "authored"
+ },
+ "code_missing_parameter": {
+  "category": "Application_Code_Defect",
+  "description": "Application code omits a required parameter in a call, causing request errors.",
+  "source": "authored"
+ },
+ "code_wrong_argument_order": {
+  "category": "Application_Code_Defect",
+  "description": "Application code passes arguments in the wrong order, producing wrong results or errors.",
+  "source": "authored"
+ },
+ "code_wrong_return": {
+  "category": "Application_Code_Defect",
+  "description": "Application code returns a wrong value from a business function.",
+  "source": "authored"
+ },
+ "container_memory_limit_too_low": {
+  "category": "Runtime_Fault",
+  "description": "The container is terminated by the kernel for exceeding its configured memory limit, causing the Pod status to show `OOMKilled` (Out-of-Memory Killed).",
+  "source": "fault_knowledge/oom_killed.yaml"
+ },
+ "containerd_unavailable": {
+  "category": "Infrastructure_Fault",
+  "description": "The containerd service, acting as the container runtime on the node, is inoperative.",
+  "source": "fault_knowledge/containerd_unavailable.yaml"
+ },
+ "cpu_capacity_mismatch": {
+  "category": "Scheduling_Fault",
+  "description": "When a Pod's CPU resource request (spec.containers.resources.requests.cpu) exceeds the available CPU capacity of any node in the Kubernetes cluster, the scheduler cannot assign a node to the Pod.",
+  "source": "fault_knowledge/insufficient_cpu.yaml"
+ },
+ "image_registry_dns_failure": {
+  "category": "Startup_Fault",
+  "description": "The Pod fails to pull an image because the cluster's DNS service cannot resolve the image registry's hostname, causing the Kubelet to be unable to connect to the registry.",
+  "source": "fault_knowledge/image_registry_dns_failure.yaml"
+ },
+ "incorrect_image_reference": {
+  "category": "Startup_Fault",
+  "description": "The Pod fails to pull an image due to an incorrect image reference, eventually entering an `ImagePullBackOff` or `ErrImagePull` state.",
+  "source": "fault_knowledge/incorrect_image_reference.yaml"
+ },
+ "kube_proxy_unavailable": {
+  "category": "Infrastructure_Fault",
+  "description": "The Kube-proxy is the core configurator of the Service mechanism.",
+  "source": "fault_knowledge/kube_proxy_unavailable.yaml"
+ },
+ "kube_scheduler_unavailable": {
+  "category": "Infrastructure_Fault",
+  "description": "The Kubernetes Scheduler (kube-scheduler), which is responsible for assigning newly created Pods to Nodes, is inoperative.",
+  "source": "fault_knowledge/kube_scheduler_unavailable.yaml"
+ },
+ "kubelet_unavailable": {
+  "category": "Infrastructure_Fault",
+  "description": "The Kubelet service on a specific node is inoperative.",
+  "source": "fault_knowledge/kubelet_unavailable.yaml"
+ },
+ "liveness_probe_incorrect_port": {
+  "category": "Runtime_Fault",
+  "description": "This failure occurs when the port specified in a Pod's Liveness Probe is incorrectly configured and does not match the actual port where the application is listening for health checks.",
+  "source": "fault_knowledge/liveness_probe_incorrect_port.yaml"
+ },
+ "liveness_probe_incorrect_protocol": {
+  "category": "Runtime_Fault",
+  "description": "This failure occurs when the protocol specified in a Kubernetes Liveness Probe (e.g., HTTP) is incompatible with the protocol implemented by the application on the target port (e.g., gRPC).",
+  "source": "fault_knowledge/liveness_probe_incorrect_protocol.yaml"
+ },
+ "liveness_probe_incorrect_timing": {
+  "category": "Runtime_Fault",
+  "description": "A Pod crashes repeatedly due to unreasonable timing configuration of its Liveness Probe.",
+  "source": "fault_knowledge/liveness_probe_incorrect_timing.yaml"
+ },
+ "memory_capacity_mismatch": {
+  "category": "Scheduling_Fault",
+  "description": "When a Pod's memory resource request (spec.containers.resources.requests.memory) exceeds the available memory capacity of any node in the Kubernetes cluster, the scheduler cannot assign a node to the Pod.",
+  "source": "fault_knowledge/insufficient_memory.yaml"
+ },
+ "missing_image_pull_secret": {
+  "category": "Startup_Fault",
+  "description": "The Pod fails to pull an image from a private registry (e.g., ghcr.io, private Docker Registry) due to missing or misconfigured authentication credentials.",
+  "source": "fault_knowledge/missing_image_pull_secrets.yaml"
+ },
+ "missing_service_account": {
+  "category": "Admission_Fault",
+  "description": "If the Pod template references a non-existent ServiceAccount, the API Server blocks Pod creation with \u201cforbidden: serviceaccount <sa>",
+  "source": "fault_knowledge/missing_service_account.yaml"
+ },
+ "namespace_cpu_quota_exceeded": {
+  "category": "Admission_Fault",
+  "description": "CPU-request quota caps the total millicores available in the namespace.",
+  "source": "fault_knowledge/namespace_cpu_quota_exceeded.yaml"
+ },
+ "namespace_memory_quota_exceeded": {
+  "category": "Admission_Fault",
+  "description": "Memory-request quota caps the total memory available in the namespace.",
+  "source": "fault_knowledge/namespace_memory_quota_exceeded.yaml"
+ },
+ "namespace_pod_quota_exceeded": {
+  "category": "Admission_Fault",
+  "description": "Pod-count quota sets a hard ceiling on the number of Pods in the namespace.",
+  "source": "fault_knowledge/namespace_pod_quota_exceeded.yaml"
+ },
+ "namespace_service_quota_exceeded": {
+  "category": "Admission_Fault",
+  "description": "ResourceQuota sets a hard limit on Service count in the namespace.When the limit is reached, the API Server rejects any new Service creation request with an `exceeded quota` error, preventing further Services from being added.",
+  "source": "fault_knowledge/namespace_service_quota_exceeded.yaml"
+ },
+ "namespace_storage_quota_exceeded": {
+  "category": "Admission_Fault",
+  "description": "Storage-request quota caps the total storage requests (in GiB) available in the namespace via PersistentVolumeClaims.",
+  "source": "fault_knowledge/namespace_storage_quota_exceeded.yaml"
+ },
+ "node_affinity_mismatch": {
+  "category": "Scheduling_Fault",
+  "description": "A Pod remains `Pending` because it defines a hard node affinity rule (`requiredDuringSchedulingIgnoredDuringExecution`), but no nodes in the cluster satisfy the rule.",
+  "source": "fault_knowledge/node_affinity_mismatch.yaml"
+ },
+ "node_cordon_mismatch": {
+  "category": "Scheduling_Fault",
+  "description": "Worker nodes marked `SchedulingDisabled` after `kubectl cordon` prevent new Pod scheduling.",
+  "source": "fault_knowledge/cordoned_nodes.yaml"
+ },
+ "node_network_delay": {
+  "category": "Performance_Fault",
+  "description": "This fault simulates artificially increased network latency on a Kubernetes Node's physical network interface (e.g., eth0).",
+  "source": "fault_knowledge/node_network_delay.yaml"
+ },
+ "node_network_packet_loss": {
+  "category": "Performance_Fault",
+  "description": "This fault simulates packet loss on a Kubernetes Node's physical network interface (e.g., eth0).",
+  "source": "fault_knowledge/node_network_loss.yaml"
+ },
+ "node_selector_mismatch": {
+  "category": "Scheduling_Fault",
+  "description": "A Pod remains `Pending` because its `nodeSelector` does not match any node labels in the cluster.",
+  "source": "fault_knowledge/node_selector_mismatch.yaml"
+ },
+ "pod_anti_affinity_conflict": {
+  "category": "Scheduling_Fault",
+  "description": "A Pod remains `Pending` due to a hard podAntiAffinity rule (`requiredDuringSchedulingIgnoredDuringExecution`), which prevents co-location with matching Pods in the same topology domain (e.g., node).",
+  "source": "fault_knowledge/pod_anti_affinity_conflict.yaml"
+ },
+ "pod_cpu_overload": {
+  "category": "Performance_Fault",
+  "description": "Injecting CPU full load into a specified container through ChaosBlade to keep the target process in a high computing state, the container will quickly reach its CPU quota limit and be throttled by the kernel, resulting in a surge in response latency and a decrease in throughput.",
+  "source": "fault_knowledge/pod_cpu_overload.yaml"
+ },
+ "pod_network_delay": {
+  "category": "Performance_Fault",
+  "description": "This fault simulates artificially increased latency in Pod's network communication (entrance/exit).",
+  "source": "fault_knowledge/pod_network_delay.yaml"
+ },
+ "pv_binding_occupied": {
+  "category": "Scheduling_Fault",
+  "description": "This failure mode specifically refers to scenarios of **Static Provisioning**, where a PersistentVolumeClaim (PVC) **fails to precisely match** any PersistentVolume (PV) in the `Available` state within the cluster due to its configured capacity, access modes, StorageClass name, label selectors, or other requirements.",
+  "source": "fault_knowledge/pv_binding_occupied.yaml"
+ },
+ "pvc_access_mode_mismatch": {
+  "category": "Scheduling_Fault",
+  "description": "This failure occurs when the set of access modes requested by a PersistentVolumeClaim (PVC) in its `.spec.accessModes` field is **incompatible** with the access modes supported by any available PersistentVolume (PV) (either statically provisioned or dynamically provisioned by a StorageClass).",
+  "source": "fault_knowledge/pv_accessmodes_mismatch.yaml"
+ },
+ "pvc_capacity_mismatch": {
+  "category": "Scheduling_Fault",
+  "description": "This failure occurs when the storage capacity requested by a PersistentVolumeClaim (PVC) exceeds the available capacity or configured quota of the underlying storage backend (e.g., StorageClass Provisioner, cloud disk, or node-local disk).",
+  "source": "fault_knowledge/pvc_capacity_mismatch.yaml"
+ },
+ "pvc_selector_mismatch": {
+  "category": "Scheduling_Fault",
+  "description": "This failure occurs when a PersistentVolumeClaim (PVC) specifies a label selector in its `.spec.selector` field that does not match the labels defined in the `.metadata.labels` of any available PersistentVolume (PV).",
+  "source": "fault_knowledge/pvc_selector_mismatch.yaml"
+ },
+ "pvc_storage_class_mismatch": {
+  "category": "Scheduling_Fault",
+  "description": "This failure occurs when the StorageClass referenced by a PersistentVolumeClaim (PVC) in its `.spec.storageClassName` field **does not match any existing or available StorageClass** in the current Kubernetes cluster.",
+  "source": "fault_knowledge/pvc_storageclass_mismatch.yaml"
+ },
+ "readiness_probe_incorrect_port": {
+  "category": "Runtime_Fault",
+  "description": "This failure occurs when the port specified in a Pod's Readiness Probe does not align with the actual port where the application is listening for health checks inside the container.",
+  "source": "fault_knowledge/readiness_probe_incorrect_port.yaml"
+ },
+ "readiness_probe_incorrect_protocol": {
+  "category": "Runtime_Fault",
+  "description": "This failure occurs when the protocol used by the Kubernetes Readiness Probe (e.g., HTTP) is incompatible with the protocol implemented by the application listening on the target port (e.g., gRPC or TCP-only).",
+  "source": "fault_knowledge/readiness_probe_incorrect_protocol.yaml"
+ },
+ "service_env_var_address_mismatch": {
+  "category": "Service_Routing_Fault",
+  "description": "A microservice fails to discover downstream dependencies due to misconfigured environment variables containing service addresses.",
+  "source": "fault_knowledge/service_env_var_addr_mismatch.yaml"
+ },
+ "service_port_mapping_mismatch": {
+  "category": "Service_Routing_Fault",
+  "description": "The Service selector is correct, but traffic cannot flow because the Service's `targetPort` does not match the port the backend Pod container is actually listening on.",
+  "source": "fault_knowledge/service_port_mapping_mismatch.yaml"
+ },
+ "service_protocol_mismatch": {
+  "category": "Service_Routing_Fault",
+  "description": "The Service's `.spec.ports[].protocol` does not match the protocol used by the backend container.",
+  "source": "fault_knowledge/service_protocol_mismatch.yaml"
+ },
+ "service_selector_mismatch": {
+  "category": "Service_Routing_Fault",
+  "description": "Service selector doesn't match Pod labels, leaving Endpoints empty.",
+  "source": "fault_knowledge/service_selector_mismatch.yaml"
+ },
+ "taint_toleration_mismatch": {
+  "category": "Scheduling_Fault",
+  "description": "A Pod remains `Pending` because it lacks the necessary toleration to schedule on nodes with taints.",
+  "source": "fault_knowledge/taint_toleration_mismatch.yaml"
+ },
+ "volume_mount_permission_denied": {
+  "category": "Startup_Fault",
+  "description": "The core of this failure is a mismatch between the container's process user (UID/GID) and the ownership/permissions of the mounted storage volume on the host (Node) filesystem.",
+  "source": "fault_knowledge/volume_mount_permission_denied.yaml"
+ }
+}

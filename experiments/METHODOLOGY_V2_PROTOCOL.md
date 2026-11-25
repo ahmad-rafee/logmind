@@ -31,9 +31,9 @@ Service_Routing excludes the gateway and DNS faults. Reports must state this res
 
 ## Labels
 
-- Primary label: coarse category (`fault_taxonomy`).
-- Secondary label: fine-grained `root_cause`. Held-out types are unseen in training, so fine
-  accuracy is **exploratory only** and is never the headline.
+- Primary label (superseded below): fine-grained `root_cause` (48 Boutique types), chosen by decision D5.
+- Coarse category (`fault_taxonomy`) is derived from the menu entry and reported as a secondary,
+  easy tier beside the trivial baseline.
 - `insufficient_evidence` abstention is in scope (see D4).
 
 ## Scope (decision D1: all 8 Boutique categories)
@@ -271,3 +271,63 @@ Open consequences:
   (`pod_network_delay`, `pod_cpu_overload`) are held out. Training cannot see a pod-level
   performance fault before testing on one. The split rule's 8-case eligibility floor caused this;
   changing it is a split revision that must be disclosed (no model output has been seen).
+
+## Task v2 (decision D5): definition-grounded fine-grained diagnosis
+
+Decided after the baseline finding: the coarse category does not separate rules from models, so the
+main task is the fine-grained root cause.
+
+**Formulation.** Input: the view (observations with evidence IDs) plus a fixed **menu** of all 48
+Boutique root causes with one-sentence definitions (`data/cloudops/root_cause_menu.json`, about 1,577
+tokens, built by `scripts/cloudops_build_menu.py`). Output: one menu root-cause ID (or abstain),
+supporting evidence IDs, explanation, recommended checks, in the v1 strict JSON discipline with
+`category` derived from the menu. Held-out types (validation and test) **appear in the menu at
+inference but never in training**, so the test measures diagnosis from a definition rather than
+memorised examples; a supervised closed-set classifier cannot score on them by construction, which is
+why the menu is part of the input.
+
+**Menu provenance.** 40 entries are the first sentence of Cloud-OpsBench
+`fault_knowledge/*.yaml` `general_description` (nine files renamed to labels by an explicit alias
+table); trigger commands and injection details are never used. The eight `code_*` types have no
+knowledge file, so their descriptions are **written by us from the type names** and flagged
+`source: authored`. Entry quality and length vary, which can bias which types a model finds easy;
+this is a limitation, and per-type results must be reported.
+
+**Metrics.** Headline: fine-grained accuracy@1 over the held-out test types, with accuracy@3,
+per-type and per-category results and coarse-category accuracy/macro-F1 beside it; clustered
+confidence intervals by root cause; abstention reported separately (D4). Compared with the baselines
+below, not with v1.
+
+**Baselines (train + validation, Boutique, n=422; no training, test not run):**
+
+| Baseline | Fine-grained accuracy@1 | Notes |
+| --- | ---: | --- |
+| Chance over the menu | about 0.02 | 1 of 48 |
+| Lexical TF-IDF retrieval to the menu (`scripts/cloudops_retrieval_baseline.py`) | **0.327** (@3 0.448) | within the gold category 0.457 |
+| Trivial coarse rules (`scripts/cloudops_trivial_baseline.py --extended`) | coarse 0.900 / macro-F1 0.874 | coarse label only |
+
+Per category (retrieval, accuracy@1): Startup 1.00, Admission 0.85, Runtime 0.31, Scheduling 0.31,
+Performance 0.22, Code defect 0.07, Infrastructure 0.07, Service_Routing 0.02. The retrieval baseline
+is untuned and its scores depend on description wording (for example, the authored Code descriptions
+are weak lexical targets), so it is a floor, not a ceiling. The task is non-trivial for lexical
+methods while the coarse label is not.
+
+**Abstention (D4, revised).** Defined within a category: withhold decisive reason evidence so that
+sibling root causes cannot be told apart; the model should still name the category and hedge between
+siblings. Matched truncation/noise on answerable controls, verified ambiguity (siblings consistent with
+the visible evidence by a retrieval/rules check plus manual review), and inheritance of the source
+root-cause's split remain as before. Not yet built.
+
+**Open items.**
+
+- **D6** Whether to add a second stratum of *seen* types split by fault target (`fault_object`), to
+  separate "cannot diagnose unseen types" from "cannot diagnose at all". Without it, a low held-out
+  score is ambiguous.
+- **D7** Split revision for Performance (train has 8 node-level cases only) and for categories whose
+  held-out type has no sibling in training; must be disclosed (no model output yet seen).
+- The evidence-availability audit for Code defect and Performance (alerts only, no metrics or source).
+- Prompt length: view about 5k tokens plus menu 1.6k, about 7k before system instructions; training and
+  inference cost on the 1.7B model is untested, and the Phase 1 context-selection results (which found
+  no overall gain) apply.
+- Training formulation (supervised LoRA with the menu in the prompt) and its leakage checks are not
+  designed.
