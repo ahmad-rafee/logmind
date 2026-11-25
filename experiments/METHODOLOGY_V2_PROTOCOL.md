@@ -132,3 +132,36 @@ confidence intervals must be clustered by root cause.
   manual review). Derived cases inherit the source root cause's split. Pending the
   ambiguity audit below; abstain labels are constructed, not observed, and must be
   reported as such.
+
+## Measurement: draft view size (train + validation, Tier A, n=425)
+
+`scripts/cloudops_view_tokens.py`, Qwen3-1.7B tokenizer (snapshot
+`70d244cc86ccca08cf5af4e1e306ecf908b1ad5e`), view tokens only (excluding system prompt and chat
+template). Draft view v1: `get pods`, `get events`, alerts, `describe` for up to 5 abnormal pods
+(ranked: bad status 3, restarts 2), and up to 5 non-empty cached `GetErrorLogs` summaries.
+Results in `data/cloudops/view_tokens_draft1.json`. Test split not measured.
+
+| Subset | n | median tokens | max |
+| --- | ---: | ---: | ---: |
+| All | 425 | 1,977 | 85,271 |
+| Boutique categories (all) | 320 | about 1.2k to 2.2k | 5.3k, except events outliers |
+| Train-Ticket Runtime | 62 | 21,229 | 29,911 |
+| Train-Ticket Routing | 19 | 25,144 | 26,234 |
+| Train-Ticket Startup | 24 | 14,844 | 19,978 |
+
+Cases fitting a budget: 4,096 tokens 68.9%, 8,192 73.9%, 16,384 81.2%, 32,768 98.8%.
+
+Findings:
+
+- **Two regimes.** Boutique cases fit in about 2k tokens; Train-Ticket cases need 15k to 30k,
+  almost all from `describe` of five pods (about 14k) plus log summaries. The two systems differ
+  by an order of magnitude, so any single-context design is dominated by Train-Ticket.
+- **Events are unfiltered and can be stale.** Events exist in only some cases, and a dump can
+  reach 84k tokens. In `boutique/startup/1`, 42 of 53 event objects are not in the case's current
+  pod list; the events appear to be leftovers from earlier injections in the same namespace.
+  Raw events can therefore contradict the labeled fault. Filtering (objects present in the
+  current pod list, recency) is required, and the staleness is a dataset-quality limitation to
+  verify and report, not yet established across all cases.
+- **Not measured:** whether the faulty pod is among the 5 described pods in Train-Ticket, where
+  many pods look abnormal. Token size does not show view quality.
+- This is a draft view; the numbers describe it, not the final input design.
