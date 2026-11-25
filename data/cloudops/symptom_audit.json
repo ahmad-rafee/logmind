@@ -1,50 +1,32 @@
 {
   "milestone_counts": {
-    "2": 95,
-    "3": 392,
-    "4": 223,
-    "5": 44
+    "3": 251,
+    "4": 132
   },
   "status_to_category": {
     "ContainerCreating": {
       "Runtime_Fault": 8
     },
     "CrashLoopBackOff": {
-      "Application_Code_Defect": 9,
-      "Runtime_Fault": 55,
-      "Service_Routing_Fault": 5,
+      "Runtime_Fault": 4,
       "Startup_Fault": 3
-    },
-    "CreateContainerConfigError": {
-      "Startup_Fault": 24
     },
     "ErrImagePull": {
       "Startup_Fault": 37
-    },
-    "Error": {
-      "Service_Routing_Fault": 8
     },
     "ImagePullBackOff": {
       "Startup_Fault": 22
     },
     "NA": {
-      "Admission_Fault": 58,
-      "Infrastructure_Fault": 40,
-      "Performance_Fault": 8,
-      "Runtime_Fault": 17
-    },
-    "OOMKilled": {
-      "Application_Code_Defect": 3
+      "Admission_Fault": 58
     },
     "Pending": {
       "Scheduling_Fault": 156
     },
     "Running": {
-      "Application_Code_Defect": 86,
-      "Performance_Fault": 68,
-      "Runtime_Fault": 61,
+      "Runtime_Fault": 33,
       "Scheduling_Fault": 8,
-      "Service_Routing_Fault": 78
+      "Service_Routing_Fault": 54
     }
   }
 }

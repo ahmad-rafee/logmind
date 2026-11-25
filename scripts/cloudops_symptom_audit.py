@@ -10,6 +10,9 @@ import json
 from pathlib import Path
 
 
+TIER_A = {"Admission_Fault", "Scheduling_Fault", "Startup_Fault", "Runtime_Fault", "Service_Routing_Fault"}
+
+
 def failing_pod_status(case_dir: Path, app: str) -> str:
     states = json.loads((case_dir / "raw_data" / "k8s_states.json").read_bytes())
     text = next(
@@ -23,6 +26,8 @@ def failing_pod_status(case_dir: Path, app: str) -> str:
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", type=Path, required=True, help="Cloud-OpsBench checkout")
+    parser.add_argument("--systems", nargs="+", default=["boutique"])
+    parser.add_argument("--tier-a-only", action="store_true")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     status = collections.defaultdict(collections.Counter)
@@ -30,6 +35,10 @@ def main():
     for path in sorted((args.repo / "process-label").glob("*/*/*/milestone.json")):
         label = json.loads(path.read_bytes())
         category = label["result"]["fault_taxonomy"]
+        if path.relative_to(args.repo / "process-label").parts[0] not in args.systems:
+            continue
+        if args.tier_a_only and category not in TIER_A:
+            continue
         milestones[len(label["milestones"])] += 1
         case_dir = args.repo / "benchmark" / path.relative_to(args.repo / "process-label").parent
         app = label["result"]["fault_object"].split("/")[-1]

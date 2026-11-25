@@ -18,19 +18,40 @@ from logmind.cloudops_view import build_view
 TABLE_ALIASES = {"deployments": "deployments", "deployment": "deployments", "deploy": "deployments",
                  "replicasets": "replicasets", "replicaset": "replicasets", "rs": "replicasets",
                  "services": "services", "service": "services", "svc": "services",
-                 "endpoints": "endpoints", "node": "nodes", "nodes": "nodes"}
+                 "endpoints": "endpoints", "node": "nodes", "nodes": "nodes",
+                 "resourcequota": "resourcequota", "resourcequotas": "resourcequota",
+                 "quota": "resourcequota", "quotas": "resourcequota"}
 
 
-def covered(use, view, text):
+def component_text(view, tool, args, rtype):
+    """Text of only the observations the tool use maps to (patterns must match here, not anywhere)."""
+    obs = view.observations
+    if tool == "GetResources" and set(rtype) & {"pod", "pods"}:
+        sel = [o for o in obs if o.id.startswith("pod-")]
+    elif tool == "GetResources" and set(rtype) & {"event", "events"}:
+        sel = [o for o in obs if o.kind == "event"]
+    elif tool == "DescribeResource":
+        sel = [o for o in obs if o.id.startswith("describe-")]
+    elif tool == "GetErrorLogs":
+        sel = [o for o in obs if o.details.get("service") == args.get("service_name")]
+    elif tool == "GetAlerts":
+        sel = [o for o in obs if o.id.startswith("alert-")]
+    else:
+        sel = [o for o in obs if o.id.split("-")[0] in set(TABLE_ALIASES.values()) and o.id.split("-")[0] in
+               {TABLE_ALIASES.get(t) for t in rtype}]
+    return "\n".join(o.text for o in sel)
+
+
+def covered(use, view, _unused=None):
     tool, args = use["tool_name"], use["arguments"]
     ids = [o.id for o in view.observations]
-    kinds = {o.kind for o in view.observations}
     rtype = args.get("resource_type")
     rtype = rtype if isinstance(rtype, list) else [rtype]
+    patterns = use.get("evidence_patterns", [])
     if tool == "GetResources" and set(rtype) & {"pod", "pods"}:
         ok = True
     elif tool == "GetResources" and set(rtype) & {"event", "events"}:
-        ok = "event" in kinds
+        ok = any(o.kind == "event" for o in view.observations)
     elif tool == "DescribeResource" and set(rtype) & {"pod", "pods"}:
         name = args.get("name", "")
         described = [o for o in view.observations if o.id.startswith("describe-")]
@@ -41,10 +62,11 @@ def covered(use, view, text):
     elif tool == "GetErrorLogs":
         ok = any(o.details.get("service") == args.get("service_name") for o in view.observations)
     elif tool == "GetAlerts":
-        ok = True
+        ok = any(i.startswith("alert-") for i in ids) or not patterns  # empty alerts are conveyed by absence
     else:
         return False, f"{tool}:{','.join(map(str, rtype)) if tool in ('GetResources', 'DescribeResource') else ''}"
-    for p in use.get("evidence_patterns", []):
+    text = component_text(view, tool, args, rtype)
+    for p in patterns:
         if p["kind"] == "literal" and p["value"] not in text:
             return False, "pattern"
         if p["kind"] == "regex" and not re.search(p["value"], text):

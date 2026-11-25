@@ -1,19 +1,17 @@
 {
  "Admission_Fault": {
-  "all_milestones": 0.0,
+  "all_milestones": 0.681,
   "cases": 47,
   "per_milestone": {
    "M0": 1.0,
    "M1": 1.0,
    "M2": 0.91,
-   "M3": 0.0
+   "M3": 0.77
   },
   "top_gaps": {
+   "M2:GetAppYAML:": 4,
    "M2:GetResources:persistentvolumeclaims,persistentvolumeclaim,pvc": 16,
-   "M3:DescribeResource:resourcequota,resourcequotas,quota,quotas": 32,
    "M3:GetAppYAML:": 11,
-   "M3:GetResources:resourcequota,resourcequotas": 16,
-   "M3:GetResources:resourcequota,resourcequotas,quota,quotas": 64,
    "M3:GetResources:serviceaccounts,serviceaccount,sa": 11
   }
  },

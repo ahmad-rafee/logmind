@@ -90,7 +90,7 @@ evidence IDs). It reads only `raw_data/` and the cached tool outputs, never `met
 `process-label/`, and case IDs are opaque hashes (directory names carry the category).
 Components: pod table (one row per observation), bounded events (the snapshot's cached
 `tail -n 20/50` variant, else the 50 most recent rows of the full dump), alerts, namespace tables
-for deployments, replicasets, services (wide, with selectors), endpoints and nodes, `describe` for up
+for deployments, replicasets, services (wide, with selectors), endpoints, nodes and resource quotas, `describe` for up
 to 5 abnormal pods (chunked by section, one observation per event row), and up to 5 services'
 cached error-log summaries. The failing object is not pre-selected (D3). Raw case data has a median of
 ~0.9 MB, so the full snapshot is never passed. Covered by `tests/test_cloudops_view.py`.
@@ -143,10 +143,13 @@ confidence intervals must be clustered by root cause.
   at least two categories (verified by a rules check over the new categories and manual
   review). Cloud-OpsBench `process-label/` milestones (M1 symptom, M2 reason, M3 configuration)
   are used to validate what is withheld, not to define views, because M1 is a different tool call
-  per case (pod listing, alerts or error logs). A status-column audit (`scripts/cloudops_symptom_audit.py`)
-  found symptom-only views are ambiguous mainly for Running pods (Runtime versus Service_Routing),
-  while Pending and image-pull states point to a single category and must stay answerable.
-  Derived cases inherit the source root cause's split. Abstain labels are constructed, not
+  per case (pod listing, alerts or error logs). The symptom audit was re-run on Boutique Tier A only (`scripts/cloudops_symptom_audit.py`): pod
+status alone separates most categories (Pending is Scheduling; image-pull and config errors are
+Startup; a missing pod is Admission). `Running` spans Runtime 33, Scheduling 8 and Routing 54, and
+the READY column (0/1) already separates the Runtime ones, so the Runtime versus Routing ambiguity
+pool that motivated the abstention plan largely disappears in Boutique. The earlier two-system
+audit was dominated by Train-Ticket DB faults. The abstention construction therefore needs
+rethinking (see the trivial-baseline finding below) and is **not yet designed**. Derived cases inherit the source root cause's split. Abstain labels are constructed, not
   observed, and must be reported as such. Not yet built.
 
 ## Measurement: draft view size (Boutique, train + validation, Tier A, n=293)
@@ -184,7 +187,8 @@ row was about 6.6k median; removing redundant `details` cut it. Raw-text size of
 draft (1.7k median) is not comparable because it lacked the namespace tables.
 
 Coverage (`scripts/cloudops_view_coverage.py`): a Cloud-OpsBench milestone counts as covered when an
-admissible tool use maps to a component present in the view, and its evidence patterns match.
+admissible tool use maps to a component present in the view, and its evidence patterns match that
+component's own observations (not the whole view; an earlier version matched anywhere and was fixed).
 Results are in `data/cloudops/view_coverage_draft3.json`.
 
 | Category | Symptom/reason milestones | Last (root-cause configuration) milestone |
@@ -192,10 +196,10 @@ Results are in `data/cloudops/view_coverage_draft3.json`.
 | Startup | M1 100%, M2 100% | M3 9% (needs the deployment manifest) |
 | Runtime | M1 100%, M2 100% | M3 0% (manifest, deployment/replicaset describe) |
 | Scheduling | M1 100%, M2 100% | M3 17%, M4 0% (node describe, cluster configuration, PV/PVC) |
-| Admission | M0 100%, M1 100%, M2 91% | M3 0% (resource-quota output; the cached output is empty) |
+| Admission | M0 100%, M1 100%, M2 91% | M3 77% (resource-quota table added; all milestones 68%) |
 | Service_Routing | M1 100%, M2b 79%, M2c 63%, M3 62%, M4 100% | M2 and M2a 0% (needs `GetAppYAML`) |
 
-All-milestones coverage is near 0 to 12% because the final milestone usually needs a manifest or
+All-milestones coverage is 0 to 12% (Admission 68%) because the final milestone usually needs a manifest or
 node/cluster detail the view does not carry. Interpretation (not yet demonstrated): for the coarse
 category label the symptom and reason milestones are the relevant ones, and these are covered for
 Startup, Runtime, Scheduling and Admission; Service_Routing is the weak category (service reason
@@ -205,3 +209,28 @@ from the view is untested; coverage shows evidence presence, not sufficiency.
 
 Next candidate additions, only if justified on train and validation: `GetAppYAML` (manifests),
 `describe` for services with empty endpoints, and PV/PVC tables. Each costs tokens.
+
+## Finding: a trivial baseline scores about 97% on the coarse label (blocks the headline)
+
+`scripts/cloudops_trivial_baseline.py` applies five rules to the view's pod and deployment tables only
+(Pending means Scheduling; image-pull or config-error status means Startup; any not-Ready pod,
+non-Running status or restart means Runtime; a deployment short of ready replicas with no abnormal pod
+means Admission; otherwise Service_Routing). On train and validation Tier A (n=293) it reaches
+**accuracy 0.976 and macro-F1 0.971**, with no events, logs or labels. Per category: Runtime 1.00,
+Scheduling 1.00, Routing 1.00, Admission 0.91, Startup 0.91.
+
+Implication: the 5-class coarse label on Boutique Tier A repeats the v1 problem (rules near-perfect
+on data that is too easy), and the earlier plan to compare rules with the model on it would again be
+uninformative. The coarse label cannot be the sole headline. Options, not yet decided:
+
+- make fine-grained root cause within a category the main task (where the view's events, describes and
+  manifests matter), with held-out types now an unseen-label problem and so a generative or retrieval
+  formulation rather than classification;
+- bring Tier B (Code defect, Performance, Infrastructure) and later Train-Ticket forward, where
+  symptoms overlap (healthy-looking pods across Routing, Code, Performance), which also restores a
+  real abstention pool;
+- keep the coarse label as an easy tier and report it with the trivial baseline beside it.
+
+Other open items: the view does not yet filter stale events (the `startup/1` case contained
+FailedScheduling events for pods not in the case; the protocol requirement stands but is not
+implemented); the quota-evidence gap was a case-specific misreading and is closed.

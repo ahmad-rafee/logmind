@@ -50,6 +50,7 @@ TABLES = (  # (observation prefix, cached command suffix)
     ("services", "get services -n {ns} -o wide"),
     ("endpoints", "get endpoints -n {ns}"),
     ("nodes", "get nodes -n {ns}"),
+    ("resourcequota", "get resourcequota -n {ns}"),
 )
 
 
