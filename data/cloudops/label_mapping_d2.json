@@ -1,0 +1,148 @@
+{
+  "generous": {
+    "kept_cases": 390,
+    "kept_fraction": 0.722,
+    "per_class": {
+      "container_crash": {
+        "cases": 33,
+        "heldout": [
+          "db_readonly_mode"
+        ],
+        "heldout_types": 1,
+        "types": 3
+      },
+      "image_pull_failure": {
+        "cases": 59,
+        "heldout": [
+          "image_registry_dns_failure",
+          "missing_image_pull_secret"
+        ],
+        "heldout_types": 2,
+        "types": 3
+      },
+      "missing_config": {
+        "cases": 89,
+        "heldout": [
+          "mysql_invalid_credentials",
+          "mysql_invalid_port"
+        ],
+        "heldout_types": 2,
+        "types": 5
+      },
+      "oom_killed": {
+        "cases": 9,
+        "heldout": [],
+        "heldout_types": 0,
+        "types": 1
+      },
+      "probe_failure": {
+        "cases": 36,
+        "heldout": [
+          "liveness_probe_incorrect_port"
+        ],
+        "heldout_types": 1,
+        "types": 5
+      },
+      "scheduling_failure": {
+        "cases": 164,
+        "heldout": [
+          "cpu_capacity_mismatch",
+          "node_selector_mismatch",
+          "pod_anti_affinity_conflict",
+          "taint_toleration_mismatch"
+        ],
+        "heldout_types": 4,
+        "types": 12
+      }
+    },
+    "tier_a_cases": 540,
+    "unmapped_types": [
+      "deployment_zero_replicas",
+      "gateway_misrouted",
+      "namespace_cpu_quota_exceeded",
+      "namespace_memory_quota_exceeded",
+      "namespace_pod_quota_exceeded",
+      "namespace_service_quota_exceeded",
+      "namespace_storage_quota_exceeded",
+      "service_dns_resolution_failure",
+      "service_port_mapping_mismatch",
+      "service_protocol_mismatch",
+      "service_selector_mismatch",
+      "volume_mount_permission_denied"
+    ]
+  },
+  "strict": {
+    "kept_cases": 292,
+    "kept_fraction": 0.541,
+    "per_class": {
+      "container_crash": {
+        "cases": 0,
+        "heldout": [],
+        "heldout_types": 0,
+        "types": 0
+      },
+      "image_pull_failure": {
+        "cases": 59,
+        "heldout": [
+          "image_registry_dns_failure",
+          "missing_image_pull_secret"
+        ],
+        "heldout_types": 2,
+        "types": 3
+      },
+      "missing_config": {
+        "cases": 24,
+        "heldout": [],
+        "heldout_types": 0,
+        "types": 1
+      },
+      "oom_killed": {
+        "cases": 9,
+        "heldout": [],
+        "heldout_types": 0,
+        "types": 1
+      },
+      "probe_failure": {
+        "cases": 36,
+        "heldout": [
+          "liveness_probe_incorrect_port"
+        ],
+        "heldout_types": 1,
+        "types": 5
+      },
+      "scheduling_failure": {
+        "cases": 164,
+        "heldout": [
+          "cpu_capacity_mismatch",
+          "node_selector_mismatch",
+          "pod_anti_affinity_conflict",
+          "taint_toleration_mismatch"
+        ],
+        "heldout_types": 4,
+        "types": 12
+      }
+    },
+    "tier_a_cases": 540,
+    "unmapped_types": [
+      "db_connection_exhaustion",
+      "db_readonly_mode",
+      "deployment_zero_replicas",
+      "gateway_misrouted",
+      "missing_service_account",
+      "mysql_invalid_credentials",
+      "mysql_invalid_port",
+      "namespace_cpu_quota_exceeded",
+      "namespace_memory_quota_exceeded",
+      "namespace_pod_quota_exceeded",
+      "namespace_service_quota_exceeded",
+      "namespace_storage_quota_exceeded",
+      "service_dns_resolution_failure",
+      "service_env_var_address_mismatch",
+      "service_port_mapping_mismatch",
+      "service_protocol_mismatch",
+      "service_selector_mismatch",
+      "service_sidecar_port_conflict",
+      "volume_mount_permission_denied"
+    ]
+  }
+}

@@ -75,12 +75,11 @@ Held-out types, Tier A:
 
 ## Model input (to be fixed in the loader phase)
 
-Planned, not yet implemented: for the failing object, `describe` text with Events, `get`
-output, and that service's logs, split into line/event chunks that receive evidence IDs.
-Raw case data has a median of ~0.9 MB (p90 ~9.7 MB), so the full snapshot is never passed.
-The selection of the failing object must not use the gold `fault_object` field at inference
-time; how it is chosen (alert- or status-based) is an open decision D3 and must be fixed
-before validation runs. Gold fields never enter prompts.
+Planned, not yet implemented: namespace-wide `get pods` status, alerts, events, and
+`describe`/log excerpts for non-Ready pods and error-log services, split into line/event
+chunks that receive evidence IDs. Raw case data has a median of ~0.9 MB (p90 ~9.7 MB), so the full snapshot is never passed.
+The failing object is not pre-selected (see D3): the view is namespace-wide and bounded. Gold
+fields never enter prompts.
 
 ## Metrics
 
@@ -101,9 +100,29 @@ confidence intervals must be clustered by root cause.
 
 ## Open decisions
 
-- **D1** Tier A/B scope above.
-- **D2** Label set: this draft adopts Cloud-OpsBench's categories (5 in Tier A) in place of
-  the v1 six classes. The alternative is mapping to the v1 classes and dropping unmapped cases.
+- **D1** Tier A/B scope above (still open).
+- **D2 (resolved by measurement)** Adopt Cloud-OpsBench's categories (5 in Tier A). Rule fixed
+  beforehand: keep the v1 six classes only if the mapping retains at least 70% of Tier A cases
+  and every class has at least 2 held-out types. Result (`scripts/cloudops_label_mapping.py`,
+  `data/cloudops/label_mapping_d2.json`): strict mapping keeps 292/540 (54.1%), with 0 types for
+  `container_crash` and 0 held-out types for `oom_killed` and `missing_config`. A generous mapping
+  keeps 390/540 (72.2%) only by assigning MySQL-credential, DB and sidecar faults to
+  `missing_config`/`container_crash` (a judgment call), and still leaves `oom_killed` with 0
+  held-out types and `container_crash`/`probe_failure` with 1. All routing and quota types are
+  unmapped in both. Both fail; the v1 six classes are not used for v2.
+- **D3 (resolved by measurement)** No gold-free single-object selector. Rule fixed beforehand:
+  adopt a selector only if recall@3 is about 90% or higher. A simple heuristic selector
+  (non-Ready pods, restarts, alert entities, error-log services, namespace fallback;
+  `scripts/cloudops_object_selector.py`, unchanged between runs) reached Tier A recall@3 of
+  0.694 on train (n=301) and 0.879 on validation (n=124). Service_Routing fails outright
+  (recall@3 0.10 train, 0.00 validation) because all pods look healthy, and Admission
+  `missing_service_account` fails (the pod is never created). The validation figure is
+  inflated by composition (Scheduling is 45% of validation and trivially 1.00). This shows
+  this heuristic fails, not that no selector could; but the rule says drop it. The test split
+  was not run. Consequence: the model input is a **bounded namespace-wide view** (all-pod
+  status, alerts, events, and describe/log excerpts for non-Ready pods and error-log
+  services), and the model identifies the object itself. Its size budget is measured in the
+  next step.
 - **D3** How the failing object is selected without gold labels.
 - **D4** Abstention is **in scope** for v2 (a core project claim). Planned construction:
   evidence withholding guided by Cloud-OpsBench `process-label/` milestones (M1 symptom,
