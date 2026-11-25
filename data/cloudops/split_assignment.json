@@ -1,0 +1,340 @@
+{
+  "assignment": {
+    "Admission_Fault": {
+      "missing_service_account": {
+        "cases": 11,
+        "split": "train",
+        "tier": "A"
+      },
+      "namespace_cpu_quota_exceeded": {
+        "cases": 10,
+        "split": "train",
+        "tier": "A"
+      },
+      "namespace_memory_quota_exceeded": {
+        "cases": 11,
+        "split": "train",
+        "tier": "A"
+      },
+      "namespace_pod_quota_exceeded": {
+        "cases": 11,
+        "split": "val",
+        "tier": "A"
+      },
+      "namespace_service_quota_exceeded": {
+        "cases": 11,
+        "split": "test",
+        "tier": "A"
+      },
+      "namespace_storage_quota_exceeded": {
+        "cases": 4,
+        "split": "train",
+        "tier": "A"
+      }
+    },
+    "Application_Code_Defect": {
+      "code_artificial_delay": {
+        "cases": 6,
+        "split": "train",
+        "tier": "B"
+      },
+      "code_busy_loop": {
+        "cases": 16,
+        "split": "train",
+        "tier": "B"
+      },
+      "code_excessive_file_reads": {
+        "cases": 16,
+        "split": "test",
+        "tier": "B"
+      },
+      "code_excessive_file_writes": {
+        "cases": 13,
+        "split": "val",
+        "tier": "B"
+      },
+      "code_memory_leak": {
+        "cases": 4,
+        "split": "train",
+        "tier": "B"
+      },
+      "code_missing_parameter": {
+        "cases": 20,
+        "split": "train",
+        "tier": "B"
+      },
+      "code_wrong_argument_order": {
+        "cases": 8,
+        "split": "train",
+        "tier": "B"
+      },
+      "code_wrong_return": {
+        "cases": 15,
+        "split": "train",
+        "tier": "B"
+      }
+    },
+    "Infrastructure_Fault": {
+      "containerd_unavailable": {
+        "cases": 10,
+        "split": "train",
+        "tier": "B"
+      },
+      "kube_proxy_unavailable": {
+        "cases": 8,
+        "split": "train",
+        "tier": "B"
+      },
+      "kube_scheduler_unavailable": {
+        "cases": 11,
+        "split": "test",
+        "tier": "B"
+      },
+      "kubelet_unavailable": {
+        "cases": 11,
+        "split": "val",
+        "tier": "B"
+      }
+    },
+    "Performance_Fault": {
+      "node_network_delay": {
+        "cases": 4,
+        "split": "train",
+        "tier": "B"
+      },
+      "node_network_packet_loss": {
+        "cases": 4,
+        "split": "train",
+        "tier": "B"
+      },
+      "pod_cpu_overload": {
+        "cases": 11,
+        "split": "test",
+        "tier": "B"
+      },
+      "pod_network_delay": {
+        "cases": 57,
+        "split": "val",
+        "tier": "B"
+      }
+    },
+    "Runtime_Fault": {
+      "container_memory_limit_too_low": {
+        "cases": 9,
+        "split": "train",
+        "tier": "A"
+      },
+      "db_connection_exhaustion": {
+        "cases": 5,
+        "split": "train",
+        "tier": "A"
+      },
+      "db_readonly_mode": {
+        "cases": 10,
+        "split": "test",
+        "tier": "A"
+      },
+      "deployment_zero_replicas": {
+        "cases": 17,
+        "split": "train",
+        "tier": "A"
+      },
+      "liveness_probe_incorrect_port": {
+        "cases": 8,
+        "split": "val",
+        "tier": "A"
+      },
+      "liveness_probe_incorrect_protocol": {
+        "cases": 8,
+        "split": "train",
+        "tier": "A"
+      },
+      "liveness_probe_incorrect_timing": {
+        "cases": 5,
+        "split": "train",
+        "tier": "A"
+      },
+      "mysql_invalid_credentials": {
+        "cases": 24,
+        "split": "test",
+        "tier": "A"
+      },
+      "mysql_invalid_port": {
+        "cases": 22,
+        "split": "val",
+        "tier": "A"
+      },
+      "readiness_probe_incorrect_port": {
+        "cases": 7,
+        "split": "train",
+        "tier": "A"
+      },
+      "readiness_probe_incorrect_protocol": {
+        "cases": 8,
+        "split": "train",
+        "tier": "A"
+      },
+      "service_sidecar_port_conflict": {
+        "cases": 18,
+        "split": "train",
+        "tier": "A"
+      }
+    },
+    "Scheduling_Fault": {
+      "cpu_capacity_mismatch": {
+        "cases": 18,
+        "split": "test",
+        "tier": "A"
+      },
+      "memory_capacity_mismatch": {
+        "cases": 18,
+        "split": "train",
+        "tier": "A"
+      },
+      "node_affinity_mismatch": {
+        "cases": 24,
+        "split": "train",
+        "tier": "A"
+      },
+      "node_cordon_mismatch": {
+        "cases": 16,
+        "split": "train",
+        "tier": "A"
+      },
+      "node_selector_mismatch": {
+        "cases": 32,
+        "split": "val",
+        "tier": "A"
+      },
+      "pod_anti_affinity_conflict": {
+        "cases": 16,
+        "split": "test",
+        "tier": "A"
+      },
+      "pv_binding_occupied": {
+        "cases": 4,
+        "split": "train",
+        "tier": "A"
+      },
+      "pvc_access_mode_mismatch": {
+        "cases": 3,
+        "split": "train",
+        "tier": "A"
+      },
+      "pvc_capacity_mismatch": {
+        "cases": 3,
+        "split": "train",
+        "tier": "A"
+      },
+      "pvc_selector_mismatch": {
+        "cases": 3,
+        "split": "train",
+        "tier": "A"
+      },
+      "pvc_storage_class_mismatch": {
+        "cases": 3,
+        "split": "train",
+        "tier": "A"
+      },
+      "taint_toleration_mismatch": {
+        "cases": 24,
+        "split": "val",
+        "tier": "A"
+      }
+    },
+    "Service_Routing_Fault": {
+      "gateway_misrouted": {
+        "cases": 19,
+        "split": "train",
+        "tier": "A"
+      },
+      "service_dns_resolution_failure": {
+        "cases": 18,
+        "split": "test",
+        "tier": "A"
+      },
+      "service_env_var_address_mismatch": {
+        "cases": 8,
+        "split": "train",
+        "tier": "A"
+      },
+      "service_port_mapping_mismatch": {
+        "cases": 14,
+        "split": "val",
+        "tier": "A"
+      },
+      "service_protocol_mismatch": {
+        "cases": 8,
+        "split": "train",
+        "tier": "A"
+      },
+      "service_selector_mismatch": {
+        "cases": 24,
+        "split": "train",
+        "tier": "A"
+      }
+    },
+    "Startup_Fault": {
+      "image_registry_dns_failure": {
+        "cases": 13,
+        "split": "val",
+        "tier": "A"
+      },
+      "incorrect_image_reference": {
+        "cases": 28,
+        "split": "train",
+        "tier": "A"
+      },
+      "missing_image_pull_secret": {
+        "cases": 18,
+        "split": "test",
+        "tier": "A"
+      },
+      "missing_secret_binding": {
+        "cases": 24,
+        "split": "train",
+        "tier": "A"
+      },
+      "volume_mount_permission_denied": {
+        "cases": 3,
+        "split": "train",
+        "tier": "A"
+      }
+    }
+  },
+  "case_totals": {
+    "test": {
+      "Admission_Fault": 11,
+      "Application_Code_Defect": 16,
+      "Infrastructure_Fault": 11,
+      "Performance_Fault": 11,
+      "Runtime_Fault": 30,
+      "Scheduling_Fault": 34,
+      "Service_Routing_Fault": 18,
+      "Startup_Fault": 18
+    },
+    "train": {
+      "Admission_Fault": 36,
+      "Application_Code_Defect": 69,
+      "Infrastructure_Fault": 18,
+      "Performance_Fault": 8,
+      "Runtime_Fault": 77,
+      "Scheduling_Fault": 74,
+      "Service_Routing_Fault": 59,
+      "Startup_Fault": 55
+    },
+    "val": {
+      "Admission_Fault": 11,
+      "Application_Code_Defect": 13,
+      "Infrastructure_Fault": 11,
+      "Performance_Fault": 20,
+      "Runtime_Fault": 28,
+      "Scheduling_Fault": 40,
+      "Service_Routing_Fault": 14,
+      "Startup_Fault": 13
+    }
+  },
+  "heldout_cap": 20,
+  "min_heldout_cases": 8,
+  "seed": 20261125
+}
