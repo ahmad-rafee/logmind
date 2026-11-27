@@ -9,7 +9,7 @@ Rev 4. **All items DECIDED by Ahmad on 27 Nov 2026.** Report and talk due **15 D
 | S1 | Main study is v2 on Cloud-OpsBench Online Boutique. v1 synthetic is "Study A", a pilot that includes abstention-v2. | DECIDED |
 | S2 | Colab Pro (L4, 24 GB, bf16) for baselines, LoRA training and the locked test run. RTX 5060 8 GB laptop for debugging and 4-bit runs. | DECIDED |
 | D4/D11 | Build within-category evidence-withholding abstention cases from Boutique and include them in LoRA training (A1–A6). | DECIDED |
-| D9 | Full view (16,384-token ceiling, truncation counts reported) is the main arm. The token-budgeted view (G2) is stretch only. 4-bit 1.7B with the full view fits on the laptop (est. ~1.2 GB weights + ~1.8 GB KV at 16k). | DECIDED |
+| D9 | Full view is the main arm: a 16,384-token prompt ceiling with a fixed **14,000-token view budget** (decided 27 Nov 2026), the same for every arm and stratum. Views over budget are cut in this order, stopping when they fit: (1) describe at most 3 abnormal pods instead of 5 (existing ranking); (2) keep the 30 newest events, deduplicated; (3) drop low-information `describe` sections (Labels, Annotations, Volumes, QoS Class, Tolerations); (4) log patterns for at most 3 services, 3 samples each; (5) middle-cut the largest describe/event/log observations (keep 60% head, 40% tail, `[truncated N tokens]` marker). Never touched: pod table, alerts, namespace tables. Deterministic and label-free; re-run the coverage checker on truncated views; truncation counts per stratum go in `RESULTS.md`. Implemented in task 7. The token-budgeted view (G2) is stretch only. 4-bit 1.7B with the full view fits on the laptop (est. ~1.2 GB weights + ~1.8 GB KV at 16k). | DECIDED |
 | D10 | Category-given menu arm dropped. | DECIDED |
 | D14 | Qwen3-1.7B only. 4B scaling point dropped. | DECIDED |
 | C1 | No-abstention LoRA control kept, to isolate the effect of the abstention data. Drop it only as a last resort if M2 slips badly. | DECIDED |
@@ -17,6 +17,7 @@ Rev 4. **All items DECIDED by Ahmad on 27 Nov 2026.** Report and talk due **15 D
 | D8 | Targets are root cause or `insufficient_evidence` only. No gold evidence exists, so v2 evidence grounding is a stated limitation. | DECIDED |
 | D12 | Inference optimization: 4-bit NF4 quantization of base + LoRA, plus prefix KV caching of the system+menu prefix. Report quality, time to first token, tokens/s and peak memory against BF16. Needs **one fixed evaluation menu order**, because the draft's per-case shuffle breaks the shared prefix. Check position bias on validation with one alternative order. | DECIDED |
 | D15 | v1 BF16 LoRA recipe (r8, α16, dropout 0.05, accumulation 4, seed 42), 3 epochs, epoch chosen on validation (U, S and abstention-val). Single seed, disclosed. Every run folder records GPU, commit, data hash and model revision. | DECIDED |
+| L1 | Ruff long-line rule (E501) is ignored per file for `scripts/cloudops_*.py`, `src/logmind/cloudops_*.py` and `tests/test_cloudops_*.py` (`pyproject.toml`, commit e32f676). Accepted 27 Nov 2026. | DECIDED |
 | D16 | Move the Cloud-OpsBench clone out of `/tmp` (done 27 Nov: `~/data/cloudops-bench`). Mark `label_mapping_d2.json` as stale. Stale-event filtering and the Code/Performance metrics audit become limitations. | DECIDED |
 
 **D13 evaluation sets:**
@@ -50,7 +51,7 @@ This builds on protocol D4: withhold decisive reason evidence, use matched contr
 
 ## Gates
 
-- **G4:** base model with the full menu on U-val, S-val and abstention-val (L4). Check JSON validity and compare against retrieval (0.294). Also feeds A4 step 3.
+- **G4:** base model with the full menu on U-val, S-val and abstention-val (L4). Check JSON validity and compare against retrieval acc@1 **0.134** (U-val + S-val, split r2.1; the earlier 0.294 and the r2.1 figure 0.297 pool train with validation). Also feeds A4 step 3.
 - **G1:** LoRA memory probe on L4 at 16k. On the laptop, measure 4-bit full-view inference memory.
 - **G3:** latency and memory at about 7k tokens: L4 BF16 vs laptop 4-bit, with and without the prefix cache.
 - **G2:** budgeted view. Stretch only, after M3.
