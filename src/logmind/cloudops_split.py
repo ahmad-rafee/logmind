@@ -5,10 +5,21 @@ Development tooling may only read DEV_STRATA; test strata are reserved for the l
 """
 
 import json
+import subprocess
 from pathlib import Path
 
 DEV_STRATA = ("train", "U-val", "S-val")
 TEST_STRATA = ("U-test", "S-test")
+PINNED_COMMIT = "ec1d4f38b952a4dcb057af094290b4d35128c100"  # Cloud-OpsBench (MIT); not vendored, ~/data/cloudops-bench
+
+
+def verify_pin(repo: Path) -> str:
+    """Return the checkout's HEAD and fail unless it is the pinned Cloud-OpsBench commit."""
+    head = subprocess.run(["git", "-C", str(repo), "rev-parse", "HEAD"], capture_output=True, text=True,
+                          check=True).stdout.strip()
+    if head != PINNED_COMMIT:
+        raise SystemExit(f"Cloud-OpsBench checkout {repo} is at {head}, expected pinned {PINNED_COMMIT}")
+    return head
 
 
 class Assignment:
