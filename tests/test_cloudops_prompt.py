@@ -1,9 +1,18 @@
 import random
 
-from logmind.cloudops_prompt import MAX_MENU, MIN_MENU, completion, evaluation_menu, messages, training_menu
+from logmind.cloudops_prompt import (
+    MAX_MENU,
+    MIN_MENU,
+    completion,
+    evaluation_menu,
+    messages,
+    training_menu,
+)
 from logmind.schemas import Observation, PromptInput
 
-MENU = {f"type_{i}": {"category": "C", "description": f"Definition of type {i}."} for i in range(40)}
+MENU = {
+    f"type_{i}": {"category": "C", "description": f"Definition of type {i}."} for i in range(40)
+}
 TRAIN = [f"type_{i}" for i in range(30)]
 HELD = [f"type_{i}" for i in range(30, 40)]
 
@@ -23,7 +32,12 @@ def test_evaluation_menu_is_complete_and_deterministic():
 
 
 def test_messages_and_completion_carry_no_labels():
-    view = PromptInput(incident_id="cb-1", observations=[Observation(id="pod-1", kind="status", text="x")])
+    view = PromptInput(
+        incident_id="cb-1", observations=[Observation(id="pod-1", kind="status", text="x")]
+    )
     user = messages(view, ["type_1", "type_2"], MENU)[1]["content"]
     assert "type_1: Definition of type 1." in user and "cb-1" in user and "type_3" not in user
-    assert completion(view, "type_1") == '{"incident_id":"cb-1","root_cause":"type_1","uncertain":false}'
+    assert (
+        completion(view, "type_1")
+        == '{"incident_id":"cb-1","root_cause":"type_1","uncertain":false}'
+    )

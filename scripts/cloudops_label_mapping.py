@@ -10,23 +10,47 @@ import json
 from pathlib import Path
 
 STRICT = {
-    "image_pull_failure": ["incorrect_image_reference", "missing_image_pull_secret", "image_registry_dns_failure"],
+    "image_pull_failure": [
+        "incorrect_image_reference",
+        "missing_image_pull_secret",
+        "image_registry_dns_failure",
+    ],
     "probe_failure": [
-        "liveness_probe_incorrect_port", "liveness_probe_incorrect_protocol", "liveness_probe_incorrect_timing",
-        "readiness_probe_incorrect_port", "readiness_probe_incorrect_protocol",
+        "liveness_probe_incorrect_port",
+        "liveness_probe_incorrect_protocol",
+        "liveness_probe_incorrect_timing",
+        "readiness_probe_incorrect_port",
+        "readiness_probe_incorrect_protocol",
     ],
     "oom_killed": ["container_memory_limit_too_low"],
     "missing_config": ["missing_secret_binding"],
     "scheduling_failure": [
-        "node_selector_mismatch", "node_affinity_mismatch", "taint_toleration_mismatch", "memory_capacity_mismatch",
-        "cpu_capacity_mismatch", "node_cordon_mismatch", "pod_anti_affinity_conflict", "pv_binding_occupied",
-        "pvc_storage_class_mismatch", "pvc_access_mode_mismatch", "pvc_capacity_mismatch", "pvc_selector_mismatch",
+        "node_selector_mismatch",
+        "node_affinity_mismatch",
+        "taint_toleration_mismatch",
+        "memory_capacity_mismatch",
+        "cpu_capacity_mismatch",
+        "node_cordon_mismatch",
+        "pod_anti_affinity_conflict",
+        "pv_binding_occupied",
+        "pvc_storage_class_mismatch",
+        "pvc_access_mode_mismatch",
+        "pvc_capacity_mismatch",
+        "pvc_selector_mismatch",
     ],
 }
 GENEROUS_EXTRA = {
-    "missing_config": ["missing_service_account", "mysql_invalid_credentials", "mysql_invalid_port",
-                       "service_env_var_address_mismatch"],
-    "container_crash": ["service_sidecar_port_conflict", "db_readonly_mode", "db_connection_exhaustion"],
+    "missing_config": [
+        "missing_service_account",
+        "mysql_invalid_credentials",
+        "mysql_invalid_port",
+        "service_env_var_address_mismatch",
+    ],
+    "container_crash": [
+        "service_sidecar_port_conflict",
+        "db_readonly_mode",
+        "db_connection_exhaustion",
+    ],
 }
 
 
@@ -36,18 +60,36 @@ def evaluate(assignment, mapping):
     total = sum(i["cases"] for i in tier_a.values())
     kept = sum(tier_a[t]["cases"] for t in rev if t in tier_a)
     per_class = {}
-    for cls in ("container_crash", "oom_killed", "image_pull_failure", "probe_failure", "missing_config", "scheduling_failure"):
+    for cls in (
+        "container_crash",
+        "oom_killed",
+        "image_pull_failure",
+        "probe_failure",
+        "missing_config",
+        "scheduling_failure",
+    ):
         types = [t for t, c in rev.items() if c == cls and t in tier_a]
         held = [t for t in types if tier_a[t]["split"] in ("val", "test")]
-        per_class[cls] = {"types": len(types), "cases": sum(tier_a[t]["cases"] for t in types),
-                          "heldout_types": len(held), "heldout": sorted(held)}
-    return {"tier_a_cases": total, "kept_cases": kept, "kept_fraction": round(kept / total, 3),
-            "unmapped_types": sorted(t for t in tier_a if t not in rev), "per_class": per_class}
+        per_class[cls] = {
+            "types": len(types),
+            "cases": sum(tier_a[t]["cases"] for t in types),
+            "heldout_types": len(held),
+            "heldout": sorted(held),
+        }
+    return {
+        "tier_a_cases": total,
+        "kept_cases": kept,
+        "kept_fraction": round(kept / total, 3),
+        "unmapped_types": sorted(t for t in tier_a if t not in rev),
+        "per_class": per_class,
+    }
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--assignment", type=Path, default=Path("data/cloudops/split_assignment.json"))
+    parser.add_argument(
+        "--assignment", type=Path, default=Path("data/cloudops/split_assignment.json")
+    )
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     assignment = json.loads(args.assignment.read_bytes())["assignment"]
@@ -61,7 +103,9 @@ def main():
     for name, r in out.items():
         print(f"\n{name}: kept {r['kept_cases']}/{r['tier_a_cases']} = {r['kept_fraction']}")
         for cls, v in r["per_class"].items():
-            print(f"  {cls:20s} types={v['types']:2d} cases={v['cases']:3d} heldout_types={v['heldout_types']} {v['heldout']}")
+            print(
+                f"  {cls:20s} types={v['types']:2d} cases={v['cases']:3d} heldout_types={v['heldout_types']} {v['heldout']}"
+            )
         print("  unmapped:", r["unmapped_types"])
 
 

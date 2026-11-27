@@ -26,14 +26,20 @@ def make_case(tmp_path):
     }
     (raw / "k8s_states.json").write_text(json.dumps(states))
     (raw / "alert.json").write_text("{}")
-    cache = {'GetErrorLogs:{"namespace":"boutique","service_name":"adservice"}': {
-        "total_errors": 2, "patterns": [{"count": 2, "sample": "pull failed"}]}}
+    cache = {
+        'GetErrorLogs:{"namespace":"boutique","service_name":"adservice"}': {
+            "total_errors": 2,
+            "patterns": [{"count": 2, "sample": "pull failed"}],
+        }
+    }
     (tmp_path / "tool_cache.json").write_text(json.dumps(cache))
     return tmp_path
 
 
 def test_view_is_label_free_and_chunked(tmp_path):
-    case = make_case(tmp_path)  # no metadata.json or process-label exist: builder must not need them
+    case = make_case(
+        tmp_path
+    )  # no metadata.json or process-label exist: builder must not need them
     view = build_view(case, "boutique/startup/1")
     ids = [o.id for o in view.observations]
     assert view.incident_id == opaque_id("boutique/startup/1")

@@ -9,14 +9,23 @@ import collections
 import json
 from pathlib import Path
 
-
-TIER_A = {"Admission_Fault", "Scheduling_Fault", "Startup_Fault", "Runtime_Fault", "Service_Routing_Fault"}
+TIER_A = {
+    "Admission_Fault",
+    "Scheduling_Fault",
+    "Startup_Fault",
+    "Runtime_Fault",
+    "Service_Routing_Fault",
+}
 
 
 def failing_pod_status(case_dir: Path, app: str) -> str:
     states = json.loads((case_dir / "raw_data" / "k8s_states.json").read_bytes())
     text = next(
-        (v for k, v in states.items() if k.startswith("kubectl get pods") and " -o" not in k and " -l" not in k),
+        (
+            v
+            for k, v in states.items()
+            if k.startswith("kubectl get pods") and " -o" not in k and " -l" not in k
+        ),
         "",
     )
     rows = [line.split() for line in text.splitlines()[1:] if line.startswith(app)]

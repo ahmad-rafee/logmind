@@ -14,10 +14,14 @@ from pathlib import Path
 import yaml
 
 ALIASES = {  # knowledge file stem -> root_cause label
-    "cordoned_nodes": "node_cordon_mismatch", "insufficient_cpu": "cpu_capacity_mismatch",
-    "insufficient_memory": "memory_capacity_mismatch", "missing_image_pull_secrets": "missing_image_pull_secret",
-    "node_network_loss": "node_network_packet_loss", "oom_killed": "container_memory_limit_too_low",
-    "pv_accessmodes_mismatch": "pvc_access_mode_mismatch", "pvc_storageclass_mismatch": "pvc_storage_class_mismatch",
+    "cordoned_nodes": "node_cordon_mismatch",
+    "insufficient_cpu": "cpu_capacity_mismatch",
+    "insufficient_memory": "memory_capacity_mismatch",
+    "missing_image_pull_secrets": "missing_image_pull_secret",
+    "node_network_loss": "node_network_packet_loss",
+    "oom_killed": "container_memory_limit_too_low",
+    "pv_accessmodes_mismatch": "pvc_access_mode_mismatch",
+    "pvc_storageclass_mismatch": "pvc_storage_class_mismatch",
     "service_env_var_addr_mismatch": "service_env_var_address_mismatch",
 }
 AUTHORED = {
@@ -40,7 +44,9 @@ def first_sentence(text: str) -> str:
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--knowledge", type=Path, required=True)
-    parser.add_argument("--assignment", type=Path, default=Path("data/cloudops/split_assignment.json"))
+    parser.add_argument(
+        "--assignment", type=Path, default=Path("data/cloudops/split_assignment.json")
+    )
     parser.add_argument("--output", type=Path, default=Path("data/cloudops/root_cause_menu.json"))
     args = parser.parse_args()
     assignment = json.loads(args.assignment.read_bytes())["assignment"]
@@ -52,14 +58,22 @@ def main():
         label = ALIASES.get(path.stem, path.stem)
         if label in menu:
             data = yaml.safe_load(path.read_bytes())
-            menu[label].update(description=first_sentence(data["general_description"]), source=f"fault_knowledge/{path.name}")
+            menu[label].update(
+                description=first_sentence(data["general_description"]),
+                source=f"fault_knowledge/{path.name}",
+            )
     for t, text in AUTHORED.items():
         menu[t].update(description=text, source="authored")
     missing = [t for t, v in menu.items() if not v["description"]]
     if missing:
         raise SystemExit(f"No description for: {missing}")
     args.output.write_text(json.dumps(menu, indent=1, sort_keys=True) + "\n")
-    print(len(menu), "menu entries;", sum(v["source"] == "authored" for v in menu.values()), "authored")
+    print(
+        len(menu),
+        "menu entries;",
+        sum(v["source"] == "authored" for v in menu.values()),
+        "authored",
+    )
 
 
 if __name__ == "__main__":

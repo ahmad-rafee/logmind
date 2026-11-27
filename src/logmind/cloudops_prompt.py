@@ -19,8 +19,8 @@ SYSTEM_PROMPT = (
     "menu entry whose definition is supported by the observations; identify the primary cause, not a "
     "secondary symptom. If the evidence cannot separate two or more entries, or is missing, answer "
     "insufficient_evidence with uncertain=true. Return exactly one JSON object, without Markdown, "
-    'with fields incident_id (string matching the input), root_cause (a menu name or '
-    'insufficient_evidence) and uncertain (boolean). No additional fields.'
+    "with fields incident_id (string matching the input), root_cause (a menu name or "
+    "insufficient_evidence) and uncertain (boolean). No additional fields."
 )
 MIN_MENU, MAX_MENU = 8, 20
 
@@ -44,10 +44,17 @@ def evaluation_menu(all_types, seed: str) -> list[str]:
 
 
 def messages(view: PromptInput, names, menu) -> list[dict[str, str]]:
-    user = "MENU:\n" + render_menu(names, menu) + "\n\nINCIDENT:\n" + json.dumps(view.model_dump(), ensure_ascii=False)
+    user = (
+        "MENU:\n"
+        + render_menu(names, menu)
+        + "\n\nINCIDENT:\n"
+        + json.dumps(view.model_dump(), ensure_ascii=False)
+    )
     return [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": user}]
 
 
 def completion(view: PromptInput, root_cause: str, uncertain: bool = False) -> str:
-    return json.dumps({"incident_id": view.incident_id, "root_cause": root_cause, "uncertain": uncertain},
-                      separators=(",", ":"))
+    return json.dumps(
+        {"incident_id": view.incident_id, "root_cause": root_cause, "uncertain": uncertain},
+        separators=(",", ":"),
+    )

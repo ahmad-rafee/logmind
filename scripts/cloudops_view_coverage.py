@@ -12,16 +12,27 @@ import json
 import re
 from pathlib import Path
 
-from logmind.cloudops_split import DEV_STRATA, Assignment
+from logmind.cloudops_split import DEV_STRATA, Assignment, verify_pin
 from logmind.cloudops_view import build_view
 
-
-TABLE_ALIASES = {"deployments": "deployments", "deployment": "deployments", "deploy": "deployments",
-                 "replicasets": "replicasets", "replicaset": "replicasets", "rs": "replicasets",
-                 "services": "services", "service": "services", "svc": "services",
-                 "endpoints": "endpoints", "node": "nodes", "nodes": "nodes",
-                 "resourcequota": "resourcequota", "resourcequotas": "resourcequota",
-                 "quota": "resourcequota", "quotas": "resourcequota"}
+TABLE_ALIASES = {
+    "deployments": "deployments",
+    "deployment": "deployments",
+    "deploy": "deployments",
+    "replicasets": "replicasets",
+    "replicaset": "replicasets",
+    "rs": "replicasets",
+    "services": "services",
+    "service": "services",
+    "svc": "services",
+    "endpoints": "endpoints",
+    "node": "nodes",
+    "nodes": "nodes",
+    "resourcequota": "resourcequota",
+    "resourcequotas": "resourcequota",
+    "quota": "resourcequota",
+    "quotas": "resourcequota",
+}
 
 
 def component_text(view, tool, args, rtype):
@@ -38,8 +49,12 @@ def component_text(view, tool, args, rtype):
     elif tool == "GetAlerts":
         sel = [o for o in obs if o.id.startswith("alert-")]
     else:
-        sel = [o for o in obs if o.id.split("-")[0] in set(TABLE_ALIASES.values()) and o.id.split("-")[0] in
-               {TABLE_ALIASES.get(t) for t in rtype}]
+        sel = [
+            o
+            for o in obs
+            if o.id.split("-")[0] in set(TABLE_ALIASES.values())
+            and o.id.split("-")[0] in {TABLE_ALIASES.get(t) for t in rtype}
+        ]
     return "\n".join(o.text for o in sel)
 
 
@@ -63,9 +78,14 @@ def covered(use, view, _unused=None):
     elif tool == "GetErrorLogs":
         ok = any(o.details.get("service") == args.get("service_name") for o in view.observations)
     elif tool == "GetAlerts":
-        ok = any(i.startswith("alert-") for i in ids) or not patterns  # empty alerts are conveyed by absence
+        ok = (
+            any(i.startswith("alert-") for i in ids) or not patterns
+        )  # empty alerts are conveyed by absence
     else:
-        return False, f"{tool}:{','.join(map(str, rtype)) if tool in ('GetResources', 'DescribeResource') else ''}"
+        return (
+            False,
+            f"{tool}:{','.join(map(str, rtype)) if tool in ('GetResources', 'DescribeResource') else ''}",
+        )
     text = component_text(view, tool, args, rtype)
     for p in patterns:
         if p["kind"] == "literal" and p["value"] not in text:
@@ -78,10 +98,13 @@ def covered(use, view, _unused=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", type=Path, required=True)
-    parser.add_argument("--assignment", type=Path, default=Path("data/cloudops/split_assignment.json"))
+    parser.add_argument(
+        "--assignment", type=Path, default=Path("data/cloudops/split_assignment.json")
+    )
     parser.add_argument("--strata", nargs="+", default=list(DEV_STRATA), choices=list(DEV_STRATA))
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
+    verify_pin(args.repo)
     assignment = Assignment.load(args.assignment)
     per_cat = collections.defaultdict(lambda: collections.Counter())
     miss = collections.defaultdict(collections.Counter)
@@ -90,7 +113,12 @@ def main():
         if rel.parts[0] not in assignment.systems:
             continue
         label = json.loads(mp.read_bytes())
-        if assignment.stratum(label["result"]["root_cause"], label["result"]["fault_object"]) not in args.strata:
+        if (
+            assignment.stratum(
+                str(rel), label["result"]["root_cause"], label["result"]["fault_object"]
+            )
+            not in args.strata
+        ):
             continue
         case_dir = args.repo / "benchmark" / rel
         view = build_view(case_dir, str(rel))
@@ -112,10 +140,18 @@ def main():
     summary = {}
     for cat, c in sorted(per_cat.items()):
         n = c["cases"]
-        ms = {k.split(":")[1]: round(c[k] / c["total:" + k.split(":")[1]], 2) for k in sorted(c) if k.startswith("covered:")}
-        summary[cat] = {"cases": n, "all_milestones": round(c["all_milestones"] / n, 3), "per_milestone": ms,
-                        "top_gaps": dict(miss[cat].most_common(6))}
-        print(f"{cat:22s} n={n:3d} all={c['all_milestones']/n:.2f} per-milestone={ms}")
+        ms = {
+            k.split(":")[1]: round(c[k] / c["total:" + k.split(":")[1]], 2)
+            for k in sorted(c)
+            if k.startswith("covered:")
+        }
+        summary[cat] = {
+            "cases": n,
+            "all_milestones": round(c["all_milestones"] / n, 3),
+            "per_milestone": ms,
+            "top_gaps": dict(miss[cat].most_common(6)),
+        }
+        print(f"{cat:22s} n={n:3d} all={c['all_milestones'] / n:.2f} per-milestone={ms}")
         print("    gaps:", dict(miss[cat].most_common(5)))
     if args.output:
         args.output.write_text(json.dumps(summary, indent=1, sort_keys=True) + "\n")

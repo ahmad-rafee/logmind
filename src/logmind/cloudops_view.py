@@ -34,14 +34,24 @@ def _pods(states: dict, namespace: str):
     for line in text.splitlines()[1:]:
         f = line.split()
         if len(f) >= 5:
-            rows.append({"line": line, "name": f[0], "ready": f[1], "status": f[2],
-                         "restarts": f[3], "age": f[-1]})
+            rows.append(
+                {
+                    "line": line,
+                    "name": f[0],
+                    "ready": f[1],
+                    "status": f[2],
+                    "restarts": f[3],
+                    "age": f[-1],
+                }
+            )
     return rows
 
 
 def _abnormal(row) -> int:
     a, _, b = row["ready"].partition("/")
-    return 3 * (row["status"] != "Running" or a != b) + 2 * (row["restarts"].isdigit() and int(row["restarts"]) > 0)
+    return 3 * (row["status"] != "Running" or a != b) + 2 * (
+        row["restarts"].isdigit() and int(row["restarts"]) > 0
+    )
 
 
 TABLES = (  # (observation prefix, cached command suffix)
@@ -78,11 +88,21 @@ def _describe_observations(prefix: str, text: str):
             continue
         slug = re.sub(r"[^a-z]+", "-", name.lower()).strip("-")
         if name == "Events":
-            rows = [ln.strip() for ln in lines[1:] if ln.strip() and not ln.strip().startswith(("Type ", "----"))]
-            out += [Observation(id=f"{prefix}-event-{i}", kind="event", text=row)
-                    for i, row in enumerate(rows, 1)]
+            rows = [
+                ln.strip()
+                for ln in lines[1:]
+                if ln.strip() and not ln.strip().startswith(("Type ", "----"))
+            ]
+            out += [
+                Observation(id=f"{prefix}-event-{i}", kind="event", text=row)
+                for i, row in enumerate(rows, 1)
+            ]
         else:
-            kind = "status" if name in {"Status", "Containers", "Conditions", "Init Containers"} else "metadata"
+            kind = (
+                "status"
+                if name in {"Status", "Containers", "Conditions", "Init Containers"}
+                else "metadata"
+            )
             out.append(Observation(id=f"{prefix}-{slug}", kind=kind, text="\n".join(lines).strip()))
     return out
 
@@ -93,14 +113,26 @@ def build_view(case_dir: Path, relative_path: str) -> PromptInput:
     namespace = next(k for k in states if k.startswith("kubectl get pods -n ")).split()[4]
     pods = _pods(states, namespace)
     header = states.get(f"kubectl get pods -n {namespace}", "").splitlines()[:1]
-    obs = [Observation(id="pod-0", kind="metadata", text=" ".join(header[0].split()))] if header else []
-    obs += [Observation(id=f"pod-{i}", kind="status", text=" ".join(p["line"].split()))
-            for i, p in enumerate(pods, 1)]
+    obs = (
+        [Observation(id="pod-0", kind="metadata", text=" ".join(header[0].split()))]
+        if header
+        else []
+    )
+    obs += [
+        Observation(id=f"pod-{i}", kind="status", text=" ".join(p["line"].split()))
+        for i, p in enumerate(pods, 1)
+    ]
 
     for prefix, command in TABLES:
-        lines = [ln for ln in states.get("kubectl " + command.format(ns=namespace), "").splitlines() if ln.strip()]
+        lines = [
+            ln
+            for ln in states.get("kubectl " + command.format(ns=namespace), "").splitlines()
+            if ln.strip()
+        ]
         if lines:
-            obs.append(Observation(id=f"{prefix}-0", kind="metadata", text=" ".join(lines[0].split())))
+            obs.append(
+                Observation(id=f"{prefix}-0", kind="metadata", text=" ".join(lines[0].split()))
+            )
         for i, line in enumerate(lines[1:], 1):
             obs.append(Observation(id=f"{prefix}-{i}", kind="status", text=" ".join(line.split())))
 
@@ -124,9 +156,21 @@ def build_view(case_dir: Path, relative_path: str) -> PromptInput:
     for key, value in cache.items():
         if key.startswith("GetErrorLogs:") and value:
             data = value if isinstance(value, dict) else json.loads(value)
-            logs.append((-data.get("total_errors", 0), json.loads(key.split(":", 1)[1])["service_name"], data))
+            logs.append(
+                (
+                    -data.get("total_errors", 0),
+                    json.loads(key.split(":", 1)[1])["service_name"],
+                    data,
+                )
+            )
     for _, service, data in sorted(logs, key=lambda x: (x[0], x[1]))[:MAX_LOG_SERVICES]:
         for n, pattern in enumerate(data.get("patterns", []), 1):
-            obs.append(Observation(id=f"log-{service}-{n}", kind="log", text=pattern.get("sample", ""),
-                                   details={"service": service, "count": pattern.get("count", 0)}))
+            obs.append(
+                Observation(
+                    id=f"log-{service}-{n}",
+                    kind="log",
+                    text=pattern.get("sample", ""),
+                    details={"service": service, "count": pattern.get("count", 0)},
+                )
+            )
     return PromptInput(incident_id=opaque_id(relative_path), observations=obs)

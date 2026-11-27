@@ -12,16 +12,17 @@ import math
 import re
 from pathlib import Path
 
-from logmind.cloudops_split import DEV_STRATA, Assignment
+from logmind.cloudops_split import DEV_STRATA, Assignment, verify_pin
 from logmind.cloudops_view import build_view
 
-
-STOP = set("a an the of to in on is are was be by for and or not with that this it its as at from has have no new into".split())
+STOP = set(
+    "a an the of to in on is are was be by for and or not with that this it its as at from has have no new into".split()
+)
 
 
 def terms(text):
     words = [w for w in re.findall(r"[a-z][a-z0-9]+", text.lower()) if w not in STOP]
-    return words + [f"{a}_{b}" for a, b in zip(words, words[1:])]
+    return words + [f"{a}_{b}" for a, b in zip(words, words[1:], strict=False)]
 
 
 def tfidf(corpus):
@@ -46,10 +47,13 @@ def cosine(a, b):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", type=Path, required=True)
-    parser.add_argument("--assignment", type=Path, default=Path("data/cloudops/split_assignment.json"))
+    parser.add_argument(
+        "--assignment", type=Path, default=Path("data/cloudops/split_assignment.json")
+    )
     parser.add_argument("--menu", type=Path, default=Path("data/cloudops/root_cause_menu.json"))
     parser.add_argument("--strata", nargs="+", default=list(DEV_STRATA), choices=list(DEV_STRATA))
     args = parser.parse_args()
+    verify_pin(args.repo)
     assignment = Assignment.load(args.assignment)
     menu = json.loads(args.menu.read_bytes())
     names = sorted(menu)
@@ -60,16 +64,18 @@ def main():
         if rel.parts[0] not in assignment.systems:
             continue
         res = json.loads(meta.read_bytes())["result"]
-        if assignment.stratum(res["root_cause"], res["fault_object"]) not in args.strata:
+        if assignment.stratum(str(rel), res["root_cause"], res["fault_object"]) not in args.strata:
             continue
         view = build_view(meta.parent, str(rel))
-        rows.append((res["fault_taxonomy"], res["root_cause"], "\n".join(o.text for o in view.observations)))
+        rows.append(
+            (res["fault_taxonomy"], res["root_cause"], "\n".join(o.text for o in view.observations))
+        )
     vec = tfidf([r[2] for r in rows] + docs)
     doc_vecs = [vec(d) for d in docs]
     sims = [[cosine(vec(r[2]), dv) for dv in doc_vecs] for r in rows]
     cat_of = [menu[t]["category"] for t in names]
     stats = collections.defaultdict(lambda: [0, 0, 0, 0])  # n, @1, @3, within-category @1
-    for (cat, gold, _), sim in zip(rows, sims):
+    for (cat, gold, _), sim in zip(rows, sims, strict=False):
         order = sorted(range(len(sim)), key=lambda i: -sim[i])
         s = stats[cat]
         s[0] += 1
@@ -78,10 +84,14 @@ def main():
         within = [i for i in order if cat_of[i] == cat]
         s[3] += names[within[0]] == gold
     for cat, (n, a1, a3, w) in sorted(stats.items()):
-        print(f"{cat:24s} n={n:3d} acc@1={a1/n:.2f} acc@3={a3/n:.2f} within-category@1={w/n:.2f}")
+        print(
+            f"{cat:24s} n={n:3d} acc@1={a1 / n:.2f} acc@3={a3 / n:.2f} within-category@1={w / n:.2f}"
+        )
     n = sum(v[0] for v in stats.values())
-    print(f"ALL n={n} acc@1={sum(v[1] for v in stats.values())/n:.3f} acc@3={sum(v[2] for v in stats.values())/n:.3f} "
-          f"within-category@1={sum(v[3] for v in stats.values())/n:.3f}")
+    print(
+        f"ALL n={n} acc@1={sum(v[1] for v in stats.values()) / n:.3f} acc@3={sum(v[2] for v in stats.values()) / n:.3f} "
+        f"within-category@1={sum(v[3] for v in stats.values()) / n:.3f}"
+    )
 
 
 if __name__ == "__main__":

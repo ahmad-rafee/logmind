@@ -4,6 +4,7 @@
       "missing_service_account": {
         "cases": 11,
         "family": "service_account",
+        "selected": 11,
         "split": "train",
         "targets": 11,
         "tier": "A"
@@ -11,6 +12,7 @@
       "namespace_cpu_quota_exceeded": {
         "cases": 10,
         "family": "quota",
+        "selected": 10,
         "split": "test",
         "targets": 1,
         "tier": "A"
@@ -18,6 +20,7 @@
       "namespace_memory_quota_exceeded": {
         "cases": 11,
         "family": "quota",
+        "selected": 11,
         "split": "train",
         "targets": 1,
         "tier": "A"
@@ -25,6 +28,7 @@
       "namespace_pod_quota_exceeded": {
         "cases": 11,
         "family": "quota",
+        "selected": 11,
         "split": "train",
         "targets": 1,
         "tier": "A"
@@ -32,6 +36,7 @@
       "namespace_service_quota_exceeded": {
         "cases": 11,
         "family": "quota",
+        "selected": 11,
         "split": "train",
         "targets": 1,
         "tier": "A"
@@ -39,6 +44,7 @@
       "namespace_storage_quota_exceeded": {
         "cases": 4,
         "family": "quota",
+        "selected": 4,
         "split": "val",
         "targets": 1,
         "tier": "A"
@@ -48,6 +54,7 @@
       "code_artificial_delay": {
         "cases": 6,
         "family": "code",
+        "selected": 6,
         "split": "train",
         "targets": 4,
         "tier": "B"
@@ -55,6 +62,7 @@
       "code_busy_loop": {
         "cases": 16,
         "family": "code",
+        "selected": 16,
         "split": "train",
         "targets": 4,
         "tier": "B"
@@ -62,6 +70,7 @@
       "code_excessive_file_reads": {
         "cases": 16,
         "family": "code",
+        "selected": 16,
         "split": "test",
         "targets": 4,
         "tier": "B"
@@ -69,6 +78,7 @@
       "code_excessive_file_writes": {
         "cases": 13,
         "family": "code",
+        "selected": 13,
         "split": "train",
         "targets": 4,
         "tier": "B"
@@ -76,6 +86,7 @@
       "code_memory_leak": {
         "cases": 4,
         "family": "code",
+        "selected": 4,
         "split": "train",
         "targets": 4,
         "tier": "B"
@@ -83,6 +94,7 @@
       "code_missing_parameter": {
         "cases": 20,
         "family": "code",
+        "selected": 20,
         "split": "train",
         "targets": 3,
         "tier": "B"
@@ -90,6 +102,7 @@
       "code_wrong_argument_order": {
         "cases": 8,
         "family": "code",
+        "selected": 8,
         "split": "val",
         "targets": 2,
         "tier": "B"
@@ -97,6 +110,7 @@
       "code_wrong_return": {
         "cases": 15,
         "family": "code",
+        "selected": 15,
         "split": "train",
         "targets": 3,
         "tier": "B"
@@ -106,6 +120,7 @@
       "containerd_unavailable": {
         "cases": 10,
         "family": "infra",
+        "selected": 10,
         "split": "train",
         "targets": 2,
         "tier": "B"
@@ -113,6 +128,7 @@
       "kube_proxy_unavailable": {
         "cases": 8,
         "family": "infra",
+        "selected": 8,
         "split": "val",
         "targets": 2,
         "tier": "B"
@@ -120,6 +136,7 @@
       "kube_scheduler_unavailable": {
         "cases": 11,
         "family": "infra",
+        "selected": 11,
         "split": "test",
         "targets": 1,
         "tier": "B"
@@ -127,6 +144,7 @@
       "kubelet_unavailable": {
         "cases": 11,
         "family": "infra",
+        "selected": 11,
         "split": "train",
         "targets": 2,
         "tier": "B"
@@ -136,6 +154,7 @@
       "node_network_delay": {
         "cases": 4,
         "family": "perf_node",
+        "selected": 4,
         "split": "train",
         "targets": 1,
         "tier": "B"
@@ -143,6 +162,7 @@
       "node_network_packet_loss": {
         "cases": 4,
         "family": "perf_node",
+        "selected": 4,
         "split": "val",
         "targets": 2,
         "tier": "B"
@@ -150,6 +170,7 @@
       "pod_cpu_overload": {
         "cases": 11,
         "family": "perf_pod",
+        "selected": 11,
         "split": "test",
         "targets": 11,
         "tier": "B"
@@ -157,6 +178,7 @@
       "pod_network_delay": {
         "cases": 10,
         "family": "perf_pod",
+        "selected": 10,
         "split": "train",
         "targets": 10,
         "tier": "B"
@@ -166,6 +188,7 @@
       "container_memory_limit_too_low": {
         "cases": 9,
         "family": "oom",
+        "selected": 9,
         "split": "train",
         "targets": 9,
         "tier": "A"
@@ -173,6 +196,7 @@
       "liveness_probe_incorrect_port": {
         "cases": 8,
         "family": "probe",
+        "selected": 8,
         "split": "train",
         "targets": 8,
         "tier": "A"
@@ -180,6 +204,7 @@
       "liveness_probe_incorrect_protocol": {
         "cases": 8,
         "family": "probe",
+        "selected": 8,
         "split": "test",
         "targets": 8,
         "tier": "A"
@@ -187,6 +212,7 @@
       "liveness_probe_incorrect_timing": {
         "cases": 5,
         "family": "probe",
+        "selected": 5,
         "split": "val",
         "targets": 5,
         "tier": "A"
@@ -194,6 +220,7 @@
       "readiness_probe_incorrect_port": {
         "cases": 7,
         "family": "probe",
+        "selected": 7,
         "split": "train",
         "targets": 7,
         "tier": "A"
@@ -201,6 +228,7 @@
       "readiness_probe_incorrect_protocol": {
         "cases": 8,
         "family": "probe",
+        "selected": 8,
         "split": "train",
         "targets": 8,
         "tier": "A"
@@ -210,6 +238,7 @@
       "cpu_capacity_mismatch": {
         "cases": 18,
         "family": "capacity",
+        "selected": 18,
         "split": "train",
         "targets": 11,
         "tier": "A"
@@ -217,6 +246,7 @@
       "memory_capacity_mismatch": {
         "cases": 18,
         "family": "capacity",
+        "selected": 18,
         "split": "test",
         "targets": 10,
         "tier": "A"
@@ -224,6 +254,7 @@
       "node_affinity_mismatch": {
         "cases": 24,
         "family": "placement",
+        "selected": 20,
         "split": "test",
         "targets": 10,
         "tier": "A"
@@ -231,6 +262,7 @@
       "node_cordon_mismatch": {
         "cases": 16,
         "family": "placement",
+        "selected": 16,
         "split": "train",
         "targets": 9,
         "tier": "A"
@@ -238,6 +270,7 @@
       "node_selector_mismatch": {
         "cases": 32,
         "family": "placement",
+        "selected": 32,
         "split": "train",
         "targets": 11,
         "tier": "A"
@@ -245,6 +278,7 @@
       "pod_anti_affinity_conflict": {
         "cases": 16,
         "family": "placement",
+        "selected": 16,
         "split": "val",
         "targets": 10,
         "tier": "A"
@@ -252,6 +286,7 @@
       "pv_binding_occupied": {
         "cases": 4,
         "family": "storage",
+        "selected": 4,
         "split": "train",
         "targets": 1,
         "tier": "A"
@@ -259,6 +294,7 @@
       "pvc_access_mode_mismatch": {
         "cases": 3,
         "family": "storage",
+        "selected": 3,
         "split": "train",
         "targets": 1,
         "tier": "A"
@@ -266,6 +302,7 @@
       "pvc_capacity_mismatch": {
         "cases": 3,
         "family": "storage",
+        "selected": 3,
         "split": "train",
         "targets": 1,
         "tier": "A"
@@ -273,6 +310,7 @@
       "pvc_selector_mismatch": {
         "cases": 3,
         "family": "storage",
+        "selected": 3,
         "split": "train",
         "targets": 1,
         "tier": "A"
@@ -280,6 +318,7 @@
       "pvc_storage_class_mismatch": {
         "cases": 3,
         "family": "storage",
+        "selected": 3,
         "split": "train",
         "targets": 1,
         "tier": "A"
@@ -287,6 +326,7 @@
       "taint_toleration_mismatch": {
         "cases": 24,
         "family": "placement",
+        "selected": 20,
         "split": "val",
         "targets": 11,
         "tier": "A"
@@ -296,6 +336,7 @@
       "service_env_var_address_mismatch": {
         "cases": 8,
         "family": "service_config",
+        "selected": 8,
         "split": "test",
         "targets": 4,
         "tier": "A"
@@ -303,6 +344,7 @@
       "service_port_mapping_mismatch": {
         "cases": 14,
         "family": "service_config",
+        "selected": 14,
         "split": "train",
         "targets": 8,
         "tier": "A"
@@ -310,6 +352,7 @@
       "service_protocol_mismatch": {
         "cases": 8,
         "family": "service_config",
+        "selected": 8,
         "split": "val",
         "targets": 8,
         "tier": "A"
@@ -317,6 +360,7 @@
       "service_selector_mismatch": {
         "cases": 24,
         "family": "service_config",
+        "selected": 24,
         "split": "train",
         "targets": 10,
         "tier": "A"
@@ -326,6 +370,7 @@
       "image_registry_dns_failure": {
         "cases": 13,
         "family": "image",
+        "selected": 13,
         "split": "train",
         "targets": 10,
         "tier": "A"
@@ -333,6 +378,7 @@
       "incorrect_image_reference": {
         "cases": 28,
         "family": "image",
+        "selected": 20,
         "split": "test",
         "targets": 11,
         "tier": "A"
@@ -340,6 +386,7 @@
       "missing_image_pull_secret": {
         "cases": 18,
         "family": "image",
+        "selected": 18,
         "split": "train",
         "targets": 11,
         "tier": "A"
@@ -347,12 +394,14 @@
       "volume_mount_permission_denied": {
         "cases": 3,
         "family": "volume_mount",
+        "selected": 3,
         "split": "train",
         "targets": 1,
         "tier": "A"
       }
     }
   },
+  "benchmark_commit": "ec1d4f38b952a4dcb057af094290b4d35128c100",
   "case_totals": {
     "S-test": {
       "Admission_Fault": 2,
@@ -400,6 +449,237 @@
       "Startup_Fault": 25
     }
   },
+  "heldout_selection": {
+    "code_excessive_file_reads": [
+      "boutique/codedefect/20",
+      "boutique/codedefect/21",
+      "boutique/codedefect/22",
+      "boutique/codedefect/23",
+      "boutique/codedefect/51",
+      "boutique/codedefect/52",
+      "boutique/codedefect/53",
+      "boutique/codedefect/54",
+      "boutique/codedefect/72",
+      "boutique/codedefect/73",
+      "boutique/codedefect/74",
+      "boutique/codedefect/75",
+      "boutique/codedefect/91",
+      "boutique/codedefect/92",
+      "boutique/codedefect/93",
+      "boutique/codedefect/94"
+    ],
+    "code_wrong_argument_order": [
+      "boutique/codedefect/1",
+      "boutique/codedefect/2",
+      "boutique/codedefect/3",
+      "boutique/codedefect/30",
+      "boutique/codedefect/31",
+      "boutique/codedefect/32",
+      "boutique/codedefect/33",
+      "boutique/codedefect/4"
+    ],
+    "incorrect_image_reference": [
+      "boutique/startup/14",
+      "boutique/startup/15",
+      "boutique/startup/16",
+      "boutique/startup/17",
+      "boutique/startup/18",
+      "boutique/startup/19",
+      "boutique/startup/20",
+      "boutique/startup/21",
+      "boutique/startup/22",
+      "boutique/startup/23",
+      "boutique/startup/24",
+      "boutique/startup/25",
+      "boutique/startup/27",
+      "boutique/startup/28",
+      "boutique/startup/29",
+      "boutique/startup/30",
+      "boutique/startup/34",
+      "boutique/startup/36",
+      "boutique/startup/40",
+      "boutique/startup/41"
+    ],
+    "kube_proxy_unavailable": [
+      "boutique/infrastructure/11",
+      "boutique/infrastructure/12",
+      "boutique/infrastructure/13",
+      "boutique/infrastructure/14",
+      "boutique/infrastructure/15",
+      "boutique/infrastructure/16",
+      "boutique/infrastructure/17",
+      "boutique/infrastructure/18"
+    ],
+    "kube_scheduler_unavailable": [
+      "boutique/infrastructure/19",
+      "boutique/infrastructure/20",
+      "boutique/infrastructure/21",
+      "boutique/infrastructure/22",
+      "boutique/infrastructure/23",
+      "boutique/infrastructure/24",
+      "boutique/infrastructure/25",
+      "boutique/infrastructure/26",
+      "boutique/infrastructure/27",
+      "boutique/infrastructure/28",
+      "boutique/infrastructure/29"
+    ],
+    "liveness_probe_incorrect_protocol": [
+      "boutique/runtime/1",
+      "boutique/runtime/2",
+      "boutique/runtime/3",
+      "boutique/runtime/4",
+      "boutique/runtime/5",
+      "boutique/runtime/6",
+      "boutique/runtime/7",
+      "boutique/runtime/8"
+    ],
+    "liveness_probe_incorrect_timing": [
+      "boutique/runtime/17",
+      "boutique/runtime/18",
+      "boutique/runtime/19",
+      "boutique/runtime/20",
+      "boutique/runtime/21"
+    ],
+    "memory_capacity_mismatch": [
+      "boutique/scheduling/35",
+      "boutique/scheduling/36",
+      "boutique/scheduling/37",
+      "boutique/scheduling/38",
+      "boutique/scheduling/39",
+      "boutique/scheduling/40",
+      "boutique/scheduling/41",
+      "boutique/scheduling/42",
+      "boutique/scheduling/43",
+      "boutique/scheduling/44",
+      "boutique/scheduling/45",
+      "boutique/scheduling/46",
+      "boutique/scheduling/47",
+      "boutique/scheduling/48",
+      "boutique/scheduling/49",
+      "boutique/scheduling/50",
+      "boutique/scheduling/51",
+      "boutique/scheduling/52"
+    ],
+    "namespace_cpu_quota_exceeded": [
+      "boutique/admission/12",
+      "boutique/admission/13",
+      "boutique/admission/14",
+      "boutique/admission/15",
+      "boutique/admission/16",
+      "boutique/admission/17",
+      "boutique/admission/18",
+      "boutique/admission/19",
+      "boutique/admission/20",
+      "boutique/admission/21"
+    ],
+    "namespace_storage_quota_exceeded": [
+      "boutique/admission/55",
+      "boutique/admission/56",
+      "boutique/admission/57",
+      "boutique/admission/58"
+    ],
+    "node_affinity_mismatch": [
+      "boutique/scheduling/56",
+      "boutique/scheduling/57",
+      "boutique/scheduling/58",
+      "boutique/scheduling/59",
+      "boutique/scheduling/60",
+      "boutique/scheduling/62",
+      "boutique/scheduling/63",
+      "boutique/scheduling/64",
+      "boutique/scheduling/66",
+      "boutique/scheduling/67",
+      "boutique/scheduling/68",
+      "boutique/scheduling/69",
+      "boutique/scheduling/70",
+      "boutique/scheduling/71",
+      "boutique/scheduling/72",
+      "boutique/scheduling/74",
+      "boutique/scheduling/75",
+      "boutique/scheduling/76",
+      "boutique/scheduling/77",
+      "boutique/scheduling/79"
+    ],
+    "node_network_packet_loss": [
+      "boutique/performance/26",
+      "boutique/performance/27",
+      "boutique/performance/28",
+      "boutique/performance/29"
+    ],
+    "pod_anti_affinity_conflict": [
+      "boutique/scheduling/112",
+      "boutique/scheduling/113",
+      "boutique/scheduling/114",
+      "boutique/scheduling/115",
+      "boutique/scheduling/116",
+      "boutique/scheduling/117",
+      "boutique/scheduling/118",
+      "boutique/scheduling/119",
+      "boutique/scheduling/120",
+      "boutique/scheduling/121",
+      "boutique/scheduling/122",
+      "boutique/scheduling/123",
+      "boutique/scheduling/124",
+      "boutique/scheduling/125",
+      "boutique/scheduling/126",
+      "boutique/scheduling/127"
+    ],
+    "pod_cpu_overload": [
+      "boutique/performance/1",
+      "boutique/performance/10",
+      "boutique/performance/11",
+      "boutique/performance/2",
+      "boutique/performance/3",
+      "boutique/performance/4",
+      "boutique/performance/5",
+      "boutique/performance/6",
+      "boutique/performance/7",
+      "boutique/performance/8",
+      "boutique/performance/9"
+    ],
+    "service_env_var_address_mismatch": [
+      "boutique/service/1",
+      "boutique/service/2",
+      "boutique/service/3",
+      "boutique/service/4",
+      "boutique/service/5",
+      "boutique/service/6",
+      "boutique/service/7",
+      "boutique/service/8"
+    ],
+    "service_protocol_mismatch": [
+      "boutique/service/23",
+      "boutique/service/24",
+      "boutique/service/25",
+      "boutique/service/26",
+      "boutique/service/27",
+      "boutique/service/28",
+      "boutique/service/29",
+      "boutique/service/30"
+    ],
+    "taint_toleration_mismatch": [
+      "boutique/scheduling/141",
+      "boutique/scheduling/142",
+      "boutique/scheduling/143",
+      "boutique/scheduling/144",
+      "boutique/scheduling/145",
+      "boutique/scheduling/146",
+      "boutique/scheduling/147",
+      "boutique/scheduling/148",
+      "boutique/scheduling/150",
+      "boutique/scheduling/153",
+      "boutique/scheduling/154",
+      "boutique/scheduling/155",
+      "boutique/scheduling/156",
+      "boutique/scheduling/157",
+      "boutique/scheduling/158",
+      "boutique/scheduling/159",
+      "boutique/scheduling/160",
+      "boutique/scheduling/161",
+      "boutique/scheduling/162",
+      "boutique/scheduling/163"
+    ]
+  },
   "limits": {
     "heldout_cap": 20,
     "min_targets": 8,
@@ -408,7 +688,7 @@
     "min_train_share": 0.4,
     "min_val_cases": 4
   },
-  "revision": "r2",
+  "revision": "r2.1",
   "seed": 20261125,
   "seen_targets": {
     "container_memory_limit_too_low": {
