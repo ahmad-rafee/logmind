@@ -1,0 +1,8 @@
+{
+ "id": "m1-coarse-r21",
+ "description": "Coarse-category rules on the pod-status table (8 categories); coarse reference only, not a root-cause predictor.",
+ "commands": [
+  "scripts/cloudops_trivial_baseline.py --repo ~/data/cloudops-bench --all-categories --extended --strata <train U-val S-val | U-val | S-val>"
+ ],
+ "prompt_version": null
+}

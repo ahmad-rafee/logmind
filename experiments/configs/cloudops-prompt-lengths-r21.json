@@ -1,0 +1,8 @@
+{
+ "id": "m1-lengths-r21",
+ "description": "Token lengths (pinned Qwen3 tokenizer, chat template, completion included): train with sampled train-types menus (seed 7), eval with the one fixed 48-type menu + insufficient_evidence. Tokenizer only, no model.",
+ "commands": [
+  "scripts/cloudops_prompt_lengths.py --repo ~/data/cloudops-bench --revision 70d244cc86ccca08cf5af4e1e306ecf908b1ad5e --output prompt_lengths_r21.json"
+ ],
+ "prompt_version": "cloudops-menu-stage1-v2"
+}

@@ -1,0 +1,8 @@
+{
+ "id": "m1-retrieval-r21",
+ "description": "Manual TF-IDF cosine retrieval of the 48 menu definitions from the full view; no model, no training.",
+ "commands": [
+  "scripts/cloudops_retrieval_baseline.py --repo ~/data/cloudops-bench --strata <train U-val S-val | U-val | S-val>"
+ ],
+ "prompt_version": null
+}
