@@ -2,9 +2,9 @@
 
 Outputs (under --out):
   bundle/cases.jsonl     one record per case: id, stratum, category, view_json, and (train only) root_cause
-                         plus EPOCHS pre-sampled train-types-only menus; eval records carry the full menu order
-                         and NO gold label
-  bundle/menu.json       definitions for all 48 types (the evaluation menu is the full list by design)
+                         plus EPOCHS pre-sampled train-types-only menus; eval records carry NO gold label
+                         and no menu (one fixed eval order is stored in bundle_info.json)
+  bundle/menu.json       definitions for all 48 types (plus the always-last insufficient_evidence entry rendered by render.py)
   bundle/render.py       prompt renderer (identical to logmind.cloudops_prompt; tested for equality)
   bundle/bundle_info.json
   local/labels_dev.json  gold labels of the eval strata, kept local for scoring (not uploaded)
@@ -18,19 +18,33 @@ import random
 import subprocess
 from pathlib import Path
 
-from logmind.cloudops_prompt import PROMPT_VERSION, SYSTEM_PROMPT, evaluation_menu, training_menu
+from logmind.cloudops_prompt import (
+    ABSTAIN,
+    ABSTAIN_DEFINITION,
+    PROMPT_VERSION,
+    SYSTEM_PROMPT,
+    evaluation_menu,
+    training_menu,
+)
 from logmind.cloudops_split import DEV_STRATA, Assignment, verify_pin
 from logmind.cloudops_view import build_view
 
 EPOCHS = 3
-RENDER_PY = '''"""Prompt renderer for the Colab bundle (mirrors logmind.cloudops_prompt.messages / completion)."""
+RENDER_PY = (
+    '''"""Prompt renderer for the Colab bundle (mirrors logmind.cloudops_prompt.messages / completion)."""
 import json
 
 SYSTEM_PROMPT = __SYSTEM_PROMPT__
 
 
+ABSTAIN = __ABSTAIN__
+ABSTAIN_DEFINITION = __ABSTAIN_DEFINITION__
+
+
 def render_menu(names, menu):
-    return "\\n".join(f"- {n}: {menu[n]['description']}" for n in names)
+    lines = [f"- {n}: {menu[n]['description']}" for n in names]
+    lines.append(f"- {ABSTAIN}: {ABSTAIN_DEFINITION}")
+    return "\\n".join(lines)
 
 
 def messages(view_json, names, menu):
@@ -42,6 +56,9 @@ def completion(incident_id, root_cause, uncertain=False):
     return json.dumps({"incident_id": incident_id, "root_cause": root_cause, "uncertain": uncertain},
                       separators=(",", ":"))
 '''.replace("__SYSTEM_PROMPT__", repr(SYSTEM_PROMPT))
+    .replace("__ABSTAIN__", repr(ABSTAIN))
+    .replace("__ABSTAIN_DEFINITION__", repr(ABSTAIN_DEFINITION))
+)
 
 
 def sha(path: Path) -> str:
@@ -98,7 +115,6 @@ def main():
             )
             rec.update(root_cause=res["root_cause"], train_menus=menus)
         else:
-            rec["eval_menu"] = evaluation_menu(menu, view.incident_id)
             labels[view.incident_id] = {
                 "root_cause": res["root_cause"],
                 "category": res["fault_taxonomy"],
@@ -132,7 +148,9 @@ def main():
         "counts": counts,
         "split_revision": assignment.revision,
         "train_types": train_types,
-        "note": "dev strata only; eval records carry no gold labels; eval menu lists all 48 types",
+        "eval_menu_order": evaluation_menu(menu),
+        "eval_menu_order_alt": evaluation_menu(menu, "alt"),
+        "note": "dev strata only; eval records carry no gold labels; one fixed eval menu order (all 48 types) in bundle_info",
     }
     (bundle / "bundle_info.json").write_text(json.dumps(info, indent=1, sort_keys=True) + "\n")
     (local / "labels_dev.json").write_text(json.dumps(labels, indent=1, sort_keys=True) + "\n")

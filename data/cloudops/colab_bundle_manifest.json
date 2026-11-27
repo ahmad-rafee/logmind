@@ -1,24 +1,24 @@
 {
  "bytes": {
-  "bundle_info.json": 1216,
-  "cases.jsonl": 7335957,
+  "bundle_info.json": 4233,
+  "cases.jsonl": 7128935,
   "menu.json": 13632,
-  "render.py": 1266
+  "render.py": 1553
  },
  "cloudopsbench_commit": "ec1d4f38b952a4dcb057af094290b4d35128c100",
  "counts": {
   "S-val": 24,
-  "U-val": 77,
+  "U-val": 73,
   "train": 290
  },
  "files": {
-  "bundle_info.json": "dfbd798ea446a9d63d3314f116952d1aa86617c8f2b1a919c95868c9e5e9d8aa",
-  "cases.jsonl": "7fae3b07727e9a9911c1a54f4595fb0f8f388da123697f99d944ea18b3906748",
+  "bundle_info.json": "a2e8f154516390c1b450271ee7015a5fdc8427075f3b572111da32926bfc141d",
+  "cases.jsonl": "24a3fa8adbe00a77e674fe5115783635b88e9fa131f113f15287157334e86731",
   "menu.json": "9d6b2b89fc523920babc60b16433541fc8940425eb3a0329af4a39df7a827e0b",
-  "render.py": "d9af30aa92084edea4e8c314771453371bfe4426f1f1b8f72c9928c38e2c82b4"
+  "render.py": "73bf66da4fbe6b48b4fdb02f7d7989955363ddfbd4553e4483d1dc60a96ca8b5"
  },
- "logmind_commit_at_build": "d49bf26dc25f9fcbc496fa280fc85d6482e7cb85",
+ "logmind_commit_at_build": "e32f6766745860bcb64136b54d4138fc9647e9e6",
  "menu_sha256": "e588c4fa0c3220d496695fe35a80f9d9b622917dd52abbe66f5409f5577362b0",
- "prompt_version": "cloudops-menu-stage1-v1",
- "split_assignment_sha256": "e63a04d2181605301f15ce16563ba562fb859b083d2e231b62c35ffc382de8a0"
+ "prompt_version": "cloudops-menu-stage1-v2",
+ "split_assignment_sha256": "cbe7bc1b2e4fd742ed787fe63f343714e5944cb18af10cb2adb7cd231b115f9b"
 }
