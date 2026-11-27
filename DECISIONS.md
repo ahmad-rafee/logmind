@@ -33,25 +33,26 @@ Rev 4. **All items DECIDED by Ahmad on 27 Nov 2026.** Report and talk due **15 D
 
 This builds on protocol D4: withhold decisive reason evidence, use matched controls, and keep derived cases in their source's split. It reuses the v1 abstention-v2 conventions: `insufficient_evidence` with `uncertain=true`, one split per source, train-only targets.
 
-- **A1 Construction.** Use the milestone-to-view mapping in `scripts/cloudops_view_coverage.py` to remove the observations carrying M2 (reason) and M3 (configuration) evidence, plus any remaining line that names the mechanism. Keep M1 symptoms (pod table, status, alerts). Exclude and list types whose symptom names the cause (for example the image reference in `ErrImagePull`).
-- **A2 Counts.** About 1 abstention case per 3 normal cases in each stratum, stratified by category, with at most one derived case per source case. Approximate counts: train ~95, U-val ~24, S-val ~8, U-test ~40, S-test ~8. Each derived case inherits its source's stratum, so nothing leaks. Every withheld case gets a matched normal control: same source, same-size removal of non-decisive text, original label.
-- **A3 Gold label.** `{"root_cause": "insufficient_evidence", "uncertain": true}`. The menu always lists it.
+- **A1 Construction (updated 28 Nov 2026).** One uniform, label-free transform **W** is applied to every withheld view; labels only decide eligibility. W removes: all event rows (`event-*`, `describe-*-event-*`); describe sections other than name, namespace, node, status and conditions; the nodes-table STATUS column; the services-table SELECTOR and PORT(S) columns; endpoint addresses (replaced by `<none>`/`<set>`); the resourcequota table. W keeps the pod table, alerts, log samples, and the deployments/replicasets tables (M1 symptoms). **Excluded from abstention:** all 8 `code_*` types, `pod/node_network_*` and `pod_cpu_overload` (decisive signal is in alerts or logs, which W keeps), and `namespace_service_quota_exceeded` (missing Service plus `no such host` names the cause). Any type that fails A4 check 2 is added to the exclusion list. No extra event-less answerable cases.
+- **A2 Counts and controls.** About 1 abstention case per 3 eligible sources in each stratum, at most one derived case per source, chosen by a seeded round-robin over root-cause types then fault targets within each category. Derived cases inherit the source stratum. Expected about train 64, U-val 21, S-val 7, U-test 33, S-test 9 (Scheduling about a third). Every withheld case gets a **matched control**: same source, original label, removing about the same number of tokens from non-decisive text only (in order: GCE-metadata log lines, `Normal` events, describe boilerplate, healthy-service table rows). A pair is kept only if the control reaches at least 80% of W's removed tokens. A control must keep its source's M2/M3 coverage. **Controls are used in training and in evaluation.** The U-test and S-test abstention sets are built **once, at freeze**, by a command that prints counts only; nobody inspects test views (explicit exception to T1 / CLAUDE.md rule 2, approved 28 Nov 2026).
+- **A3 Gold label.** `{"root_cause": "insufficient_evidence", "uncertain": true}`. The menu always lists it as the last entry.
 - **A4 Validation (dev strata, before training).**
-  1. The coverage checker shows M2/M3 evidence absent.
-  2. Retrieval: the gold type is no longer a clear top-1, and at least 2 siblings are in the top-3.
-  3. The base model (G4) names the gold type in under about 30% of cases. If not, fix the rules, not individual cases.
-  4. Ahmad audits 30 stratified cases; at least 25 must be judged ambiguous.
+  1. Coverage: the checker treats W's removed components as absent. Pass: 100% of withheld cases have no coverage from M2 onward (incl. M2a–c, M4); at least 95% still cover M0–M1; every control keeps its source's M2/M3 coverage.
+  2. Retrieval: pass if gold is a clear top-1 (cosine margin at least 0.05) in at most 20% of withheld cases, and at least 2 same-category types are in the top-3 in at least 80%. Weak evidence, since retrieval acc@1 is 0.134 on normal views.
+  3. Base model (G4): gold named in under about 30% of withheld U-val/S-val cases **and** withheld accuracy at most half the accuracy on the same sources' originals. If not, fix the rules, not individual cases.
+  4. Ahmad's audit: 30 withheld dev cases (5 per eligible category, at least 2 from U-val) plus 10 matched controls, shuffled, answers hidden, separate answer key. Pass: at least 25 of 30 withheld judged ambiguous; controls should mostly be judged decidable.
 - **A5 Metrics.**
   - Abstention precision, recall and F1.
   - False-abstention rate on normal cases and on matched controls, reported separately.
   - Accuracy@1 on answered cases.
   - A risk–coverage curve with AURC, scored by the log-probability of the `insufficient_evidence` choice.
-  - All of the above per category and per U/S stratum.
-- **A6 Limitation.** Labels are constructed by removing evidence, not observed. Ambiguity is checked only automatically plus by a single-reviewer audit. Faults are injected. The claim is "declines when decisive evidence is missing", not calibrated real-world uncertainty.
+  - **Format-shortcut baseline:** "abstain iff the view has no event observations", reported beside every abstention metric. If the model is close to it, the abstention result is confounded.
+  - All of the above per category and per U/S stratum, with category composition shown (Code/Performance never abstain).
+- **A6 Limitation.** Labels are constructed by removing evidence, not observed. Ambiguity is checked only automatically plus by a single-reviewer audit. W removes all events, so a format shortcut is possible (see the A5 baseline). Faults are injected. The claim is "declines when decisive evidence is missing", not calibrated real-world uncertainty.
 
 ## Gates
 
-- **G4:** base model with the full menu on U-val, S-val and abstention-val (L4). Check JSON validity and compare against retrieval acc@1 **0.134** (U-val + S-val, split r2.1; the earlier 0.294 and the r2.1 figure 0.297 pool train with validation). Also feeds A4 step 3.
+- **G4:** base model with the full menu on U-val, S-val and abstention-val (L4). Check JSON validity and compare against retrieval acc@1 **0.134** (U-val + S-val, split r2.1; the earlier 0.294 and the r2.1 figure 0.297 pool train with validation). Also feeds A4 step 3 (including the withheld-vs-original accuracy condition).
 - **G1:** LoRA memory probe on L4 at 16k. On the laptop, measure 4-bit full-view inference memory.
 - **G3:** latency and memory at about 7k tokens: L4 BF16 vs laptop 4-bit, with and without the prefix cache.
 - **G2:** budgeted view. Stretch only, after M3.
