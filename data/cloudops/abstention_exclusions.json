@@ -1,0 +1,5 @@
+{
+  "types": [],
+  "by_design": "see logmind.cloudops_withhold.EXCLUDED_BY_DESIGN (8 code_*, pod_cpu_overload, pod_network_delay, node_network_delay, node_network_packet_loss, namespace_service_quota_exceeded)",
+  "notes": "Types added after failing A4 check 2 (DECISIONS A1). Empty: no type has a clear top-1 (gold, cosine margin >= 0.05) above 20%. The same-category top-3 criterion fails in aggregate (see RESULTS.md); applying it per type would exclude 21 of 33 eligible types and still not pass, so it is reported, not applied. Pending decision: volume_mount_permission_denied (check 1: permission-denied log samples stay in the view)."
+}

@@ -1,0 +1,12 @@
+{
+ "id": "m1-abstention-dev-r21",
+ "description": "Dev abstention build (train, U-val, S-val): transform W, matched controls, A4 checks 1-2, no-events format baseline, audit pack. No model inference. Test sets are built only by --freeze-test at freeze (task 7).",
+ "commands": [
+  "scripts/cloudops_build_abstention.py --repo ~/data/cloudops-bench --out experiments/runs/m1-abstention-dev-r21 --manifest data/cloudops/abstention_dev_manifest.json",
+  "scripts/cloudops_abstention_checks.py --repo ~/data/cloudops-bench --cases experiments/runs/m1-abstention-dev-r21/cases.jsonl --output experiments/runs/m1-abstention-dev-r21/checks.json",
+  "scripts/cloudops_audit_pack.py --cases experiments/runs/m1-abstention-dev-r21/cases.jsonl --out experiments/runs/m1-abstention-dev-r21/audit"
+ ],
+ "seed": 20261128,
+ "exclusions": "data/cloudops/abstention_exclusions.json",
+ "prompt_version": null
+}

@@ -1,0 +1,152 @@
+{
+ "cases_sha256": "17af3141a94ea9d0fd0bb85d7f1c673fa9d16dcf3ff99d641ba1e40753a328df",
+ "cloudopsbench_commit": "ec1d4f38b952a4dcb057af094290b4d35128c100",
+ "counts": {
+  "control_size_ratio": {
+   "max": 1.118,
+   "median": 1.017,
+   "min": 0.812
+  },
+  "controls_by_stratum_category": {
+   "S-val|Admission_Fault": 1,
+   "S-val|Runtime_Fault": 1,
+   "S-val|Scheduling_Fault": 2,
+   "S-val|Service_Routing_Fault": 2,
+   "S-val|Startup_Fault": 1,
+   "U-val|Admission_Fault": 1,
+   "U-val|Infrastructure_Fault": 3,
+   "U-val|Runtime_Fault": 2,
+   "U-val|Scheduling_Fault": 12,
+   "U-val|Service_Routing_Fault": 3,
+   "train|Admission_Fault": 10,
+   "train|Infrastructure_Fault": 7,
+   "train|Runtime_Fault": 9,
+   "train|Scheduling_Fault": 22,
+   "train|Service_Routing_Fault": 8,
+   "train|Startup_Fault": 8
+  },
+  "dropped_coverage_invariant": 6,
+  "dropped_fallback": 7,
+  "dropped_nothing_removed": 0,
+  "pairs_by_category": {
+   "Admission_Fault": 12,
+   "Infrastructure_Fault": 10,
+   "Runtime_Fault": 12,
+   "Scheduling_Fault": 36,
+   "Service_Routing_Fault": 13,
+   "Startup_Fault": 9
+  },
+  "pairs_by_stratum": {
+   "S-val": 7,
+   "U-val": 21,
+   "train": 64
+  },
+  "withheld_by_stratum_category": {
+   "S-val|Admission_Fault": 1,
+   "S-val|Runtime_Fault": 1,
+   "S-val|Scheduling_Fault": 2,
+   "S-val|Service_Routing_Fault": 2,
+   "S-val|Startup_Fault": 1,
+   "U-val|Admission_Fault": 1,
+   "U-val|Infrastructure_Fault": 3,
+   "U-val|Runtime_Fault": 2,
+   "U-val|Scheduling_Fault": 12,
+   "U-val|Service_Routing_Fault": 3,
+   "train|Admission_Fault": 10,
+   "train|Infrastructure_Fault": 7,
+   "train|Runtime_Fault": 9,
+   "train|Scheduling_Fault": 22,
+   "train|Service_Routing_Fault": 8,
+   "train|Startup_Fault": 8
+  }
+ },
+ "extra_excluded_types": [],
+ "groups": {
+  "S-val|Admission_Fault": {
+   "eligible_sources": 2,
+   "pairs": 1,
+   "target": 1
+  },
+  "S-val|Runtime_Fault": {
+   "eligible_sources": 3,
+   "pairs": 1,
+   "target": 1
+  },
+  "S-val|Scheduling_Fault": {
+   "eligible_sources": 7,
+   "pairs": 2,
+   "target": 2
+  },
+  "S-val|Service_Routing_Fault": {
+   "eligible_sources": 7,
+   "pairs": 2,
+   "target": 2
+  },
+  "S-val|Startup_Fault": {
+   "eligible_sources": 4,
+   "pairs": 1,
+   "target": 1
+  },
+  "U-val|Admission_Fault": {
+   "eligible_sources": 4,
+   "pairs": 1,
+   "target": 1
+  },
+  "U-val|Infrastructure_Fault": {
+   "eligible_sources": 8,
+   "pairs": 3,
+   "target": 3
+  },
+  "U-val|Runtime_Fault": {
+   "dropped_fallback": 1,
+   "eligible_sources": 5,
+   "pairs": 2,
+   "target": 2
+  },
+  "U-val|Scheduling_Fault": {
+   "eligible_sources": 36,
+   "pairs": 12,
+   "target": 12
+  },
+  "U-val|Service_Routing_Fault": {
+   "eligible_sources": 8,
+   "pairs": 3,
+   "target": 3
+  },
+  "train|Admission_Fault": {
+   "eligible_sources": 29,
+   "pairs": 10,
+   "target": 10
+  },
+  "train|Infrastructure_Fault": {
+   "dropped_fallback": 6,
+   "eligible_sources": 21,
+   "pairs": 7,
+   "target": 7
+  },
+  "train|Runtime_Fault": {
+   "eligible_sources": 26,
+   "pairs": 9,
+   "target": 9
+  },
+  "train|Scheduling_Fault": {
+   "dropped_coverage_invariant": 6,
+   "eligible_sources": 67,
+   "pairs": 22,
+   "target": 22
+  },
+  "train|Service_Routing_Fault": {
+   "eligible_sources": 25,
+   "pairs": 8,
+   "target": 8
+  },
+  "train|Startup_Fault": {
+   "eligible_sources": 25,
+   "pairs": 8,
+   "target": 8
+  }
+ },
+ "kind": "dev",
+ "seed": 20261128,
+ "split_assignment_sha256": "cbe7bc1b2e4fd742ed787fe63f343714e5944cb18af10cb2adb7cd231b115f9b"
+}
