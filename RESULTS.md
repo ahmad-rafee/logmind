@@ -42,7 +42,9 @@ Over 8,192 by training category: Infrastructure 12/21, Performance 7/12, Schedul
 Startup 7/25, Admission 4/40, Runtime 1/26, Routing 0/25. The longest eval sequence (16,203) is 181 tokens
 under the 16,384 ceiling.
 
-## Abstention dev build and A4 checks 1-2 (run m1-abstention-dev-r21, seed 20261128)
+## Abstention dev build and A4 checks 1-2 (run m1-abstention-dev-r21, seed 20261128) - SUPERSEDED by m1-abstention-dev-r21b (A7)
+
+Superseded: W removed all events there, which made the no-events baseline a near-perfect shortcut. Kept for history.
 
 Transform W, matched controls (same source, original label), dev strata only; no model inference. Config
 `experiments/configs/cloudops-abstention-dev-r21.json`, manifest `data/cloudops/abstention_dev_manifest.json`
@@ -70,3 +72,36 @@ Notes:
 - The no-events baseline separates withheld cases from controls almost perfectly (A5/A6 confound).
 - Audit pack (A4.3 check 4): `experiments/runs/m1-abstention-dev-r21/audit/audit_pack.md` with the separate key
   `audit_answer_key.json` (30 withheld, 5 per eligible category, 5 from U-val; 10 controls; shuffled A01-A40).
+
+## Abstention dev rebuild under A7 (run m1-abstention-dev-r21b, seed 20261128) - STOP RULE TRIPPED
+
+W strips only decisive event rows (global lexicon: 38 failure reasons + 21 message cues + every Warning row), routine events
+stay; `volume_mount_permission_denied` excluded; controls remove the same number of routine event rows W removed. Dev strata, no
+model inference. Config `experiments/configs/cloudops-abstention-dev-r21b.json`, manifest
+`data/cloudops/abstention_dev_r21b_manifest.json` (cases sha256 `a0725016...`). Audit pack NOT generated (stop rule).
+
+| Run ID | Item | Value |
+|---|---|---|
+| m1-abstention-dev-r21b | Pairs | train 63, U-val 21, S-val 7 (91 total) |
+| m1-abstention-dev-r21b | Per category (pairs) | Scheduling 36, Service_Routing 13, Admission 12, Runtime 12, Infrastructure 10, Startup 8 |
+| m1-abstention-dev-r21b | Pairs dropped | 6 by the 80% fallback, 0 by the coverage invariant |
+| m1-abstention-dev-r21b | Control size / W size | min 0.908, median 1.020, max 1.118 |
+| m1-abstention-dev-r21b | A4.1 no coverage from M2 on, strict | 91.2% of 91 (bar 100%): FAIL (Infrastructure M2 3, Service_Routing M2c 5) |
+| m1-abstention-dev-r21b | A4.1 same, decisive-only | 100.0% (bar 100%): PASS |
+| m1-abstention-dev-r21b | A4.1 relative M0-M1 retention | 100.0% (bar 95%): PASS; per-case all-M0/M1 covered 90.1% withheld vs 90.1% originals |
+| m1-abstention-dev-r21b | A4.1 controls keep source M2/M3 coverage | 0 violations: PASS |
+| m1-abstention-dev-r21b | A4.2 gold clear top-1 (margin 0.05) | 0.0% (bar at most 20%): PASS; plain top-1 15.4% |
+| m1-abstention-dev-r21b | A4.2 same-category top-3 | 26.4% (80% bar; weak evidence only per A7) |
+| m1-abstention-dev-r21b | Event validator | 9 hits of 252 late evidence patterns in remaining events; all are resource names (service/node) matching routine ScalingReplicaSet/Scheduled rows, none are failure text |
+| m1-abstention-dev-r21b | Baseline no-Warning-events, vs controls | P 0.875 / R 1.000 / F1 0.933 (STOP: >= 0.75); false abstention on controls 14.3% |
+| m1-abstention-dev-r21b | same, vs all 387 dev originals | P 0.408 / R 1.000 / F1 0.580 |
+| m1-abstention-dev-r21b | Baseline no-events, vs controls | P 0.745 / R 0.418 / F1 0.535 |
+| m1-abstention-dev-r21b | Baseline event count (best threshold <= 48), vs controls | P 0.503 / R 1.000 / F1 0.669 |
+| m1-abstention-dev-r21b | Baseline view tokens (best threshold >= 3286), vs controls | P 0.514 / R 0.989 / F1 0.677 |
+| m1-abstention-dev-r21b | Paired: withheld shorter than its control / fewer events | 2.2% / 56.0% of 91 pairs |
+
+Notes:
+- The no-events shortcut is gone (F1 0.535) but the lexicon treats every Warning as decisive, so the withheld views contain no Warning
+  row while controls and most originals do: "no Warning events" separates the classes (F1 0.933).
+- Event-count and token-count baselines fit one threshold on the same data (optimistic) and stay below 0.75.
+- The strict check-1 gaps are table-level (Infrastructure M2, Service_Routing M2c), not events.
