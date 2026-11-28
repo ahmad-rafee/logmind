@@ -70,15 +70,15 @@ Notes:
   same-category criterion would remove 21 of the eligible types and still not reach 80%. Needs Ahmad's decision.
 - The check-1 gaps come from W keeping symptom tables, and from `volume_mount_permission_denied` log samples that name the cause.
 - The no-events baseline separates withheld cases from controls almost perfectly (A5/A6 confound).
-- Audit pack (A4.3 check 4): `experiments/runs/m1-abstention-dev-r21/audit/audit_pack.md` with the separate key
+- SUPERSEDED (r21, all-events-removed sets; use the r21b pack below). Audit pack (A4.3 check 4): `experiments/runs/m1-abstention-dev-r21/audit/audit_pack.md` with the separate key
   `audit_answer_key.json` (30 withheld, 5 per eligible category, 5 from U-val; 10 controls; shuffled A01-A40).
 
-## Abstention dev rebuild under A7 (run m1-abstention-dev-r21b, seed 20261128) - STOP RULE TRIPPED
+## Abstention dev rebuild under A7/A8 (run m1-abstention-dev-r21b, seed 20261128) - CURRENT, CONFOUNDED BY WARNING PRESENCE
 
 W strips only decisive event rows (global lexicon: 37 failure reasons + 21 message cues + every Warning row), routine events
 stay; `volume_mount_permission_denied` excluded; controls remove the same number of routine event rows W removed. Dev strata, no
 model inference. Config `experiments/configs/cloudops-abstention-dev-r21b.json`, manifest
-`data/cloudops/abstention_dev_r21b_manifest.json` (cases sha256 `a0725016...`). Audit pack NOT generated (stop rule).
+`data/cloudops/abstention_dev_r21b_manifest.json` (cases sha256 `a0725016...`). The stop rule tripped; Ahmad accepted the shortcut as-is (A8, 28 Nov 02:27), so W is unchanged and the audit pack was generated. **All abstention results on r21b are confounded by Warning presence** and must be reported beside the baselines below.
 
 | Run ID | Item | Value |
 |---|---|---|
@@ -93,14 +93,20 @@ model inference. Config `experiments/configs/cloudops-abstention-dev-r21b.json`,
 | m1-abstention-dev-r21b | A4.2 gold clear top-1 (margin 0.05) | 0.0% (bar at most 20%): PASS; plain top-1 15.4% |
 | m1-abstention-dev-r21b | A4.2 same-category top-3 | 26.4% (80% bar; weak evidence only per A7) |
 | m1-abstention-dev-r21b | Event validator | 9 hits of 252 late evidence patterns in remaining events; all are resource names (service/node) matching routine ScalingReplicaSet/Scheduled rows, none are failure text |
-| m1-abstention-dev-r21b | Baseline no-Warning-events, vs controls | P 0.875 / R 1.000 / F1 0.933 (STOP: >= 0.75); false abstention on controls 14.3% |
-| m1-abstention-dev-r21b | same, vs all 387 dev originals | P 0.408 / R 1.000 / F1 0.580 |
-| m1-abstention-dev-r21b | Baseline no-events, vs controls | P 0.745 / R 0.418 / F1 0.535 |
-| m1-abstention-dev-r21b | Baseline event count (best threshold <= 48), vs controls | P 0.503 / R 1.000 / F1 0.669 |
-| m1-abstention-dev-r21b | Baseline view tokens (best threshold >= 3286), vs controls | P 0.514 / R 0.989 / F1 0.677 |
+| m1-abstention-dev-r21b | Baseline no-Warning events, vs controls | P 0.875 / R 1.000 / F1 0.933; false abstention on controls 14.3% |
+| m1-abstention-dev-r21b | same, vs all 387 dev originals | P 0.408 / R 1.000 / F1 0.580; false abstention 34.1% |
+| m1-abstention-dev-r21b | Baseline no events, vs controls | P 0.745 / R 0.418 / F1 0.535; false abstention on controls 14.3% |
+| m1-abstention-dev-r21b | same, vs all 387 dev originals | P 0.255 / R 0.418 / F1 0.317; false abstention 28.7% |
+| m1-abstention-dev-r21b | Baseline event count (best threshold <= 48; optimistic), vs controls | P 0.503 / R 1.000 / F1 0.669; false abstention on controls 98.9% |
+| m1-abstention-dev-r21b | same, vs all 387 dev originals | P 0.219 / R 1.000 / F1 0.360; false abstention 83.7% |
+| m1-abstention-dev-r21b | Baseline view tokens (best threshold >= 3286; optimistic), vs controls | P 0.514 / R 0.989 / F1 0.677; false abstention on controls 93.4% |
+| m1-abstention-dev-r21b | same, vs all 387 dev originals | P 0.189 / R 0.989 / F1 0.317; false abstention 100% |
 | m1-abstention-dev-r21b | Paired: withheld shorter than its control / fewer events | 2.2% / 56.0% of 91 pairs |
 
 Notes:
+- A8: the no-Warning shortcut is accepted. Strict A4.1 table-level gaps are accepted because decisive-only passes.
+- Audit pack (r21b): `experiments/runs/m1-abstention-dev-r21b/audit/audit_pack.md`, key `audit_answer_key.json` (30 withheld, 5 per
+  eligible category, 5 from U-val; 10 controls; shuffled A01-A40).
 - The no-events shortcut is gone (F1 0.535) but the lexicon treats every Warning as decisive, so the withheld views contain no Warning
   row while controls and most originals do: "no Warning events" separates the classes (F1 0.933).
 - Event-count and token-count baselines fit one threshold on the same data (optimistic) and stay below 0.75.
