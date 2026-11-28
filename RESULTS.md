@@ -75,7 +75,7 @@ Notes:
 
 ## Abstention dev rebuild under A7 (run m1-abstention-dev-r21b, seed 20261128) - STOP RULE TRIPPED
 
-W strips only decisive event rows (global lexicon: 38 failure reasons + 21 message cues + every Warning row), routine events
+W strips only decisive event rows (global lexicon: 37 failure reasons + 21 message cues + every Warning row), routine events
 stay; `volume_mount_permission_denied` excluded; controls remove the same number of routine event rows W removed. Dev strata, no
 model inference. Config `experiments/configs/cloudops-abstention-dev-r21b.json`, manifest
 `data/cloudops/abstention_dev_r21b_manifest.json` (cases sha256 `a0725016...`). Audit pack NOT generated (stop rule).

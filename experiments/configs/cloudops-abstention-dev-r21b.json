@@ -1,6 +1,6 @@
 {
  "id": "m1-abstention-dev-r21b",
- "description": "Dev abstention rebuild under DECISIONS A7: W strips only decisive event rows (global lexicon, 38 reasons + 21 cues + every Warning = 60 entries), volume_mount_permission_denied excluded, controls remove a matched number of routine event rows. Stop rule tripped (no-Warning-events baseline F1 0.933), so no audit pack was generated. No model inference. Test sets only via --freeze-test (task 7), not run.",
+ "description": "Dev abstention rebuild under DECISIONS A7: W strips only decisive event rows (global lexicon, 37 reasons + 21 cues + the Warning rule = 59 entries), volume_mount_permission_denied excluded, controls remove a matched number of routine event rows. Stop rule tripped (no-Warning-events baseline F1 0.933), so no audit pack was generated. No model inference. Test sets only via --freeze-test (task 7), not run.",
  "commands": [
   "scripts/cloudops_build_abstention.py --repo ~/data/cloudops-bench --out experiments/runs/m1-abstention-dev-r21b --manifest data/cloudops/abstention_dev_r21b_manifest.json",
   "scripts/cloudops_abstention_checks.py --repo ~/data/cloudops-bench --cases experiments/runs/m1-abstention-dev-r21b/cases.jsonl --output experiments/runs/m1-abstention-dev-r21b/checks.json"
