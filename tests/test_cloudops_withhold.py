@@ -7,10 +7,16 @@ import pytest
 
 from logmind.cloudops_split import TEST_STRATA
 from logmind.cloudops_withhold import (
+    DECISIVE_CUES,
+    DECISIVE_REASONS,
     EXCLUDED_BY_DESIGN,
+    LEXICON_SIZE,
+    decisive_event,
     eligible,
+    event_count,
     matched_control,
     no_events_baseline_abstains,
+    no_warning_baseline_abstains,
     priority_order,
     wanted_per_group,
     withhold,
@@ -129,7 +135,10 @@ def test_withhold_removes_exactly_the_decided_components_and_keeps_symptoms():
     view = make_view()
     w, removed = withhold(view)
     kept = by_id(w)
-    assert not any(o.kind == "event" for o in w.observations)
+    assert {o.id for o in w.observations if o.kind == "event"} == {
+        "event-2",
+        "event-3",
+    }  # routine rows stay
     assert not any(i.startswith("resourcequota") for i in kept)
     for gone in (
         "describe-1-labels",
@@ -163,7 +172,9 @@ def test_withhold_removes_exactly_the_decided_components_and_keeps_symptoms():
         "emailservice <set> 70s",
     ]
     assert (
-        removed["events"] == 4
+        removed["events"] == 2
+        and removed["event-rows"] == 1
+        and removed["describe-events"] == 1
         and removed["resourcequota"] == 2
         and w.incident_id != view.incident_id
     )
@@ -230,7 +241,15 @@ def test_counts_eligibility_and_baseline():
     )
     assert len(EXCLUDED_BY_DESIGN) == 13
     view = make_view()
-    assert not no_events_baseline_abstains(view) and no_events_baseline_abstains(withhold(view)[0])
+    w = withhold(view)[0]
+    assert not no_events_baseline_abstains(view) and not no_events_baseline_abstains(
+        w
+    )  # events stay (A7)
+    assert not no_warning_baseline_abstains(view) and no_warning_baseline_abstains(w)
+    assert event_count(view) == 4 and event_count(w) == 2
+    assert not eligible(
+        "volume_mount_permission_denied", "Runtime_Fault", ["volume_mount_permission_denied"]
+    )
 
 
 def test_coverage_checker_treats_removed_components_as_absent_from_m2_on_only():
@@ -450,3 +469,160 @@ def test_checks_script_refuses_test_strata(stratum, tmp_path, monkeypatch):
     monkeypatch.setattr(checks.json, "loads", lambda b: {}) if False else None
     with pytest.raises(AssertionError):
         checks.main()
+
+
+@pytest.mark.parametrize(
+    ("row_id", "text", "expected"),
+    [
+        ("event-1", "119s Warning FailedScheduling pod/a 0/3 nodes: untolerated taint", True),
+        ("event-2", "119s Normal Started pod/a Started container server", False),
+        ("event-3", "119s Normal Pulled pod/a Container image x already present on machine", False),
+        (
+            "event-4",
+            "119s Normal Scheduled pod/a Successfully assigned boutique/a to worker-01",
+            False,
+        ),
+        ("event-5", "9s Normal SuccessfulCreate replicaset/a Created pod: a-1", False),
+        (
+            "event-6",
+            "9s Normal ScalingReplicaSet deployment/a Scaled up replica set a-1 to 1",
+            False,
+        ),
+        (
+            "event-7",
+            "4s Normal FailedBinding persistentvolumeclaim/p no persistent volumes available",
+            True,
+        ),
+        (
+            "event-8",
+            "2m Normal Killing pod/a Container server failed liveness probe, will be restarted",
+            True,
+        ),
+        ("event-9", "2m Normal BackOff pod/a Back-off pulling image x", True),
+        (
+            "describe-1-event-1",
+            "Warning  FailedScheduling  109s  default-scheduler  0/4 nodes",
+            True,
+        ),
+        (
+            "describe-1-event-2",
+            "Normal   Pulled     2m32s    kubelet    Container image already present",
+            False,
+        ),
+        (
+            "describe-1-event-3",
+            "Normal   Created    2m32s    kubelet    Created container server",
+            False,
+        ),
+        ("pod-1", "adservice-aaa 0/1 Pending 0 70s", False),  # not an event row
+    ],
+)
+def test_decisive_event_lexicon(row_id, text, expected):
+    kind = "event" if "event" in row_id else "status"
+    assert decisive_event(obs(row_id, kind, text)) is expected
+
+
+def test_lexicon_is_global_and_sized():
+    assert LEXICON_SIZE == len(DECISIVE_REASONS) + len(DECISIVE_CUES) + 1 > 40
+
+
+def test_control_removes_the_matched_event_count_from_routine_rows_only():
+    view = make_view()
+    w, removed = withhold(view)
+    ctrl = matched_control(view, 80, count, removed)
+    kept = by_id(ctrl.view)
+    assert "event-1" in kept and "describe-1-event-1" in kept  # decisive rows are never removed
+    # W removed one event-* and one describe-event row; the control removes one routine event-* row, no more
+    removed_events = [i for i in ctrl.removed_ids if i.startswith("event-")]
+    assert len(removed_events) == 1 and removed_events[0] in {"event-2", "event-3"}
+    assert not [i for i in ctrl.removed_ids if i.startswith("describe-") and "event" in i]
+    assert event_count(ctrl.view) == 3
+
+
+def test_coverage_counts_only_decisive_events_from_m2_on():
+    cov = load_script("cloudops_view_coverage")
+    view, (w, _) = make_view(), withhold(make_view())
+    events = {"tool_name": "GetResources", "arguments": {"resource_type": ["events"]}}
+    assert cov.covered(events, w, "M1")[0]  # routine events still cover the symptom-level milestone
+    assert not cov.covered(events, w, "M2")[0]
+    assert cov.covered(events, view, "M2")[0]
+    describe = {
+        "tool_name": "DescribeResource",
+        "arguments": {"resource_type": ["pods"], "name": "adservice-aaa-bbb"},
+    }
+    only_routine = PromptInput(
+        incident_id="x",
+        observations=[
+            obs("describe-1-name", "metadata", "Name: adservice-aaa-bbb"),
+            obs("describe-1-event-1", "event", "Normal   Pulled   2m   kubelet   image present"),
+        ],
+    )
+    assert not cov.covered(describe, only_routine, "M2")[0]
+    assert cov.covered(describe, only_routine, "M1")[0]
+
+
+def test_relative_retention_and_event_validator():
+    checks = load_script("cloudops_abstention_checks")
+    view = make_view("cb-src")
+    w, _ = withhold(view)
+    label = {
+        "milestones": [
+            {
+                "id": "M1",
+                "admissible_tool_uses": [
+                    {"tool_name": "GetResources", "arguments": {"resource_type": ["pods"]}}
+                ],
+            },
+            {
+                "id": "M2",
+                "admissible_tool_uses": [
+                    {
+                        "tool_name": "GetResources",
+                        "arguments": {"resource_type": ["events"]},
+                        "evidence_patterns": [{"kind": "literal", "value": "untolerated taint"}],
+                    }
+                ],
+            },
+        ]
+    }
+    rec = {
+        "kind": "withheld",
+        "source_id": "cb-src",
+        "category": "Scheduling_Fault",
+        "source_root_cause": "taint_toleration_mismatch",
+        "view_json": json.dumps(w.model_dump()),
+    }
+    labels = {"cb-src": label, "views": {"cb-src": view}}
+    result = checks.check_coverage([rec], labels)
+    assert result["m0_m1_relative_retention"] == 1.0 and result["m0_m1_relative_retention_pass"]
+    assert result["strict_no_late_coverage"] == 1.0
+    validator = checks.validate_events([rec], labels)
+    assert validator["late_evidence_patterns_seen"] == 1
+    assert validator["pattern_hits_in_remaining_events"] == 0  # the decisive row is gone
+    leaky = dict(rec, view_json=json.dumps(view.model_dump()))
+    assert checks.validate_events([leaky], labels)["pattern_hits_in_remaining_events"] >= 1
+
+
+def test_trivial_baselines_and_stop_rule():
+    checks = load_script("cloudops_abstention_checks")
+    assert checks.best_threshold([1, 2, 2], [5, 6, 7])[:2] == (1.0, "<=")
+    view = make_view("cb-src")
+    w, _ = withhold(view)
+    ctrl = matched_control(view, 80, count, {"event-rows": 1}).view
+    records = [
+        {"kind": "withheld", "source_id": "cb-src", "view_json": json.dumps(w.model_dump())},
+        {"kind": "control", "source_id": "cb-src", "view_json": json.dumps(ctrl.model_dump())},
+    ]
+    out = checks.baselines(records, {"cb-src": view}, [view], count)
+    assert out["no_events"]["prf_vs_controls"]["f1"] == 0.0  # events stay in the withheld view
+    assert out["no_warning_events"]["withheld_recall"] == 1.0
+    assert out["paired"]["n_pairs"] == 1 and out["paired"][
+        "withheld_shorter_than_control_tokens"
+    ] in (0.0, 1.0)
+    assert out["stop_rule_tripped"] == (out["max_f1_vs_controls"] >= checks.STOP_F1)
+    assert checks.STOP_F1 == 0.75 and checks.MIN_RETENTION == 0.95
+
+
+def test_exclusion_file_lists_volume_mount_permission_denied():
+    data = json.loads((ROOT / "data" / "cloudops" / "abstention_exclusions.json").read_bytes())
+    assert "volume_mount_permission_denied" in data["types"]

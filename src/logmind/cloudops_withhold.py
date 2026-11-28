@@ -38,6 +38,79 @@ EXCLUDED_BY_DESIGN = frozenset(
 EXCLUDED_CATEGORIES = frozenset({"Application_Code_Defect", "Performance_Fault"})
 
 KEEP_DESCRIBE = ("name", "namespace", "node", "status", "conditions")
+
+# A7: decisive event rows. One fixed, global, label-free lexicon over the event text only (never per case,
+# never from milestone files). An event row is decisive when it is a Warning, or its reason is a failure
+# reason, or its message carries a cause cue. Routine lifecycle rows (Scheduled, Pulled, Created, Started,
+# SuccessfulCreate, ScalingReplicaSet, ...) are not decisive and stay in withheld views.
+DECISIVE_REASONS = frozenset(
+    {
+        "BackOff",
+        "ContainerGCFailed",
+        "ErrImageNeverPull",
+        "ErrImagePull",
+        "Evicted",
+        "EvictionThresholdMet",
+        "Failed",
+        "FailedAttachVolume",
+        "FailedBinding",
+        "FailedComputeMetricsReplicas",
+        "FailedCreate",
+        "FailedCreatePodSandBox",
+        "FailedDaemonPod",
+        "FailedGetResourceMetric",
+        "FailedKillPod",
+        "FailedMapVolume",
+        "FailedMount",
+        "FailedPostStartHook",
+        "FailedPreStopHook",
+        "FailedScheduling",
+        "FailedSync",
+        "FailedToRetrieveImagePullSecret",
+        "FailedValidation",
+        "FreeDiskSpaceFailed",
+        "ImagePullBackOff",
+        "InspectFailed",
+        "InvalidDiskCapacity",
+        "Killing",
+        "NetworkNotReady",
+        "NodeNotReady",
+        "NodeNotSchedulable",
+        "OOMKilling",
+        "Preempted",
+        "ProvisioningFailed",
+        "Unhealthy",
+        "VolumeFailedDelete",
+        "VolumeResizeFailed",
+    }
+)
+DECISIVE_CUES = tuple(
+    re.compile(p, re.IGNORECASE)
+    for p in (
+        r"\btaints?\b",
+        r"\baffinity\b",
+        r"\bselector\b",
+        r"\bquota\b",
+        r"\bexceed",
+        r"\bnot found\b",
+        r"\bunbound\b",
+        r"\binsufficient\b",
+        r"\bforbidden\b",
+        r"\bdenied\b",
+        r"\brefused\b",
+        r"\bno such host\b",
+        r"\bunable\b",
+        r"\bfailed\b",
+        r"\berror\b",
+        r"\bback-?off\b",
+        r"\bprobe\b",
+        r"\bunreachable\b",
+        r"\bnot ready\b",
+        r"\bnon-?existent\b",
+        r"\bno persistent volumes\b",
+    )
+)
+LEXICON_SIZE = len(DECISIVE_REASONS) + len(DECISIVE_CUES) + 1  # +1: every Warning row
 DESCRIBE_ID = re.compile(r"^describe-(\d+)-(.+)$")
 BOILERPLATE_SLUGS = ("ip", "ips", "start-time", "priority", "labels")
 DEFAULT_TOLERATION = re.compile(r"node\.kubernetes\.io/(not-ready|unreachable):NoExecute")
@@ -107,7 +180,11 @@ def withhold(view: PromptInput, incident_id: str | None = None) -> tuple[PromptI
         prefix = o.id.split("-")[0]
         match = DESCRIBE_ID.match(o.id)
         if o.kind == "event":
-            removed["events"] += 1
+            if decisive_event(o):
+                removed["events"] += 1
+                removed["describe-events" if o.id.startswith("describe-") else "event-rows"] += 1
+            else:
+                out.append(o)
         elif prefix == "resourcequota":
             removed["resourcequota"] += 1
         elif match and match.group(2) not in KEEP_DESCRIBE:
@@ -128,6 +205,23 @@ def _event_type(obs: Observation) -> str:
     return tokens[0] if tokens else ""
 
 
+def event_reason(obs: Observation) -> str:
+    tokens = obs.text.split()
+    i = 2 if obs.id.startswith("event-") else 1
+    return tokens[i] if len(tokens) > i else ""
+
+
+def decisive_event(obs: Observation) -> bool:
+    """A7: is this event row decisive (Warning, failure reason or cause cue)? Pure function of the row text."""
+    if obs.kind != "event":
+        return False
+    return (
+        _event_type(obs) == "Warning"
+        or event_reason(obs) in DECISIVE_REASONS
+        or any(cue.search(obs.text) for cue in DECISIVE_CUES)
+    )
+
+
 def _row_service(obs: Observation) -> str:
     name = obs.text.split()[0] if obs.text.split() else ""
     return name.rsplit("-", 1)[0] if obs.id.startswith("replicasets-") else name
@@ -142,7 +236,7 @@ def _protected_services(view: PromptInput) -> set[str]:
     }
     blob = []
     for o in view.observations:
-        if o.id.startswith("alert-") or (o.kind == "event" and " Warning " in f" {o.text} "):
+        if o.id.startswith("alert-") or decisive_event(o):
             blob.append(o.text)
         elif o.id.startswith("pod-") and o.id != "pod-0":
             f = o.text.split()
@@ -174,8 +268,8 @@ def control_candidates(view: PromptInput) -> list[Observation]:
         prefix = o.id.split("-")[0]
         if o.kind == "log" and "GCE metadata" in o.text:
             pools[0].append(o)
-        elif o.kind == "event" and _event_type(o) == "Normal":
-            pools[1].append(o)
+        elif o.kind == "event":
+            continue  # events are handled by control_event_candidates (matched count, A7)
         elif match and (
             slug in BOILERPLATE_SLUGS
             or (slug == "node-selectors" and o.text.rstrip().endswith("<none>"))
@@ -209,14 +303,41 @@ class Control:
     removed_ids: list[str] = field(default_factory=list)
 
 
-def matched_control(view: PromptInput, target_tokens: int, count: TokenCounter) -> Control:
-    """Remove about `target_tokens` of non-decisive text, greedily in candidate order (never overshooting 120%)."""
+def control_event_candidates(view: PromptInput) -> dict[str, list[Observation]]:
+    """Non-decisive event rows by kind (A7): a control removes as many as W removed, never a decisive one."""
+    out: dict[str, list[Observation]] = {"event-rows": [], "describe-events": []}
+    for o in view.observations:
+        if o.kind == "event" and not decisive_event(o):
+            out["describe-events" if o.id.startswith("describe-") else "event-rows"].append(o)
+    return out
+
+
+def matched_control(
+    view: PromptInput,
+    target_tokens: int,
+    count: TokenCounter,
+    removed_events: dict | None = None,
+) -> Control:
+    """Remove about `target_tokens` of non-decisive text (never overshooting 120%).
+
+    First the same number of event rows W removed (non-decisive ones only, per kind), then greedily the
+    token pools in candidate order. Event rows beyond the matched number are never removed, so the event
+    count tracks the withheld view.
+    """
+    removed_events = removed_events or {}
+    cap = CONTROL_HIGH * target_tokens
     chosen, spent = [], 0
+    for kind, pool in control_event_candidates(view).items():
+        for o in pool[: removed_events.get(kind, 0)]:
+            cost = count(json.dumps(o.model_dump(), ensure_ascii=False))
+            if spent + cost <= cap:
+                chosen.append(o.id)
+                spent += cost
     for o in control_candidates(view):
         if spent >= target_tokens:
             break
         cost = count(json.dumps(o.model_dump(), ensure_ascii=False))
-        if spent + cost <= CONTROL_HIGH * target_tokens:
+        if spent + cost <= cap:
             chosen.append(o.id)
             spent += cost
     drop = set(chosen)
@@ -262,3 +383,12 @@ def wanted_per_group(n_eligible: int) -> int:
 def no_events_baseline_abstains(view: PromptInput) -> bool:
     """Format-shortcut baseline (A5): abstain iff the view has no event observation."""
     return not any(o.kind == "event" for o in view.observations)
+
+
+def no_warning_baseline_abstains(view: PromptInput) -> bool:
+    """A7 baseline: abstain iff the view has no Warning event row."""
+    return not any(o.kind == "event" and _event_type(o) == "Warning" for o in view.observations)
+
+
+def event_count(view: PromptInput) -> int:
+    return sum(o.kind == "event" for o in view.observations)

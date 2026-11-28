@@ -86,7 +86,7 @@ def build_sets(cases, count, seed, view_for, coverage_for, extra_excluded=()):
             if removed_tokens <= 0:
                 key["dropped_nothing_removed"] += 1
                 continue
-            control = matched_control(view, removed_tokens, count)
+            control = matched_control(view, removed_tokens, count, removed)
             if not control.ok:
                 key["dropped_fallback"] += 1
                 continue

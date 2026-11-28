@@ -1,4 +1,5 @@
-"""A4 checks 1 and 2 and the no-events format baseline on the dev abstention sets (DECISIONS A4, A5).
+"""A4 checks 1 and 2, relative M0-M1 retention, event validator and trivial baselines on the dev abstention sets
+(DECISIONS A4, A5, A7).
 
 Check 1 (coverage): withheld views must cover no milestone from M2 onward (strict component mapping, and a
 decisive-only variant that also ignores the symptom list tables), keep M0-M1, and controls must keep their
@@ -10,6 +11,7 @@ validation only; dev strata only.
 import argparse
 import collections
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -20,10 +22,18 @@ from cloudops_view_coverage import milestone_coverage, milestone_rank  # noqa: E
 
 from logmind.cloudops_split import DEV_STRATA, Assignment, verify_pin  # noqa: E402
 from logmind.cloudops_view import build_view, opaque_id  # noqa: E402
-from logmind.cloudops_withhold import no_events_baseline_abstains  # noqa: E402
+from logmind.cloudops_withhold import (  # noqa: E402
+    event_count,
+    event_reason,
+    no_events_baseline_abstains,
+    no_warning_baseline_abstains,
+    view_tokens,
+)
 from logmind.schemas import PromptInput  # noqa: E402
 
 MARGIN, MAX_CLEAR_TOP1, MIN_SAME_CATEGORY_SHARE = 0.05, 0.20, 0.80
+MIN_RETENTION = 0.95  # A7: relative M0-M1 bar (withheld vs the same sources' originals)
+STOP_F1 = 0.75  # A7: any trivial baseline at or above this stops the build
 
 
 def rate(n, d):
@@ -53,6 +63,9 @@ def check_coverage(records, labels_by_source):
         early = milestone_coverage(label, view)
         early_src = milestone_coverage(label, labels_by_source["views"][r["source_id"]])
         w["m0_m1_all_covered"] += all(ok for m, ok in early.items() if milestone_rank(m) <= 1)
+        w["m0_m1_original_all_covered"] += all(
+            ok for m, ok in early_src.items() if milestone_rank(m) <= 1
+        )
         for m, ok in early_src.items():
             if milestone_rank(m) <= 1:
                 w["m0_m1_source_covered"] += ok
@@ -64,10 +77,15 @@ def check_coverage(records, labels_by_source):
         "decisive_only_no_late_coverage": rate(
             out["withheld"]["decisive_only_no_late_coverage"], n
         ),
-        "m0_m1_covered": rate(out["withheld"]["m0_m1_all_covered"], n),
-        "m0_m1_milestones_retained_given_covered_in_original": rate(
+        "m0_m1_withheld_all_covered_per_case": rate(out["withheld"]["m0_m1_all_covered"], n),
+        "m0_m1_original_all_covered_per_case": rate(
+            out["withheld"]["m0_m1_original_all_covered"], n
+        ),
+        "m0_m1_relative_retention": rate(
             out["withheld"]["m0_m1_retained"], out["withheld"]["m0_m1_source_covered"]
         ),
+        "m0_m1_relative_retention_pass": out["withheld"]["m0_m1_retained"]
+        >= MIN_RETENTION * out["withheld"]["m0_m1_source_covered"],
         "control_coverage_violations": ctrl_bad,
         "strict_gaps": dict(out["gaps"]["strict"].most_common(15)),
         "decisive_only_gaps": dict(out["gaps"]["decisive_only"].most_common(15)),
@@ -112,7 +130,10 @@ def check_retrieval(records, menu):
         "clear_top1_rate": rate(clear_total, n),
         "top1_rate": rate(sum(c["top1"] for c in per_type.values()), n),
         "same_category_ge2_in_top3": rate(cat_total, n),
-        "pass": clear_total / n <= MAX_CLEAR_TOP1 and cat_total / n >= MIN_SAME_CATEGORY_SHARE,
+        # A7(3): the clear-top-1 criterion is the pass bar; same-category top-3 is weak evidence only
+        "pass": clear_total / n <= MAX_CLEAR_TOP1,
+        "same_category_ge2_in_top3_meets_080_weak_evidence": cat_total / n
+        >= MIN_SAME_CATEGORY_SHARE,
         "per_type": {t: {k: v for k, v in c.items()} for t, c in sorted(per_type.items())},
         "types_failing_individually": failing,
     }
@@ -127,26 +148,132 @@ def prf(tp, fp, fn):
     }
 
 
-def format_baseline(records, source_views, all_dev_views):
-    flag = lambda v: no_events_baseline_abstains(v)  # noqa: E731
-    withheld = [
-        PromptInput.model_validate_json(r["view_json"]) for r in records if r["kind"] == "withheld"
-    ]
-    controls = [
-        PromptInput.model_validate_json(r["view_json"]) for r in records if r["kind"] == "control"
-    ]
+def validate_events(records, labels_by_source):
+    """Offline validator (A7): no event left in a withheld view may match an M2+ evidence pattern of its source.
+
+    Milestone files are read here only; they never shape the model input. Also lists the (type, reason) rows
+    that remain per fault type, to eyeball decisive-looking leftovers.
+    """
+    hits, patterns_seen = collections.Counter(), 0
+    leftovers: dict[str, collections.Counter] = collections.defaultdict(collections.Counter)
+    for r in records:
+        if r["kind"] != "withheld":
+            continue
+        view = PromptInput.model_validate_json(r["view_json"])
+        events = [o for o in view.observations if o.kind == "event"]
+        for o in events:
+            leftovers[r["source_root_cause"]][event_reason(o)] += 1
+        for m in labels_by_source[r["source_id"]]["milestones"]:
+            if milestone_rank(m["id"]) < 2:
+                continue
+            for use in m["admissible_tool_uses"]:
+                for pat in use.get("evidence_patterns", []):
+                    patterns_seen += 1
+                    for o in events:
+                        hit = (
+                            pat["value"] in o.text
+                            if pat["kind"] == "literal"
+                            else re.search(pat["value"], o.text)
+                        )
+                        if hit:
+                            hits[f"{r['source_root_cause']}:{m['id']}"] += 1
+    return {
+        "late_evidence_patterns_seen": patterns_seen,
+        "pattern_hits_in_remaining_events": sum(hits.values()),
+        "hits_by_type_milestone": dict(hits.most_common(20)),
+        "remaining_event_reasons_by_type": {
+            t: dict(c.most_common()) for t, c in sorted(leftovers.items())
+        },
+    }
+
+
+def best_threshold(pos, neg):
+    """Best single-threshold rule on a numeric feature (either direction), optimistic: fit on the same data."""
+    best = None
+    for direction in ("<=", ">="):
+        for t in sorted(set(pos) | set(neg)):
+            flag = (lambda x, t=t: x <= t) if direction == "<=" else (lambda x, t=t: x >= t)
+            tp = sum(map(flag, pos))
+            fp = sum(map(flag, neg))
+            cand = (prf(tp, fp, len(pos) - tp)["f1"], direction, t)
+            if best is None or cand[0] > best[0]:
+                best = cand
+    return best
+
+
+def baselines(records, source_views, all_dev_views, count):
+    """Trivial baselines, positive class = withheld. P/R/F1 vs controls and vs all dev originals."""
+    views = {
+        k: [PromptInput.model_validate_json(r["view_json"]) for r in records if r["kind"] == k]
+        for k in ("withheld", "control")
+    }
+    by_source = {
+        k: {
+            r["source_id"]: PromptInput.model_validate_json(r["view_json"])
+            for r in records
+            if r["kind"] == k
+        }
+        for k in ("withheld", "control")
+    }
     originals = list(source_views.values())
-    tp = sum(map(flag, withheld))
-    out = {"withheld_recall": rate(tp, len(withheld))}
-    for name, negatives in (
-        ("controls", controls),
-        ("originals_of_sources", originals),
-        ("all_dev_originals", all_dev_views),
-    ):
-        fp = sum(map(flag, negatives))
-        out[f"false_abstention_on_{name}"] = rate(fp, len(negatives))
-        out[f"prf_vs_{name}"] = prf(tp, fp, len(withheld) - tp)
-        out[f"n_{name}"] = len(negatives)
+    features = {
+        "event_count": event_count,
+        "view_tokens": lambda v: view_tokens(v, count),
+    }
+    rules = {
+        "no_events": no_events_baseline_abstains,
+        "no_warning_events": no_warning_baseline_abstains,
+    }
+    detail = {}
+    for name, feat in features.items():
+        f1, direction, thr = best_threshold(
+            [feat(v) for v in views["withheld"]], [feat(v) for v in views["control"]]
+        )
+        detail[name] = {
+            "rule": f"abstain iff {name} {direction} {thr}",
+            "fit": "withheld vs controls",
+        }
+        rules[name] = lambda v, feat=feat, d=direction, t=thr: (
+            feat(v) <= t if d == "<=" else feat(v) >= t
+        )
+    out = {}
+    for name, flag in rules.items():
+        tp = sum(map(flag, views["withheld"]))
+        entry = {**detail.get(name, {}), "withheld_recall": rate(tp, len(views["withheld"]))}
+        for neg_name, negatives in (
+            ("controls", views["control"]),
+            ("originals_of_sources", originals),
+            ("all_dev_originals", all_dev_views),
+        ):
+            fp = sum(map(flag, negatives))
+            entry[f"false_abstention_on_{neg_name}"] = rate(fp, len(negatives))
+            entry[f"prf_vs_{neg_name}"] = prf(tp, fp, len(views["withheld"]) - tp)
+        out[name] = entry
+    pairs = [sid for sid in by_source["withheld"] if sid in by_source["control"]]
+    out["paired"] = {
+        "n_pairs": len(pairs),
+        "withheld_shorter_than_control_tokens": rate(
+            sum(
+                view_tokens(by_source["withheld"][s], count)
+                < view_tokens(by_source["control"][s], count)
+                for s in pairs
+            ),
+            len(pairs),
+        ),
+        "withheld_fewer_events_than_control": rate(
+            sum(
+                event_count(by_source["withheld"][s]) < event_count(by_source["control"][s])
+                for s in pairs
+            ),
+            len(pairs),
+        ),
+    }
+    out["max_f1_vs_controls"] = max(
+        e["prf_vs_controls"]["f1"]
+        for k, e in out.items()
+        if k != "paired" and isinstance(e, dict) and "prf_vs_controls" in e
+    )
+    out["stop_rule_tripped"] = out["max_f1_vs_controls"] >= STOP_F1
     return out
 
 
@@ -159,7 +286,14 @@ def main():
     )
     parser.add_argument("--menu", type=Path, default=Path("data/cloudops/root_cause_menu.json"))
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--revision", default="70d244cc86ccca08cf5af4e1e306ecf908b1ad5e")
     args = parser.parse_args()
+    from transformers import AutoTokenizer
+
+    tok = AutoTokenizer.from_pretrained(
+        "Qwen/Qwen3-1.7B", revision=args.revision, local_files_only=True
+    )
+    count = lambda text: len(tok.encode(text))  # noqa: E731
     verify_pin(args.repo)
     assignment = Assignment.load(args.assignment)
     menu = json.loads(args.menu.read_bytes())
@@ -174,8 +308,9 @@ def main():
     result = {
         "check1_coverage": check_coverage(records, labels),
         "check2_retrieval": check_retrieval(records, menu),
-        "format_baseline_no_events": format_baseline(
-            records, {sid: all_views[sid] for sid in used}, list(all_views.values())
+        "event_validator": validate_events(records, labels),
+        "baselines": baselines(
+            records, {sid: all_views[sid] for sid in used}, list(all_views.values()), count
         ),
     }
     text = json.dumps(result, indent=1, sort_keys=True)

@@ -14,7 +14,7 @@ from pathlib import Path
 
 from logmind.cloudops_split import DEV_STRATA, Assignment, verify_pin
 from logmind.cloudops_view import build_view
-from logmind.cloudops_withhold import DESCRIBE_ID, KEEP_DESCRIBE
+from logmind.cloudops_withhold import DESCRIBE_ID, KEEP_DESCRIBE, decisive_event
 
 TABLE_ALIASES = {
     "deployments": "deployments",
@@ -93,7 +93,8 @@ def covered(use, view, milestone_id="M9", decisive_only=False):
     if tool == "GetResources" and set(rtype) & {"pod", "pods"}:
         ok = not (decisive_only and late)
     elif tool == "GetResources" and set(rtype) & {"event", "events"}:
-        ok = any(o.kind == "event" for o in view.observations)
+        # from M2 on only a decisive event row counts: W keeps routine events (A7)
+        ok = any(o.kind == "event" and (not late or decisive_event(o)) for o in view.observations)
     elif tool == "DescribeResource" and set(rtype) & {"pod", "pods"}:
         name = args.get("name", "")
         indices = {
@@ -110,6 +111,7 @@ def covered(use, view, milestone_id="M9", decisive_only=False):
                     (m := DESCRIBE_ID.match(o.id))
                     and m.group(1) == i
                     and m.group(2) not in KEEP_DESCRIBE
+                    and (o.kind != "event" or decisive_event(o))
                     for o in view.observations
                 )
             }
